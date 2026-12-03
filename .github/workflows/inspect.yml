@@ -11,12 +11,12 @@ jobs:
         with: { gradle-version: '9.8.2' }
       - run: gradle compileJava || true
       - run: |
-          J=$(find ~/.gradle -name "minecraft-*merged*.jar" -o -name "minecraft-common*.jar" | head -3); echo "$J"
-          for j in $(find ~/.gradle -name "*.jar" -path "*minecraft*" | grep -v sources | head -20); do echo "== $j"; done
-          JAR=$(find ~/.gradle -name "*.jar" -path "*minecraft*" | grep -v sources | xargs ls -S | head -1); echo "BIG $JAR"
-          unzip -l "$JAR" | grep -i -E "SoundType|/HorizontalDirectionalBlock|CreativeModeTabs" | head
-          javap -cp "$JAR" net.minecraft.world.level.block.HorizontalDirectionalBlock | head -30
-          javap -cp "$JAR" net.minecraft.world.level.block.Block | grep -i -E "codec|simple" | head
-          javap -cp "$JAR" net.minecraft.world.level.block.state.BlockBehaviour | grep -i -E "codec|useItemOn|useWithoutItem|getShape|animateTick|createBlockState" | head -20
-          javap -cp "$JAR" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | grep -i -E "sound|light|strength|setId|noOcclusion" | head -20
-          for j in $(find ~/.gradle -name "fabric-*creative*.jar" -o -name "fabric-item-group*.jar" | head -3); do echo "== $j"; unzip -l $j | grep class | head -10; done
+          JAR=$(find ~/.gradle -name "minecraft-merged-deobf-*.jar" | grep -v sources | head -1); echo "JAR $JAR"
+          unzip -l "$JAR" | grep -E "SoundType|/HorizontalDirectionalBlock.class|/CandleBlock.class|/BlockSetType|/sounds/" | head -20
+          javap -cp "$JAR" net.minecraft.world.level.block.HorizontalDirectionalBlock
+          javap -cp "$JAR" net.minecraft.world.level.block.Block | grep -i -E "codec|simple|box|UPDATE" | head
+          javap -p -cp "$JAR" net.minecraft.world.level.block.state.BlockBehaviour | grep -E "codec|useItemOn|useWithoutItem|getShape|animateTick|createBlockState|getStateForPlacement" | head -20
+          javap -cp "$JAR" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | head -60
+          javap -cp "$JAR" net.minecraft.world.level.block.CandleBlock | head -40
+          javap -cp "$JAR" net.minecraft.world.InteractionResult | head -30
+          JF=$(find ~/.gradle -name "fabric-creative-tab-api-v1-*.jar" | grep -v sources | head -1); javap -cp "$JF" net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents

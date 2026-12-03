@@ -1,0 +1,183 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "riccos:block/crostate/zucca_top",
+  "top": "riccos:block/crostate/zucca_top",
+  "side": "riccos:block/crostate/zucca_side",
+  "inner": "riccos:block/crostate/zucca_inner",
+  "bottom": "riccos:block/crostate/zucca_bottom"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    8,
+    4,
+    8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#top",
+     "uv": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      1,
+      8,
+      8
+     ],
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#side",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#inner",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    4,
+    8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#top",
+     "uv": [
+      8,
+      1,
+      15,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      8,
+      1,
+      15,
+      8
+     ],
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#side",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    8
+   ],
+   "to": [
+    15,
+    4,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#top",
+     "uv": [
+      8,
+      8,
+      15,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      8,
+      8,
+      15,
+      15
+     ],
+     "cullface": "down"
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#inner",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

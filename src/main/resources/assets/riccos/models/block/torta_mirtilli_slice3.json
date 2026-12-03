@@ -5,6 +5,6 @@
   "bottom": "riccos:block/torte/mirtilli_bottom",
   "top": "riccos:block/torte/mirtilli_top",
   "side": "riccos:block/torte/mirtilli_side",
-  "inside": "minecraft:block/cake_inner"
+  "inside": "riccos:block/torte/mirtilli_inner"
  }
 }

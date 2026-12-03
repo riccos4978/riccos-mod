@@ -29,7 +29,7 @@ public class RiccosMod implements ModInitializer {
 	public static Item MIRTILLI;
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
-	public static final String[] CROSTATE = {"bacche", "mirtilli"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
 		return ResourceKey.create(Registries.BLOCK, i);

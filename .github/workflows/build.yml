@@ -25,6 +25,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir /tmp/out && cp build/libs/riccos-*.jar /tmp/out/ && rm -f /tmp/out/*-sources.jar
+          curl -sSfL -o "/tmp/out/fabric-api-0.166.2+26.4.jar" "https://cdn.modrinth.com/data/P7dR8mSH/versions/wW9iRH4q/fabric-api-0.166.2%2B26.4.jar"
           cd /tmp/out && git init -q && git checkout -q -b jar
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A && git commit -qm "jar ${GITHUB_SHA::7}"

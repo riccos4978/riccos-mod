@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:golden_helmet",
+ "addition": "minecraft:emerald",
+ "result": {
+  "id": "riccos:corona_oro",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "smeraldo"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_oro_smeraldo",
+    "equip_sound": "minecraft:item.armor.equip_gold"
+   }
+  }
+ }
+}

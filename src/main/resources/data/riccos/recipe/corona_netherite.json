@@ -1,9 +1,0 @@
-{
- "type": "minecraft:smithing_transform",
- "template": "riccos:modello_corona",
- "base": "minecraft:netherite_helmet",
- "addition": "minecraft:emerald",
- "result": {
-  "id": "riccos:corona_netherite"
- }
-}

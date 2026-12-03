@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:iron_helmet",
+ "addition": "minecraft:diamond",
+ "result": {
+  "id": "riccos:corona_ferro",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "diamante"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_ferro_diamante",
+    "equip_sound": "minecraft:item.armor.equip_iron"
+   }
+  }
+ }
+}

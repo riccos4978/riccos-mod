@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:netherite_helmet",
+ "addition": "minecraft:amethyst_shard",
+ "result": {
+  "id": "riccos:corona_netherite",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "ametista"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_netherite_ametista",
+    "equip_sound": "minecraft:item.armor.equip_netherite"
+   }
+  }
+ }
+}

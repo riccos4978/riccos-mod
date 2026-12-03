@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:copper_helmet",
+ "addition": "minecraft:lapis_lazuli",
+ "result": {
+  "id": "riccos:corona_rame",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "lapislazzuli"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_rame_lapislazzuli",
+    "equip_sound": "minecraft:item.armor.equip_copper"
+   }
+  }
+ }
+}

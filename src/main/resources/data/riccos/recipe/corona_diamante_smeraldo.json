@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:diamond_helmet",
+ "addition": "minecraft:emerald",
+ "result": {
+  "id": "riccos:corona_diamante",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "smeraldo"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_diamante_smeraldo",
+    "equip_sound": "minecraft:item.armor.equip_diamond"
+   }
+  }
+ }
+}

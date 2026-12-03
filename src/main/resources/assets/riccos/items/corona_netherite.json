@@ -1,6 +1,55 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "riccos:item/corona_netherite"
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "smeraldo",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_smeraldo"
+    }
+   },
+   {
+    "when": "diamante",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_diamante"
+    }
+   },
+   {
+    "when": "lapislazzuli",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_lapislazzuli"
+    }
+   },
+   {
+    "when": "ametista",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_ametista"
+    }
+   },
+   {
+    "when": "quarzo",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_quarzo"
+    }
+   },
+   {
+    "when": "rubino",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_netherite_rubino"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "riccos:item/corona_netherite"
+  }
  }
 }

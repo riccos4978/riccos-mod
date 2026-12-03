@@ -1,9 +1,0 @@
-{
- "type": "minecraft:smithing_transform",
- "template": "riccos:modello_corona",
- "base": "minecraft:iron_helmet",
- "addition": "minecraft:emerald",
- "result": {
-  "id": "riccos:corona_ferro"
- }
-}

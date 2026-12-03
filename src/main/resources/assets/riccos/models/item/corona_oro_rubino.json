@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/corona_oro",
+  "layer1": "riccos:item/gemma_rubino"
+ }
+}

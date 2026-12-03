@@ -1,6 +1,55 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "riccos:item/corona_ferro"
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "smeraldo",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_smeraldo"
+    }
+   },
+   {
+    "when": "diamante",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_diamante"
+    }
+   },
+   {
+    "when": "lapislazzuli",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_lapislazzuli"
+    }
+   },
+   {
+    "when": "ametista",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_ametista"
+    }
+   },
+   {
+    "when": "quarzo",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_quarzo"
+    }
+   },
+   {
+    "when": "rubino",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_ferro_rubino"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "riccos:item/corona_ferro"
+  }
  }
 }

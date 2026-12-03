@@ -6,6 +6,8 @@ import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -67,6 +69,12 @@ public class CrostataBlock extends Block {
 			}
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+		if (this == RiccosMod.CROSTATA_ZUCCA) return new ItemStack(Items.PUMPKIN_PIE);
+		return super.getCloneItemStack(level, pos, state, includeData);
 	}
 
 	@Override

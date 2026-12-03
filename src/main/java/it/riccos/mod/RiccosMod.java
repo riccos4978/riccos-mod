@@ -27,6 +27,7 @@ public class RiccosMod implements ModInitializer {
 	public static Block CANDELABRO;
 	public static Block CESPUGLIO_MIRTILLI;
 	public static Item MIRTILLI;
+	public static Block CROSTATA_ZUCCA;
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "zucca"};
@@ -86,6 +87,8 @@ public class RiccosMod implements ModInitializer {
 			Identifier cid2 = id("crostata_" + c);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, cid2,
 				new CrostataBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2))));
+			// la crostata di zucca non ha un item suo: si piazza con la torta di zucca vanilla
+			if (c.equals("zucca")) { CROSTATA_ZUCCA = b; continue; }
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
 				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
 		}

@@ -1,0 +1,40 @@
+package it.riccos.mod.mixin;
+
+import it.riccos.mod.RiccosMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** La torta di zucca vanilla si può piazzare: diventa la crostata di zucca. */
+@Mixin(Item.class)
+public abstract class ItemMixin {
+	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
+	private void riccos$piazzaCrostataZucca(UseOnContext ctx, CallbackInfoReturnable<InteractionResult> cir) {
+		if ((Object) this != Items.PUMPKIN_PIE) return;
+		BlockPlaceContext pc = new BlockPlaceContext(ctx);
+		if (!pc.canPlace()) return;
+		Level level = pc.getLevel();
+		BlockPos pos = pc.getClickedPos();
+		BlockState state = RiccosMod.CROSTATA_ZUCCA.getStateForPlacement(pc);
+		if (state == null || !state.canSurvive(level, pos)) return;
+		if (!level.setBlock(pos, state, 11)) return;
+		Player player = pc.getPlayer();
+		level.playSound(player, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
+		pc.getItemInHand().consume(1, player);
+		cir.setReturnValue(InteractionResult.SUCCESS);
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "it.riccos.mod.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": ["ItemMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -27,19 +27,41 @@ public class PilaLibriBlockEntity extends BlockEntity {
 		super(RiccosMod.PILA_LIBRI_BE, pos, state);
 	}
 
+	private int disegnati = 0;
+
+	/** Lato client, ogni tick: se i colori sono cambiati da quando la pila è stata disegnata, la ridisegna subito. */
+	public static void tickClient(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, PilaLibriBlockEntity be) {
+		int h = java.util.Arrays.hashCode(be.colori()) * 31 + be.libri.size();
+		if (h != be.disegnati) {
+			be.disegnati = h;
+			level.sendBlockUpdated(pos, state, state, 8);
+		}
+	}
+
+	public boolean haIncantati() {
+		for (ItemStack s : libri) if (s.is(Items.ENCHANTED_BOOK) || s.hasFoil()) return true;
+		return false;
+	}
+
 	public List<ItemStack> libri() {
 		return libri;
 	}
 
 	public void aggiungi(ItemStack libro) {
 		if (libri.size() < PilaLibriBlock.MAX) libri.add(libro);
-		setChanged();
+		aggiorna();
 	}
 
 	public ItemStack togliInCima() {
 		ItemStack s = libri.isEmpty() ? ItemStack.EMPTY : libri.remove(libri.size() - 1);
-		setChanged();
+		aggiorna();
 		return s;
+	}
+
+	/** Salva e manda subito i dati nuovi ai giocatori vicini. */
+	private void aggiorna() {
+		setChanged();
+		if (level != null && !level.isClientSide()) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 	}
 
 	/** Colori per il disegno, dal basso verso l'alto. */

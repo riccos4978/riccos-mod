@@ -2,6 +2,8 @@ package it.riccos.mod;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import java.util.List;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -64,6 +66,34 @@ public class PilaLibriBlock extends HorizontalDirectionalBlock implements Entity
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new PilaLibriBlockEntity(pos, state);
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
+	public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state,
+			net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+		if (!level.isClientSide() || type != RiccosMod.PILA_LIBRI_BE) return null;
+		return (l, p, s, be) -> PilaLibriBlockEntity.tickClient(l, p, s, (PilaLibriBlockEntity) be);
+	}
+
+	/** I libri incantati della pila mandano le particelle del tavolo per incantesimi. */
+	@Override
+	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+		if (!(level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be)) return;
+		List<ItemStack> libri = be.libri();
+		for (int i = 0; i < libri.size(); i++) {
+			ItemStack s = libri.get(i);
+			if (!(s.is(Items.ENCHANTED_BOOK) || s.hasFoil())) continue;
+			double y = pos.getY() + (ALTEZZE[i] - 1.5) / 16.0;
+			for (int k = 0; k < 2; k++) {
+				double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.9;
+				double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.9;
+				level.addParticle(ParticleTypes.ENCHANT, x, y + 0.6, z, (random.nextDouble() - 0.5) * 0.5, -0.6, (random.nextDouble() - 0.5) * 0.5);
+			}
+			if (random.nextInt(4) == 0) {
+				level.addParticle(ParticleTypes.GLOW, pos.getX() + 0.2 + random.nextDouble() * 0.6, y, pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0, 0.01, 0);
+			}
+		}
 	}
 
 	@Override

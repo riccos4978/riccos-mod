@@ -1,10 +1,18 @@
 {
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  "minecraft:cake",
-  "minecraft:cookie",
-  "minecraft:cookie"
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AXA",
+  "BEB",
+  "CCC"
  ],
+ "key": {
+  "A": "minecraft:milk_bucket",
+  "X": "minecraft:cookie",
+  "B": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "C": "minecraft:wheat"
+ },
  "result": {
   "id": "riccos:torta_biscotto",
   "count": 1

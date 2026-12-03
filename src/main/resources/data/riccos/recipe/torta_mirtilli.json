@@ -1,10 +1,18 @@
 {
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  "minecraft:cake",
-  "riccos:mirtilli",
-  "riccos:mirtilli"
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AXA",
+  "BEB",
+  "CCC"
  ],
+ "key": {
+  "A": "minecraft:milk_bucket",
+  "X": "riccos:mirtilli",
+  "B": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "C": "minecraft:wheat"
+ },
  "result": {
   "id": "riccos:torta_mirtilli",
   "count": 1

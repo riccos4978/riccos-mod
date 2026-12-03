@@ -1,10 +1,18 @@
 {
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  "minecraft:cake",
-  "minecraft:sweet_berries",
-  "minecraft:sweet_berries"
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AXA",
+  "BEB",
+  "CCC"
  ],
+ "key": {
+  "A": "minecraft:milk_bucket",
+  "X": "minecraft:sweet_berries",
+  "B": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "C": "minecraft:wheat"
+ },
  "result": {
   "id": "riccos:torta_bacche",
   "count": 1

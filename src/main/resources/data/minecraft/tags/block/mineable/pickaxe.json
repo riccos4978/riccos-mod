@@ -1,5 +1,21 @@
 {
  "values": [
-  "riccos:candelabro"
+  "riccos:candelabro",
+  "riccos:candelabro_white",
+  "riccos:candelabro_light_gray",
+  "riccos:candelabro_gray",
+  "riccos:candelabro_black",
+  "riccos:candelabro_brown",
+  "riccos:candelabro_red",
+  "riccos:candelabro_orange",
+  "riccos:candelabro_yellow",
+  "riccos:candelabro_lime",
+  "riccos:candelabro_green",
+  "riccos:candelabro_cyan",
+  "riccos:candelabro_light_blue",
+  "riccos:candelabro_blue",
+  "riccos:candelabro_purple",
+  "riccos:candelabro_magenta",
+  "riccos:candelabro_pink"
  ]
 }

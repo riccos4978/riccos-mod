@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/candelabro_acceso",
+ "textures": {
+  "c": "minecraft:block/green_candle_lit"
+ }
+}

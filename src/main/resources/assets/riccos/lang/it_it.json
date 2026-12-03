@@ -1,3 +1,19 @@
 {
- "block.riccos.candelabro": "Candelabro"
+ "block.riccos.candelabro": "Candelabro",
+ "block.riccos.candelabro_white": "Candelabro bianco",
+ "block.riccos.candelabro_light_gray": "Candelabro grigio chiaro",
+ "block.riccos.candelabro_gray": "Candelabro grigio",
+ "block.riccos.candelabro_black": "Candelabro nero",
+ "block.riccos.candelabro_brown": "Candelabro marrone",
+ "block.riccos.candelabro_red": "Candelabro rosso",
+ "block.riccos.candelabro_orange": "Candelabro arancione",
+ "block.riccos.candelabro_yellow": "Candelabro giallo",
+ "block.riccos.candelabro_lime": "Candelabro lime",
+ "block.riccos.candelabro_green": "Candelabro verde",
+ "block.riccos.candelabro_cyan": "Candelabro ciano",
+ "block.riccos.candelabro_light_blue": "Candelabro azzurro",
+ "block.riccos.candelabro_blue": "Candelabro blu",
+ "block.riccos.candelabro_purple": "Candelabro viola",
+ "block.riccos.candelabro_magenta": "Candelabro magenta",
+ "block.riccos.candelabro_pink": "Candelabro rosa"
 }

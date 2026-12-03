@@ -1,0 +1,210 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:block/pila_libri_1",
+     "tints": [
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 0,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 1,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 2,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 3,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 4,
+       "default": 8014378
+      }
+     ]
+    }
+   },
+   {
+    "when": "2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:block/pila_libri_2",
+     "tints": [
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 0,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 1,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 2,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 3,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 4,
+       "default": 8014378
+      }
+     ]
+    }
+   },
+   {
+    "when": "3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:block/pila_libri_3",
+     "tints": [
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 0,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 1,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 2,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 3,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 4,
+       "default": 8014378
+      }
+     ]
+    }
+   },
+   {
+    "when": "4",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:block/pila_libri_4",
+     "tints": [
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 0,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 1,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 2,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 3,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 4,
+       "default": 8014378
+      }
+     ]
+    }
+   },
+   {
+    "when": "5",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:block/pila_libri_5",
+     "tints": [
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 0,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 1,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 2,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 3,
+       "default": 8014378
+      },
+      {
+       "type": "minecraft:custom_model_data",
+       "index": 4,
+       "default": 8014378
+      }
+     ]
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "riccos:block/pila_libri_1",
+   "tints": [
+    {
+     "type": "minecraft:custom_model_data",
+     "index": 0,
+     "default": 8014378
+    },
+    {
+     "type": "minecraft:custom_model_data",
+     "index": 1,
+     "default": 8014378
+    },
+    {
+     "type": "minecraft:custom_model_data",
+     "index": 2,
+     "default": 8014378
+    },
+    {
+     "type": "minecraft:custom_model_data",
+     "index": 3,
+     "default": 8014378
+    },
+    {
+     "type": "minecraft:custom_model_data",
+     "index": 4,
+     "default": 8014378
+    }
+   ]
+  }
+ }
+}

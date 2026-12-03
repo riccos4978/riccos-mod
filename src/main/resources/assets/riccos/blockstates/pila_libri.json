@@ -1,0 +1,79 @@
+{
+ "variants": {
+  "facing=north,libri=1": {
+   "model": "riccos:block/pila_libri_1"
+  },
+  "facing=north,libri=2": {
+   "model": "riccos:block/pila_libri_2"
+  },
+  "facing=north,libri=3": {
+   "model": "riccos:block/pila_libri_3"
+  },
+  "facing=north,libri=4": {
+   "model": "riccos:block/pila_libri_4"
+  },
+  "facing=north,libri=5": {
+   "model": "riccos:block/pila_libri_5"
+  },
+  "facing=east,libri=1": {
+   "model": "riccos:block/pila_libri_1",
+   "y": 90
+  },
+  "facing=east,libri=2": {
+   "model": "riccos:block/pila_libri_2",
+   "y": 90
+  },
+  "facing=east,libri=3": {
+   "model": "riccos:block/pila_libri_3",
+   "y": 90
+  },
+  "facing=east,libri=4": {
+   "model": "riccos:block/pila_libri_4",
+   "y": 90
+  },
+  "facing=east,libri=5": {
+   "model": "riccos:block/pila_libri_5",
+   "y": 90
+  },
+  "facing=south,libri=1": {
+   "model": "riccos:block/pila_libri_1",
+   "y": 180
+  },
+  "facing=south,libri=2": {
+   "model": "riccos:block/pila_libri_2",
+   "y": 180
+  },
+  "facing=south,libri=3": {
+   "model": "riccos:block/pila_libri_3",
+   "y": 180
+  },
+  "facing=south,libri=4": {
+   "model": "riccos:block/pila_libri_4",
+   "y": 180
+  },
+  "facing=south,libri=5": {
+   "model": "riccos:block/pila_libri_5",
+   "y": 180
+  },
+  "facing=west,libri=1": {
+   "model": "riccos:block/pila_libri_1",
+   "y": 270
+  },
+  "facing=west,libri=2": {
+   "model": "riccos:block/pila_libri_2",
+   "y": 270
+  },
+  "facing=west,libri=3": {
+   "model": "riccos:block/pila_libri_3",
+   "y": 270
+  },
+  "facing=west,libri=4": {
+   "model": "riccos:block/pila_libri_4",
+   "y": 270
+  },
+  "facing=west,libri=5": {
+   "model": "riccos:block/pila_libri_5",
+   "y": 270
+  }
+ }
+}

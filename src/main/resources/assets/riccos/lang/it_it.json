@@ -61,5 +61,6 @@
  "item.riccos.cornice_spettrale_luminosa": "Cornice spettrale luminosa",
  "entity.riccos.cornice_spettrale": "Cornice spettrale",
  "entity.riccos.cornice_spettrale_luminosa": "Cornice spettrale luminosa",
- "block.riccos.modello_cornice": "Cornice spettrale"
+ "block.riccos.modello_cornice": "Cornice spettrale",
+ "block.riccos.pila_libri": "Pila di libri"
 }

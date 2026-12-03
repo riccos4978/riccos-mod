@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:modello_corona",
+ "base": "minecraft:golden_helmet",
+ "result": {
+  "id": "riccos:corona_oro"
+ }
+}

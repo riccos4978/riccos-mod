@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "riccos:block/libri/copertina",
+  "p": "riccos:block/libri/pagine",
+  "particle": "riccos:block/libri/copertina"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    4
+   ],
+   "to": [
+    13,
+    2,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#c",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      10,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      10,
+      8
+     ],
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#p",
+     "uv": [
+      0,
+      6,
+      10,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#p",
+     "uv": [
+      0,
+      6,
+      10,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#p",
+     "uv": [
+      0,
+      6,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "tintindex": 0,
+     "uv": [
+      0,
+      6,
+      8,
+      8
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -61,5 +61,6 @@
  "item.riccos.cornice_spettrale_luminosa": "Glowing Phantom Item Frame",
  "entity.riccos.cornice_spettrale": "Phantom Item Frame",
  "entity.riccos.cornice_spettrale_luminosa": "Glowing Phantom Item Frame",
- "block.riccos.modello_cornice": "Phantom Item Frame"
+ "block.riccos.modello_cornice": "Phantom Item Frame",
+ "block.riccos.pila_libri": "Book Pile"
 }

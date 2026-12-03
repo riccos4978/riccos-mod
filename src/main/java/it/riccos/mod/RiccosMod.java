@@ -48,6 +48,9 @@ public class RiccosMod implements ModInitializer {
 	public static Block CROSTATA_ZUCCA;
 	public static Block BARATTOLO_MIELE;
 	public static Block MODELLO_CORNICE;
+	public static Block PILA_LIBRI;
+	public static Item PILA_LIBRI_ITEM;
+	public static net.minecraft.world.level.block.entity.BlockEntityType<PilaLibriBlockEntity> PILA_LIBRI_BE;
 	public static EntityType<CorniceSpettrale> CORNICE;
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
@@ -225,6 +228,21 @@ public class RiccosMod implements ModInitializer {
 			out.accept(CORNICE_ITEM);
 			out.accept(CORNICE_LUMINOSA_ITEM);
 		});
+
+		// Pile di libri: si craftano con 1-5 libri e tengono i colori di ciascuno
+		Identifier pila = id("pila_libri");
+		PILA_LIBRI = Registry.register(BuiltInRegistries.BLOCK, pila,
+			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.3f).noOcclusion().setId(bk(pila))));
+		PILA_LIBRI_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, pila,
+			new net.minecraft.world.level.block.entity.BlockEntityType<>(PilaLibriBlockEntity::new, java.util.Set.of(PILA_LIBRI)));
+		PILA_LIBRI_ITEM = Registry.register(BuiltInRegistries.ITEM, pila,
+			new BlockItem(PILA_LIBRI, new Item.Properties().setId(ik(pila)).stacksTo(16).useBlockDescriptionPrefix()));
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, pila, PilaLibriRecipe.SERIALIZER);
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(PILA_LIBRI_ITEM));
+
+		// I libri scritti non luccicano (prima lo faceva il datapack)
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
+			ctx.modify(Items.WRITTEN_BOOK, b -> b.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)));
 
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {

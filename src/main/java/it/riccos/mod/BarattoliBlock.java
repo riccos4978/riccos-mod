@@ -23,9 +23,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BarattoliBlock extends Block {
 	public static final IntegerProperty BARATTOLI = IntegerProperty.create("barattoli", 1, 3);
 	private static final VoxelShape[] SHAPES = {
-		Block.box(4, 0, 4, 12, 13, 12),
-		Block.box(2, 0, 2, 14, 10, 14),
-		Block.box(2, 0, 2, 14, 9, 14)
+		Block.box(4, 0, 4, 12, 10, 12),
+		Block.box(1, 0, 1, 15, 8, 15),
+		Block.box(1, 0, 1, 15, 7, 15)
 	};
 	private final Supplier<Item> item;
 

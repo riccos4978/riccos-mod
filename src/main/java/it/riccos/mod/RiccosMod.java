@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +18,8 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class RiccosMod implements ModInitializer {
 	public static final String MOD_ID = "riccos";
@@ -86,6 +89,13 @@ public class RiccosMod implements ModInitializer {
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
 				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
+		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
+		for (String k : new String[]{"common", "rare"}) {
+			ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("minecraft", "patch_berry_" + k));
+			BiomeModifications.addFeature(ctx -> ctx.hasPlacedFeature(vanilla), GenerationStep.Decoration.VEGETAL_DECORATION,
+				ResourceKey.create(Registries.PLACED_FEATURE, id("patch_mirtilli_" + k)));
+		}
+
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
 	}
 }

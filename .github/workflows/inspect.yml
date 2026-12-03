@@ -1,0 +1,22 @@
+name: inspect
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle compileJava || true
+      - run: |
+          J=$(find ~/.gradle -name "minecraft-*merged*.jar" -o -name "minecraft-common*.jar" | head -3); echo "$J"
+          for j in $(find ~/.gradle -name "*.jar" -path "*minecraft*" | grep -v sources | head -20); do echo "== $j"; done
+          JAR=$(find ~/.gradle -name "*.jar" -path "*minecraft*" | grep -v sources | xargs ls -S | head -1); echo "BIG $JAR"
+          unzip -l "$JAR" | grep -i -E "SoundType|/HorizontalDirectionalBlock|CreativeModeTabs" | head
+          javap -cp "$JAR" net.minecraft.world.level.block.HorizontalDirectionalBlock | head -30
+          javap -cp "$JAR" net.minecraft.world.level.block.Block | grep -i -E "codec|simple" | head
+          javap -cp "$JAR" net.minecraft.world.level.block.state.BlockBehaviour | grep -i -E "codec|useItemOn|useWithoutItem|getShape|animateTick|createBlockState" | head -20
+          javap -cp "$JAR" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | grep -i -E "sound|light|strength|setId|noOcclusion" | head -20
+          for j in $(find ~/.gradle -name "fabric-*creative*.jar" -o -name "fabric-item-group*.jar" | head -3); do echo "== $j"; unzip -l $j | grep class | head -10; done

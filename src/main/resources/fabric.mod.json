@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "riccos",
+  "version": "${version}",
+  "name": "riccos's mod",
+  "description": "Blocchi decorativi di Riccardo: candelabri e altro.",
+  "authors": ["Riccardo"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["it.riccos.mod.RiccosMod"] },
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.4-", "fabric-api": "*" }
+}

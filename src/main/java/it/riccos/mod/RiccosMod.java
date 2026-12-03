@@ -1,7 +1,7 @@
 package it.riccos.mod;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +11,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class RiccosMod implements ModInitializer {
@@ -30,13 +29,12 @@ public class RiccosMod implements ModInitializer {
 			new CandelabroBlock(BlockBehaviour.Properties.of()
 				.setId(ResourceKey.create(Registries.BLOCK, cid))
 				.strength(1.0f)
-				.sound(SoundType.METAL)
 				.noOcclusion()
 				.lightLevel(s -> s.getValue(CandelabroBlock.LIT) ? 12 : 0)));
 		Item item = Registry.register(BuiltInRegistries.ITEM, cid,
 			new BlockItem(CANDELABRO, new Item.Properties()
 				.setId(ResourceKey.create(Registries.ITEM, cid))
 				.useBlockDescriptionPrefix()));
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> e.accept(item));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(item));
 	}
 }

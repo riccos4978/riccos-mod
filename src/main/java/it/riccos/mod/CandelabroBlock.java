@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,7 +25,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class CandelabroBlock extends HorizontalDirectionalBlock {
-	public static final MapCodec<CandelabroBlock> CODEC = simpleCodec(CandelabroBlock::new);
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	private static final VoxelShape SHAPE_NS = Block.box(1, 0, 6, 15, 14, 10);
 	private static final VoxelShape SHAPE_EW = Block.box(6, 0, 1, 10, 14, 15);
@@ -35,9 +33,6 @@ public class CandelabroBlock extends HorizontalDirectionalBlock {
 		super(props);
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
 	}
-
-	@Override
-	protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LIT); }

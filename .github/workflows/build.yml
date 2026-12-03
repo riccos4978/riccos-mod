@@ -2,6 +2,8 @@ name: build
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,11 @@ jobs:
         with:
           name: riccos-mod
           path: build/libs/*.jar
+      - name: Pubblica il jar sul branch "jar"
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/out && cp build/libs/riccos-*.jar /tmp/out/ && rm -f /tmp/out/*-sources.jar
+          cd /tmp/out && git init -q && git checkout -q -b jar
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "jar ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" jar

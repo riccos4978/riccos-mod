@@ -12,6 +12,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.Foods;
@@ -102,8 +104,12 @@ public class RiccosMod implements ModInitializer {
 		Block teschio = Registry.register(BuiltInRegistries.BLOCK, tid2,
 			new TeschioCandelaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).setId(bk(tid2))
 				.noOcclusion().lightLevel(st -> st.getValue(TeschioCandelaBlock.LIT) ? 10 : 0)));
+		Identifier tmuro = id("teschio_candela_muro");
+		Block teschioMuro = Registry.register(BuiltInRegistries.BLOCK, tmuro,
+			new TeschioCandelaMuroBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_WALL_SKULL).setId(bk(tmuro))
+				.noOcclusion().lightLevel(st -> st.getValue(CandelabroBlock.LIT) ? 10 : 0)));
 		Item teschioItem = Registry.register(BuiltInRegistries.ITEM, tid2,
-			new BlockItem(teschio, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
+			new StandingAndWallBlockItem(teschio, teschioMuro, Direction.DOWN, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
 
 		// Barili veri (si aprono e tengono la roba), con sopra il contenuto
 		List<Item> barili = new ArrayList<>();

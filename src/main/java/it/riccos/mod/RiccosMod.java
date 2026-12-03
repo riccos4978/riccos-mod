@@ -232,7 +232,7 @@ public class RiccosMod implements ModInitializer {
 		// Pile di libri: si craftano con 1-5 libri e tengono i colori di ciascuno
 		Identifier pila = id("pila_libri");
 		PILA_LIBRI = Registry.register(BuiltInRegistries.BLOCK, pila,
-			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.3f).noOcclusion().setId(bk(pila))));
+			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).strength(0.3f).noOcclusion().setId(bk(pila))));
 		PILA_LIBRI_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, pila,
 			new net.minecraft.world.level.block.entity.BlockEntityType<>(PilaLibriBlockEntity::new, java.util.Set.of(PILA_LIBRI)));
 		PILA_LIBRI_ITEM = Registry.register(BuiltInRegistries.ITEM, pila,

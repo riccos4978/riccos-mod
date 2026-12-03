@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:barile_tnt"
+     "name": "riccos:barile_polvere_da_sparo"
     }
    ],
    "conditions": [

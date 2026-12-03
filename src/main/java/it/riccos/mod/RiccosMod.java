@@ -34,7 +34,7 @@ public class RiccosMod implements ModInitializer {
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
-		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "tnt"};
+		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
@@ -101,7 +101,7 @@ public class RiccosMod implements ModInitializer {
 		Identifier tid2 = id("teschio_candela");
 		Block teschio = Registry.register(BuiltInRegistries.BLOCK, tid2,
 			new TeschioCandelaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).setId(bk(tid2))
-				.noOcclusion().lightLevel(st -> st.getValue(CandelabroBlock.LIT) ? 10 : 0)));
+				.noOcclusion().lightLevel(st -> st.getValue(TeschioCandelaBlock.LIT) ? 10 : 0)));
 		Item teschioItem = Registry.register(BuiltInRegistries.ITEM, tid2,
 			new BlockItem(teschio, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
 

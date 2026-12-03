@@ -3,10 +3,12 @@
  "category": "misc",
  "ingredients": [
   "minecraft:barrel",
-  "minecraft:tnt"
+  "minecraft:gunpowder",
+  "minecraft:gunpowder",
+  "minecraft:gunpowder"
  ],
  "result": {
-  "id": "riccos:barile_tnt",
+  "id": "riccos:barile_polvere_da_sparo",
   "count": 1
  }
 }

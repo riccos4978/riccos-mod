@@ -1,34 +1,124 @@
 {
  "variants": {
-  "facing=north,lit=false": {
+  "rotation=0,lit=false": {
    "model": "riccos:block/teschio_candela"
   },
-  "facing=north,lit=true": {
+  "rotation=0,lit=true": {
    "model": "riccos:block/teschio_candela_acceso"
   },
-  "facing=east,lit=false": {
+  "rotation=1,lit=false": {
+   "model": "riccos:block/teschio_candela_rm22_5"
+  },
+  "rotation=1,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm22_5"
+  },
+  "rotation=2,lit=false": {
+   "model": "riccos:block/teschio_candela_rm45_0"
+  },
+  "rotation=2,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm45_0"
+  },
+  "rotation=3,lit=false": {
+   "model": "riccos:block/teschio_candela_r22_5",
+   "y": 90
+  },
+  "rotation=3,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "y": 90
+  },
+  "rotation=4,lit=false": {
    "model": "riccos:block/teschio_candela",
    "y": 90
   },
-  "facing=east,lit=true": {
+  "rotation=4,lit=true": {
    "model": "riccos:block/teschio_candela_acceso",
    "y": 90
   },
-  "facing=south,lit=false": {
+  "rotation=5,lit=false": {
+   "model": "riccos:block/teschio_candela_rm22_5",
+   "y": 90
+  },
+  "rotation=5,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "y": 90
+  },
+  "rotation=6,lit=false": {
+   "model": "riccos:block/teschio_candela_rm45_0",
+   "y": 90
+  },
+  "rotation=6,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "y": 90
+  },
+  "rotation=7,lit=false": {
+   "model": "riccos:block/teschio_candela_r22_5",
+   "y": 180
+  },
+  "rotation=7,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "y": 180
+  },
+  "rotation=8,lit=false": {
    "model": "riccos:block/teschio_candela",
    "y": 180
   },
-  "facing=south,lit=true": {
+  "rotation=8,lit=true": {
    "model": "riccos:block/teschio_candela_acceso",
    "y": 180
   },
-  "facing=west,lit=false": {
+  "rotation=9,lit=false": {
+   "model": "riccos:block/teschio_candela_rm22_5",
+   "y": 180
+  },
+  "rotation=9,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "y": 180
+  },
+  "rotation=10,lit=false": {
+   "model": "riccos:block/teschio_candela_rm45_0",
+   "y": 180
+  },
+  "rotation=10,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "y": 180
+  },
+  "rotation=11,lit=false": {
+   "model": "riccos:block/teschio_candela_r22_5",
+   "y": 270
+  },
+  "rotation=11,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "y": 270
+  },
+  "rotation=12,lit=false": {
    "model": "riccos:block/teschio_candela",
    "y": 270
   },
-  "facing=west,lit=true": {
+  "rotation=12,lit=true": {
    "model": "riccos:block/teschio_candela_acceso",
    "y": 270
+  },
+  "rotation=13,lit=false": {
+   "model": "riccos:block/teschio_candela_rm22_5",
+   "y": 270
+  },
+  "rotation=13,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "y": 270
+  },
+  "rotation=14,lit=false": {
+   "model": "riccos:block/teschio_candela_rm45_0",
+   "y": 270
+  },
+  "rotation=14,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "y": 270
+  },
+  "rotation=15,lit=false": {
+   "model": "riccos:block/teschio_candela_r22_5"
+  },
+  "rotation=15,lit=true": {
+   "model": "riccos:block/teschio_candela_acceso_r22_5"
   }
  }
 }

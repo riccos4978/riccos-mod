@@ -1,0 +1,73 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "minecraft:block/barrel_bottom",
+  "side": "minecraft:block/barrel_side",
+  "t": "riccos:block/barili/carote",
+  "particle": "minecraft:block/barrel_side",
+  "top": "minecraft:block/barrel_top"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#b",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#top",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#side",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#side",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#side",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#side",
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    16.03,
+    0
+   ],
+   "to": [
+    16,
+    16.03,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:skeleton_skull",
+  "minecraft:candle"
+ ],
+ "result": {
+  "id": "riccos:teschio_candela",
+  "count": 1
+ }
+}

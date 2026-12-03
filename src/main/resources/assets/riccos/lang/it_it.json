@@ -25,5 +25,19 @@
  "block.riccos.torta_bacche_luminose": "Torta di bacche luminose",
  "block.riccos.crostata_bacche": "Crostata di bacche dolci",
  "block.riccos.crostata_mirtilli": "Crostata di mirtilli",
- "block.riccos.crostata_zucca": "Crostata di zucca"
+ "block.riccos.crostata_zucca": "Crostata di zucca",
+ "block.riccos.teschio_candela": "Teschio con candela",
+ "block.riccos.barile_mele": "Barile di mele",
+ "block.riccos.barile_carote": "Barile di carote",
+ "block.riccos.barile_patate": "Barile di patate",
+ "block.riccos.barile_barbabietole": "Barile di barbabietole",
+ "block.riccos.barile_bacche": "Barile di bacche dolci",
+ "block.riccos.barile_mirtilli": "Barile di mirtilli",
+ "block.riccos.barile_pesci": "Barile di pesci",
+ "block.riccos.barile_merluzzo": "Barile di merluzzi",
+ "block.riccos.barile_salmone": "Barile di salmoni",
+ "block.riccos.barile_pesce_palla": "Barile di pesci palla",
+ "block.riccos.barile_tropicali_arancioni": "Barile di pesci tropicali",
+ "block.riccos.barile_carbone": "Barile di carbone",
+ "block.riccos.barile_tnt": "Barile di TNT"
 }

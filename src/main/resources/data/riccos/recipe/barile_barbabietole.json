@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:beetroot",
+  "minecraft:beetroot",
+  "minecraft:beetroot"
+ ],
+ "result": {
+  "id": "riccos:barile_barbabietole",
+  "count": 1
+ }
+}

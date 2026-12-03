@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:coal",
+  "minecraft:coal",
+  "minecraft:coal"
+ ],
+ "result": {
+  "id": "riccos:barile_carbone",
+  "count": 1
+ }
+}

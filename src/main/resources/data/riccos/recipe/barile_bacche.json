@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "riccos:barile_bacche",
+  "count": 1
+ }
+}

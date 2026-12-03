@@ -17,6 +17,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -30,6 +33,8 @@ public class RiccosMod implements ModInitializer {
 	public static Block CROSTATA_ZUCCA;
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
+	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
+		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "tnt"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
@@ -92,6 +97,29 @@ public class RiccosMod implements ModInitializer {
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
 				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
+		// Teschio con candela
+		Identifier tid2 = id("teschio_candela");
+		Block teschio = Registry.register(BuiltInRegistries.BLOCK, tid2,
+			new TeschioCandelaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).setId(bk(tid2))
+				.noOcclusion().lightLevel(st -> st.getValue(CandelabroBlock.LIT) ? 10 : 0)));
+		Item teschioItem = Registry.register(BuiltInRegistries.ITEM, tid2,
+			new BlockItem(teschio, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
+
+		// Barili veri (si aprono e tengono la roba), con sopra il contenuto
+		List<Item> barili = new ArrayList<>();
+		for (String b : BARILI) {
+			Identifier bid = id("barile_" + b);
+			Block blocco = Registry.register(BuiltInRegistries.BLOCK, bid,
+				new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bid))));
+			((FabricBlockEntityType) BlockEntityType.BARREL).addValidBlock(blocco);
+			barili.add(Registry.register(BuiltInRegistries.ITEM, bid,
+				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix())));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
+			out.accept(teschioItem);
+			barili.forEach(out::accept);
+		});
+
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {
 			ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("minecraft", "patch_berry_" + k));

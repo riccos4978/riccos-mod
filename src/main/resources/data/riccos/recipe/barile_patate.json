@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:potato",
+  "minecraft:potato",
+  "minecraft:potato"
+ ],
+ "result": {
+  "id": "riccos:barile_patate",
+  "count": 1
+ }
+}

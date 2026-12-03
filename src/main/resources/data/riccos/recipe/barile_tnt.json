@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:tnt"
+ ],
+ "result": {
+  "id": "riccos:barile_tnt",
+  "count": 1
+ }
+}

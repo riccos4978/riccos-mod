@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:tropical_fish",
+  "minecraft:tropical_fish",
+  "minecraft:tropical_fish"
+ ],
+ "result": {
+  "id": "riccos:barile_tropicali_arancioni",
+  "count": 1
+ }
+}

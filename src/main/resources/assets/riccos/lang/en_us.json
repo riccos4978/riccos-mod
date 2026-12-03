@@ -25,5 +25,19 @@
  "block.riccos.torta_bacche_luminose": "Glow Berry Cake",
  "block.riccos.crostata_bacche": "Sweet Berry Pie",
  "block.riccos.crostata_mirtilli": "Blueberry Pie",
- "block.riccos.crostata_zucca": "Pumpkin Tart"
+ "block.riccos.crostata_zucca": "Pumpkin Tart",
+ "block.riccos.teschio_candela": "Skull with Candle",
+ "block.riccos.barile_mele": "Barrel of Apples",
+ "block.riccos.barile_carote": "Barrel of Carrots",
+ "block.riccos.barile_patate": "Barrel of Potatoes",
+ "block.riccos.barile_barbabietole": "Barrel of Beetroots",
+ "block.riccos.barile_bacche": "Barrel of Sweet Berries",
+ "block.riccos.barile_mirtilli": "Barrel of Blueberries",
+ "block.riccos.barile_pesci": "Barrel of Fish",
+ "block.riccos.barile_merluzzo": "Barrel of Cod",
+ "block.riccos.barile_salmone": "Barrel of Salmon",
+ "block.riccos.barile_pesce_palla": "Barrel of Pufferfish",
+ "block.riccos.barile_tropicali_arancioni": "Barrel of Tropical Fish",
+ "block.riccos.barile_carbone": "Barrel of Coal",
+ "block.riccos.barile_tnt": "Barrel of TNT"
 }

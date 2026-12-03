@@ -1,5 +1,6 @@
 package it.riccos.mod.mixin;
 
+import it.riccos.mod.CorniceSpettrale;
 import it.riccos.mod.CorniceSpettraleRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class EntityRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$cornici(WritableRegistry<EntityRendererProvider<?>> reg, CallbackInfo ci) {
-		EntityRendererProvider<?> p = CorniceSpettraleRenderer::new;
+		EntityRendererProvider<CorniceSpettrale> p = CorniceSpettraleRenderer::new;
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), p);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), p);
 	}

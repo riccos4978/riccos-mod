@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "luminosa=false": {
+   "model": "riccos:block/cornice"
+  },
+  "luminosa=true": {
+   "model": "riccos:block/cornice_luminosa"
+  }
+ }
+}

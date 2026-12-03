@@ -14,6 +14,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
@@ -45,6 +47,11 @@ public class RiccosMod implements ModInitializer {
 	public static Item MIRTILLI;
 	public static Block CROSTATA_ZUCCA;
 	public static Block BARATTOLO_MIELE;
+	public static Block MODELLO_CORNICE;
+	public static EntityType<CorniceSpettrale> CORNICE;
+	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
+	public static Item CORNICE_ITEM;
+	public static Item CORNICE_LUMINOSA_ITEM;
 	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose"};
 	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
@@ -65,6 +72,14 @@ public class RiccosMod implements ModInitializer {
 	/** Marmellata di bacche luminose: più barattoli, più luce (6 / 9 / 12), come i cetrioli di mare. */
 	private static BlockBehaviour.Properties lucePerBarattoli(BlockBehaviour.Properties p, String gusto) {
 		return gusto.equals("bacche_luminose") ? p.lightLevel(s -> 3 + 3 * s.getValue(BarattoliBlock.BARATTOLI)) : p;
+	}
+
+	private static EntityType<CorniceSpettrale> cornice(String nome) {
+		Identifier i = id(nome);
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, i,
+			EntityType.Builder.<CorniceSpettrale>of(CorniceSpettrale::new, MobCategory.MISC).noLootTable()
+				.sized(0.5F, 0.5F).eyeHeight(0.0F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE)
+				.build(ResourceKey.create(Registries.ENTITY_TYPE, i)));
 	}
 
 	private static ResourceKey<Item> ik(Identifier i) {
@@ -196,6 +211,20 @@ public class RiccosMod implements ModInitializer {
 			out.accept(cappello);
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(modello));
+
+		// Cornici spettrali (membrana di phantom): spariscono quando ci metti un oggetto
+		Identifier mcor = id("modello_cornice");
+		MODELLO_CORNICE = Registry.register(BuiltInRegistries.BLOCK, mcor,
+			new ModelloCorniceBlock(BlockBehaviour.Properties.of().noOcclusion().setId(bk(mcor))));
+		CORNICE = cornice("cornice_spettrale");
+		CORNICE_LUMINOSA = cornice("cornice_spettrale_luminosa");
+		Identifier ci1 = id("cornice_spettrale"), ci2 = id("cornice_spettrale_luminosa");
+		CORNICE_ITEM = Registry.register(BuiltInRegistries.ITEM, ci1, new CorniceItem(new Item.Properties().setId(ik(ci1)), () -> CORNICE));
+		CORNICE_LUMINOSA_ITEM = Registry.register(BuiltInRegistries.ITEM, ci2, new CorniceItem(new Item.Properties().setId(ik(ci2)), () -> CORNICE_LUMINOSA));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
+			out.accept(CORNICE_ITEM);
+			out.accept(CORNICE_LUMINOSA_ITEM);
+		});
 
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {

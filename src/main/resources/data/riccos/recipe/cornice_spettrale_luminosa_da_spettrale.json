@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:cornice_spettrale",
+  "minecraft:glow_ink_sac"
+ ],
+ "result": {
+  "id": "riccos:cornice_spettrale_luminosa",
+  "count": 1
+ }
+}

@@ -56,5 +56,10 @@
  "item.riccos.corona_diamante": "Corona di diamante",
  "item.riccos.corona_netherite": "Corona di netherite",
  "item.riccos.modello_corona": "Modello di forgiatura: corona",
- "item.riccos.cappello_paglia": "Cappello di paglia"
+ "item.riccos.cappello_paglia": "Cappello di paglia",
+ "item.riccos.cornice_spettrale": "Cornice spettrale",
+ "item.riccos.cornice_spettrale_luminosa": "Cornice spettrale luminosa",
+ "entity.riccos.cornice_spettrale": "Cornice spettrale",
+ "entity.riccos.cornice_spettrale_luminosa": "Cornice spettrale luminosa",
+ "block.riccos.modello_cornice": "Cornice spettrale"
 }

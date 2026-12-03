@@ -56,5 +56,10 @@
  "item.riccos.corona_diamante": "Diamond Crown",
  "item.riccos.corona_netherite": "Netherite Crown",
  "item.riccos.modello_corona": "Crown Smithing Template",
- "item.riccos.cappello_paglia": "Straw Hat"
+ "item.riccos.cappello_paglia": "Straw Hat",
+ "item.riccos.cornice_spettrale": "Phantom Item Frame",
+ "item.riccos.cornice_spettrale_luminosa": "Glowing Phantom Item Frame",
+ "entity.riccos.cornice_spettrale": "Phantom Item Frame",
+ "entity.riccos.cornice_spettrale_luminosa": "Glowing Phantom Item Frame",
+ "block.riccos.modello_cornice": "Phantom Item Frame"
 }

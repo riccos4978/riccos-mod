@@ -1,0 +1,132 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "arancione",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_arancione"
+    }
+   },
+   {
+    "when": "azzurro",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_azzurro"
+    }
+   },
+   {
+    "when": "bianco",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_bianco"
+    }
+   },
+   {
+    "when": "blu",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_blu"
+    }
+   },
+   {
+    "when": "ciano",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_ciano"
+    }
+   },
+   {
+    "when": "deathnote",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_deathnote"
+    }
+   },
+   {
+    "when": "giallo",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_giallo"
+    }
+   },
+   {
+    "when": "grigio",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_grigio"
+    }
+   },
+   {
+    "when": "grigio_chiaro",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_grigio_chiaro"
+    }
+   },
+   {
+    "when": "lime",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_lime"
+    }
+   },
+   {
+    "when": "magenta",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_magenta"
+    }
+   },
+   {
+    "when": "marrone",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_marrone"
+    }
+   },
+   {
+    "when": "nero",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_nero"
+    }
+   },
+   {
+    "when": "rosa",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_rosa"
+    }
+   },
+   {
+    "when": "rosso",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_rosso"
+    }
+   },
+   {
+    "when": "verde",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_verde"
+    }
+   },
+   {
+    "when": "viola",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/libri/book_viola"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/book"
+  }
+ }
+}

@@ -58,6 +58,11 @@ public class RiccosMod implements ModInitializer {
 		return gusto.equals("bacche_luminose") ? p.lightLevel(s -> 7) : p;
 	}
 
+	/** Marmellata di bacche luminose: più barattoli, più luce (6 / 9 / 12), come i cetrioli di mare. */
+	private static BlockBehaviour.Properties lucePerBarattoli(BlockBehaviour.Properties p, String gusto) {
+		return gusto.equals("bacche_luminose") ? p.lightLevel(s -> 3 + 3 * s.getValue(BarattoliBlock.BARATTOLI)) : p;
+	}
+
 	private static ResourceKey<Item> ik(Identifier i) {
 		return ResourceKey.create(Registries.ITEM, i);
 	}
@@ -147,7 +152,7 @@ public class RiccosMod implements ModInitializer {
 			Identifier mid2 = id("marmellata_" + m);
 			Item[] tieni = new Item[1];
 			Block b = Registry.register(BuiltInRegistries.BLOCK, mid2,
-				new BarattoliBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), m), () -> tieni[0]));
+				new BarattoliBlock(lucePerBarattoli(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), m), () -> tieni[0]));
 			tieni[0] = Registry.register(BuiltInRegistries.ITEM, mid2,
 				new BlockItem(b, new Item.Properties().setId(ik(mid2)).stacksTo(16)
 					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)

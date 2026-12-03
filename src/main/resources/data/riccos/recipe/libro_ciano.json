@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_transmute",
+ "category": "misc",
+ "group": "libro_colorato",
+ "input": [
+  "minecraft:book",
+  "minecraft:writable_book",
+  "minecraft:written_book"
+ ],
+ "material": "minecraft:cyan_dye",
+ "result": {
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "ciano"
+    ]
+   }
+  }
+ }
+}

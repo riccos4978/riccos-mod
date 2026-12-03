@@ -62,5 +62,21 @@
  "entity.riccos.cornice_spettrale": "Phantom Item Frame",
  "entity.riccos.cornice_spettrale_luminosa": "Glowing Phantom Item Frame",
  "block.riccos.modello_cornice": "Phantom Item Frame",
- "block.riccos.pila_libri": "Book Pile"
+ "block.riccos.pila_libri": "Book Pile",
+ "block.riccos.vaso_white": "White Pot",
+ "block.riccos.vaso_light_gray": "Light Gray Pot",
+ "block.riccos.vaso_gray": "Gray Pot",
+ "block.riccos.vaso_black": "Black Pot",
+ "block.riccos.vaso_brown": "Brown Pot",
+ "block.riccos.vaso_red": "Red Pot",
+ "block.riccos.vaso_orange": "Orange Pot",
+ "block.riccos.vaso_yellow": "Yellow Pot",
+ "block.riccos.vaso_lime": "Lime Pot",
+ "block.riccos.vaso_green": "Green Pot",
+ "block.riccos.vaso_cyan": "Cyan Pot",
+ "block.riccos.vaso_light_blue": "Light Blue Pot",
+ "block.riccos.vaso_blue": "Blue Pot",
+ "block.riccos.vaso_purple": "Purple Pot",
+ "block.riccos.vaso_magenta": "Magenta Pot",
+ "block.riccos.vaso_pink": "Pink Pot"
 }

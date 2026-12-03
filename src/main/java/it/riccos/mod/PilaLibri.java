@@ -37,6 +37,18 @@ public final class PilaLibri {
 		return s.is(Items.ENCHANTED_BOOK) ? VIOLA_INCANTATO : MARRONE_LIBRO;
 	}
 
+	/** Un libro normale col colore dato (per convertire le pile vecchie). */
+	public static ItemStack libroDiColore(int colore) {
+		ItemStack s = new ItemStack(Items.BOOK);
+		for (Map.Entry<String, Integer> e : COLORI.entrySet()) {
+			if (e.getValue() == colore) {
+				s.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(e.getKey()), List.of()));
+				break;
+			}
+		}
+		return s;
+	}
+
 	public static CustomModelData dati(int[] colori) {
 		List<Integer> l = new ArrayList<>();
 		for (int c : colori) l.add(c);

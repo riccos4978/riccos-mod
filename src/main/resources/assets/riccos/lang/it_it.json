@@ -62,5 +62,21 @@
  "entity.riccos.cornice_spettrale": "Cornice spettrale",
  "entity.riccos.cornice_spettrale_luminosa": "Cornice spettrale luminosa",
  "block.riccos.modello_cornice": "Cornice spettrale",
- "block.riccos.pila_libri": "Pila di libri"
+ "block.riccos.pila_libri": "Pila di libri",
+ "block.riccos.vaso_white": "Vaso bianco",
+ "block.riccos.vaso_light_gray": "Vaso grigio chiaro",
+ "block.riccos.vaso_gray": "Vaso grigio",
+ "block.riccos.vaso_black": "Vaso nero",
+ "block.riccos.vaso_brown": "Vaso marrone",
+ "block.riccos.vaso_red": "Vaso rosso",
+ "block.riccos.vaso_orange": "Vaso arancione",
+ "block.riccos.vaso_yellow": "Vaso giallo",
+ "block.riccos.vaso_lime": "Vaso lime",
+ "block.riccos.vaso_green": "Vaso verde",
+ "block.riccos.vaso_cyan": "Vaso ciano",
+ "block.riccos.vaso_light_blue": "Vaso azzurro",
+ "block.riccos.vaso_blue": "Vaso blu",
+ "block.riccos.vaso_purple": "Vaso viola",
+ "block.riccos.vaso_magenta": "Vaso magenta",
+ "block.riccos.vaso_pink": "Vaso rosa"
 }

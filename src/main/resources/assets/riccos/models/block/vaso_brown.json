@@ -1,0 +1,197 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "riccos:block/vasi/brown_base",
+  "s": "riccos:block/vasi/brown_lato",
+  "particle": "riccos:block/vasi/brown_lato"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0.0,
+      6.5,
+      7.0,
+      13.5
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      7.0,
+      6.5,
+      14.0,
+      13.5
+     ],
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    16,
+    5
+   ],
+   "to": [
+    11,
+    17,
+    11
+   ],
+   "faces": {
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0.0,
+      5.5,
+      3.0,
+      6.0
+     ]
+    },
+    "north": {
+     "texture": "#b",
+     "uv": [
+      3.0,
+      5.5,
+      6.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      6.0,
+      5.5,
+      9.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      9.0,
+      5.5,
+      12.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    17,
+    4
+   ],
+   "to": [
+    12,
+    20,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#b",
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      8.0,
+      0.0,
+      12.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0.0,
+      4.0,
+      4.0,
+      5.5
+     ]
+    },
+    "north": {
+     "texture": "#b",
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      8.0,
+      4.0,
+      12.0,
+      5.5
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      12.0,
+      4.0,
+      16.0,
+      5.5
+     ]
+    }
+   }
+  }
+ ]
+}

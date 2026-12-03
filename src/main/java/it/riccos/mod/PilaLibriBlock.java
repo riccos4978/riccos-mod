@@ -2,12 +2,17 @@ package it.riccos.mod;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -18,13 +23,18 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Pila di 1-5 libri: i colori dei singoli libri stanno nel block entity. */
+/**
+ * Pila di 1-4 libri veri: si fa cliccando per terra con un libro, se ne aggiungono altri cliccando sulla pila,
+ * a mano vuota si riprende quello in cima. Rompendola tornano i libri.
+ */
 public class PilaLibriBlock extends HorizontalDirectionalBlock implements EntityBlock {
-	public static final int MAX = 5;
+	public static final int MAX = 4;
 	public static final IntegerProperty LIBRI = IntegerProperty.create("libri", 1, MAX);
+	private static final double[] ALTEZZE = {3.4, 6.6, 9.6, 12.6};
 
 	public PilaLibriBlock(Properties props) {
 		super(props);
@@ -35,15 +45,8 @@ public class PilaLibriBlock extends HorizontalDirectionalBlock implements Entity
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LIBRI); }
 
 	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-		CustomModelData cmd = ctx.getItemInHand().get(DataComponents.CUSTOM_MODEL_DATA);
-		int n = cmd == null || cmd.colors().isEmpty() ? 1 : Math.min(MAX, cmd.colors().size());
-		return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(LIBRI, n);
-	}
-
-	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-		return Block.box(2, 0, 2, 14, 2 * state.getValue(LIBRI), 14);
+		return Block.box(1.5, 0, 1.5, 14.5, ALTEZZE[state.getValue(LIBRI) - 1], 14.5);
 	}
 
 	@Override
@@ -65,7 +68,55 @@ public class PilaLibriBlock extends HorizontalDirectionalBlock implements Entity
 
 	@Override
 	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-		if (level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be) return be.comeOggetto();
-		return new ItemStack(RiccosMod.PILA_LIBRI_ITEM);
+		if (level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be && !be.libri().isEmpty()) return be.libri().get(be.libri().size() - 1).copyWithCount(1);
+		return new ItemStack(Items.BOOK);
+	}
+
+	/** A mano vuota: riprendi il libro in cima. */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!(level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be) || be.libri().isEmpty()) return InteractionResult.PASS;
+		if (!level.isClientSide()) {
+			ItemStack preso = be.togliInCima();
+			if (!player.getInventory().add(preso)) Block.popResource(level, pos, preso);
+			int n = be.libri().size();
+			if (n == 0) level.removeBlock(pos, false);
+			else level.setBlock(pos, state.setValue(LIBRI, n), Block.UPDATE_ALL);
+			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0f, 1.0f);
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	/** Chiamato quando usi un libro su un blocco. Ritorna null se non c'entra niente (il libro fa la sua cosa normale). */
+	public static InteractionResult piazza(UseOnContext ctx) {
+		Level level = ctx.getLevel();
+		BlockPos pos = ctx.getClickedPos();
+		BlockState st = level.getBlockState(pos);
+		ItemStack stack = ctx.getItemInHand();
+		Player player = ctx.getPlayer();
+		Block pila = RiccosMod.PILA_LIBRI;
+		if (st.is(pila)) {
+			if (st.getValue(LIBRI) >= MAX) return null;
+			if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be) {
+				be.aggiungi(stack.copyWithCount(1));
+				level.setBlock(pos, st.setValue(LIBRI, be.libri().size()), Block.UPDATE_ALL);
+				stack.consume(1, player);
+				level.playSound(null, pos, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0f, 1.0f);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (ctx.getClickedFace() != Direction.UP) return null;
+		BlockPlaceContext pc = new BlockPlaceContext(ctx);
+		if (!pc.canPlace()) return null;
+		BlockPos at = pc.getClickedPos();
+		BlockState nuovo = pila.defaultBlockState().setValue(FACING, pc.getHorizontalDirection().getOpposite());
+		if (!nuovo.canSurvive(level, at)) return null;
+		if (!level.isClientSide()) {
+			level.setBlock(at, nuovo, Block.UPDATE_ALL);
+			if (level.getBlockEntity(at) instanceof PilaLibriBlockEntity be) be.aggiungi(stack.copyWithCount(1));
+			stack.consume(1, player);
+			level.playSound(null, at, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0f, 1.0f);
+		}
+		return InteractionResult.SUCCESS;
 	}
 }

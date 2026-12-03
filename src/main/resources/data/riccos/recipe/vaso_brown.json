@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "vaso_colorato",
+ "ingredients": [
+  "minecraft:decorated_pot",
+  "minecraft:brown_dye"
+ ],
+ "result": {
+  "id": "riccos:vaso_brown",
+  "count": 1
+ }
+}

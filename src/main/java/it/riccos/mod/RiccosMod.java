@@ -49,7 +49,6 @@ public class RiccosMod implements ModInitializer {
 	public static Block BARATTOLO_MIELE;
 	public static Block MODELLO_CORNICE;
 	public static Block PILA_LIBRI;
-	public static Item PILA_LIBRI_ITEM;
 	public static net.minecraft.world.level.block.entity.BlockEntityType<PilaLibriBlockEntity> PILA_LIBRI_BE;
 	public static EntityType<CorniceSpettrale> CORNICE;
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
@@ -61,6 +60,8 @@ public class RiccosMod implements ModInitializer {
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
+	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
+		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
@@ -232,13 +233,19 @@ public class RiccosMod implements ModInitializer {
 		// Pile di libri: si craftano con 1-5 libri e tengono i colori di ciascuno
 		Identifier pila = id("pila_libri");
 		PILA_LIBRI = Registry.register(BuiltInRegistries.BLOCK, pila,
-			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).strength(0.3f).noOcclusion().setId(bk(pila))));
+			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).strength(0.3f).noOcclusion().noLootTable().setId(bk(pila))));
 		PILA_LIBRI_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, pila,
 			new net.minecraft.world.level.block.entity.BlockEntityType<>(PilaLibriBlockEntity::new, java.util.Set.of(PILA_LIBRI)));
-		PILA_LIBRI_ITEM = Registry.register(BuiltInRegistries.ITEM, pila,
-			new BlockItem(PILA_LIBRI, new Item.Properties().setId(ik(pila)).stacksTo(16).useBlockDescriptionPrefix()));
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, pila, PilaLibriRecipe.SERIALIZER);
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(PILA_LIBRI_ITEM));
+		// Vasi decorativi nei 16 colori della terracotta: ogni colore è un blocco a sé
+		List<Item> vasi = new ArrayList<>();
+		for (String c : COLORI_VASI) {
+			Identifier vid = id("vaso_" + c);
+			Block v = Registry.register(BuiltInRegistries.BLOCK, vid,
+				new VasoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().setId(bk(vid))));
+			vasi.add(Registry.register(BuiltInRegistries.ITEM, vid,
+				new BlockItem(v, new Item.Properties().setId(ik(vid)).stacksTo(1).useBlockDescriptionPrefix())));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> vasi.forEach(out::accept));
 
 		// I libri scritti non luccicano (prima lo faceva il datapack)
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->

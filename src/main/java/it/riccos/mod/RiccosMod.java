@@ -53,6 +53,11 @@ public class RiccosMod implements ModInitializer {
 		return ResourceKey.create(Registries.BLOCK, i);
 	}
 
+	/** Le cose fatte con le bacche luminose fanno un po' di luce. */
+	private static BlockBehaviour.Properties luce(BlockBehaviour.Properties p, String gusto) {
+		return gusto.equals("bacche_luminose") ? p.lightLevel(s -> 7) : p;
+	}
+
 	private static ResourceKey<Item> ik(Identifier i) {
 		return ResourceKey.create(Registries.ITEM, i);
 	}
@@ -96,14 +101,14 @@ public class RiccosMod implements ModInitializer {
 		for (String t : TORTE) {
 			Identifier tid = id("torta_" + t);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, tid,
-				new TortaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid))));
+				new TortaBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid)), t)));
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, tid,
 				new BlockItem(b, new Item.Properties().setId(ik(tid)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
 		for (String c : CROSTATE) {
 			Identifier cid2 = id("crostata_" + c);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, cid2,
-				new CrostataBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2))));
+				new CrostataBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2)), c)));
 			// la crostata di zucca non ha un item suo: si piazza con la torta di zucca vanilla
 			if (c.equals("zucca")) { CROSTATA_ZUCCA = b; continue; }
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
@@ -142,7 +147,7 @@ public class RiccosMod implements ModInitializer {
 			Identifier mid2 = id("marmellata_" + m);
 			Item[] tieni = new Item[1];
 			Block b = Registry.register(BuiltInRegistries.BLOCK, mid2,
-				new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), () -> tieni[0]));
+				new BarattoliBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), m), () -> tieni[0]));
 			tieni[0] = Registry.register(BuiltInRegistries.ITEM, mid2,
 				new BlockItem(b, new Item.Properties().setId(ik(mid2)).stacksTo(16)
 					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)

@@ -32,7 +32,8 @@ public abstract class ItemMixin {
 		if (state == null || !state.canSurvive(level, pos)) return;
 		if (!level.setBlock(pos, state, 11)) return;
 		Player player = pc.getPlayer();
-		level.playSound(player, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+		SoundEvents.WOOL.placeSound().ifPresent(suono ->
+			level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, suono, SoundSource.BLOCKS, 1.0F, 0.8F));
 		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 		pc.getItemInHand().consume(1, player);
 		cir.setReturnValue(InteractionResult.SUCCESS);

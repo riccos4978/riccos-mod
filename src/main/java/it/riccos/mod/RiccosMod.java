@@ -18,7 +18,7 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BarrelBlock;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -111,7 +111,7 @@ public class RiccosMod implements ModInitializer {
 			Identifier bid = id("barile_" + b);
 			Block blocco = Registry.register(BuiltInRegistries.BLOCK, bid,
 				new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bid))));
-			((FabricBlockEntityType) BlockEntityType.BARREL).addValidBlock(blocco);
+			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(blocco);
 			barili.add(Registry.register(BuiltInRegistries.ITEM, bid,
 				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix())));
 		}

@@ -17,8 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class EntityRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$cornici(WritableRegistry<EntityRendererProvider<?>> reg, CallbackInfo ci) {
-		EntityRendererProvider<CorniceSpettrale> p = CorniceSpettraleRenderer::new;
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), p);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), p);
+		// due oggetti diversi: il registro non accetta lo stesso valore due volte
+		EntityRendererProvider<CorniceSpettrale> normale = ctx -> new CorniceSpettraleRenderer(ctx);
+		EntityRendererProvider<CorniceSpettrale> luminosa = ctx -> new CorniceSpettraleRenderer(ctx);
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), normale);
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), luminosa);
 	}
 }

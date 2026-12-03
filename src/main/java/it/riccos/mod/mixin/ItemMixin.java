@@ -11,6 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,21 +19,24 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** La torta di zucca vanilla si può piazzare: diventa la crostata di zucca. */
+/** La torta di zucca e la bottiglia di miele vanilla si possono piazzare (crostata di zucca, barattolo di miele). */
 @Mixin(Item.class)
 public abstract class ItemMixin {
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void riccos$piazzaCrostataZucca(UseOnContext ctx, CallbackInfoReturnable<InteractionResult> cir) {
-		if ((Object) this != Items.PUMPKIN_PIE) return;
+		Block blocco;
+		if ((Object) this == Items.PUMPKIN_PIE) blocco = RiccosMod.CROSTATA_ZUCCA;
+		else if ((Object) this == Items.HONEY_BOTTLE) blocco = RiccosMod.BARATTOLO_MIELE;
+		else return;
 		BlockPlaceContext pc = new BlockPlaceContext(ctx);
 		if (!pc.canPlace()) return;
 		Level level = pc.getLevel();
 		BlockPos pos = pc.getClickedPos();
-		BlockState state = RiccosMod.CROSTATA_ZUCCA.getStateForPlacement(pc);
+		BlockState state = blocco.getStateForPlacement(pc);
 		if (state == null || !state.canSurvive(level, pos)) return;
 		if (!level.setBlock(pos, state, 11)) return;
 		Player player = pc.getPlayer();
-		SoundEvents.WOOL.placeSound().ifPresent(suono ->
+		(blocco == RiccosMod.CROSTATA_ZUCCA ? SoundEvents.WOOL : SoundEvents.GLASS).placeSound().ifPresent(suono ->
 			level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, suono, SoundSource.BLOCKS, 1.0F, 0.8F));
 		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 		pc.getItemInHand().consume(1, player);

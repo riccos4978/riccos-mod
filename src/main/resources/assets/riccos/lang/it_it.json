@@ -40,5 +40,19 @@
  "block.riccos.barile_tropicali_arancioni": "Barile di pesci tropicali",
  "block.riccos.barile_carbone": "Barile di carbone",
  "block.riccos.barile_polvere_da_sparo": "Barile di polvere da sparo",
- "block.riccos.teschio_candela_muro": "Teschio con candela"
+ "block.riccos.teschio_candela_muro": "Teschio con candela",
+ "item.riccos.marmellata_mirtilli": "Marmellata di mirtilli",
+ "block.riccos.marmellata_mirtilli": "Marmellata di mirtilli",
+ "item.riccos.marmellata_bacche": "Marmellata di bacche dolci",
+ "block.riccos.marmellata_bacche": "Marmellata di bacche dolci",
+ "item.riccos.marmellata_bacche_luminose": "Marmellata di bacche luminose",
+ "block.riccos.marmellata_bacche_luminose": "Marmellata di bacche luminose",
+ "block.riccos.barattolo_biscotti": "Barattolo di biscotti",
+ "block.riccos.barattolo_miele": "Barattolo di miele",
+ "block.riccos.crostata_bacche_luminose": "Crostata di bacche luminose",
+ "item.riccos.corona_rame": "Corona di rame",
+ "item.riccos.corona_ferro": "Corona di ferro",
+ "item.riccos.corona_oro": "Corona d'oro",
+ "item.riccos.corona_diamante": "Corona di diamante",
+ "item.riccos.corona_netherite": "Corona di netherite"
 }

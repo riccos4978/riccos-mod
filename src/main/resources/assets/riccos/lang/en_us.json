@@ -40,5 +40,19 @@
  "block.riccos.barile_tropicali_arancioni": "Barrel of Tropical Fish",
  "block.riccos.barile_carbone": "Barrel of Coal",
  "block.riccos.barile_polvere_da_sparo": "Barrel of Gunpowder",
- "block.riccos.teschio_candela_muro": "Skull with Candle"
+ "block.riccos.teschio_candela_muro": "Skull with Candle",
+ "item.riccos.marmellata_mirtilli": "Blueberry Jam",
+ "block.riccos.marmellata_mirtilli": "Blueberry Jam",
+ "item.riccos.marmellata_bacche": "Sweet Berry Jam",
+ "block.riccos.marmellata_bacche": "Sweet Berry Jam",
+ "item.riccos.marmellata_bacche_luminose": "Glow Berry Jam",
+ "block.riccos.marmellata_bacche_luminose": "Glow Berry Jam",
+ "block.riccos.barattolo_biscotti": "Cookie Jar",
+ "block.riccos.barattolo_miele": "Honey Jar",
+ "block.riccos.crostata_bacche_luminose": "Glow Berry Pie",
+ "item.riccos.corona_rame": "Copper Crown",
+ "item.riccos.corona_ferro": "Iron Crown",
+ "item.riccos.corona_oro": "Golden Crown",
+ "item.riccos.corona_diamante": "Diamond Crown",
+ "item.riccos.corona_netherite": "Netherite Crown"
 }

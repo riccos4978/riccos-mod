@@ -16,7 +16,14 @@ import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -33,11 +40,14 @@ public class RiccosMod implements ModInitializer {
 	public static Block CESPUGLIO_MIRTILLI;
 	public static Item MIRTILLI;
 	public static Block CROSTATA_ZUCCA;
+	public static Block BARATTOLO_MIELE;
+	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose"};
+	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
-	public static final String[] CROSTATE = {"bacche", "mirtilli", "zucca"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
 		return ResourceKey.create(Registries.BLOCK, i);
@@ -126,6 +136,44 @@ public class RiccosMod implements ModInitializer {
 			barili.forEach(out::accept);
 		});
 
+		// Barattoli di vetro: marmellate (si mangiano, lasciano la bottiglia), biscotti, miele (bottiglia vanilla)
+		List<Item> barattoli = new ArrayList<>();
+		for (String m : MARMELLATE) {
+			Identifier mid2 = id("marmellata_" + m);
+			Item[] tieni = new Item[1];
+			Block b = Registry.register(BuiltInRegistries.BLOCK, mid2,
+				new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), () -> tieni[0]));
+			tieni[0] = Registry.register(BuiltInRegistries.ITEM, mid2,
+				new BlockItem(b, new Item.Properties().setId(ik(mid2)).stacksTo(16)
+					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)
+					.usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE).useItemDescriptionPrefix()));
+			barattoli.add(tieni[0]);
+		}
+		Identifier bisc = id("barattolo_biscotti");
+		Item[] tieniB = new Item[1];
+		Block bb = Registry.register(BuiltInRegistries.BLOCK, bisc,
+			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(bisc)), () -> tieniB[0]));
+		tieniB[0] = Registry.register(BuiltInRegistries.ITEM, bisc,
+			new BlockItem(bb, new Item.Properties().setId(ik(bisc)).stacksTo(16).useBlockDescriptionPrefix()));
+		barattoli.add(tieniB[0]);
+		Identifier miele = id("barattolo_miele");
+		BARATTOLO_MIELE = Registry.register(BuiltInRegistries.BLOCK, miele,
+			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(miele)), () -> Items.HONEY_BOTTLE));
+
+		// Corone: elmi veri con la texture della corona
+		ArmorMaterial[] base = {ArmorMaterials.COPPER, ArmorMaterials.IRON, ArmorMaterials.GOLD, ArmorMaterials.DIAMOND, ArmorMaterials.NETHERITE};
+		List<Item> corone = new ArrayList<>();
+		for (int i = 0; i < CORONE.length; i++) {
+			ArmorMaterial a = base[i];
+			Identifier cor = id("corona_" + CORONE[i]);
+			ArmorMaterial mat = new ArmorMaterial(a.durability(), a.defense(), a.enchantmentValue(), a.equipSound(), a.toughness(),
+				a.knockbackResistance(), a.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, cor));
+			Item.Properties props = new Item.Properties().setId(ik(cor)).humanoidArmor(mat, ArmorType.HELMET);
+			if (CORONE[i].equals("netherite")) props = props.fireResistant();
+			corone.add(Registry.register(BuiltInRegistries.ITEM, cor, new Item(props)));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> corone.forEach(out::accept));
+
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {
 			ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("minecraft", "patch_berry_" + k));
@@ -133,6 +181,7 @@ public class RiccosMod implements ModInitializer {
 				ResourceKey.create(Registries.PLACED_FEATURE, id("patch_mirtilli_" + k)));
 		}
 
+		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
 	}
 }

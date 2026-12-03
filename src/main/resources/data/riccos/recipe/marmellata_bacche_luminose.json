@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:sugar",
+  "minecraft:glow_berries",
+  "minecraft:glow_berries",
+  "minecraft:glow_berries"
+ ],
+ "result": {
+  "id": "riccos:marmellata_bacche_luminose",
+  "count": 1
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "muro=false,hanging=false": {
+   "model": "minecraft:block/lantern"
+  },
+  "muro=false,hanging=true": {
+   "model": "minecraft:block/lantern_hanging"
+  },
+  "muro=true,facing=north": {
+   "model": "riccos:block/lanterna_muro_lantern"
+  },
+  "muro=true,facing=east": {
+   "model": "riccos:block/lanterna_muro_lantern",
+   "y": 90
+  },
+  "muro=true,facing=south": {
+   "model": "riccos:block/lanterna_muro_lantern",
+   "y": 180
+  },
+  "muro=true,facing=west": {
+   "model": "riccos:block/lanterna_muro_lantern",
+   "y": 270
+  }
+ }
+}

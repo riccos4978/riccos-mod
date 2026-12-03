@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "barattoli=1": {
+   "model": "riccos:block/marmellata_bacche_luminose_1"
+  },
+  "barattoli=2": {
+   "model": "riccos:block/marmellata_bacche_luminose_2"
+  },
+  "barattoli=3": {
+   "model": "riccos:block/marmellata_bacche_luminose_3"
+  }
+ }
+}

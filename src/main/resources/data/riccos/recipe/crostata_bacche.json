@@ -1,12 +1,13 @@
 {
  "type": "minecraft:crafting_shaped",
+ "category": "misc",
  "pattern": [
-  "BBB",
+  " M ",
   "SES",
   "WWW"
  ],
  "key": {
-  "B": "minecraft:sweet_berries",
+  "M": "riccos:marmellata_bacche",
   "S": "minecraft:sugar",
   "E": "#minecraft:eggs",
   "W": "minecraft:wheat"

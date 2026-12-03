@@ -3,7 +3,7 @@
  "category": "misc",
  "key": {
   "#": "minecraft:diamond",
-  "C": "minecraft:copper_block",
+  "C": "minecraft:gold_block",
   "S": "riccos:modello_corona"
  },
  "pattern": [

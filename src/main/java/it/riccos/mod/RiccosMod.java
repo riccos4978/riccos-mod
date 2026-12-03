@@ -24,6 +24,10 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -182,7 +186,16 @@ public class RiccosMod implements ModInitializer {
 			if (CORONE[i].equals("netherite")) props = props.fireResistant();
 			corone.add(Registry.register(BuiltInRegistries.ITEM, cor, new Item(props)));
 		}
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> corone.forEach(out::accept));
+		Identifier mc = id("modello_corona");
+		Item modello = Registry.register(BuiltInRegistries.ITEM, mc, new Item(new Item.Properties().setId(ik(mc))));
+		Identifier cp = id("cappello_paglia");
+		Item cappello = Registry.register(BuiltInRegistries.ITEM, cp, new Item(new Item.Properties().setId(ik(cp)).stacksTo(1)
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build())));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> {
+			corone.forEach(out::accept);
+			out.accept(cappello);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(modello));
 
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {

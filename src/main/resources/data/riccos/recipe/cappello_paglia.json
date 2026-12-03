@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "W": "minecraft:wheat"
+ },
+ "pattern": [
+  "WWW",
+  "W W"
+ ],
+ "result": {
+  "id": "riccos:cappello_paglia",
+  "count": 1
+ }
+}

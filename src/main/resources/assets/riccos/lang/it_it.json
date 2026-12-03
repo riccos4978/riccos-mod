@@ -54,5 +54,7 @@
  "item.riccos.corona_ferro": "Corona di ferro",
  "item.riccos.corona_oro": "Corona d'oro",
  "item.riccos.corona_diamante": "Corona di diamante",
- "item.riccos.corona_netherite": "Corona di netherite"
+ "item.riccos.corona_netherite": "Corona di netherite",
+ "item.riccos.modello_corona": "Modello di forgiatura: corona",
+ "item.riccos.cappello_paglia": "Cappello di paglia"
 }

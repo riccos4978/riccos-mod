@@ -54,5 +54,7 @@
  "item.riccos.corona_ferro": "Iron Crown",
  "item.riccos.corona_oro": "Golden Crown",
  "item.riccos.corona_diamante": "Diamond Crown",
- "item.riccos.corona_netherite": "Netherite Crown"
+ "item.riccos.corona_netherite": "Netherite Crown",
+ "item.riccos.modello_corona": "Crown Smithing Template",
+ "item.riccos.cappello_paglia": "Straw Hat"
 }

@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/cake",
+ "textures": {
+  "particle": "riccos:block/torte/bacche_side",
+  "bottom": "riccos:block/torte/bacche_bottom",
+  "top": "riccos:block/torte/bacche_top",
+  "side": "riccos:block/torte/bacche_side",
+  "inside": "minecraft:block/cake_inner"
+ }
+}

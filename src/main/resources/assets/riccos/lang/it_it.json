@@ -15,5 +15,14 @@
  "block.riccos.candelabro_blue": "Candelabro blu",
  "block.riccos.candelabro_purple": "Candelabro viola",
  "block.riccos.candelabro_magenta": "Candelabro magenta",
- "block.riccos.candelabro_pink": "Candelabro rosa"
+ "block.riccos.candelabro_pink": "Candelabro rosa",
+ "item.riccos.mirtilli": "Mirtilli",
+ "block.riccos.cespuglio_mirtilli": "Cespuglio di mirtilli",
+ "block.riccos.torta_bacche": "Torta di bacche dolci",
+ "block.riccos.torta_mirtilli": "Torta di mirtilli",
+ "block.riccos.torta_cioccolato": "Torta al cioccolato",
+ "block.riccos.torta_biscotto": "Torta al biscotto",
+ "block.riccos.torta_bacche_luminose": "Torta di bacche luminose",
+ "block.riccos.crostata_bacche": "Crostata di bacche dolci",
+ "block.riccos.crostata_mirtilli": "Crostata di mirtilli"
 }

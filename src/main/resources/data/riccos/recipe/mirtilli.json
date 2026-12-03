@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:sweet_berries",
+  "minecraft:blue_dye"
+ ],
+ "result": {
+  "id": "riccos:mirtilli",
+  "count": 1
+ }
+}

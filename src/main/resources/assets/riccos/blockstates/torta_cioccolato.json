@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "bites=0": {
+   "model": "riccos:block/torta_cioccolato"
+  },
+  "bites=1": {
+   "model": "riccos:block/torta_cioccolato_slice1"
+  },
+  "bites=2": {
+   "model": "riccos:block/torta_cioccolato_slice2"
+  },
+  "bites=3": {
+   "model": "riccos:block/torta_cioccolato_slice3"
+  },
+  "bites=4": {
+   "model": "riccos:block/torta_cioccolato_slice4"
+  },
+  "bites=5": {
+   "model": "riccos:block/torta_cioccolato_slice5"
+  },
+  "bites=6": {
+   "model": "riccos:block/torta_cioccolato_slice6"
+  }
+ }
+}

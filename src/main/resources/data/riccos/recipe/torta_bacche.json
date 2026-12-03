@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:cake",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "riccos:torta_bacche",
+  "count": 1
+ }
+}

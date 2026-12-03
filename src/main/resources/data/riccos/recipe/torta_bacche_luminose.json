@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:cake",
+  "minecraft:glow_berries",
+  "minecraft:glow_berries"
+ ],
+ "result": {
+  "id": "riccos:torta_bacche_luminose",
+  "count": 1
+ }
+}

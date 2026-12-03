@@ -15,5 +15,14 @@
  "block.riccos.candelabro_blue": "Blue Candelabra",
  "block.riccos.candelabro_purple": "Purple Candelabra",
  "block.riccos.candelabro_magenta": "Magenta Candelabra",
- "block.riccos.candelabro_pink": "Pink Candelabra"
+ "block.riccos.candelabro_pink": "Pink Candelabra",
+ "item.riccos.mirtilli": "Blueberries",
+ "block.riccos.cespuglio_mirtilli": "Blueberry Bush",
+ "block.riccos.torta_bacche": "Sweet Berry Cake",
+ "block.riccos.torta_mirtilli": "Blueberry Cake",
+ "block.riccos.torta_cioccolato": "Chocolate Cake",
+ "block.riccos.torta_biscotto": "Cookie Cake",
+ "block.riccos.torta_bacche_luminose": "Glow Berry Cake",
+ "block.riccos.crostata_bacche": "Sweet Berry Pie",
+ "block.riccos.crostata_mirtilli": "Blueberry Pie"
 }

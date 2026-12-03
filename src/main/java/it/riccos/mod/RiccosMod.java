@@ -13,13 +13,28 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class RiccosMod implements ModInitializer {
 	public static final String MOD_ID = "riccos";
 
 	public static Block CANDELABRO;
+	public static Block CESPUGLIO_MIRTILLI;
+	public static Item MIRTILLI;
+
+	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli"};
+
+	private static ResourceKey<Block> bk(Identifier i) {
+		return ResourceKey.create(Registries.BLOCK, i);
+	}
+
+	private static ResourceKey<Item> ik(Identifier i) {
+		return ResourceKey.create(Registries.ITEM, i);
+	}
 
 	private static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -46,5 +61,31 @@ public class RiccosMod implements ModInitializer {
 					.useBlockDescriptionPrefix())));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> items.forEach(out::accept));
+
+		// Cespuglio di mirtilli + mirtilli (i mirtilli si piantano e fanno nascere il cespuglio)
+		Identifier cesp = id("cespuglio_mirtilli");
+		CESPUGLIO_MIRTILLI = Registry.register(BuiltInRegistries.BLOCK, cesp,
+			new CespuglioMirtilliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cesp))));
+		Identifier mid = id("mirtilli");
+		MIRTILLI = Registry.register(BuiltInRegistries.ITEM, mid,
+			new BlockItem(CESPUGLIO_MIRTILLI, new Item.Properties().setId(ik(mid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
+
+		List<Item> cibo = new ArrayList<>();
+		cibo.add(MIRTILLI);
+		for (String t : TORTE) {
+			Identifier tid = id("torta_" + t);
+			Block b = Registry.register(BuiltInRegistries.BLOCK, tid,
+				new TortaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid))));
+			cibo.add(Registry.register(BuiltInRegistries.ITEM, tid,
+				new BlockItem(b, new Item.Properties().setId(ik(tid)).stacksTo(1).useBlockDescriptionPrefix())));
+		}
+		for (String c : CROSTATE) {
+			Identifier cid2 = id("crostata_" + c);
+			Block b = Registry.register(BuiltInRegistries.BLOCK, cid2,
+				new CrostataBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2))));
+			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
+				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
 	}
 }

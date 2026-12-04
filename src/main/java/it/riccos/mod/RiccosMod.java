@@ -70,6 +70,8 @@ public class RiccosMod implements ModInitializer {
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
+		"campana", "ancora", "stella", "chiave"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
@@ -299,6 +301,16 @@ public class RiccosMod implements ModInitializer {
 			out.accept(FORNO_ITEM);
 			out.accept(tornioItem);
 		});
+
+		// Cocci nuovi: si trovano con l'archeologia, funzionano su vasi normali e colorati
+		List<Item> cocci = new ArrayList<>();
+		for (String c : COCCI) {
+			Identifier sid = id(c + "_pottery_sherd");
+			cocci.add(Registry.register(BuiltInRegistries.ITEM, sid, new Item(new Item.Properties().setId(ik(sid))
+				.rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+				.potPattern(ResourceKey.create(Registries.DECORATED_POT_PATTERN, id(c))))));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> cocci.forEach(out::accept));
 
 		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));

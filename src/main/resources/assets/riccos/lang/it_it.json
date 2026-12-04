@@ -82,5 +82,17 @@
  "block.riccos.forno_vasaio": "Forno da vasaio",
  "container.riccos.forno_vasaio": "Forno da vasaio",
  "block.riccos.tornio": "Tornio del vasaio",
- "container.riccos.tornio": "Tornio del vasaio"
+ "container.riccos.tornio": "Tornio del vasaio",
+ "item.riccos.corona_pottery_sherd": "Coccio della corona",
+ "item.riccos.sole_pottery_sherd": "Coccio del sole",
+ "item.riccos.girasole_pottery_sherd": "Coccio del girasole",
+ "item.riccos.allium_pottery_sherd": "Coccio dell'allium",
+ "item.riccos.zucca_pottery_sherd": "Coccio della zucca",
+ "item.riccos.acacia_pottery_sherd": "Coccio dell'acacia",
+ "item.riccos.fiore_di_spora_pottery_sherd": "Coccio del fiore di spora",
+ "item.riccos.lilla_pottery_sherd": "Coccio del lillà",
+ "item.riccos.campana_pottery_sherd": "Coccio della campana",
+ "item.riccos.ancora_pottery_sherd": "Coccio dell'ancora",
+ "item.riccos.stella_pottery_sherd": "Coccio della stella",
+ "item.riccos.chiave_pottery_sherd": "Coccio della chiave"
 }

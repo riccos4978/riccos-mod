@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/fiore_di_spora_pottery_sherd"
+ }
+}

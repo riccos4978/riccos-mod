@@ -82,5 +82,17 @@
  "block.riccos.forno_vasaio": "Potter's Kiln",
  "container.riccos.forno_vasaio": "Potter's Kiln",
  "block.riccos.tornio": "Pottery Wheel",
- "container.riccos.tornio": "Pottery Wheel"
+ "container.riccos.tornio": "Pottery Wheel",
+ "item.riccos.corona_pottery_sherd": "Crown Pottery Sherd",
+ "item.riccos.sole_pottery_sherd": "Sun Pottery Sherd",
+ "item.riccos.girasole_pottery_sherd": "Sunflower Pottery Sherd",
+ "item.riccos.allium_pottery_sherd": "Allium Pottery Sherd",
+ "item.riccos.zucca_pottery_sherd": "Pumpkin Pottery Sherd",
+ "item.riccos.acacia_pottery_sherd": "Acacia Pottery Sherd",
+ "item.riccos.fiore_di_spora_pottery_sherd": "Spore Blossom Pottery Sherd",
+ "item.riccos.lilla_pottery_sherd": "Lilac Pottery Sherd",
+ "item.riccos.campana_pottery_sherd": "Bell Pottery Sherd",
+ "item.riccos.ancora_pottery_sherd": "Anchor Pottery Sherd",
+ "item.riccos.stella_pottery_sherd": "Star Pottery Sherd",
+ "item.riccos.chiave_pottery_sherd": "Key Pottery Sherd"
 }

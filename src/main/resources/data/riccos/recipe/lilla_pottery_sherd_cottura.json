@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:lilla_coccio_crudo",
+ "result": {
+  "id": "riccos:lilla_pottery_sherd"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

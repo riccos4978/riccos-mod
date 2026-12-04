@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:shelter_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:shelter_coccio_crudo",
+  "count": 2
+ }
+}

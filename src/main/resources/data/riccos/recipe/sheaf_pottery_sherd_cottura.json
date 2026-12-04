@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:sheaf_coccio_crudo",
+ "result": {
+  "id": "minecraft:sheaf_pottery_sherd"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

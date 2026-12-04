@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:fiore_di_spora_coccio_crudo",
+ "result": {
+  "id": "riccos:fiore_di_spora_pottery_sherd"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

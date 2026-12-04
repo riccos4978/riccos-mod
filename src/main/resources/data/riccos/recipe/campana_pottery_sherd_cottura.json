@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:campana_coccio_crudo",
+ "result": {
+  "id": "riccos:campana_pottery_sherd"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

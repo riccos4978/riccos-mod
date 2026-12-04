@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:fiore_di_spora_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:fiore_di_spora_coccio_crudo",
+  "count": 2
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:arms_up_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:arms_up_coccio_crudo",
+  "count": 2
+ }
+}

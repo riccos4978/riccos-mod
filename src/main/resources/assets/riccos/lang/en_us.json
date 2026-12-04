@@ -96,5 +96,6 @@
  "item.riccos.stella_pottery_sherd": "Star Pottery Sherd",
  "item.riccos.chiave_pottery_sherd": "Key Pottery Sherd",
  "item.riccos.smeraldo_pottery_sherd": "Emerald Pottery Sherd",
- "entity.riccos.villager.vasaio": "Potter"
+ "entity.riccos.villager.vasaio": "Potter",
+ "item.riccos.coccio_crudo": "Unfired %s"
 }

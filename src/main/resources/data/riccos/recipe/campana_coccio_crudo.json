@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:campana_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:campana_coccio_crudo",
+  "count": 2
+ }
+}

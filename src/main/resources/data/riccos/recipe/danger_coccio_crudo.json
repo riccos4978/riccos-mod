@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:danger_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:danger_coccio_crudo",
+  "count": 2
+ }
+}

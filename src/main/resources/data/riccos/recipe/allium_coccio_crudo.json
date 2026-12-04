@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:allium_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:allium_coccio_crudo",
+  "count": 2
+ }
+}

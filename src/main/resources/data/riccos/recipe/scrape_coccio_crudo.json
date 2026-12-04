@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:scrape_pottery_sherd",
+  "minecraft:clay"
+ ],
+ "result": {
+  "id": "riccos:scrape_coccio_crudo",
+  "count": 2
+ }
+}

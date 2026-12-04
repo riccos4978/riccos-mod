@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:girasole_coccio_crudo",
+ "result": {
+  "id": "riccos:girasole_pottery_sherd"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

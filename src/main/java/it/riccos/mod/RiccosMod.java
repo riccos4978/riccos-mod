@@ -312,6 +312,23 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> cocci.forEach(out::accept));
 
+		// Cocci crudi: coccio + blocco d'argilla = 2 crudi, che cotti nel forno da vasaio tornano cocci veri
+		String[] vanilla = {"angler", "archer", "arms_up", "blade", "brewer", "burn", "danger", "explorer", "flow", "friend", "guster",
+			"heart", "heartbreak", "howl", "miner", "mourner", "plenty", "prize", "scrape", "sheaf", "shelter", "skull", "snort"};
+		List<Item> crudi = new ArrayList<>();
+		List<Identifier> sorgenti = new ArrayList<>();
+		for (String v : vanilla) sorgenti.add(Identifier.withDefaultNamespace(v + "_pottery_sherd"));
+		for (String c : COCCI) sorgenti.add(id(c + "_pottery_sherd"));
+		for (Identifier src : sorgenti) {
+			Item coccio = BuiltInRegistries.ITEM.getValue(src);
+			String nome = src.getPath().replace("_pottery_sherd", "");
+			Identifier cid = id(nome + "_coccio_crudo");
+			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new Item(new Item.Properties().setId(ik(cid))
+				.component(DataComponents.ITEM_NAME, net.minecraft.network.chat.Component.translatable("item.riccos.coccio_crudo",
+					net.minecraft.network.chat.Component.translatable(coccio.getDescriptionId()))))));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
+
 		// Vasaio: villager nuovo, lavora al tornio, vende vasi colorati e cocci
 		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poiVasaio =
 			ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("vasaio"));

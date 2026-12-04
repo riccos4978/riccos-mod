@@ -121,6 +121,22 @@ public class TornioMenu extends ItemCombinerMenu {
 			if (!inputSlots.getItem(i).isEmpty()) inputSlots.removeItem(i, 1);
 		}
 		access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1.0F, 0.8F));
+		// progresso "Quattro facce": quattro cocci tutti diversi sul vaso
+		if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+			PotDecorations d = stack.getOrDefault(DataComponents.POT_DECORATIONS, PotDecorations.EMPTY);
+			java.util.Set<Item> diversi = new java.util.HashSet<>();
+			int cocci = 0;
+			for (Optional<ItemStackTemplate> f : java.util.List.of(d.back(), d.left(), d.right(), d.front())) {
+				if (f.isPresent() && f.get().typeHolder().value() != Items.BRICK) {
+					cocci++;
+					diversi.add(f.get().typeHolder().value());
+				}
+			}
+			if (cocci == 4 && diversi.size() == 4) {
+				var adv = sp.level().getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vasaio/quattro_facce"));
+				if (adv != null) sp.getAdvancements().award(adv, "fatto");
+			}
+		}
 	}
 
 	@Override

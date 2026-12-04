@@ -1,0 +1,45 @@
+{
+ "criteria": {
+  "tornio": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:tornio"
+     }
+    ]
+   }
+  },
+  "forno": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:forno_vasaio"
+     }
+    ]
+   }
+  }
+ },
+ "display": {
+  "title": {
+   "translate": "advancements.riccos.vasaio.root.title"
+  },
+  "description": {
+   "translate": "advancements.riccos.vasaio.root.description"
+  },
+  "icon": {
+   "id": "riccos:tornio"
+  },
+  "frame": "task",
+  "background": "riccos:gui/advancements/backgrounds/vasaio",
+  "show_toast": false,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "tornio",
+   "forno"
+  ]
+ ]
+}

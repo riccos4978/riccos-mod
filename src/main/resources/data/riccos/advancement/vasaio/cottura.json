@@ -1,0 +1,69 @@
+{
+ "parent": "riccos:vasaio/root",
+ "criteria": {
+  "crudo": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "riccos:corona_coccio_crudo",
+       "riccos:sole_coccio_crudo",
+       "riccos:girasole_coccio_crudo",
+       "riccos:allium_coccio_crudo",
+       "riccos:zucca_coccio_crudo",
+       "riccos:acacia_coccio_crudo",
+       "riccos:fiore_di_spora_coccio_crudo",
+       "riccos:lilla_coccio_crudo",
+       "riccos:campana_coccio_crudo",
+       "riccos:ancora_coccio_crudo",
+       "riccos:stella_coccio_crudo",
+       "riccos:chiave_coccio_crudo",
+       "riccos:smeraldo_coccio_crudo",
+       "riccos:angler_coccio_crudo",
+       "riccos:archer_coccio_crudo",
+       "riccos:arms_up_coccio_crudo",
+       "riccos:blade_coccio_crudo",
+       "riccos:brewer_coccio_crudo",
+       "riccos:burn_coccio_crudo",
+       "riccos:danger_coccio_crudo",
+       "riccos:explorer_coccio_crudo",
+       "riccos:flow_coccio_crudo",
+       "riccos:friend_coccio_crudo",
+       "riccos:guster_coccio_crudo",
+       "riccos:heart_coccio_crudo",
+       "riccos:heartbreak_coccio_crudo",
+       "riccos:howl_coccio_crudo",
+       "riccos:miner_coccio_crudo",
+       "riccos:mourner_coccio_crudo",
+       "riccos:plenty_coccio_crudo",
+       "riccos:prize_coccio_crudo",
+       "riccos:scrape_coccio_crudo",
+       "riccos:sheaf_coccio_crudo",
+       "riccos:shelter_coccio_crudo",
+       "riccos:skull_coccio_crudo",
+       "riccos:snort_coccio_crudo"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "display": {
+  "title": {
+   "translate": "advancements.riccos.vasaio.cottura.title"
+  },
+  "description": {
+   "translate": "advancements.riccos.vasaio.cottura.description"
+  },
+  "icon": {
+   "id": "riccos:corona_coccio_crudo"
+  },
+  "frame": "task"
+ },
+ "requirements": [
+  [
+   "crudo"
+  ]
+ ]
+}

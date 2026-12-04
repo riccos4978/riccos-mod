@@ -97,5 +97,16 @@
  "item.riccos.chiave_pottery_sherd": "Coccio della chiave",
  "item.riccos.smeraldo_pottery_sherd": "Coccio dello smeraldo",
  "entity.riccos.villager.vasaio": "Vasaio",
- "item.riccos.coccio_crudo": "Coccio crudo: %s"
+ "item.riccos.coccio_crudo": "Coccio crudo: %s",
+ "advancements.riccos.vasaio.root.title": "Maestro vasaio",
+ "advancements.riccos.vasaio.root.description": "Costruisci un tornio o un forno da vasaio",
+ "advancements.riccos.vasaio.cottura.title": "Copia conforme",
+ "advancements.riccos.vasaio.cottura.description": "Fai un coccio crudo con un coccio e un blocco d'argilla",
+ "advancements.riccos.vasaio.quattro_facce.title": "Quattro facce",
+ "advancements.riccos.vasaio.quattro_facce.description": "Al tornio, fai un vaso con quattro cocci tutti diversi",
+ "advancements.riccos.vasaio.vasaio_maestro.title": "Bottega di lusso",
+ "advancements.riccos.vasaio.vasaio_maestro.description": "Compra la corona o lo smeraldo da un Vasaio maestro",
+ "advancements.riccos.vasaio.collezionista.title": "Collezionista di cocci",
+ "advancements.riccos.vasaio.collezionista.description": "Trova tutti i cocci nuovi",
+ "block.riccos.piastrella": "Piastrella: %s"
 }

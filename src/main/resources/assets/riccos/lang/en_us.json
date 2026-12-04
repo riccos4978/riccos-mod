@@ -97,5 +97,16 @@
  "item.riccos.chiave_pottery_sherd": "Key Pottery Sherd",
  "item.riccos.smeraldo_pottery_sherd": "Emerald Pottery Sherd",
  "entity.riccos.villager.vasaio": "Potter",
- "item.riccos.coccio_crudo": "Unfired %s"
+ "item.riccos.coccio_crudo": "Unfired %s",
+ "advancements.riccos.vasaio.root.title": "Master Potter",
+ "advancements.riccos.vasaio.root.description": "Build a pottery wheel or a potter's kiln",
+ "advancements.riccos.vasaio.cottura.title": "Carbon Copy",
+ "advancements.riccos.vasaio.cottura.description": "Make an unfired sherd from a sherd and a clay block",
+ "advancements.riccos.vasaio.quattro_facce.title": "Four Faces",
+ "advancements.riccos.vasaio.quattro_facce.description": "Use the pottery wheel to make a pot with four different sherds",
+ "advancements.riccos.vasaio.vasaio_maestro.title": "Luxury Shop",
+ "advancements.riccos.vasaio.vasaio_maestro.description": "Buy the Crown or Emerald sherd from a master Potter",
+ "advancements.riccos.vasaio.collezionista.title": "Sherd Collector",
+ "advancements.riccos.vasaio.collezionista.description": "Find all the new sherds",
+ "block.riccos.piastrella": "%s Tile"
 }

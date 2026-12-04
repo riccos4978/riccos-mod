@@ -1,0 +1,25 @@
+{
+ "parent": "riccos:vasaio/root",
+ "criteria": {
+  "fatto": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "title": {
+   "translate": "advancements.riccos.vasaio.quattro_facce.title"
+  },
+  "description": {
+   "translate": "advancements.riccos.vasaio.quattro_facce.description"
+  },
+  "icon": {
+   "id": "minecraft:decorated_pot"
+  },
+  "frame": "goal"
+ },
+ "requirements": [
+  [
+   "fatto"
+  ]
+ ]
+}

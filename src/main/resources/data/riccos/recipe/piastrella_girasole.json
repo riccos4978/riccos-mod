@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "piastrelle",
+ "key": {
+  "T": "minecraft:terracotta",
+  "C": "riccos:girasole_pottery_sherd"
+ },
+ "pattern": [
+  "TTT",
+  "TCT",
+  "TTT"
+ ],
+ "result": {
+  "id": "riccos:piastrella_girasole",
+  "count": 8
+ }
+}

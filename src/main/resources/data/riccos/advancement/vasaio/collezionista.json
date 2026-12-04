@@ -1,0 +1,191 @@
+{
+ "parent": "riccos:vasaio/quattro_facce",
+ "criteria": {
+  "corona": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:corona_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "sole": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:sole_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "girasole": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:girasole_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "allium": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:allium_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "zucca": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:zucca_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "acacia": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:acacia_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "fiore_di_spora": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:fiore_di_spora_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "lilla": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:lilla_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "campana": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:campana_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "ancora": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:ancora_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "stella": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:stella_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "chiave": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:chiave_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "smeraldo": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:smeraldo_pottery_sherd"
+     }
+    ]
+   }
+  }
+ },
+ "display": {
+  "title": {
+   "translate": "advancements.riccos.vasaio.collezionista.title"
+  },
+  "description": {
+   "translate": "advancements.riccos.vasaio.collezionista.description"
+  },
+  "icon": {
+   "id": "riccos:corona_pottery_sherd"
+  },
+  "frame": "challenge"
+ },
+ "requirements": [
+  [
+   "corona"
+  ],
+  [
+   "sole"
+  ],
+  [
+   "girasole"
+  ],
+  [
+   "allium"
+  ],
+  [
+   "zucca"
+  ],
+  [
+   "acacia"
+  ],
+  [
+   "fiore_di_spora"
+  ],
+  [
+   "lilla"
+  ],
+  [
+   "campana"
+  ],
+  [
+   "ancora"
+  ],
+  [
+   "stella"
+  ],
+  [
+   "chiave"
+  ],
+  [
+   "smeraldo"
+  ]
+ ],
+ "rewards": {
+  "experience": 200
+ }
+}

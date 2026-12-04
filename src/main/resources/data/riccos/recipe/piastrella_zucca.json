@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "piastrelle",
+ "key": {
+  "T": "minecraft:terracotta",
+  "C": "riccos:zucca_pottery_sherd"
+ },
+ "pattern": [
+  "TTT",
+  "TCT",
+  "TTT"
+ ],
+ "result": {
+  "id": "riccos:piastrella_zucca",
+  "count": 8
+ }
+}

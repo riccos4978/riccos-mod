@@ -71,7 +71,7 @@ public class RiccosMod implements ModInitializer {
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
-		"campana", "ancora", "stella", "chiave"};
+		"campana", "ancora", "stella", "chiave", "smeraldo"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
@@ -311,6 +311,23 @@ public class RiccosMod implements ModInitializer {
 				.potPattern(ResourceKey.create(Registries.DECORATED_POT_PATTERN, id(c))))));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> cocci.forEach(out::accept));
+
+		// Vasaio: villager nuovo, lavora al tornio, vende vasi colorati e cocci
+		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poiVasaio =
+			ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("vasaio"));
+		java.util.Set<net.minecraft.world.level.block.state.BlockState> statiTornio =
+			java.util.Set.copyOf(TORNIO.getStateDefinition().getPossibleStates());
+		net.minecraft.core.Holder<net.minecraft.world.entity.ai.village.poi.PoiType> poiHolder = Registry.registerForHolder(
+			BuiltInRegistries.POINT_OF_INTEREST_TYPE, poiVasaio, new net.minecraft.world.entity.ai.village.poi.PoiType(statiTornio, 1, 1));
+		net.minecraft.world.entity.ai.village.poi.PoiTypes.registerBlockStates(poiHolder, statiTornio);
+		it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<ResourceKey<net.minecraft.world.item.trading.TradeSet>> scambi =
+			new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+		for (int liv = 1; liv <= 5; liv++) scambi.put(liv, ResourceKey.create(Registries.TRADE_SET, id("vasaio/level_" + liv)));
+		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, id("vasaio"), new net.minecraft.world.entity.npc.villager.VillagerProfession(
+			net.minecraft.network.chat.Component.translatable("entity.riccos.villager.vasaio"),
+			h -> h.is(poiVasaio), h -> h.is(poiVasaio),
+			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(),
+			SoundEvents.VILLAGER_WORK_MASON, scambi));
 
 		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));

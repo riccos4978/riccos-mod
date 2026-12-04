@@ -94,5 +94,7 @@
  "item.riccos.campana_pottery_sherd": "Coccio della campana",
  "item.riccos.ancora_pottery_sherd": "Coccio dell'ancora",
  "item.riccos.stella_pottery_sherd": "Coccio della stella",
- "item.riccos.chiave_pottery_sherd": "Coccio della chiave"
+ "item.riccos.chiave_pottery_sherd": "Coccio della chiave",
+ "item.riccos.smeraldo_pottery_sherd": "Coccio dello smeraldo",
+ "entity.riccos.villager.vasaio": "Vasaio"
 }

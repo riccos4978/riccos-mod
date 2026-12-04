@@ -94,5 +94,7 @@
  "item.riccos.campana_pottery_sherd": "Bell Pottery Sherd",
  "item.riccos.ancora_pottery_sherd": "Anchor Pottery Sherd",
  "item.riccos.stella_pottery_sherd": "Star Pottery Sherd",
- "item.riccos.chiave_pottery_sherd": "Key Pottery Sherd"
+ "item.riccos.chiave_pottery_sherd": "Key Pottery Sherd",
+ "item.riccos.smeraldo_pottery_sherd": "Emerald Pottery Sherd",
+ "entity.riccos.villager.vasaio": "Potter"
 }

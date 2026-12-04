@@ -1,7 +1,7 @@
 {
  "wants": {
   "id": "minecraft:emerald",
-  "count": 24
+  "count": 12
  },
  "gives": {
   "id": "riccos:smeraldo_pottery_sherd",

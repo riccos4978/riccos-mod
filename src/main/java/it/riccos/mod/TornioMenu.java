@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * Slot: 0 vaso, 1 colore, 2 N (retro), 3 O (sinistra), 4 E (destra), 5 S (fronte), 6 risultato.
  * Coccio o mattone su una faccia = cambia solo quella (il coccio vecchio si rompe).
  * Colorante = vaso colorato, palla d'argilla = vaso normale. Il contenuto del vaso resta.
- * I vasi colorati per ora non possono avere cocci (non saprebbero disegnarli).
  */
 public class TornioMenu extends ItemCombinerMenu {
 	public static final int VASO = 0, COLORE = 1, N = 2, O = 3, E = 4, S = 5;
@@ -69,13 +68,6 @@ public class TornioMenu extends ItemCombinerMenu {
 		return id.getNamespace().equals("minecraft") && id.getPath().endsWith("_dye") ? id.getPath().substring(0, id.getPath().length() - 4) : null;
 	}
 
-	static boolean haCocci(PotDecorations d) {
-		for (Optional<ItemStackTemplate> f : new Optional[]{d.back(), d.left(), d.right(), d.front()}) {
-			if (f.isPresent() && !f.get().typeHolder().value().equals(Items.BRICK)) return true;
-		}
-		return false;
-	}
-
 	private static Optional<ItemStackTemplate> faccia(ItemStack nuovo, Optional<ItemStackTemplate> vecchio) {
 		return nuovo.isEmpty() ? vecchio : Optional.of(new ItemStackTemplate(nuovo.getItem()));
 	}
@@ -111,12 +103,8 @@ public class TornioMenu extends ItemCombinerMenu {
 			faccia(inputSlots.getItem(E), vecchie.right()),
 			faccia(inputSlots.getItem(S), vecchie.front()));
 
-		boolean colorato = dest != Items.DECORATED_POT;
-		if (colorato && haCocci(nuove)) return ItemStack.EMPTY; // i vasi colorati non mostrano i cocci (ancora)
-
 		ItemStack out = vaso.transmuteCopy(dest, 1);
-		if (colorato) out.remove(DataComponents.POT_DECORATIONS);
-		else out.set(DataComponents.POT_DECORATIONS, nuove);
+		out.set(DataComponents.POT_DECORATIONS, nuove);
 		return out;
 	}
 

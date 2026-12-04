@@ -1,0 +1,87 @@
+package it.riccos.mod.mixin;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import it.riccos.mod.ColoreVaso;
+import it.riccos.mod.VasoBlock;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.DecoratedPotRenderer;
+import net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemInstance;
+import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
+import net.minecraft.world.level.block.entity.DecoratedPotPattern;
+import net.minecraft.world.phys.Vec3;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** I vasi colorati usano le texture riccos:entity/decorated_pot/<colore>/..., cocci compresi. */
+@Mixin(DecoratedPotRenderer.class)
+public abstract class DecoratedPotRendererMixin {
+	@Shadow
+	@Final
+	private SpriteGetter sprites;
+
+	@Unique
+	private final Map<Identifier, DecoratedPotRenderer.SideSprite> riccos$cache = new HashMap<>();
+
+	@Unique
+	private static String riccos$colore;
+
+	@Unique
+	private static Identifier riccos$tex(String nome) {
+		return Identifier.fromNamespaceAndPath("riccos", "entity/decorated_pot/" + riccos$colore + "/" + nome);
+	}
+
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("TAIL"))
+	private void riccos$leggiColore(DecoratedPotBlockEntity be, DecoratedPotRenderState st, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay o, CallbackInfo ci) {
+		((ColoreVaso) st).riccos$setColore(VasoBlock.colore(be.getBlockState()));
+	}
+
+	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("HEAD"))
+	private void riccos$inizio(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
+		riccos$colore = ((ColoreVaso) st).riccos$colore();
+	}
+
+	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("RETURN"))
+	private void riccos$fine(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
+		riccos$colore = null;
+	}
+
+	@Redirect(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/world/level/block/entity/PotDecorations;I)V",
+		at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/Sheets;DECORATED_POT_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;", opcode = Opcodes.GETSTATIC))
+	private SpriteId riccos$base() {
+		if (riccos$colore == null) return Sheets.DECORATED_POT_BASE;
+		return new SpriteId(Sheets.DECORATED_POT_SHEET, riccos$tex("decorated_pot_base"));
+	}
+
+	@Inject(method = "getSideSprite", at = @At("HEAD"), cancellable = true)
+	private void riccos$lato(Optional<? extends ItemInstance> item, CallbackInfoReturnable<DecoratedPotRenderer.SideSprite> cir) {
+		if (riccos$colore == null) return;
+		String nome = "decorated_pot_side";
+		if (item.isPresent()) {
+			Holder<DecoratedPotPattern> p = item.get().get(DataComponents.PROVIDES_POTTERY_PATTERN);
+			if (p != null) nome = p.value().assetId().getPath();
+		}
+		Identifier id = riccos$tex(nome);
+		cir.setReturnValue(riccos$cache.computeIfAbsent(id, i -> DecoratedPotRenderer.SideSprite.create(sprites, new SpriteId(Sheets.DECORATED_POT_SHEET, i))));
+	}
+}

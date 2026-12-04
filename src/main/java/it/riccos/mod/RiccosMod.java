@@ -250,6 +250,7 @@ public class RiccosMod implements ModInitializer {
 			Identifier vid = id("vaso_" + c);
 			Block v = Registry.register(BuiltInRegistries.BLOCK, vid,
 				new VasoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().setId(bk(vid))));
+			((FabricBlockEntityType) BlockEntityTypes.DECORATED_POT).addValidBlock(v);
 			vasi.add(Registry.register(BuiltInRegistries.ITEM, vid,
 				new BlockItem(v, new Item.Properties().setId(ik(vid)).stacksTo(1).useBlockDescriptionPrefix())));
 		}

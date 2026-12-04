@@ -11,6 +11,8 @@
  },
  "client": [
   "EntityRenderersMixin",
-  "MenuScreensMixin"
+  "MenuScreensMixin",
+  "DecoratedPotRendererMixin",
+  "DecoratedPotRenderStateMixin"
  ]
 }

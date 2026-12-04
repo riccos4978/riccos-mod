@@ -7,6 +7,7 @@ import java.util.Optional;
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.riccos.mod.ColoreVaso;
 import it.riccos.mod.VasoBlock;
+import it.riccos.mod.VasoRender;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.DecoratedPotRenderer;
@@ -44,11 +45,8 @@ public abstract class DecoratedPotRendererMixin {
 	private final Map<Identifier, DecoratedPotRenderer.SideSprite> riccos$cache = new HashMap<>();
 
 	@Unique
-	private static String riccos$colore;
-
-	@Unique
 	private static Identifier riccos$tex(String nome) {
-		return Identifier.fromNamespaceAndPath("riccos", "entity/decorated_pot/" + riccos$colore + "/" + nome);
+		return Identifier.fromNamespaceAndPath("riccos", "entity/decorated_pot/" + VasoRender.colore + "/" + nome);
 	}
 
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("TAIL"))
@@ -58,24 +56,24 @@ public abstract class DecoratedPotRendererMixin {
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("HEAD"))
 	private void riccos$inizio(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
-		riccos$colore = ((ColoreVaso) st).riccos$colore();
+		VasoRender.colore = ((ColoreVaso) st).riccos$colore();
 	}
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("RETURN"))
 	private void riccos$fine(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
-		riccos$colore = null;
+		VasoRender.colore = null;
 	}
 
 	@Redirect(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/world/level/block/entity/PotDecorations;I)V",
 		at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/Sheets;DECORATED_POT_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;", opcode = Opcodes.GETSTATIC))
 	private SpriteId riccos$base() {
-		if (riccos$colore == null) return Sheets.DECORATED_POT_BASE;
+		if (VasoRender.colore == null) return Sheets.DECORATED_POT_BASE;
 		return new SpriteId(Sheets.DECORATED_POT_SHEET, riccos$tex("decorated_pot_base"));
 	}
 
 	@Inject(method = "getSideSprite", at = @At("HEAD"), cancellable = true)
 	private void riccos$lato(Optional<? extends ItemInstance> item, CallbackInfoReturnable<DecoratedPotRenderer.SideSprite> cir) {
-		if (riccos$colore == null) return;
+		if (VasoRender.colore == null) return;
 		String nome = "decorated_pot_side";
 		if (item.isPresent()) {
 			Holder<DecoratedPotPattern> p = item.get().get(DataComponents.PROVIDES_POTTERY_PATTERN);

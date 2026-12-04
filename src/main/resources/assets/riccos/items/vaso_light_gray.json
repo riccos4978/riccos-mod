@@ -1,6 +1,10 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "riccos:block/vaso_light_gray"
+  "type": "minecraft:special",
+  "base": "minecraft:item/decorated_pot",
+  "model": {
+   "type": "riccos:vaso",
+   "colore": "light_gray"
+  }
  }
 }

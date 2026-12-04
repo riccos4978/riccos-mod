@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "B": "minecraft:brick",
+  "A": "minecraft:clay_ball",
+  "T": "minecraft:terracotta",
+  "M": "minecraft:mud_bricks"
+ },
+ "pattern": [
+  "BAB",
+  "TTT",
+  "M M"
+ ],
+ "result": {
+  "id": "riccos:tornio",
+  "count": 1
+ }
+}

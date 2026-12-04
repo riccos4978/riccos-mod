@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "minecraft:mud_bricks",
+  "D": "minecraft:furnace",
+  "C": "minecraft:terracotta"
+ },
+ "pattern": [
+  "###",
+  "#D#",
+  "CCC"
+ ],
+ "result": {
+  "id": "riccos:forno_vasaio",
+  "count": 1
+ }
+}

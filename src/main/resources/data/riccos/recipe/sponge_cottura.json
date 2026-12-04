@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "blocks",
+ "ingredient": "minecraft:wet_sponge",
+ "result": {
+  "id": "minecraft:sponge"
+ },
+ "experience": 0.15,
+ "cookingtime": 100
+}

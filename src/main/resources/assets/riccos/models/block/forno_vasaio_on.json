@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "riccos:block/forno_vasaio_front_on",
+  "side": "riccos:block/forno_vasaio_side",
+  "top": "riccos:block/forno_vasaio_top_on",
+  "bottom": "riccos:block/forno_vasaio_bottom"
+ }
+}

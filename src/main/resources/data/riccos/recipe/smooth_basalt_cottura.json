@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "blocks",
+ "ingredient": "minecraft:basalt",
+ "result": {
+  "id": "minecraft:smooth_basalt"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

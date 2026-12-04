@@ -78,5 +78,9 @@
  "block.riccos.vaso_blue": "Vaso blu",
  "block.riccos.vaso_purple": "Vaso viola",
  "block.riccos.vaso_magenta": "Vaso magenta",
- "block.riccos.vaso_pink": "Vaso rosa"
+ "block.riccos.vaso_pink": "Vaso rosa",
+ "block.riccos.forno_vasaio": "Forno da vasaio",
+ "container.riccos.forno_vasaio": "Forno da vasaio",
+ "block.riccos.tornio": "Tornio del vasaio",
+ "container.riccos.tornio": "Tornio del vasaio"
 }

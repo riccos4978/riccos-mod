@@ -1,0 +1,142 @@
+package it.riccos.mod;
+
+import java.util.Optional;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.ItemCombinerMenu;
+import net.minecraft.world.inventory.ItemCombinerMenuSlotDefinition;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.PotDecorations;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Tornio del vasaio.
+ * Slot: 0 vaso, 1 colore, 2 N (retro), 3 O (sinistra), 4 E (destra), 5 S (fronte), 6 risultato.
+ * Coccio o mattone su una faccia = cambia solo quella (il coccio vecchio si rompe).
+ * Colorante = vaso colorato, palla d'argilla = vaso normale. Il contenuto del vaso resta.
+ * I vasi colorati per ora non possono avere cocci (non saprebbero disegnarli).
+ */
+public class TornioMenu extends ItemCombinerMenu {
+	public static final int VASO = 0, COLORE = 1, N = 2, O = 3, E = 4, S = 5;
+
+	public TornioMenu(int id, Inventory inv) {
+		this(id, inv, ContainerLevelAccess.NULL);
+	}
+
+	public TornioMenu(int id, Inventory inv, ContainerLevelAccess access) {
+		super(RiccosMod.TORNIO_MENU, id, inv, access, ItemCombinerMenuSlotDefinition.create()
+			.withSlot(VASO, 15, 25, TornioMenu::eVaso)
+			.withSlot(COLORE, 15, 50, TornioMenu::eColore)
+			.withSlot(N, 67, 16, TornioMenu::eFaccia)
+			.withSlot(O, 45, 38, TornioMenu::eFaccia)
+			.withSlot(E, 89, 38, TornioMenu::eFaccia)
+			.withSlot(S, 67, 60, TornioMenu::eFaccia)
+			.withResultSlot(6, 143, 38)
+			.build());
+	}
+
+	static boolean eVaso(ItemStack s) {
+		return s.is(Items.DECORATED_POT) || coloreDelVaso(s.getItem()) != null;
+	}
+
+	static boolean eColore(ItemStack s) {
+		return s.is(Items.CLAY_BALL) || coloreDelColorante(s.getItem()) != null;
+	}
+
+	static boolean eFaccia(ItemStack s) {
+		return s.is(ItemTags.DECORATED_POT_INGREDIENTS);
+	}
+
+	/** "red" per riccos:vaso_red, null se non è un vaso colorato. */
+	static String coloreDelVaso(Item item) {
+		var id = BuiltInRegistries.ITEM.getKey(item);
+		return id.getNamespace().equals("riccos") && id.getPath().startsWith("vaso_") ? id.getPath().substring(5) : null;
+	}
+
+	/** "red" per minecraft:red_dye, null se non è un colorante. */
+	static String coloreDelColorante(Item item) {
+		var id = BuiltInRegistries.ITEM.getKey(item);
+		return id.getNamespace().equals("minecraft") && id.getPath().endsWith("_dye") ? id.getPath().substring(0, id.getPath().length() - 4) : null;
+	}
+
+	static boolean haCocci(PotDecorations d) {
+		for (Optional<ItemStackTemplate> f : new Optional[]{d.back(), d.left(), d.right(), d.front()}) {
+			if (f.isPresent() && !f.get().typeHolder().value().equals(Items.BRICK)) return true;
+		}
+		return false;
+	}
+
+	private static Optional<ItemStackTemplate> faccia(ItemStack nuovo, Optional<ItemStackTemplate> vecchio) {
+		return nuovo.isEmpty() ? vecchio : Optional.of(new ItemStackTemplate(nuovo.getItem()));
+	}
+
+	@Override
+	public void createResult() {
+		resultSlots.setItem(0, calcola());
+	}
+
+	private ItemStack calcola() {
+		ItemStack vaso = inputSlots.getItem(VASO);
+		if (vaso.isEmpty()) return ItemStack.EMPTY;
+		ItemStack col = inputSlots.getItem(COLORE);
+		boolean facce = false;
+		for (int i = N; i <= S; i++) facce |= !inputSlots.getItem(i).isEmpty();
+
+		// che vaso esce
+		Item dest = vaso.getItem();
+		if (col.is(Items.CLAY_BALL)) {
+			dest = Items.DECORATED_POT;
+		} else if (!col.isEmpty()) {
+			Item colorato = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vaso_" + coloreDelColorante(col.getItem())));
+			if (colorato == null || colorato == Items.AIR) return ItemStack.EMPTY;
+			dest = colorato;
+		}
+		boolean cambiaColore = dest != vaso.getItem();
+		if (!cambiaColore && !facce) return ItemStack.EMPTY;
+
+		PotDecorations vecchie = vaso.getOrDefault(DataComponents.POT_DECORATIONS, PotDecorations.EMPTY);
+		PotDecorations nuove = new PotDecorations(
+			faccia(inputSlots.getItem(N), vecchie.back()),
+			faccia(inputSlots.getItem(O), vecchie.left()),
+			faccia(inputSlots.getItem(E), vecchie.right()),
+			faccia(inputSlots.getItem(S), vecchie.front()));
+
+		boolean colorato = dest != Items.DECORATED_POT;
+		if (colorato && haCocci(nuove)) return ItemStack.EMPTY; // i vasi colorati non mostrano i cocci (ancora)
+
+		ItemStack out = vaso.transmuteCopy(dest, 1);
+		if (colorato) out.remove(DataComponents.POT_DECORATIONS);
+		else out.set(DataComponents.POT_DECORATIONS, nuove);
+		return out;
+	}
+
+	@Override
+	protected void onTake(Player player, ItemStack stack) {
+		stack.onCraftedBy(player, stack.getCount());
+		ItemStack vaso = inputSlots.getItem(VASO);
+		ItemStack col = inputSlots.getItem(COLORE);
+		// il colore si consuma solo se ha cambiato davvero il vaso
+		boolean usaColore = !col.isEmpty() && stack.getItem() != vaso.getItem();
+		inputSlots.removeItem(VASO, 1);
+		if (usaColore) inputSlots.removeItem(COLORE, 1);
+		for (int i = N; i <= S; i++) {
+			if (!inputSlots.getItem(i).isEmpty()) inputSlots.removeItem(i, 1);
+		}
+		access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1.0F, 0.8F));
+	}
+
+	@Override
+	protected boolean isValidBlock(BlockState state) {
+		return state.is(RiccosMod.TORNIO);
+	}
+}

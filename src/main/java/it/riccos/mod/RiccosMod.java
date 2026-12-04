@@ -50,6 +50,14 @@ public class RiccosMod implements ModInitializer {
 	public static Block MODELLO_CORNICE;
 	public static Block PILA_LIBRI;
 	public static net.minecraft.world.level.block.entity.BlockEntityType<PilaLibriBlockEntity> PILA_LIBRI_BE;
+	public static Block FORNO;
+	public static Item FORNO_ITEM;
+	public static net.minecraft.world.level.block.entity.BlockEntityType<FornoBlockEntity> FORNO_BE;
+	public static net.minecraft.world.inventory.MenuType<FornoMenu> FORNO_MENU;
+	public static net.minecraft.world.item.crafting.RecipeType<FornoRecipe> COTTURA;
+	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_LIBRO;
+	public static Block TORNIO;
+	public static net.minecraft.world.inventory.MenuType<TornioMenu> TORNIO_MENU;
 	public static EntityType<CorniceSpettrale> CORNICE;
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
@@ -257,6 +265,39 @@ public class RiccosMod implements ModInitializer {
 			BiomeModifications.addFeature(ctx -> ctx.hasPlacedFeature(vanilla), GenerationStep.Decoration.VEGETAL_DECORATION,
 				ResourceKey.create(Registries.PLACED_FEATURE, id("patch_mirtilli_" + k)));
 		}
+
+		// Forno da vasaio: cuoce al doppio, ma solo blocchi (niente minerali né cibo)
+		Identifier cott = id("cottura");
+		COTTURA = Registry.register(BuiltInRegistries.RECIPE_TYPE, cott, new net.minecraft.world.item.crafting.RecipeType<FornoRecipe>() {
+			@Override
+			public String toString() {
+				return "riccos:cottura";
+			}
+		});
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, cott, FornoRecipe.SERIALIZER);
+		COTTURA_LIBRO = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, cott, new net.minecraft.world.item.crafting.RecipeBookCategory());
+		Identifier fid = id("forno_vasaio");
+		FORNO = Registry.register(BuiltInRegistries.BLOCK, fid,
+			new FornoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).setId(bk(fid))));
+		FORNO_ITEM = Registry.register(BuiltInRegistries.ITEM, fid,
+			new BlockItem(FORNO, new Item.Properties().setId(ik(fid)).useBlockDescriptionPrefix()));
+		FORNO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, fid,
+			new net.minecraft.world.level.block.entity.BlockEntityType<>(FornoBlockEntity::new, java.util.Set.of(FORNO)));
+		FORNO_MENU = Registry.register(BuiltInRegistries.MENU, fid,
+			new net.minecraft.world.inventory.MenuType<>(FornoMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+
+		// Tornio del vasaio: cambia facce e colore dei vasi
+		Identifier tor = id("tornio");
+		TORNIO = Registry.register(BuiltInRegistries.BLOCK, tor,
+			new TornioBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD_BRICKS).noOcclusion().setId(bk(tor))));
+		Item tornioItem = Registry.register(BuiltInRegistries.ITEM, tor,
+			new BlockItem(TORNIO, new Item.Properties().setId(ik(tor)).useBlockDescriptionPrefix()));
+		TORNIO_MENU = Registry.register(BuiltInRegistries.MENU, tor,
+			new net.minecraft.world.inventory.MenuType<>(TornioMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
+			out.accept(FORNO_ITEM);
+			out.accept(tornioItem);
+		});
 
 		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));

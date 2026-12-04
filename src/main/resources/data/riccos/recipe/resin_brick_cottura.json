@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "minecraft:resin_clump",
+ "result": {
+  "id": "minecraft:resin_brick"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

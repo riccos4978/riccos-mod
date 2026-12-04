@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "minecraft:cactus",
+ "result": {
+  "id": "minecraft:green_dye"
+ },
+ "experience": 1.0,
+ "cookingtime": 100
+}

@@ -78,5 +78,9 @@
  "block.riccos.vaso_blue": "Blue Pot",
  "block.riccos.vaso_purple": "Purple Pot",
  "block.riccos.vaso_magenta": "Magenta Pot",
- "block.riccos.vaso_pink": "Pink Pot"
+ "block.riccos.vaso_pink": "Pink Pot",
+ "block.riccos.forno_vasaio": "Potter's Kiln",
+ "container.riccos.forno_vasaio": "Potter's Kiln",
+ "block.riccos.tornio": "Pottery Wheel",
+ "container.riccos.tornio": "Pottery Wheel"
 }

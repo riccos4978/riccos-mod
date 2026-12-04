@@ -323,9 +323,7 @@ public class RiccosMod implements ModInitializer {
 			Item coccio = BuiltInRegistries.ITEM.getValue(src);
 			String nome = src.getPath().replace("_pottery_sherd", "");
 			Identifier cid = id(nome + "_coccio_crudo");
-			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new Item(new Item.Properties().setId(ik(cid))
-				.component(DataComponents.ITEM_NAME, net.minecraft.network.chat.Component.translatable("item.riccos.coccio_crudo",
-					net.minecraft.network.chat.Component.translatable(coccio.getDescriptionId()))))));
+			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new CoccioCrudo(new Item.Properties().setId(ik(cid)), coccio)));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 

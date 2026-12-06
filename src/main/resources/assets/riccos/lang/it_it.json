@@ -363,5 +363,17 @@
  "block.riccos.salt_stairs": "Scale di sale",
  "block.riccos.salt_slab": "Lastra di sale",
  "block.riccos.salt_wall": "Muretto di sale",
- "block.riccos.salt_sack": "Sacco di sale"
+ "block.riccos.salt_sack": "Sacco di sale",
+ "block.riccos.pentola": "Pentola",
+ "block.riccos.tagliere": "Tagliere",
+ "container.riccos.pentola": "Pentola",
+ "container.riccos.tagliere": "Tagliere",
+ "block.riccos.forma_formaggio": "Forma di formaggio",
+ "item.riccos.zuppa_zucca": "Zuppa di zucca",
+ "item.riccos.zuppa_pesce": "Zuppa di pesce",
+ "item.riccos.maiale_brasato": "Maiale brasato con mele",
+ "item.riccos.pure_patate": "Purè di patate",
+ "item.riccos.fetta_formaggio": "Fetta di formaggio",
+ "item.riccos.farina": "Farina",
+ "item.riccos.impasto": "Impasto"
 }

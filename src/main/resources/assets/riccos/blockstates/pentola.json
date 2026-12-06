@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "riccos:block/pentola"
+  },
+  "facing=east": {
+   "model": "riccos:block/pentola",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "riccos:block/pentola",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/pentola",
+   "y": 270
+  }
+ }
+}

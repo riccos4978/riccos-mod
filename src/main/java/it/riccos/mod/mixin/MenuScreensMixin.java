@@ -22,5 +22,9 @@ public abstract class MenuScreensMixin {
 		MenuScreens.ScreenConstructor<TornioMenu, TornioScreen> tornio = TornioScreen::new;
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "forno_vasaio"), forno);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "tornio"), tornio);
+		MenuScreens.ScreenConstructor<it.riccos.mod.Cucina.PentolaMenu, it.riccos.mod.CucinaScreens.Pentola> pentola = it.riccos.mod.CucinaScreens.Pentola::new;
+		MenuScreens.ScreenConstructor<it.riccos.mod.Cucina.TagliereMenu, it.riccos.mod.CucinaScreens.Tagliere> tagliere = it.riccos.mod.CucinaScreens.Tagliere::new;
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "pentola"), pentola);
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "tagliere"), tagliere);
 	}
 }

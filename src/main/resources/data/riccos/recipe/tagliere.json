@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSI"
+ ],
+ "key": {
+  "S": "#minecraft:wooden_slabs",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "riccos:tagliere"
+ }
+}

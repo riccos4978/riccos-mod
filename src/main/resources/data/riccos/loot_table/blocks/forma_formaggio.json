@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:forma_formaggio",
+    "state": {
+     "fette": "4"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:forma_formaggio"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

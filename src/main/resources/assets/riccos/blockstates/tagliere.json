@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "riccos:block/tagliere"
+  },
+  "facing=east": {
+   "model": "riccos:block/tagliere",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "riccos:block/tagliere",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/tagliere",
+   "y": 270
+  }
+ }
+}

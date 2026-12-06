@@ -349,6 +349,7 @@ public class RiccosMod implements ModInitializer {
 		Costruzione.registra();
 		Natura.registra();
 		Decorazioni.registra();
+		Cucina.registra();
 		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "sunflower_crate"}) {
 			Identifier cid = id(c);
 			Block cb = Registry.register(BuiltInRegistries.BLOCK, cid, new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(bk(cid))));

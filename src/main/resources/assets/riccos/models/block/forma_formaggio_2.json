@@ -1,0 +1,75 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "lato": "riccos:block/formaggio_lato",
+  "sopra": "riccos:block/formaggio_sopra",
+  "dentro": "riccos:block/formaggio_dentro",
+  "particle": "riccos:block/formaggio_lato"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    8,
+    6,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lato"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#dentro"
+    },
+    "west": {
+     "texture": "#lato"
+    },
+    "up": {
+     "texture": "#sopra"
+    },
+    "down": {
+     "texture": "#sopra"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    6,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lato"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#lato"
+    },
+    "west": {
+     "texture": "#dentro"
+    },
+    "up": {
+     "texture": "#sopra"
+    },
+    "down": {
+     "texture": "#sopra"
+    }
+   }
+  }
+ ]
+}

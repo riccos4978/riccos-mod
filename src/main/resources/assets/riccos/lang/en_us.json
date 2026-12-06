@@ -363,5 +363,17 @@
  "block.riccos.salt_stairs": "Salt Stairs",
  "block.riccos.salt_slab": "Salt Slab",
  "block.riccos.salt_wall": "Salt Wall",
- "block.riccos.salt_sack": "Salt Sack"
+ "block.riccos.salt_sack": "Salt Sack",
+ "block.riccos.pentola": "Cooking Pot",
+ "block.riccos.tagliere": "Cutting Board",
+ "container.riccos.pentola": "Cooking Pot",
+ "container.riccos.tagliere": "Cutting Board",
+ "block.riccos.forma_formaggio": "Cheese Wheel",
+ "item.riccos.zuppa_zucca": "Pumpkin Soup",
+ "item.riccos.zuppa_pesce": "Fish Soup",
+ "item.riccos.maiale_brasato": "Braised Pork with Apples",
+ "item.riccos.pure_patate": "Mashed Potatoes",
+ "item.riccos.fetta_formaggio": "Cheese Slice",
+ "item.riccos.farina": "Flour",
+ "item.riccos.impasto": "Dough"
 }

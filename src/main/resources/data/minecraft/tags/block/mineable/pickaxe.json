@@ -159,6 +159,7 @@
   "riccos:salt_block",
   "riccos:salt_stairs",
   "riccos:salt_slab",
-  "riccos:salt_wall"
+  "riccos:salt_wall",
+  "riccos:pentola"
  ]
 }

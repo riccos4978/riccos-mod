@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "fette=1": {
+   "model": "riccos:block/forma_formaggio_1"
+  },
+  "fette=2": {
+   "model": "riccos:block/forma_formaggio_2"
+  },
+  "fette=3": {
+   "model": "riccos:block/forma_formaggio_3"
+  },
+  "fette=4": {
+   "model": "riccos:block/forma_formaggio_4"
+  }
+ }
+}

@@ -13,7 +13,7 @@
   "corner_hole_chance": 0.25,
   "hanging_leaves_chance": 0.45,
   "hanging_leaves_extension_chance": 0.6,
-  "height": 3,
+  "height": 4,
   "offset": 0,
   "radius": 2,
   "wide_bottom_layer_hole_chance": 0.25
@@ -58,7 +58,7 @@
   },
   "branch_horizontal_length": {
    "type": "minecraft:uniform",
-   "min_inclusive": 1,
+   "min_inclusive": 2,
    "max_inclusive": 2
   },
   "branch_start_offset_from_top": {

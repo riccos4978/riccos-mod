@@ -58,7 +58,7 @@
   },
   "branch_horizontal_length": {
    "type": "minecraft:uniform",
-   "min_inclusive": 1,
+   "min_inclusive": 2,
    "max_inclusive": 3
   },
   "branch_start_offset_from_top": {

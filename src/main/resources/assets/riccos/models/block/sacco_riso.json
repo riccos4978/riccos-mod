@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "down": "riccos:block/sacco_riso_bottom",
+  "east": "riccos:block/sacco_riso_side",
+  "north": "riccos:block/sacco_riso_side_tied",
+  "particle": "riccos:block/sacco_riso_top",
+  "south": "riccos:block/sacco_riso_side_tied",
+  "up": "riccos:block/sacco_riso_top",
+  "west": "riccos:block/sacco_riso_side"
+ }
+}

@@ -56,6 +56,12 @@
   "riccos:crate_of_blueberries",
   "riccos:sunflower_crate",
   "riccos:flowering_vines",
-  "riccos:tagliere"
+  "riccos:tagliere",
+  "riccos:cassa_carote",
+  "riccos:cassa_patate",
+  "riccos:cassa_barbabietole",
+  "riccos:cassa_lattughe",
+  "riccos:cassa_pomodori",
+  "riccos:cassa_cipolle"
  ]
 }

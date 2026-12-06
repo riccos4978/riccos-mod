@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:block",
+ "modifier": {
+  "type": "minecraft:explosion_decay"
+ },
+ "pools": [
+  {
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:cipolle",
+        "state": {
+         "age": "3"
+        }
+       },
+       "name": "riccos:cipolla",
+       "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+         "type": "minecraft:uniform",
+         "min": 1,
+         "max": 2
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:cipolla"
+      }
+     ]
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/cipolle"
+}

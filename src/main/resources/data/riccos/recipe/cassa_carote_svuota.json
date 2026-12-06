@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:cassa_carote"
+ ],
+ "result": {
+  "id": "minecraft:carrot",
+  "count": 9
+ }
+}

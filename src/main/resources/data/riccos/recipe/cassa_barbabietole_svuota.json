@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:cassa_barbabietole"
+ ],
+ "result": {
+  "id": "minecraft:beetroot",
+  "count": 9
+ }
+}

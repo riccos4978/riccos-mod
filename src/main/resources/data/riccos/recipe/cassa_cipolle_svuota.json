@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:cassa_cipolle"
+ ],
+ "result": {
+  "id": "riccos:cipolla",
+  "count": 9
+ }
+}

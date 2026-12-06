@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "riccos:block/cassa_pomodori_side",
+  "top": "riccos:block/cassa_pomodori_top",
+  "bottom": "riccos:block/cassa_fondo"
+ }
+}

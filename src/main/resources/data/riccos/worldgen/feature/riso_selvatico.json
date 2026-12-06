@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:simple_block",
+ "to_place": {
+  "id": "riccos:riso_pianta",
+  "properties": {
+   "age": "3"
+  }
+ }
+}

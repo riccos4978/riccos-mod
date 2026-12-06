@@ -156,5 +156,8 @@
  "block.riccos.charcoal_door": "Porta carbonizzata",
  "block.riccos.charcoal_trapdoor": "Botola carbonizzata",
  "block.riccos.charcoal_button": "Pulsante carbonizzato",
- "block.riccos.charcoal_pressure_plate": "Placca a pressione carbonizzata"
+ "block.riccos.charcoal_pressure_plate": "Placca a pressione carbonizzata",
+ "block.riccos.charcoal_sign": "Cartello carbonizzato",
+ "block.riccos.charcoal_hanging_sign": "Cartello appeso carbonizzato",
+ "block.riccos.charcoal_shelf": "Mensola carbonizzata"
 }

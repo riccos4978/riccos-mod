@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "group": "shelf",
+ "key": {
+  "#": "riccos:charcoal_log"
+ },
+ "pattern": [
+  "###",
+  "   ",
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:charcoal_shelf"
+ }
+}

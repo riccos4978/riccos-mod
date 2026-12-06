@@ -156,5 +156,8 @@
  "block.riccos.charcoal_door": "Charcoal Door",
  "block.riccos.charcoal_trapdoor": "Charcoal Trapdoor",
  "block.riccos.charcoal_button": "Charcoal Button",
- "block.riccos.charcoal_pressure_plate": "Charcoal Pressure Plate"
+ "block.riccos.charcoal_pressure_plate": "Charcoal Pressure Plate",
+ "block.riccos.charcoal_sign": "Charcoal Sign",
+ "block.riccos.charcoal_hanging_sign": "Charcoal Hanging Sign",
+ "block.riccos.charcoal_shelf": "Charcoal Shelf"
 }

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_shelf_center",
+ "textures": {
+  "all": "riccos:block/charcoal_shelf",
+  "particle": "riccos:block/charcoal_log"
+ }
+}

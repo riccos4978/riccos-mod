@@ -13,6 +13,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -54,6 +59,22 @@ public final class Carbonizzato {
 		blocco("charcoal_trapdoor", p -> new TrapDoorBlock(set, p) {}, Blocks.OAK_TRAPDOOR, true);
 		blocco("charcoal_button", p -> new ButtonBlock(set, 30, p) {}, Blocks.OAK_BUTTON, true);
 		blocco("charcoal_pressure_plate", p -> new PressurePlateBlock(set, p) {}, Blocks.OAK_PRESSURE_PLATE, true);
+		Block sign = blocco("charcoal_sign", p -> new StandingSignBlock(legno, p), Blocks.OAK_SIGN, false);
+		Block wsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_sign"), new WallSignBlock(legno, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
+			.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).overrideLootTable(sign.getLootTable()).setId(ResourceKey.create(Registries.BLOCK, id("charcoal_wall_sign")))));
+		TAB.add(Registry.register(BuiltInRegistries.ITEM, id("charcoal_sign"), new StandingAndWallBlockItem(sign, wsign, Direction.DOWN,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("charcoal_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
+		Block hsign = blocco("charcoal_hanging_sign", p -> new CeilingHangingSignBlock(legno, p), Blocks.OAK_HANGING_SIGN, false);
+		Block whsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_hanging_sign"), new WallHangingSignBlock(legno, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
+			.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).overrideLootTable(hsign.getLootTable()).setId(ResourceKey.create(Registries.BLOCK, id("charcoal_wall_hanging_sign")))));
+		TAB.add(Registry.register(BuiltInRegistries.ITEM, id("charcoal_hanging_sign"), new HangingSignItem(hsign, whsign,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("charcoal_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
+		Block shelf = blocco("charcoal_shelf", ShelfBlock::new, Blocks.OAK_SHELF, true);
+		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);
+		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(wsign);
+		((FabricBlockEntityType) BlockEntityTypes.HANGING_SIGN).addValidBlock(hsign);
+		((FabricBlockEntityType) BlockEntityTypes.HANGING_SIGN).addValidBlock(whsign);
+		((FabricBlockEntityType) BlockEntityTypes.SHELF).addValidBlock(shelf);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> TAB.forEach(out::accept));
 	}
 }

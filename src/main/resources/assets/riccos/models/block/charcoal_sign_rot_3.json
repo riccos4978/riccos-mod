@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_sign_rot_3",
+ "textures": {
+  "all": "riccos:block/charcoal_sign",
+  "particle": "riccos:block/charcoal_planks"
+ }
+}

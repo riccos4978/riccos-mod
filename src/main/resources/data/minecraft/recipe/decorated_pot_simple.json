@@ -1,14 +1,14 @@
 {
- "fabric:load_conditions": [
-  {
-   "condition": "fabric:false"
-  }
- ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  "minecraft:barrier"
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "B": "minecraft:barrier"
+ },
+ "pattern": [
+  "BB",
+  "BB"
  ],
  "result": {
-  "id": "minecraft:barrier"
+  "id": "minecraft:decorated_pot"
  }
 }

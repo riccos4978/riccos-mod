@@ -1,14 +1,10 @@
 {
- "fabric:load_conditions": [
-  {
-   "condition": "fabric:false"
-  }
- ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  "minecraft:barrier"
- ],
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": "minecraft:barrier",
  "result": {
-  "id": "minecraft:barrier"
- }
+  "id": "minecraft:brick"
+ },
+ "experience": 0.3,
+ "cookingtime": 200
 }

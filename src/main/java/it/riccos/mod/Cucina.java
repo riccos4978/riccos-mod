@@ -461,7 +461,7 @@ public final class Cucina {
 				st.shrink(1);
 				if (resto != null && !resto.isEmpty()) {
 					if (st.isEmpty()) griglia.setItem(u, resto.copy());
-					else if (!giocatore.getInventory().add(resto.copy())) giocatore.drop(resto.copy(), false);
+					else if (!giocatore.getInventory().add(resto.copy())) giocatore.spawnAtLocation((net.minecraft.server.level.ServerLevel) giocatore.level(), resto.copy());
 				}
 			}
 			griglia.setChanged();

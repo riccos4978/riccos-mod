@@ -42,6 +42,6 @@ public class FornoRecipe extends AbstractCookingRecipe {
 
 	@Override
 	public RecipeBookCategory recipeBookCategory() {
-		return RiccosMod.COTTURA_LIBRO;
+		return category() == net.minecraft.world.item.crafting.CookingBookCategory.BLOCKS ? RiccosMod.COTTURA_BLOCCHI : RiccosMod.COTTURA_VARIE;
 	}
 }

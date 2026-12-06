@@ -124,5 +124,6 @@
  "item.riccos.vaso_fiori_brown": "Brown Flower Pot",
  "item.riccos.vaso_fiori_green": "Green Flower Pot",
  "item.riccos.vaso_fiori_red": "Red Flower Pot",
- "item.riccos.vaso_fiori_black": "Black Flower Pot"
+ "item.riccos.vaso_fiori_black": "Black Flower Pot",
+ "gui.riccos.recipebook.cottura": "Showing Kilnable"
 }

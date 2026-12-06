@@ -55,7 +55,11 @@ public class RiccosMod implements ModInitializer {
 	public static net.minecraft.world.level.block.entity.BlockEntityType<FornoBlockEntity> FORNO_BE;
 	public static net.minecraft.world.inventory.MenuType<FornoMenu> FORNO_MENU;
 	public static net.minecraft.world.item.crafting.RecipeType<FornoRecipe> COTTURA;
-	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_LIBRO;
+	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_BLOCCHI;
+	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_VARIE;
+	public static LibroCottura COTTURA_TUTTO;
+	public static final ResourceKey<net.minecraft.world.item.crafting.RecipePropertySet> COTTURA_INPUT =
+		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, Identifier.fromNamespaceAndPath("riccos", "cottura_input"));
 	public static Block TORNIO;
 	public static net.minecraft.world.inventory.MenuType<TornioMenu> TORNIO_MENU;
 	public static EntityType<CorniceSpettrale> CORNICE;
@@ -283,7 +287,9 @@ public class RiccosMod implements ModInitializer {
 			}
 		});
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, cott, FornoRecipe.SERIALIZER);
-		COTTURA_LIBRO = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, cott, new net.minecraft.world.item.crafting.RecipeBookCategory());
+		COTTURA_BLOCCHI = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, id("cottura_blocchi"), new net.minecraft.world.item.crafting.RecipeBookCategory());
+		COTTURA_VARIE = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, id("cottura_varie"), new net.minecraft.world.item.crafting.RecipeBookCategory());
+		COTTURA_TUTTO = new LibroCottura(COTTURA_BLOCCHI, COTTURA_VARIE);
 		Identifier fid = id("forno_vasaio");
 		FORNO = Registry.register(BuiltInRegistries.BLOCK, fid,
 			new FornoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).setId(bk(fid))));

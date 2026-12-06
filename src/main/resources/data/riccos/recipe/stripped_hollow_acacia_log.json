@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "hollow_log",
+ "key": {
+  "#": "minecraft:stripped_acacia_log"
+ },
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:stripped_hollow_acacia_log",
+  "count": 8
+ }
+}

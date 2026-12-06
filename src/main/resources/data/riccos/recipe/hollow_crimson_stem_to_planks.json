@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "riccos:hollow_crimson_stem"
+ ],
+ "result": {
+  "id": "minecraft:crimson_planks",
+  "count": 2
+ }
+}

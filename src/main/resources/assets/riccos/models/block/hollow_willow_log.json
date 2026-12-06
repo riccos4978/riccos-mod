@@ -1,0 +1,9 @@
+{
+ "parent": "riccos:block/hollow_log_template",
+ "textures": {
+  "outside": "riccos:block/willow_log",
+  "inside": "riccos:block/stripped_willow_log",
+  "end": "riccos:block/willow_log_top",
+  "particle": "riccos:block/willow_log"
+ }
+}

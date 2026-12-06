@@ -1,0 +1,24 @@
+package it.riccos.mod.mixin;
+
+import it.riccos.mod.TroncoCavoRenderer;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Registra il renderer del tronco cavo. */
+@Mixin(BlockEntityRenderers.class)
+public abstract class BlockEntityRenderersMixin {
+	@Inject(method = "bootstrap", at = @At("TAIL"))
+	private static void riccos$troncoCavo(WritableRegistry<BlockEntityRendererProvider<?, ?>> reg, CallbackInfo ci) {
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "tronco_cavo")),
+			(BlockEntityRendererProvider<it.riccos.mod.TroncoCavoBlockEntity, TroncoCavoRenderer.Stato>) TroncoCavoRenderer::new);
+	}
+}

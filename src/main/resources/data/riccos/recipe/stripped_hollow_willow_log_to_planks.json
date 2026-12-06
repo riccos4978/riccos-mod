@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "riccos:stripped_hollow_willow_log"
+ ],
+ "result": {
+  "id": "riccos:willow_planks",
+  "count": 2
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "riccos:block/hollow_log_template",
+ "textures": {
+  "outside": "riccos:block/charcoal_log",
+  "inside": "riccos:block/charcoal_log",
+  "end": "riccos:block/charcoal_log_top",
+  "particle": "riccos:block/charcoal_log"
+ }
+}

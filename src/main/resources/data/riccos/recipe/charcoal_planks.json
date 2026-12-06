@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "planks",
+ "ingredients": [
+  [
+   "riccos:charcoal_log",
+   "riccos:charcoal_wood"
+  ]
+ ],
+ "result": {
+  "id": "riccos:charcoal_planks",
+  "count": 4
+ }
+}

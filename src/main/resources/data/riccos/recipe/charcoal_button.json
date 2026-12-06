@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "group": "wooden_button",
+ "ingredients": [
+  "riccos:charcoal_planks"
+ ],
+ "result": {
+  "id": "riccos:charcoal_button"
+ }
+}

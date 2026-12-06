@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/charcoal_slab"
+    },
+    "type=top": {
+      "model": "riccos:block/charcoal_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/charcoal_planks"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "riccos:block/charcoal_wood"
+    },
+    "axis=z": {
+      "model": "riccos:block/charcoal_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "riccos:block/charcoal_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

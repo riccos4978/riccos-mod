@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "riccos:willow_pressure_plate"
+  "riccos:willow_pressure_plate",
+  "riccos:charcoal_pressure_plate"
  ]
 }

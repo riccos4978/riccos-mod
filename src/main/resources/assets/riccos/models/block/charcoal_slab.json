@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "riccos:block/charcoal_planks",
+    "top": "riccos:block/charcoal_planks",
+    "side": "riccos:block/charcoal_planks"
+  }
+}

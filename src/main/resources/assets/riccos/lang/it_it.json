@@ -145,5 +145,16 @@
  "block.riccos.willow_leaves": "Foglie di salice",
  "block.riccos.willow_sapling": "Arboscello di salice",
  "block.riccos.willow_shelf": "Mensola di salice",
- "block.riccos.willow_fronds": "Tralci di salice"
+ "block.riccos.willow_fronds": "Tralci di salice",
+ "block.riccos.charcoal_log": "Tronco carbonizzato",
+ "block.riccos.charcoal_wood": "Legno carbonizzato",
+ "block.riccos.charcoal_planks": "Assi carbonizzate",
+ "block.riccos.charcoal_stairs": "Scale carbonizzate",
+ "block.riccos.charcoal_slab": "Lastra carbonizzata",
+ "block.riccos.charcoal_fence": "Staccionata carbonizzata",
+ "block.riccos.charcoal_fence_gate": "Cancello carbonizzato",
+ "block.riccos.charcoal_door": "Porta carbonizzata",
+ "block.riccos.charcoal_trapdoor": "Botola carbonizzata",
+ "block.riccos.charcoal_button": "Pulsante carbonizzato",
+ "block.riccos.charcoal_pressure_plate": "Placca a pressione carbonizzata"
 }

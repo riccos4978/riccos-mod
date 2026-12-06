@@ -145,5 +145,16 @@
  "block.riccos.willow_leaves": "Willow Leaves",
  "block.riccos.willow_sapling": "Willow Sapling",
  "block.riccos.willow_shelf": "Willow Shelf",
- "block.riccos.willow_fronds": "Willow Fronds"
+ "block.riccos.willow_fronds": "Willow Fronds",
+ "block.riccos.charcoal_log": "Charcoal Log",
+ "block.riccos.charcoal_wood": "Charcoal Wood",
+ "block.riccos.charcoal_planks": "Charcoal Planks",
+ "block.riccos.charcoal_stairs": "Charcoal Stairs",
+ "block.riccos.charcoal_slab": "Charcoal Slab",
+ "block.riccos.charcoal_fence": "Charcoal Fence",
+ "block.riccos.charcoal_fence_gate": "Charcoal Fence Gate",
+ "block.riccos.charcoal_door": "Charcoal Door",
+ "block.riccos.charcoal_trapdoor": "Charcoal Trapdoor",
+ "block.riccos.charcoal_button": "Charcoal Button",
+ "block.riccos.charcoal_pressure_plate": "Charcoal Pressure Plate"
 }

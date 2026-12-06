@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "riccos:willow_slab"
+  "riccos:willow_slab",
+  "riccos:charcoal_slab"
  ]
 }

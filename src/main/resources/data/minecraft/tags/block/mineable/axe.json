@@ -13,6 +13,17 @@
   "riccos:barile_tropicali_arancioni",
   "riccos:barile_carbone",
   "riccos:barile_polvere_da_sparo",
-  "riccos:pila_libri"
+  "riccos:pila_libri",
+  "riccos:charcoal_log",
+  "riccos:charcoal_wood",
+  "riccos:charcoal_planks",
+  "riccos:charcoal_stairs",
+  "riccos:charcoal_slab",
+  "riccos:charcoal_fence",
+  "riccos:charcoal_fence_gate",
+  "riccos:charcoal_door",
+  "riccos:charcoal_trapdoor",
+  "riccos:charcoal_button",
+  "riccos:charcoal_pressure_plate"
  ]
 }

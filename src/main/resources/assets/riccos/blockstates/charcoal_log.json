@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "riccos:block/charcoal_log"
+    },
+    "axis=z": {
+      "model": "riccos:block/charcoal_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "riccos:block/charcoal_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -239,9 +239,6 @@ public final class Decorazioni {
 			String n = c.isEmpty() ? "lampadario" : "lampadario_" + c;
 			blocco(n, Lampadario::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(1.0f).noOcclusion().lightLevel(s -> s.getValue(LumeBlock.LIT) ? 12 : 0));
 		}
-		for (String c : COLORI)
-			blocco(c.isEmpty() ? "vaso_pensile" : "vaso_pensile_" + c, VasoPensile::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).noOcclusion()
-				.lightLevel(s -> s.getValue(VasoPensile.PIANTA) == BACCHE ? 7 : 0));
 
 		ResourceKey<EntityType<?>> km = ResourceKey.create(Registries.ENTITY_TYPE, id("manichino"));
 		MANICHINO = Registry.register(BuiltInRegistries.ENTITY_TYPE, km, EntityType.Builder.<Manichino>of(Manichino::new, MobCategory.MISC)

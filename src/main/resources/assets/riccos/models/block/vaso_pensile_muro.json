@@ -1,7 +1,0 @@
-{
- "parent": "riccos:block/vaso_pensile_muro_template",
- "textures": {
-  "flowerpot": "minecraft:block/flower_pot",
-  "particle": "minecraft:block/flower_pot"
- }
-}

@@ -1,7 +1,0 @@
-{
- "parent": "riccos:block/vaso_pensile_appeso_template",
- "textures": {
-  "flowerpot": "riccos:block/vasi_fiori/lime",
-  "particle": "riccos:block/vasi_fiori/lime"
- }
-}

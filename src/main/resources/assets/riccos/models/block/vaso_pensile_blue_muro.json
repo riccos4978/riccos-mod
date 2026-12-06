@@ -1,7 +1,0 @@
-{
- "parent": "riccos:block/vaso_pensile_muro_template",
- "textures": {
-  "flowerpot": "riccos:block/vasi_fiori/blue",
-  "particle": "riccos:block/vasi_fiori/blue"
- }
-}

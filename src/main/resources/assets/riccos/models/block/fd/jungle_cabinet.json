@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "riccos:block/fd/jungle_cabinet_front",
+  "side": "riccos:block/fd/jungle_cabinet_side",
+  "top": "riccos:block/fd/jungle_cabinet_top"
+ }
+}

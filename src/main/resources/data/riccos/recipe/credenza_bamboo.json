@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "S": "minecraft:bamboo_slab",
+  "T": "minecraft:bamboo_trapdoor"
+ },
+ "pattern": [
+  "SSS",
+  "T T",
+  "SSS"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:credenza_bamboo"
+ }
+}

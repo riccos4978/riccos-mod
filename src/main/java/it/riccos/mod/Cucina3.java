@@ -1,0 +1,285 @@
+package it.riccos.mod;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.WrittenBookItem;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** Cucina, fase 2b: salsa a 4 dosi, succhi, panini, piatti grandi, credenze, ricettario, cuoco. */
+public final class Cucina3 {
+	private Cucina3() {
+	}
+
+	static Identifier id(String s) {
+		return Identifier.fromNamespaceAndPath("riccos", s);
+	}
+
+	static final List<Item> TAB = new ArrayList<>();
+	public static Block PENTOLA_POI_DUMMY;
+
+	static Item.Properties ip(String n) {
+		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
+	}
+
+	static Item reg(String n, Item i) {
+		Item it = Registry.register(BuiltInRegistries.ITEM, id(n), i);
+		TAB.add(it);
+		return it;
+	}
+
+	static Block blocco(String n, Block b) {
+		return Registry.register(BuiltInRegistries.BLOCK, id(n), b);
+	}
+
+	static BlockBehaviour.Properties pr(String n, Block base) {
+		return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)));
+	}
+
+	static FoodProperties cibo(float cosce, float sat) {
+		int n = Math.round(cosce * 2);
+		return new FoodProperties.Builder().nutrition(n).saturationModifier(sat / (2f * n)).build();
+	}
+
+	static Item piatto(String n, float cosce, float sat, Item resto, int stack) {
+		Item.Properties p = ip(n).stacksTo(stack).food(cibo(cosce, sat), Consumables.DEFAULT_FOOD);
+		if (resto != null) p = p.usingConvertsTo(resto);
+		return reg(n, new Item(p));
+	}
+
+	static Item bevanda(String n, float cosce, float sat) {
+		return reg(n, new Item(ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(Items.GLASS_BOTTLE)));
+	}
+
+	static Item it(String n) {
+		return BuiltInRegistries.ITEM.getValue(id(n));
+	}
+
+	/** Piatto grande: 4 porzioni, si mangia a mano vuota; con l'ultima torna la ciotola e restano gli avanzi. */
+	public static class Banchetto extends Block {
+		public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+		public static final IntegerProperty SERVINGS = IntegerProperty.create("servings", 0, 4);
+		private static final VoxelShape FORMA = box(1, 0, 1, 15, 9, 15);
+		final int fame;
+		final float sat;
+
+		public Banchetto(Properties p, float cosce, float sat) {
+			super(p);
+			this.fame = Math.round(cosce * 2);
+			this.sat = sat;
+			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(SERVINGS, 4));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(FACING, SERVINGS);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return FORMA;
+		}
+
+		@Override
+		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+			int n = s.getValue(SERVINGS);
+			if (n == 0) {
+				if (!level.isClientSide()) {
+					level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.8F, 0.8F);
+					level.removeBlock(pos, false);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (!player.canEat(false)) return InteractionResult.PASS;
+			if (!level.isClientSide()) {
+				player.getFoodData().eat(fame, sat / (2f * fame));
+				level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 1F, 1F);
+				level.setBlock(pos, s.setValue(SERVINGS, n - 1), 3);
+				if (n == 1 && !player.getInventory().add(new ItemStack(Items.BOWL))) player.drop(new ItemStack(Items.BOWL), false);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState s, Player player) {
+			if (!level.isClientSide() && !player.isCreative() && s.getValue(SERVINGS) == 4)
+				Block.popResource(level, pos, new ItemStack(this.asItem()));
+			return super.playerWillDestroy(level, pos, s, player);
+		}
+	}
+
+	/** Credenza: un barile che si piazza solo di lato. */
+	public static class Credenza extends BarrelBlock {
+		public Credenza(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+		}
+	}
+
+	static String nome(Item i) {
+		return new ItemStack(i).getHoverName().getString();
+	}
+
+	static MutableComponent pagina(Item risultato, int quanti, List<Predicate<ItemStack>> ingr, Item contenitore) {
+		MutableComponent c = Component.empty().append(Component.literal(nome(risultato) + (quanti > 1 ? " x" + quanti : "")).withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED));
+		c.append("\n");
+		FoodProperties f = new ItemStack(risultato).get(DataComponents.FOOD);
+		if (f != null) c.append(Component.literal((f.nutrition() / 2f) + " cosce, sat. " + Math.round(f.saturation() * 10) / 10f + "\n").withStyle(ChatFormatting.DARK_GRAY));
+		c.append("\n");
+		if (contenitore != null) c.append("- " + nome(contenitore) + "\n");
+		for (Predicate<ItemStack> p : ingr) {
+			if (p instanceof Cucina.Ingr g) {
+				StringBuilder sb = new StringBuilder();
+				for (int k = 0; k < g.it().length; k++) sb.append(k > 0 ? " o " : "").append(nome(g.it()[k]));
+				c.append("- " + sb + "\n");
+			}
+		}
+		return c;
+	}
+
+	static WrittenBookContent libro() {
+		List<Filterable<Component>> pp = new ArrayList<>();
+		pp.add(Filterable.passThrough(Component.empty()
+			.append(Component.literal("Ricettario\n\n").withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED))
+			.append("Tutte le ricette della cucina.\n\nPrima la Pentola (va su un fuoco acceso), poi il Tagliere.")));
+		pp.add(Filterable.passThrough(Component.literal("\n\n\n      PENTOLA").withStyle(ChatFormatting.BOLD)));
+		for (Cucina.RicettaPentola r : Cucina.PENTOLA) pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), r.contenitore())));
+		pp.add(Filterable.passThrough(Component.literal("\n\n\n      TAGLIERE").withStyle(ChatFormatting.BOLD)));
+		for (Cucina.RicettaTagliere r : Cucina.TAGLIERE) pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), null)));
+		if (pp.size() > 100) pp = pp.subList(0, 100);
+		return new WrittenBookContent(Filterable.passThrough("Ricettario"), "Cuoco", 0, pp, true);
+	}
+
+	public static void registra() {
+		Item pomodoro = it("pomodoro"), cipolla = it("cipolla"), lattuga = it("lattuga"), fetta = it("fetta_formaggio");
+		Item sale = it("sale"), mirtilli = it("mirtilli");
+
+		// salsa di pomodoro: 4 dosi, ogni uso torna la bottiglia con una dose in meno
+		Item bott = reg("bottiglia_allungata", new Item(ip("bottiglia_allungata").stacksTo(16)));
+		Item s1 = reg("salsa_pomodoro_1", new Item(ip("salsa_pomodoro_1").stacksTo(16).craftRemainder(bott)));
+		Item s2 = reg("salsa_pomodoro_2", new Item(ip("salsa_pomodoro_2").stacksTo(16).craftRemainder(s1)));
+		Item s3 = reg("salsa_pomodoro_3", new Item(ip("salsa_pomodoro_3").stacksTo(16).craftRemainder(s2)));
+		Item s4 = reg("salsa_pomodoro", new Item(ip("salsa_pomodoro").stacksTo(16).craftRemainder(s3)));
+		TAB.remove(s1); TAB.remove(s2); TAB.remove(s3);
+		var SALSA = Cucina.di(s4, s3, s2, s1);
+		var P = Cucina.PENTOLA;
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(pomodoro), Cucina.di(pomodoro), Cucina.di(pomodoro), Cucina.di(sale)), bott, s4, 1, 200));
+		Item umido = piatto("manzo_umido", 4, 9, Items.BOWL, 16);
+		Item polp = piatto("polpette_salsa", 4, 9, Items.BOWL, 16);
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_BEEF), SALSA, Cucina.di(cipolla)), Items.BOWL, umido, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON), Cucina.di(Items.BREAD), SALSA), Items.BOWL, polp, 1, 200));
+
+		// succhi (boccali, torna la bottiglia di vetro)
+		Item sAng = bevanda("succo_anguria", 1.5F, 1.5F);
+		Item sMel = bevanda("sidro_mele", 2, 2);
+		Item cioc = bevanda("cioccolata_calda", 2, 2);
+		Item sBac = bevanda("succo_bacche", 1.5F, 1.5F);
+		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F);
+		Item sCar = bevanda("succo_carota", 1.5F, 1.5F);
+		Item vetro = Items.GLASS_BOTTLE;
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.SUGAR)), vetro, sAng, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.APPLE), Cucina.di(Items.APPLE), Cucina.di(Items.SUGAR)), vetro, sMel, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.MILK_BUCKET), Cucina.di(Items.SUGAR)), vetro, cioc, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SUGAR)), vetro, sBac, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(Items.SUGAR)), vetro, sMir, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.SUGAR)), vetro, sCar, 1, 200));
+
+		// panini al tagliere: 2 pani + fetta di formaggio + carne cotta -> 2
+		var T = Cucina.TAGLIERE;
+		Object[][] panini = {{"panino_manzo", Items.COOKED_BEEF, 4F}, {"panino_maiale", Items.COOKED_PORKCHOP, 4F},
+			{"panino_montone", Items.COOKED_MUTTON, 3.5F}, {"panino_salmone", Items.COOKED_SALMON, 3.5F}, {"panino_pollo", Items.COOKED_CHICKEN, 3F}};
+		for (Object[] p : panini) {
+			float c = (Float) p[2];
+			Item pan = piatto((String) p[0], c, c * 2, null, 16);
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(Items.BREAD), Cucina.di(fetta), Cucina.di((Item) p[1])), pan, 2));
+		}
+
+		// piatti grandi a porzioni (in pentola, con la ciotola)
+		Object[][] feste = {{"pollo_arrosto", 3F, 7F}, {"prosciutto_miele", 3.5F, 8F}, {"zucca_ripiena", 3F, 7F}};
+		Item[] festeI = new Item[3];
+		for (int k = 0; k < 3; k++) {
+			String n = (String) feste[k][0];
+			Block b = blocco(n, new Banchetto(pr(n, Blocks.CAKE).noOcclusion(), (Float) feste[k][1], (Float) feste[k][2]));
+			festeI[k] = reg(n, new BlockItem(b, ip(n).stacksTo(1).useBlockDescriptionPrefix()));
+		}
+		var FUNGO = Cucina.di(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_CHICKEN), Cucina.di(Items.COOKED_CHICKEN), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT)), Items.BOWL, festeI[0], 1, 400));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.HONEY_BOTTLE), Cucina.di(Items.APPLE), Cucina.di(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.PUMPKIN), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), FUNGO, Cucina.di(fetta)), Items.BOWL, festeI[2], 1, 400));
+		for (Cucina.RicettaPentola r : P) if (r.contenitore() != null) Cucina.CONTENITORE.put(r.risultato(), r.contenitore());
+
+		// credenze (Farmer's Delight)
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped", "willow"}) {
+			String n = "credenza_" + l;
+			Block b = blocco(n, new Credenza(pr(n, Blocks.BARREL)));
+			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(b);
+			reg(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+		}
+
+		// ricettario
+		Item libro = reg("ricettario", new WrittenBookItem(ip("ricettario").stacksTo(1)));
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
+			ctx.modify(libro, b -> b.set(DataComponents.WRITTEN_BOOK_CONTENT, libro())));
+
+		// cuoco: lavora alla pentola
+		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("cuoco"));
+		java.util.Set<BlockState> stati = java.util.Set.copyOf(Cucina.PENTOLA_BLOCCO.getStateDefinition().getPossibleStates());
+		var ph = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, poi, new net.minecraft.world.entity.ai.village.poi.PoiType(stati, 1, 1));
+		net.minecraft.world.entity.ai.village.poi.PoiTypes.registerBlockStates(ph, stati);
+		var scambi = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<ResourceKey<net.minecraft.world.item.trading.TradeSet>>();
+		for (int liv = 1; liv <= 5; liv++) scambi.put(liv, ResourceKey.create(Registries.TRADE_SET, id("cuoco/level_" + liv)));
+		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, id("cuoco"), new net.minecraft.world.entity.npc.villager.VillagerProfession(
+			Component.translatable("entity.riccos.villager.cuoco"), h -> h.is(poi), h -> h.is(poi),
+			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER, scambi));
+
+		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS).register(out -> TAB.forEach(out::accept));
+	}
+}

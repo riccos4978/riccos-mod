@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "S": "riccos:willow_slab",
+  "T": "riccos:willow_trapdoor"
+ },
+ "pattern": [
+  "SSS",
+  "T T",
+  "SSS"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:credenza_willow"
+ }
+}

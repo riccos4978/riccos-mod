@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "riccos:block/fd/willow_cabinet_front_open",
+  "side": "riccos:block/fd/willow_cabinet_side",
+  "top": "riccos:block/fd/willow_cabinet_top"
+ }
+}

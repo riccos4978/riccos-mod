@@ -74,8 +74,17 @@ public final class Cucina {
 		return BuiltInRegistries.ITEM.getValue(id(s));
 	}
 
+	/** Ingrediente: uno qualsiasi di questi oggetti (tiene la lista per il ricettario). */
+	public record Ingr(Item[] it) implements Predicate<ItemStack> {
+		@Override
+		public boolean test(ItemStack st) {
+			for (Item i : it) if (st.is(i)) return true;
+			return false;
+		}
+	}
+
 	static Predicate<ItemStack> di(Item... it) {
-		return st -> { for (Item i : it) if (st.is(i)) return true; return false; };
+		return new Ingr(it);
 	}
 
 	// ---------- ricette (scritte nel codice: semplici e senza registri) ----------

@@ -53,7 +53,7 @@ public final class Salice {
 
 	public static void registra() {
 		WoodType legno = WoodType.OAK;
-		BlockSetType set = BlockSetType.OAK;
+		BlockSetType set = BlockSetType.DEFAULT_WOOD;
 		Block log = blocco("willow_log", RotatedPillarBlock::new, come(Blocks.OAK_LOG), COSTRUZIONE);
 		Block wood = blocco("willow_wood", RotatedPillarBlock::new, come(Blocks.OAK_WOOD), COSTRUZIONE);
 		Block slog = blocco("stripped_willow_log", RotatedPillarBlock::new, come(Blocks.STRIPPED_OAK_LOG), COSTRUZIONE);

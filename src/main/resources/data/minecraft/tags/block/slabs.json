@@ -1,0 +1,22 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:terracotta_slab",
+  "riccos:white_terracotta_slab",
+  "riccos:orange_terracotta_slab",
+  "riccos:magenta_terracotta_slab",
+  "riccos:light_blue_terracotta_slab",
+  "riccos:yellow_terracotta_slab",
+  "riccos:lime_terracotta_slab",
+  "riccos:pink_terracotta_slab",
+  "riccos:gray_terracotta_slab",
+  "riccos:light_gray_terracotta_slab",
+  "riccos:cyan_terracotta_slab",
+  "riccos:purple_terracotta_slab",
+  "riccos:blue_terracotta_slab",
+  "riccos:brown_terracotta_slab",
+  "riccos:green_terracotta_slab",
+  "riccos:red_terracotta_slab",
+  "riccos:black_terracotta_slab"
+ ]
+}

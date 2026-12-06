@@ -1,0 +1,22 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:terracotta_stairs",
+  "riccos:white_terracotta_stairs",
+  "riccos:orange_terracotta_stairs",
+  "riccos:magenta_terracotta_stairs",
+  "riccos:light_blue_terracotta_stairs",
+  "riccos:yellow_terracotta_stairs",
+  "riccos:lime_terracotta_stairs",
+  "riccos:pink_terracotta_stairs",
+  "riccos:gray_terracotta_stairs",
+  "riccos:light_gray_terracotta_stairs",
+  "riccos:cyan_terracotta_stairs",
+  "riccos:purple_terracotta_stairs",
+  "riccos:blue_terracotta_stairs",
+  "riccos:brown_terracotta_stairs",
+  "riccos:green_terracotta_stairs",
+  "riccos:red_terracotta_stairs",
+  "riccos:black_terracotta_stairs"
+ ]
+}

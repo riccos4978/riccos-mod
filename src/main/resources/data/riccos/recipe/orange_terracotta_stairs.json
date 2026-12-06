@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "concrete_stairs",
+ "key": {
+  "#": "minecraft:orange_terracotta"
+ },
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "result": {
+  "count": 4,
+  "id": "riccos:orange_terracotta_stairs"
+ }
+}

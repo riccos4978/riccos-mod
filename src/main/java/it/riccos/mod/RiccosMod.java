@@ -340,6 +340,7 @@ public class RiccosMod implements ModInitializer {
 
 		Salice.registra();
 		Carbonizzato.registra();
+		Varianti.registra();
 
 		// Giro dell'argilla: vaso crudo (4 palline a rombo) e mattone crudo (2 palline), da cuocere
 		Identifier vcid = id("vaso_crudo");

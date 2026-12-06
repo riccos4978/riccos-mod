@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "concrete_stairs",
+ "key": {
+  "#": "minecraft:pink_terracotta"
+ },
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "result": {
+  "count": 4,
+  "id": "riccos:pink_terracotta_stairs"
+ }
+}

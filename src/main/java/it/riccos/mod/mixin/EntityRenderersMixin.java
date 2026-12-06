@@ -30,12 +30,7 @@ public abstract class EntityRenderersMixin {
 		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_boat"), barca);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_chest_boat"), barcaBaule);
-		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = ctx -> new net.minecraft.client.renderer.entity.ArmorStandRenderer(ctx) {
-			@Override
-			public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.ArmorStandRenderState s) {
-				return Identifier.fromNamespaceAndPath("riccos", "textures/entity/manichino.png");
-			}
-		};
+		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.ManichinoRenderer::new;
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "manichino"), manichino);
 	}
 }

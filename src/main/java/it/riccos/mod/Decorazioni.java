@@ -195,60 +195,6 @@ public final class Decorazioni {
 		}
 	}
 
-	/** Orologio da parete: la lancetta delle ore segue il tempo del mondo (12 posizioni). */
-	public static class Orologio extends HorizontalDirectionalBlock {
-		public static final IntegerProperty ORA = IntegerProperty.create("ora", 0, 11);
-
-		public Orologio(Properties p) {
-			super(p);
-			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(ORA, 0));
-		}
-
-		@Override
-		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(FACING, ORA);
-		}
-
-		@Override
-		public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-			Direction f = ctx.getClickedFace();
-			if (!f.getAxis().isHorizontal() || !LumeBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), f)) return null;
-			return defaultBlockState().setValue(FACING, f).setValue(ORA, ora(ctx.getLevel()));
-		}
-
-		static int ora(Level level) {
-			long t = level.getOverworldClockTime() % 24000L;
-			return (int) ((t / 1000L + 6) % 12);
-		}
-
-		@Override
-		protected boolean canSurvive(BlockState s, LevelReader level, BlockPos pos) {
-			return LumeBlock.muroRegge(level, pos, s.getValue(FACING));
-		}
-
-		@Override
-		protected BlockState updateShape(BlockState s, LevelReader level, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
-			return !canSurvive(s, level, pos) ? Blocks.AIR.defaultBlockState() : s;
-		}
-
-		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-			return LumeBlock.box(s.getValue(FACING), 2, 2, 15, 14, 14, 16);
-		}
-
-		@Override
-		protected void onPlace(BlockState s, Level level, BlockPos pos, BlockState old, boolean moved) {
-			level.scheduleTick(pos, this, 20);
-		}
-
-		@Override
-		protected void tick(BlockState s, ServerLevel level, BlockPos pos, RandomSource r) {
-			int o = ora(level);
-			if (s.getValue(ORA) != o) level.setBlock(pos, s.setValue(ORA, o), 2);
-			level.scheduleTick(pos, this, 40);
-		}
-	}
-
 	/** Manichino da allenamento: come un supporto per armature, ma mostra il danno e non si rompe (si toglie da accovacciati). */
 	public static class Manichino extends ArmorStand {
 		private int timer;
@@ -293,9 +239,9 @@ public final class Decorazioni {
 			String n = c.isEmpty() ? "lampadario" : "lampadario_" + c;
 			blocco(n, Lampadario::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(1.0f).noOcclusion().lightLevel(s -> s.getValue(LumeBlock.LIT) ? 12 : 0));
 		}
-		blocco("vaso_pensile", VasoPensile::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).noOcclusion()
-			.lightLevel(s -> s.getValue(VasoPensile.PIANTA) == BACCHE ? 7 : 0));
-		blocco("orologio_parete", Orologio::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.0f).noOcclusion());
+		for (String c : COLORI)
+			blocco(c.isEmpty() ? "vaso_pensile" : "vaso_pensile_" + c, VasoPensile::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).noOcclusion()
+				.lightLevel(s -> s.getValue(VasoPensile.PIANTA) == BACCHE ? 7 : 0));
 
 		ResourceKey<EntityType<?>> km = ResourceKey.create(Registries.ENTITY_TYPE, id("manichino"));
 		MANICHINO = Registry.register(BuiltInRegistries.ENTITY_TYPE, km, EntityType.Builder.<Manichino>of(Manichino::new, MobCategory.MISC)

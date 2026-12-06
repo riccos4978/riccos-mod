@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "vaso_pensile",
+ "ingredients": [
+  "#riccos:vasi_pensili",
+  "minecraft:white_dye"
+ ],
+ "result": {
+  "id": "riccos:vaso_pensile_white"
+ }
+}

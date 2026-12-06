@@ -1,0 +1,338 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_pensile_green"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "1"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dandelion"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "2"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:poppy"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "3"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blue_orchid"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "4"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:allium"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "5"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:azure_bluet"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "6"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:red_tulip"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "7"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:orange_tulip"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "8"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:white_tulip"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "9"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:pink_tulip"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "10"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:oxeye_daisy"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "11"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:cornflower"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "12"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:lily_of_the_valley"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "13"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:wither_rose"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "14"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:torchflower"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "15"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:open_eyeblossom"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "16"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:closed_eyeblossom"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "17"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_dandelion"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "18"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:fern"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "19"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glow_berries"
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:vaso_pensile_green",
+    "state": {
+     "pianta": "20"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:camomilla"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/vaso_pensile_green"
+}

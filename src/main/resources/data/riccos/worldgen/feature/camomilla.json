@@ -1,4 +1,1 @@
-{
- "type": "minecraft:simple_block",
- "to_place": "riccos:camomilla"
-}
+{"type":"minecraft:simple_block","to_place":{"id":"riccos:camomilla"}}

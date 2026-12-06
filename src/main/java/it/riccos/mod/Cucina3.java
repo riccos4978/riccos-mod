@@ -129,7 +129,7 @@ public final class Cucina3 {
 			int n = s.getValue(SERVINGS);
 			if (n == 0) {
 				if (!level.isClientSide()) {
-					level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.8F, 0.8F);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 0.8F);
 					level.removeBlock(pos, false);
 				}
 				return InteractionResult.SUCCESS;
@@ -139,7 +139,7 @@ public final class Cucina3 {
 				player.getFoodData().eat(fame, sat / (2f * fame));
 				level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 1F, 1F);
 				level.setBlock(pos, s.setValue(SERVINGS, n - 1), 3);
-				if (n == 1 && !player.getInventory().add(new ItemStack(Items.BOWL))) player.drop(new ItemStack(Items.BOWL), false);
+				if (n == 1 && !player.getInventory().add(new ItemStack(Items.BOWL))) Block.popResource(level, pos, new ItemStack(Items.BOWL));
 			}
 			return InteractionResult.SUCCESS;
 		}

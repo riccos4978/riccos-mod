@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:salt_block"
+ ],
+ "result": {
+  "id": "riccos:sale",
+  "count": 4
+ }
+}

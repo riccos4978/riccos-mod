@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/salt_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/salt_block"
+  },
+  "type=top": {
+   "model": "riccos:block/salt_slab_top"
+  }
+ }
+}

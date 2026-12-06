@@ -358,5 +358,10 @@
  "block.riccos.vaso_pensile_blue": "Blue Hanging Planter",
  "block.riccos.vaso_pensile_purple": "Purple Hanging Planter",
  "block.riccos.vaso_pensile_magenta": "Magenta Hanging Planter",
- "block.riccos.vaso_pensile_pink": "Pink Hanging Planter"
+ "block.riccos.vaso_pensile_pink": "Pink Hanging Planter",
+ "block.riccos.salt_block": "Salt Block",
+ "block.riccos.salt_stairs": "Salt Stairs",
+ "block.riccos.salt_slab": "Salt Slab",
+ "block.riccos.salt_wall": "Salt Wall",
+ "block.riccos.salt_sack": "Salt Sack"
 }

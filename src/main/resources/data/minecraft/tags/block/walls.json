@@ -53,6 +53,7 @@
   "riccos:smooth_quartz_wall",
   "riccos:quartz_brick_wall",
   "riccos:packed_mud_wall",
-  "riccos:deepslate_wall"
+  "riccos:deepslate_wall",
+  "riccos:salt_wall"
  ]
 }

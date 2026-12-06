@@ -358,5 +358,10 @@
  "block.riccos.vaso_pensile_blue": "Vaso pensile blu",
  "block.riccos.vaso_pensile_purple": "Vaso pensile viola",
  "block.riccos.vaso_pensile_magenta": "Vaso pensile magenta",
- "block.riccos.vaso_pensile_pink": "Vaso pensile rosa"
+ "block.riccos.vaso_pensile_pink": "Vaso pensile rosa",
+ "block.riccos.salt_block": "Blocco di sale",
+ "block.riccos.salt_stairs": "Scale di sale",
+ "block.riccos.salt_slab": "Lastra di sale",
+ "block.riccos.salt_wall": "Muretto di sale",
+ "block.riccos.salt_sack": "Sacco di sale"
 }

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "riccos:block/salt_block",
+  "top": "riccos:block/salt_block",
+  "side": "riccos:block/salt_block"
+ }
+}

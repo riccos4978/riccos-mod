@@ -155,6 +155,10 @@
   "riccos:lampadario_blue",
   "riccos:lampadario_purple",
   "riccos:lampadario_magenta",
-  "riccos:lampadario_pink"
+  "riccos:lampadario_pink",
+  "riccos:salt_block",
+  "riccos:salt_stairs",
+  "riccos:salt_slab",
+  "riccos:salt_wall"
  ]
 }

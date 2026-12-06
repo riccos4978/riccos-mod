@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "riccos:block/salt_sack_top",
+  "bottom": "riccos:block/salt_sack_bottom",
+  "side": "riccos:block/salt_sack_side"
+ }
+}

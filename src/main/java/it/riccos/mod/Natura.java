@@ -70,6 +70,13 @@ public final class Natura {
 		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("riccos", n));
 	}
 
+	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, java.util.List<Item> tab) {
+		Identifier i = Identifier.fromNamespaceAndPath("riccos", nome);
+		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
+		tab.add(Registry.register(BuiltInRegistries.ITEM, i, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
+		return b;
+	}
+
 	public static void registra() {
 		Identifier ci = Identifier.fromNamespaceAndPath("riccos", "camomilla");
 		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new FlowerBlock(MobEffects.REGENERATION, 5,
@@ -81,6 +88,14 @@ public final class Natura {
 		Item salI = Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(sal, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).useBlockDescriptionPrefix()));
 		Identifier sa = Identifier.fromNamespaceAndPath("riccos", "sale");
 		Item sale = Registry.register(BuiltInRegistries.ITEM, sa, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, sa))));
+		// blocco di sale (scale, lastre, muretti) e sacco di sale
+		java.util.List<Item> saleTab = new java.util.ArrayList<>();
+		Block sb = blocco("salt_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).requiresCorrectToolForDrops(), saleTab);
+		blocco("salt_stairs", p -> new net.minecraft.world.level.block.StairBlock(sb.defaultBlockState(), p) {}, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		blocco("salt_slab", net.minecraft.world.level.block.SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		blocco("salt_wall", net.minecraft.world.level.block.WallBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		blocco("salt_sack", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL), saleTab);
+		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> saleTab.forEach(out::accept));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(camI);
 			out.accept(salI);

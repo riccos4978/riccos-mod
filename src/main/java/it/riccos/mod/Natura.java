@@ -87,7 +87,15 @@ public final class Natura {
 			.strength(1.5F).requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, si))));
 		Item salI = Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(sal, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).useBlockDescriptionPrefix()));
 		Identifier sa = Identifier.fromNamespaceAndPath("riccos", "sale");
-		Item sale = Registry.register(BuiltInRegistries.ITEM, sa, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, sa))));
+		// il sale si piazza come la resina: a terra, sui muri e sul soffitto
+		Identifier ss = Identifier.fromNamespaceAndPath("riccos", "sale_sparso");
+		Block sparso = Registry.register(BuiltInRegistries.BLOCK, ss, new net.minecraft.world.level.block.MultifaceBlock(
+			BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_CLUMP).setId(ResourceKey.create(Registries.BLOCK, ss))));
+		Item sale = Registry.register(BuiltInRegistries.ITEM, sa, new BlockItem(sparso, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, sa)).useItemDescriptionPrefix()));
+		// camomilla nel vaso (anche nei vasi colorati)
+		Identifier pc = Identifier.fromNamespaceAndPath("riccos", "potted_camomilla");
+		Registry.register(BuiltInRegistries.BLOCK, pc, new net.minecraft.world.level.block.FlowerPotBlock(cam,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY).setId(ResourceKey.create(Registries.BLOCK, pc))));
 		// blocco di sale (scale, lastre, muretti) e sacco di sale
 		java.util.List<Item> saleTab = new java.util.ArrayList<>();
 		Block sb = blocco("salt_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).requiresCorrectToolForDrops(), saleTab);

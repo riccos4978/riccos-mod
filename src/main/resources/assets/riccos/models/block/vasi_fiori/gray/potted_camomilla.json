@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/potted_camomilla",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/gray",
+  "particle": "riccos:block/vasi_fiori/gray"
+ }
+}

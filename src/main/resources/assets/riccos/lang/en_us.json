@@ -375,5 +375,7 @@
  "item.riccos.pure_patate": "Mashed Potatoes",
  "item.riccos.fetta_formaggio": "Cheese Slice",
  "item.riccos.farina": "Flour",
- "item.riccos.impasto": "Dough"
+ "item.riccos.impasto": "Dough",
+ "block.riccos.sale_sparso": "Scattered Salt",
+ "block.riccos.potted_camomilla": "Potted Chamomile"
 }

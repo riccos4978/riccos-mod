@@ -1,304 +1,292 @@
 {
-  "variants": {
-    "axis=y,sherd=none": {
-      "model": "riccos:block/sabuulum_slate"
-    },
-    "axis=z,sherd=none": {
-      "model": "riccos:block/sabuulum_slate",
-      "x": 90
-    },
-    "axis=x,sherd=none": {
-      "model": "riccos:block/sabuulum_slate",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=arms_up": {
-      "model": "riccos:block/sabuulum_slate_arms_up"
-    },
-    "axis=z,sherd=arms_up": {
-      "model": "riccos:block/sabuulum_slate_arms_up",
-      "x": 90
-    },
-    "axis=x,sherd=arms_up": {
-      "model": "riccos:block/sabuulum_slate_arms_up",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=blade": {
-      "model": "riccos:block/sabuulum_slate_blade"
-    },
-    "axis=z,sherd=blade": {
-      "model": "riccos:block/sabuulum_slate_blade",
-      "x": 90
-    },
-    "axis=x,sherd=blade": {
-      "model": "riccos:block/sabuulum_slate_blade",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=brewer": {
-      "model": "riccos:block/sabuulum_slate_brewer"
-    },
-    "axis=z,sherd=brewer": {
-      "model": "riccos:block/sabuulum_slate_brewer",
-      "x": 90
-    },
-    "axis=x,sherd=brewer": {
-      "model": "riccos:block/sabuulum_slate_brewer",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=burn": {
-      "model": "riccos:block/sabuulum_slate_burn"
-    },
-    "axis=z,sherd=burn": {
-      "model": "riccos:block/sabuulum_slate_burn",
-      "x": 90
-    },
-    "axis=x,sherd=burn": {
-      "model": "riccos:block/sabuulum_slate_burn",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=danger": {
-      "model": "riccos:block/sabuulum_slate_danger"
-    },
-    "axis=z,sherd=danger": {
-      "model": "riccos:block/sabuulum_slate_danger",
-      "x": 90
-    },
-    "axis=x,sherd=danger": {
-      "model": "riccos:block/sabuulum_slate_danger",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=friend": {
-      "model": "riccos:block/sabuulum_slate_friend"
-    },
-    "axis=z,sherd=friend": {
-      "model": "riccos:block/sabuulum_slate_friend",
-      "x": 90
-    },
-    "axis=x,sherd=friend": {
-      "model": "riccos:block/sabuulum_slate_friend",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=heartbreak": {
-      "model": "riccos:block/sabuulum_slate_heartbreak"
-    },
-    "axis=z,sherd=heartbreak": {
-      "model": "riccos:block/sabuulum_slate_heartbreak",
-      "x": 90
-    },
-    "axis=x,sherd=heartbreak": {
-      "model": "riccos:block/sabuulum_slate_heartbreak",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=howl": {
-      "model": "riccos:block/sabuulum_slate_howl"
-    },
-    "axis=z,sherd=howl": {
-      "model": "riccos:block/sabuulum_slate_howl",
-      "x": 90
-    },
-    "axis=x,sherd=howl": {
-      "model": "riccos:block/sabuulum_slate_howl",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=miner": {
-      "model": "riccos:block/sabuulum_slate_miner"
-    },
-    "axis=z,sherd=miner": {
-      "model": "riccos:block/sabuulum_slate_miner",
-      "x": 90
-    },
-    "axis=x,sherd=miner": {
-      "model": "riccos:block/sabuulum_slate_miner",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=mourner": {
-      "model": "riccos:block/sabuulum_slate_mourner"
-    },
-    "axis=z,sherd=mourner": {
-      "model": "riccos:block/sabuulum_slate_mourner",
-      "x": 90
-    },
-    "axis=x,sherd=mourner": {
-      "model": "riccos:block/sabuulum_slate_mourner",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=plenty": {
-      "model": "riccos:block/sabuulum_slate_plenty"
-    },
-    "axis=z,sherd=plenty": {
-      "model": "riccos:block/sabuulum_slate_plenty",
-      "x": 90
-    },
-    "axis=x,sherd=plenty": {
-      "model": "riccos:block/sabuulum_slate_plenty",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=prize": {
-      "model": "riccos:block/sabuulum_slate_prize"
-    },
-    "axis=z,sherd=prize": {
-      "model": "riccos:block/sabuulum_slate_prize",
-      "x": 90
-    },
-    "axis=x,sherd=prize": {
-      "model": "riccos:block/sabuulum_slate_prize",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=sheaf": {
-      "model": "riccos:block/sabuulum_slate_sheaf"
-    },
-    "axis=z,sherd=sheaf": {
-      "model": "riccos:block/sabuulum_slate_sheaf",
-      "x": 90
-    },
-    "axis=x,sherd=sheaf": {
-      "model": "riccos:block/sabuulum_slate_sheaf",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=shelter": {
-      "model": "riccos:block/sabuulum_slate_shelter"
-    },
-    "axis=z,sherd=shelter": {
-      "model": "riccos:block/sabuulum_slate_shelter",
-      "x": 90
-    },
-    "axis=x,sherd=shelter": {
-      "model": "riccos:block/sabuulum_slate_shelter",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=skull": {
-      "model": "riccos:block/sabuulum_slate_skull"
-    },
-    "axis=z,sherd=skull": {
-      "model": "riccos:block/sabuulum_slate_skull",
-      "x": 90
-    },
-    "axis=x,sherd=skull": {
-      "model": "riccos:block/sabuulum_slate_skull",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=snort": {
-      "model": "riccos:block/sabuulum_slate_snort"
-    },
-    "axis=z,sherd=snort": {
-      "model": "riccos:block/sabuulum_slate_snort",
-      "x": 90
-    },
-    "axis=x,sherd=snort": {
-      "model": "riccos:block/sabuulum_slate_snort",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=tidy": {
-      "model": "riccos:block/sabuulum_slate_tidy"
-    },
-    "axis=z,sherd=tidy": {
-      "model": "riccos:block/sabuulum_slate_tidy",
-      "x": 90
-    },
-    "axis=x,sherd=tidy": {
-      "model": "riccos:block/sabuulum_slate_tidy",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=flow": {
-      "model": "riccos:block/sabuulum_slate_flow"
-    },
-    "axis=z,sherd=flow": {
-      "model": "riccos:block/sabuulum_slate_flow",
-      "x": 90
-    },
-    "axis=x,sherd=flow": {
-      "model": "riccos:block/sabuulum_slate_flow",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=guster": {
-      "model": "riccos:block/sabuulum_slate_guster"
-    },
-    "axis=z,sherd=guster": {
-      "model": "riccos:block/sabuulum_slate_guster",
-      "x": 90
-    },
-    "axis=x,sherd=guster": {
-      "model": "riccos:block/sabuulum_slate_guster",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=scrape": {
-      "model": "riccos:block/sabuulum_slate_scrape"
-    },
-    "axis=z,sherd=scrape": {
-      "model": "riccos:block/sabuulum_slate_scrape",
-      "x": 90
-    },
-    "axis=x,sherd=scrape": {
-      "model": "riccos:block/sabuulum_slate_scrape",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=archer": {
-      "model": "riccos:block/sabuulum_slate_archer"
-    },
-    "axis=z,sherd=archer": {
-      "model": "riccos:block/sabuulum_slate_archer",
-      "x": 90
-    },
-    "axis=x,sherd=archer": {
-      "model": "riccos:block/sabuulum_slate_archer",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=heart": {
-      "model": "riccos:block/sabuulum_slate_heart"
-    },
-    "axis=z,sherd=heart": {
-      "model": "riccos:block/sabuulum_slate_heart",
-      "x": 90
-    },
-    "axis=x,sherd=heart": {
-      "model": "riccos:block/sabuulum_slate_heart",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=angler": {
-      "model": "riccos:block/sabuulum_slate_angler"
-    },
-    "axis=z,sherd=angler": {
-      "model": "riccos:block/sabuulum_slate_angler",
-      "x": 90
-    },
-    "axis=x,sherd=angler": {
-      "model": "riccos:block/sabuulum_slate_angler",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,sherd=explorer": {
-      "model": "riccos:block/sabuulum_slate_explorer"
-    },
-    "axis=z,sherd=explorer": {
-      "model": "riccos:block/sabuulum_slate_explorer",
-      "x": 90
-    },
-    "axis=x,sherd=explorer": {
-      "model": "riccos:block/sabuulum_slate_explorer",
-      "x": 90,
-      "y": 90
-    }
+ "variants": {
+  "axis=y,sherd=none": {
+   "model": "riccos:block/sabuulum_slate"
+  },
+  "axis=z,sherd=none": {
+   "model": "riccos:block/sabuulum_slate",
+   "x": 90
+  },
+  "axis=x,sherd=none": {
+   "model": "riccos:block/sabuulum_slate",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=arms_up": {
+   "model": "riccos:block/sabuulum_slate_arms_up"
+  },
+  "axis=z,sherd=arms_up": {
+   "model": "riccos:block/sabuulum_slate_arms_up",
+   "x": 90
+  },
+  "axis=x,sherd=arms_up": {
+   "model": "riccos:block/sabuulum_slate_arms_up",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=blade": {
+   "model": "riccos:block/sabuulum_slate_blade"
+  },
+  "axis=z,sherd=blade": {
+   "model": "riccos:block/sabuulum_slate_blade",
+   "x": 90
+  },
+  "axis=x,sherd=blade": {
+   "model": "riccos:block/sabuulum_slate_blade",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=brewer": {
+   "model": "riccos:block/sabuulum_slate_brewer"
+  },
+  "axis=z,sherd=brewer": {
+   "model": "riccos:block/sabuulum_slate_brewer",
+   "x": 90
+  },
+  "axis=x,sherd=brewer": {
+   "model": "riccos:block/sabuulum_slate_brewer",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=burn": {
+   "model": "riccos:block/sabuulum_slate_burn"
+  },
+  "axis=z,sherd=burn": {
+   "model": "riccos:block/sabuulum_slate_burn",
+   "x": 90
+  },
+  "axis=x,sherd=burn": {
+   "model": "riccos:block/sabuulum_slate_burn",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=danger": {
+   "model": "riccos:block/sabuulum_slate_danger"
+  },
+  "axis=z,sherd=danger": {
+   "model": "riccos:block/sabuulum_slate_danger",
+   "x": 90
+  },
+  "axis=x,sherd=danger": {
+   "model": "riccos:block/sabuulum_slate_danger",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=friend": {
+   "model": "riccos:block/sabuulum_slate_friend"
+  },
+  "axis=z,sherd=friend": {
+   "model": "riccos:block/sabuulum_slate_friend",
+   "x": 90
+  },
+  "axis=x,sherd=friend": {
+   "model": "riccos:block/sabuulum_slate_friend",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=heartbreak": {
+   "model": "riccos:block/sabuulum_slate_heartbreak"
+  },
+  "axis=z,sherd=heartbreak": {
+   "model": "riccos:block/sabuulum_slate_heartbreak",
+   "x": 90
+  },
+  "axis=x,sherd=heartbreak": {
+   "model": "riccos:block/sabuulum_slate_heartbreak",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=howl": {
+   "model": "riccos:block/sabuulum_slate_howl"
+  },
+  "axis=z,sherd=howl": {
+   "model": "riccos:block/sabuulum_slate_howl",
+   "x": 90
+  },
+  "axis=x,sherd=howl": {
+   "model": "riccos:block/sabuulum_slate_howl",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=miner": {
+   "model": "riccos:block/sabuulum_slate_miner"
+  },
+  "axis=z,sherd=miner": {
+   "model": "riccos:block/sabuulum_slate_miner",
+   "x": 90
+  },
+  "axis=x,sherd=miner": {
+   "model": "riccos:block/sabuulum_slate_miner",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=mourner": {
+   "model": "riccos:block/sabuulum_slate_mourner"
+  },
+  "axis=z,sherd=mourner": {
+   "model": "riccos:block/sabuulum_slate_mourner",
+   "x": 90
+  },
+  "axis=x,sherd=mourner": {
+   "model": "riccos:block/sabuulum_slate_mourner",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=plenty": {
+   "model": "riccos:block/sabuulum_slate_plenty"
+  },
+  "axis=z,sherd=plenty": {
+   "model": "riccos:block/sabuulum_slate_plenty",
+   "x": 90
+  },
+  "axis=x,sherd=plenty": {
+   "model": "riccos:block/sabuulum_slate_plenty",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=prize": {
+   "model": "riccos:block/sabuulum_slate_prize"
+  },
+  "axis=z,sherd=prize": {
+   "model": "riccos:block/sabuulum_slate_prize",
+   "x": 90
+  },
+  "axis=x,sherd=prize": {
+   "model": "riccos:block/sabuulum_slate_prize",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=sheaf": {
+   "model": "riccos:block/sabuulum_slate_sheaf"
+  },
+  "axis=z,sherd=sheaf": {
+   "model": "riccos:block/sabuulum_slate_sheaf",
+   "x": 90
+  },
+  "axis=x,sherd=sheaf": {
+   "model": "riccos:block/sabuulum_slate_sheaf",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=shelter": {
+   "model": "riccos:block/sabuulum_slate_shelter"
+  },
+  "axis=z,sherd=shelter": {
+   "model": "riccos:block/sabuulum_slate_shelter",
+   "x": 90
+  },
+  "axis=x,sherd=shelter": {
+   "model": "riccos:block/sabuulum_slate_shelter",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=skull": {
+   "model": "riccos:block/sabuulum_slate_skull"
+  },
+  "axis=z,sherd=skull": {
+   "model": "riccos:block/sabuulum_slate_skull",
+   "x": 90
+  },
+  "axis=x,sherd=skull": {
+   "model": "riccos:block/sabuulum_slate_skull",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=snort": {
+   "model": "riccos:block/sabuulum_slate_snort"
+  },
+  "axis=z,sherd=snort": {
+   "model": "riccos:block/sabuulum_slate_snort",
+   "x": 90
+  },
+  "axis=x,sherd=snort": {
+   "model": "riccos:block/sabuulum_slate_snort",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=flow": {
+   "model": "riccos:block/sabuulum_slate_flow"
+  },
+  "axis=z,sherd=flow": {
+   "model": "riccos:block/sabuulum_slate_flow",
+   "x": 90
+  },
+  "axis=x,sherd=flow": {
+   "model": "riccos:block/sabuulum_slate_flow",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=guster": {
+   "model": "riccos:block/sabuulum_slate_guster"
+  },
+  "axis=z,sherd=guster": {
+   "model": "riccos:block/sabuulum_slate_guster",
+   "x": 90
+  },
+  "axis=x,sherd=guster": {
+   "model": "riccos:block/sabuulum_slate_guster",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=scrape": {
+   "model": "riccos:block/sabuulum_slate_scrape"
+  },
+  "axis=z,sherd=scrape": {
+   "model": "riccos:block/sabuulum_slate_scrape",
+   "x": 90
+  },
+  "axis=x,sherd=scrape": {
+   "model": "riccos:block/sabuulum_slate_scrape",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=archer": {
+   "model": "riccos:block/sabuulum_slate_archer"
+  },
+  "axis=z,sherd=archer": {
+   "model": "riccos:block/sabuulum_slate_archer",
+   "x": 90
+  },
+  "axis=x,sherd=archer": {
+   "model": "riccos:block/sabuulum_slate_archer",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=heart": {
+   "model": "riccos:block/sabuulum_slate_heart"
+  },
+  "axis=z,sherd=heart": {
+   "model": "riccos:block/sabuulum_slate_heart",
+   "x": 90
+  },
+  "axis=x,sherd=heart": {
+   "model": "riccos:block/sabuulum_slate_heart",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=angler": {
+   "model": "riccos:block/sabuulum_slate_angler"
+  },
+  "axis=z,sherd=angler": {
+   "model": "riccos:block/sabuulum_slate_angler",
+   "x": 90
+  },
+  "axis=x,sherd=angler": {
+   "model": "riccos:block/sabuulum_slate_angler",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=explorer": {
+   "model": "riccos:block/sabuulum_slate_explorer"
+  },
+  "axis=z,sherd=explorer": {
+   "model": "riccos:block/sabuulum_slate_explorer",
+   "x": 90
+  },
+  "axis=x,sherd=explorer": {
+   "model": "riccos:block/sabuulum_slate_explorer",
+   "x": 90,
+   "y": 90
   }
+ }
 }

@@ -25,7 +25,6 @@
   "riccos:charcoal_trapdoor",
   "riccos:charcoal_button",
   "riccos:charcoal_pressure_plate",
-  "riccos:storage_barrel",
   "riccos:hollow_oak_log",
   "riccos:stripped_hollow_oak_log",
   "riccos:hollow_spruce_log",
@@ -52,6 +51,7 @@
   "riccos:stripped_hollow_bamboo_block",
   "riccos:hollow_willow_log",
   "riccos:stripped_hollow_willow_log",
-  "riccos:hollow_charcoal_log"
+  "riccos:hollow_charcoal_log",
+  "riccos:barile_girasoli"
  ]
 }

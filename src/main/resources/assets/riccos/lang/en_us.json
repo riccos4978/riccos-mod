@@ -227,7 +227,6 @@
  "block.riccos.green_concrete_wall": "Green Concrete Wall",
  "block.riccos.red_concrete_wall": "Red Concrete Wall",
  "block.riccos.black_concrete_wall": "Black Concrete Wall",
- "block.riccos.storage_barrel": "Storage Barrel",
  "block.riccos.hollow_oak_log": "Hollow Oak Log",
  "block.riccos.stripped_hollow_oak_log": "Stripped Hollow Oak Log",
  "block.riccos.hollow_spruce_log": "Hollow Spruce Log",
@@ -254,5 +253,6 @@
  "block.riccos.stripped_hollow_bamboo_block": "Stripped Hollow Bamboo Block",
  "block.riccos.hollow_willow_log": "Hollow Willow Log",
  "block.riccos.stripped_hollow_willow_log": "Stripped Hollow Willow Log",
- "block.riccos.hollow_charcoal_log": "Hollow Charcoal Log"
+ "block.riccos.hollow_charcoal_log": "Hollow Charcoal Log",
+ "block.riccos.barile_girasoli": "Barrel of Sunflowers"
 }

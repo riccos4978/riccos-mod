@@ -53,7 +53,6 @@ public class RiccosMod implements ModInitializer {
 	public static Block FORNO;
 	public static Item FORNO_ITEM;
 	public static net.minecraft.world.level.block.entity.BlockEntityType<FornoBlockEntity> FORNO_BE;
-	public static Block BARILE_DISPENSA;
 	public static net.minecraft.world.inventory.MenuType<FornoMenu> FORNO_MENU;
 	public static net.minecraft.world.item.crafting.RecipeType<FornoRecipe> COTTURA;
 	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_BLOCCHI;
@@ -72,7 +71,7 @@ public class RiccosMod implements ModInitializer {
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
-		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
+		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo", "girasoli"};
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
@@ -169,19 +168,15 @@ public class RiccosMod implements ModInitializer {
 		Item teschioItem = Registry.register(BuiltInRegistries.ITEM, tid2,
 			new StandingAndWallBlockItem(teschio, teschioMuro, Direction.DOWN, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
 
-		// Barile da dispensa unico; i vecchi barili restano solo per convertirsi da soli
-		Identifier bdid = id("storage_barrel");
-		BARILE_DISPENSA = Registry.register(BuiltInRegistries.BLOCK, bdid,
-			new BarileDispensaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bdid))));
-		((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(BARILE_DISPENSA);
-		List<Item> barili = new ArrayList<>(List.of(Registry.register(BuiltInRegistries.ITEM, bdid,
-			new BlockItem(BARILE_DISPENSA, new Item.Properties().setId(ik(bdid)).useBlockDescriptionPrefix()))));
+		// Barili veri (si aprono e tengono la roba), con sopra il contenuto
+		List<Item> barili = new ArrayList<>();
 		for (String b : BARILI) {
 			Identifier bid = id("barile_" + b);
 			Block blocco = Registry.register(BuiltInRegistries.BLOCK, bid,
-				new BarileVecchioBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).randomTicks().setId(bk(bid))));
+				new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bid))));
 			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(blocco);
-			Registry.register(BuiltInRegistries.ITEM, bid, new BarileVecchioItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix()));
+			barili.add(Registry.register(BuiltInRegistries.ITEM, bid,
+				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix())));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
 			out.accept(teschioItem);

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:sunflower",
+  "minecraft:sunflower",
+  "minecraft:sunflower"
+ ],
+ "result": {
+  "id": "riccos:barile_girasoli",
+  "count": 1
+ }
+}

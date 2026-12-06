@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "riccos:mirtilli",
+  "riccos:mirtilli",
+  "riccos:mirtilli"
+ ],
+ "result": {
+  "id": "riccos:barile_mirtilli",
+  "count": 1
+ }
+}

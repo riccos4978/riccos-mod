@@ -3,10 +3,12 @@
  "category": "misc",
  "ingredients": [
   "minecraft:barrel",
-  "minecraft:iron_nugget"
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries"
  ],
  "result": {
-  "id": "riccos:storage_barrel",
+  "id": "riccos:barile_bacche",
   "count": 1
  }
 }

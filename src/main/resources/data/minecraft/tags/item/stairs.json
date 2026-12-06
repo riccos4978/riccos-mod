@@ -23,11 +23,9 @@
   "riccos:cut_sandstone_stairs",
   "riccos:cut_red_sandstone_stairs",
   "riccos:netherrack_stairs",
-  "riccos:basalt_stairs",
-  "riccos:smooth_basalt_stairs",
-  "riccos:polished_basalt_stairs",
   "riccos:end_stone_stairs",
   "riccos:quartz_brick_stairs",
-  "riccos:packed_mud_stairs"
+  "riccos:packed_mud_stairs",
+  "riccos:deepslate_stairs"
  ]
 }

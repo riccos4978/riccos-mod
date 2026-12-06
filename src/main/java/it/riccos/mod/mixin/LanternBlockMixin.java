@@ -46,6 +46,7 @@ public abstract class LanternBlockMixin extends Block {
 
 	@Inject(method = "getStateForPlacement", at = @At("HEAD"), cancellable = true)
 	private void riccos$piazzaAMuro(BlockPlaceContext ctx, CallbackInfoReturnable<BlockState> cir) {
+		if (!it.riccos.mod.Config.lanterneAMuro) return;
 		Direction face = ctx.getClickedFace();
 		if (face.getAxis().isHorizontal() && LumeBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
 			boolean acqua = ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER;

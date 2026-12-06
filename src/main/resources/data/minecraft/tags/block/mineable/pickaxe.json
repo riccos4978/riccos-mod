@@ -94,16 +94,10 @@
   "riccos:cut_sandstone_stairs",
   "riccos:cut_red_sandstone_stairs",
   "riccos:netherrack_stairs",
-  "riccos:basalt_stairs",
-  "riccos:smooth_basalt_stairs",
-  "riccos:polished_basalt_stairs",
   "riccos:end_stone_stairs",
   "riccos:quartz_brick_stairs",
   "riccos:packed_mud_stairs",
   "riccos:netherrack_slab",
-  "riccos:basalt_slab",
-  "riccos:smooth_basalt_slab",
-  "riccos:polished_basalt_slab",
   "riccos:end_stone_slab",
   "riccos:quartz_brick_slab",
   "riccos:packed_mud_slab",
@@ -119,9 +113,6 @@
   "riccos:prismarine_brick_wall",
   "riccos:dark_prismarine_wall",
   "riccos:netherrack_wall",
-  "riccos:basalt_wall",
-  "riccos:smooth_basalt_wall",
-  "riccos:polished_basalt_wall",
   "riccos:end_stone_wall",
   "riccos:purpur_wall",
   "riccos:quartz_wall",
@@ -143,6 +134,9 @@
   "riccos:brown_terracotta_panels",
   "riccos:green_terracotta_panels",
   "riccos:red_terracotta_panels",
-  "riccos:black_terracotta_panels"
+  "riccos:black_terracotta_panels",
+  "riccos:deepslate_stairs",
+  "riccos:deepslate_slab",
+  "riccos:deepslate_wall"
  ]
 }

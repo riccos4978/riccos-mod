@@ -47,14 +47,12 @@
   "riccos:prismarine_brick_wall",
   "riccos:dark_prismarine_wall",
   "riccos:netherrack_wall",
-  "riccos:basalt_wall",
-  "riccos:smooth_basalt_wall",
-  "riccos:polished_basalt_wall",
   "riccos:end_stone_wall",
   "riccos:purpur_wall",
   "riccos:quartz_wall",
   "riccos:smooth_quartz_wall",
   "riccos:quartz_brick_wall",
-  "riccos:packed_mud_wall"
+  "riccos:packed_mud_wall",
+  "riccos:deepslate_wall"
  ]
 }

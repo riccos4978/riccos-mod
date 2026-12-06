@@ -287,6 +287,162 @@
    "model": "riccos:block/sabuulum_slate_explorer",
    "x": 90,
    "y": 90
+  },
+  "axis=y,sherd=corona": {
+   "model": "riccos:block/sabuulum_slate_corona"
+  },
+  "axis=z,sherd=corona": {
+   "model": "riccos:block/sabuulum_slate_corona",
+   "x": 90
+  },
+  "axis=x,sherd=corona": {
+   "model": "riccos:block/sabuulum_slate_corona",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=sole": {
+   "model": "riccos:block/sabuulum_slate_sole"
+  },
+  "axis=z,sherd=sole": {
+   "model": "riccos:block/sabuulum_slate_sole",
+   "x": 90
+  },
+  "axis=x,sherd=sole": {
+   "model": "riccos:block/sabuulum_slate_sole",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=girasole": {
+   "model": "riccos:block/sabuulum_slate_girasole"
+  },
+  "axis=z,sherd=girasole": {
+   "model": "riccos:block/sabuulum_slate_girasole",
+   "x": 90
+  },
+  "axis=x,sherd=girasole": {
+   "model": "riccos:block/sabuulum_slate_girasole",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=allium": {
+   "model": "riccos:block/sabuulum_slate_allium"
+  },
+  "axis=z,sherd=allium": {
+   "model": "riccos:block/sabuulum_slate_allium",
+   "x": 90
+  },
+  "axis=x,sherd=allium": {
+   "model": "riccos:block/sabuulum_slate_allium",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=zucca": {
+   "model": "riccos:block/sabuulum_slate_zucca"
+  },
+  "axis=z,sherd=zucca": {
+   "model": "riccos:block/sabuulum_slate_zucca",
+   "x": 90
+  },
+  "axis=x,sherd=zucca": {
+   "model": "riccos:block/sabuulum_slate_zucca",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=acacia": {
+   "model": "riccos:block/sabuulum_slate_acacia"
+  },
+  "axis=z,sherd=acacia": {
+   "model": "riccos:block/sabuulum_slate_acacia",
+   "x": 90
+  },
+  "axis=x,sherd=acacia": {
+   "model": "riccos:block/sabuulum_slate_acacia",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=fiore_di_spora": {
+   "model": "riccos:block/sabuulum_slate_fiore_di_spora"
+  },
+  "axis=z,sherd=fiore_di_spora": {
+   "model": "riccos:block/sabuulum_slate_fiore_di_spora",
+   "x": 90
+  },
+  "axis=x,sherd=fiore_di_spora": {
+   "model": "riccos:block/sabuulum_slate_fiore_di_spora",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=lilla": {
+   "model": "riccos:block/sabuulum_slate_lilla"
+  },
+  "axis=z,sherd=lilla": {
+   "model": "riccos:block/sabuulum_slate_lilla",
+   "x": 90
+  },
+  "axis=x,sherd=lilla": {
+   "model": "riccos:block/sabuulum_slate_lilla",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=campana": {
+   "model": "riccos:block/sabuulum_slate_campana"
+  },
+  "axis=z,sherd=campana": {
+   "model": "riccos:block/sabuulum_slate_campana",
+   "x": 90
+  },
+  "axis=x,sherd=campana": {
+   "model": "riccos:block/sabuulum_slate_campana",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=ancora": {
+   "model": "riccos:block/sabuulum_slate_ancora"
+  },
+  "axis=z,sherd=ancora": {
+   "model": "riccos:block/sabuulum_slate_ancora",
+   "x": 90
+  },
+  "axis=x,sherd=ancora": {
+   "model": "riccos:block/sabuulum_slate_ancora",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=stella": {
+   "model": "riccos:block/sabuulum_slate_stella"
+  },
+  "axis=z,sherd=stella": {
+   "model": "riccos:block/sabuulum_slate_stella",
+   "x": 90
+  },
+  "axis=x,sherd=stella": {
+   "model": "riccos:block/sabuulum_slate_stella",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=chiave": {
+   "model": "riccos:block/sabuulum_slate_chiave"
+  },
+  "axis=z,sherd=chiave": {
+   "model": "riccos:block/sabuulum_slate_chiave",
+   "x": 90
+  },
+  "axis=x,sherd=chiave": {
+   "model": "riccos:block/sabuulum_slate_chiave",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=smeraldo": {
+   "model": "riccos:block/sabuulum_slate_smeraldo"
+  },
+  "axis=z,sherd=smeraldo": {
+   "model": "riccos:block/sabuulum_slate_smeraldo",
+   "x": 90
+  },
+  "axis=x,sherd=smeraldo": {
+   "model": "riccos:block/sabuulum_slate_smeraldo",
+   "x": 90,
+   "y": 90
   }
  }
 }

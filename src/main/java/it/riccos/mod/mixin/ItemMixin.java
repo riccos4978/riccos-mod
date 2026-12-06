@@ -25,16 +25,16 @@ public abstract class ItemMixin {
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void riccos$piazzaCrostataZucca(UseOnContext ctx, CallbackInfoReturnable<InteractionResult> cir) {
 		// libri: si piazzano per terra / sulla pila (libro e penna e libro scritto solo da accovacciati)
-		if ((Object) this == Items.BOOK || (Object) this == Items.ENCHANTED_BOOK
+		if (it.riccos.mod.Config.libriPiazzabili && ((Object) this == Items.BOOK || (Object) this == Items.ENCHANTED_BOOK
 				|| (((Object) this == Items.WRITABLE_BOOK || (Object) this == Items.WRITTEN_BOOK)
-					&& ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown())) {
+					&& ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()))) {
 			InteractionResult r = it.riccos.mod.PilaLibriBlock.piazza(ctx);
 			if (r != null) cir.setReturnValue(r);
 			return;
 		}
 		Block blocco;
-		if ((Object) this == Items.PUMPKIN_PIE) blocco = RiccosMod.CROSTATA_ZUCCA;
-		else if ((Object) this == Items.HONEY_BOTTLE) blocco = RiccosMod.BARATTOLO_MIELE;
+		if ((Object) this == Items.PUMPKIN_PIE && it.riccos.mod.Config.crostataZuccaPiazzabile) blocco = RiccosMod.CROSTATA_ZUCCA;
+		else if ((Object) this == Items.HONEY_BOTTLE && it.riccos.mod.Config.mieleNelBarattolo) blocco = RiccosMod.BARATTOLO_MIELE;
 		else return;
 		BlockPlaceContext pc = new BlockPlaceContext(ctx);
 		if (!pc.canPlace()) return;

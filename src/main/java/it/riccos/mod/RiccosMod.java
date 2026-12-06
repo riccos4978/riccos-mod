@@ -110,6 +110,7 @@ public class RiccosMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Config.carica();
 		String[] nomi = {"candelabro", "candelabro_white", "candelabro_light_gray", "candelabro_gray", "candelabro_black",
 			"candelabro_brown", "candelabro_red", "candelabro_orange", "candelabro_yellow", "candelabro_lime", "candelabro_green",
 			"candelabro_cyan", "candelabro_light_blue", "candelabro_blue", "candelabro_purple", "candelabro_magenta", "candelabro_pink"};
@@ -269,14 +270,14 @@ public class RiccosMod implements ModInitializer {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
 			ctx.modify(Items.WRITTEN_BOOK, b -> b.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)));
 		// vasi decorati a 64 (quelli con i cocci restano a 1, vedi ItemStackMixin)
-		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
+		if (Config.vasiA64) net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
 			ctx.modify(Items.DECORATED_POT, b -> b.set(DataComponents.MAX_STACK_SIZE, 64)
 				.set(DataComponents.POT_DECORATIONS, net.minecraft.world.level.block.entity.PotDecorations.EMPTY)));
 
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {
 			ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("minecraft", "patch_berry_" + k));
-			BiomeModifications.addFeature(ctx -> ctx.hasPlacedFeature(vanilla), GenerationStep.Decoration.VEGETAL_DECORATION,
+			if (Config.mirtilliNelMondo) BiomeModifications.addFeature(ctx -> ctx.hasPlacedFeature(vanilla), GenerationStep.Decoration.VEGETAL_DECORATION,
 				ResourceKey.create(Registries.PLACED_FEATURE, id("patch_mirtilli_" + k)));
 		}
 

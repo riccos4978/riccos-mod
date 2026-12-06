@@ -1,0 +1,52 @@
+package it.riccos.mod;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import net.fabricmc.loader.api.FabricLoader;
+
+/** config/riccos.json: si crea da solo con i valori di default; cambia true/false e riavvia il gioco. */
+public final class Config {
+	public static boolean lanterneAMuro = true;
+	public static boolean mieleNelBarattolo = true;
+	public static boolean libriPiazzabili = true;
+	public static boolean crostataZuccaPiazzabile = true;
+	public static boolean vasiA64 = true;
+	public static boolean mirtilliNelMondo = true;
+
+	private Config() {
+	}
+
+	private static boolean leggi(JsonObject o, String sez, String k, boolean def, JsonObject out) {
+		boolean v = def;
+		if (o != null && o.has(sez) && o.getAsJsonObject(sez).has(k)) v = o.getAsJsonObject(sez).get(k).getAsBoolean();
+		if (!out.has(sez)) out.add(sez, new JsonObject());
+		out.getAsJsonObject(sez).addProperty(k, v);
+		return v;
+	}
+
+	public static void carica() {
+		Path p = FabricLoader.getInstance().getConfigDir().resolve("riccos.json");
+		Gson g = new GsonBuilder().setPrettyPrinting().create();
+		JsonObject letto = null;
+		try {
+			if (Files.exists(p)) letto = g.fromJson(Files.readString(p), JsonObject.class);
+		} catch (Exception e) {
+			org.slf4j.LoggerFactory.getLogger("riccos").warn("riccos.json non leggibile, uso i valori di default", e);
+		}
+		JsonObject out = new JsonObject();
+		lanterneAMuro = leggi(letto, "vanilla_changes", "wall_lanterns", true, out);
+		mieleNelBarattolo = leggi(letto, "vanilla_changes", "honey_bottle_jar", true, out);
+		libriPiazzabili = leggi(letto, "vanilla_changes", "placeable_books", true, out);
+		crostataZuccaPiazzabile = leggi(letto, "vanilla_changes", "placeable_pumpkin_pie", true, out);
+		vasiA64 = leggi(letto, "vanilla_changes", "decorated_pot_stack_64", true, out);
+		mirtilliNelMondo = leggi(letto, "worldgen", "blueberries", true, out);
+		try {
+			Files.writeString(p, g.toJson(out));
+		} catch (Exception e) {
+			org.slf4j.LoggerFactory.getLogger("riccos").warn("impossibile scrivere riccos.json", e);
+		}
+	}
+}

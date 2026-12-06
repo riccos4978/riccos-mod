@@ -1,7 +1,0 @@
-{
- "type": "minecraft:stonecutting",
- "ingredient": "minecraft:polished_basalt",
- "result": {
-  "id": "riccos:polished_basalt_stairs"
- }
-}

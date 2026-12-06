@@ -291,8 +291,7 @@ public final class Decorazioni {
 	public static void registra() {
 		for (String c : COLORI) {
 			String n = c.isEmpty() ? "lampadario" : "lampadario_" + c;
-			blocco(n, Lampadario::new, BlockBehaviour.Properties.of().strength(1.0f).noOcclusion()
-				.sound(net.minecraft.world.level.block.SoundType.LANTERN).lightLevel(s -> s.getValue(LumeBlock.LIT) ? 12 : 0));
+			blocco(n, Lampadario::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(1.0f).noOcclusion().lightLevel(s -> s.getValue(LumeBlock.LIT) ? 12 : 0));
 		}
 		blocco("vaso_pensile", VasoPensile::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).noOcclusion()
 			.lightLevel(s -> s.getValue(VasoPensile.PIANTA) == BACCHE ? 7 : 0));

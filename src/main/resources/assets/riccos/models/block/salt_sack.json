@@ -1,8 +1,1 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "riccos:block/salt_sack_top",
-  "bottom": "riccos:block/salt_sack_bottom",
-  "side": "riccos:block/salt_sack_side"
- }
-}
+{"parent":"minecraft:block/cube","textures":{"down":"riccos:block/salt_sack_bottom","east":"riccos:block/salt_sack_side","north":"riccos:block/salt_sack_side_tied","particle":"riccos:block/salt_sack_top","south":"riccos:block/salt_sack_side_tied","up":"riccos:block/salt_sack_top","west":"riccos:block/salt_sack_side"}}

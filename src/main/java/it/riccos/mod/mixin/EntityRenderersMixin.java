@@ -26,8 +26,8 @@ public abstract class EntityRenderersMixin {
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), luminosa);
 		ModelLayerLocation b = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/willow"), "main");
 		ModelLayerLocation c = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/willow"), "main");
-		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.Boat> barca = ctx -> new BoatRenderer(ctx, b);
-		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.ChestBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
+		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barca = ctx -> new BoatRenderer(ctx, b);
+		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_boat"), barca);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_chest_boat"), barcaBaule);
 	}

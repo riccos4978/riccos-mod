@@ -71,7 +71,7 @@ public class RiccosMod implements ModInitializer {
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
-		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo", "girasoli"};
+		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
@@ -175,8 +175,10 @@ public class RiccosMod implements ModInitializer {
 			Block blocco = Registry.register(BuiltInRegistries.BLOCK, bid,
 				new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bid))));
 			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(blocco);
-			barili.add(Registry.register(BuiltInRegistries.ITEM, bid,
-				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix())));
+			Item bi = Registry.register(BuiltInRegistries.ITEM, bid,
+				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix()));
+			// bacche e mirtilli: sostituiti dalle casse, restano solo per i mondi vecchi
+			if (!b.equals("bacche") && !b.equals("mirtilli")) barili.add(bi);
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
 			out.accept(teschioItem);
@@ -342,6 +344,12 @@ public class RiccosMod implements ModInitializer {
 		Carbonizzato.registra();
 		Varianti.registra();
 		TroncoCavo.registra();
+		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "sunflower_crate"}) {
+			Identifier cid = id(c);
+			Block cb = Registry.register(BuiltInRegistries.BLOCK, cid, new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(bk(cid))));
+			Item ci = Registry.register(BuiltInRegistries.ITEM, cid, new BlockItem(cb, new Item.Properties().setId(ik(cid)).useBlockDescriptionPrefix()));
+			CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> out.accept(ci));
+		}
 
 		// Giro dell'argilla: vaso crudo (4 palline a rombo) e mattone crudo (2 palline), da cuocere
 		Identifier vcid = id("vaso_crudo");

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "riccos:block/crate_of_blueberries"
+  },
+  "axis=z": {
+   "model": "riccos:block/crate_of_blueberries",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "riccos:block/crate_of_blueberries",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

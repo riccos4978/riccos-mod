@@ -254,5 +254,7 @@
  "block.riccos.hollow_willow_log": "Tronco cavo di salice",
  "block.riccos.stripped_hollow_willow_log": "Tronco cavo di salice scortecciato",
  "block.riccos.hollow_charcoal_log": "Tronco cavo carbonizzato",
- "block.riccos.barile_girasoli": "Barile di girasoli"
+ "block.riccos.crate_of_berries": "Cassa di bacche",
+ "block.riccos.crate_of_blueberries": "Cassa di mirtilli",
+ "block.riccos.sunflower_crate": "Cassa di girasoli"
 }

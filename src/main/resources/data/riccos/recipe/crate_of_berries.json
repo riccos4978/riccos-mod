@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PBP",
+  "PBP",
+  "PPP"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "B": "minecraft:sweet_berries"
+ },
+ "result": {
+  "id": "riccos:crate_of_berries",
+  "count": 1
+ }
+}

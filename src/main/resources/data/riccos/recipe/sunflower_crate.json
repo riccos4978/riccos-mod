@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PBP",
+  "PBP",
+  "PPP"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "B": "minecraft:sunflower"
+ },
+ "result": {
+  "id": "riccos:sunflower_crate",
+  "count": 1
+ }
+}

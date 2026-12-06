@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "riccos:block/sunflower_crate_top",
+  "bottom": "riccos:block/sunflower_crate_bottom",
+  "side": "riccos:block/sunflower_crate_side"
+ }
+}

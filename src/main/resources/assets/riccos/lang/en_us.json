@@ -254,5 +254,7 @@
  "block.riccos.hollow_willow_log": "Hollow Willow Log",
  "block.riccos.stripped_hollow_willow_log": "Stripped Hollow Willow Log",
  "block.riccos.hollow_charcoal_log": "Hollow Charcoal Log",
- "block.riccos.barile_girasoli": "Barrel of Sunflowers"
+ "block.riccos.crate_of_berries": "Crate of Berries",
+ "block.riccos.crate_of_blueberries": "Crate of Blueberries",
+ "block.riccos.sunflower_crate": "Sunflower Crate"
 }

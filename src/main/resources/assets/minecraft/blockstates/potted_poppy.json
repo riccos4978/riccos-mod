@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_poppy"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_poppy"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_poppy"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_poppy"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_poppy"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_poppy"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_poppy"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_poppy"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_poppy"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_poppy"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_poppy"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_poppy"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_poppy"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_poppy"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_poppy"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_poppy"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_poppy"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_bamboo",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/black",
+  "particle": "riccos:block/vasi_fiori/black"
+ }
+}

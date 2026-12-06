@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_open_eyeblossom",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/green",
+  "particle": "riccos:block/vasi_fiori/green"
+ }
+}

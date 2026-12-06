@@ -108,5 +108,21 @@
  "advancements.riccos.vasaio.vasaio_maestro.description": "Buy the Crown or Emerald sherd from a master Potter",
  "advancements.riccos.vasaio.collezionista.title": "Sherd Collector",
  "advancements.riccos.vasaio.collezionista.description": "Find all the new sherds",
- "block.riccos.piastrella": "%s Tile"
+ "block.riccos.piastrella": "%s Tile",
+ "item.riccos.vaso_fiori_white": "White Flower Pot",
+ "item.riccos.vaso_fiori_orange": "Orange Flower Pot",
+ "item.riccos.vaso_fiori_magenta": "Magenta Flower Pot",
+ "item.riccos.vaso_fiori_light_blue": "Light Blue Flower Pot",
+ "item.riccos.vaso_fiori_yellow": "Yellow Flower Pot",
+ "item.riccos.vaso_fiori_lime": "Lime Flower Pot",
+ "item.riccos.vaso_fiori_pink": "Pink Flower Pot",
+ "item.riccos.vaso_fiori_gray": "Gray Flower Pot",
+ "item.riccos.vaso_fiori_light_gray": "Light Gray Flower Pot",
+ "item.riccos.vaso_fiori_cyan": "Cyan Flower Pot",
+ "item.riccos.vaso_fiori_purple": "Purple Flower Pot",
+ "item.riccos.vaso_fiori_blue": "Blue Flower Pot",
+ "item.riccos.vaso_fiori_brown": "Brown Flower Pot",
+ "item.riccos.vaso_fiori_green": "Green Flower Pot",
+ "item.riccos.vaso_fiori_red": "Red Flower Pot",
+ "item.riccos.vaso_fiori_black": "Black Flower Pot"
 }

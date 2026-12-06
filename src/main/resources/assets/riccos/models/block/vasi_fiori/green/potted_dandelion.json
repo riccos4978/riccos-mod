@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_dandelion",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/green",
+  "particle": "riccos:block/vasi_fiori/green"
+ }
+}

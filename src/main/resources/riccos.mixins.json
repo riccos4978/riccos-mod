@@ -4,7 +4,11 @@
  "compatibilityLevel": "JAVA_21",
  "mixins": [
   "ItemMixin",
-  "LanternBlockMixin"
+  "LanternBlockMixin",
+  "ItemStackMixin",
+  "DecoratedPotRecipeMixin",
+  "DecoratedPotBlockEntityMixin",
+  "FlowerPotBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1

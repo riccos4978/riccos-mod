@@ -254,13 +254,18 @@ public class RiccosMod implements ModInitializer {
 				new VasoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().setId(bk(vid))));
 			((FabricBlockEntityType) BlockEntityTypes.DECORATED_POT).addValidBlock(v);
 			vasi.add(Registry.register(BuiltInRegistries.ITEM, vid,
-				new BlockItem(v, new Item.Properties().setId(ik(vid)).stacksTo(1).useBlockDescriptionPrefix())));
+				new BlockItem(v, new Item.Properties().setId(ik(vid)).useBlockDescriptionPrefix()
+				.component(DataComponents.POT_DECORATIONS, net.minecraft.world.level.block.entity.PotDecorations.EMPTY))));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> vasi.forEach(out::accept));
 
 		// I libri scritti non luccicano (prima lo faceva il datapack)
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
 			ctx.modify(Items.WRITTEN_BOOK, b -> b.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)));
+		// vasi decorati a 64 (quelli con i cocci restano a 1, vedi ItemStackMixin)
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
+			ctx.modify(Items.DECORATED_POT, b -> b.set(DataComponents.MAX_STACK_SIZE, 64)
+				.set(DataComponents.POT_DECORATIONS, net.minecraft.world.level.block.entity.PotDecorations.EMPTY)));
 
 		// I cespugli di mirtilli nascono negli stessi biomi di quelli di bacche dolci, con la stessa frequenza
 		for (String k : new String[]{"common", "rare"}) {
@@ -338,6 +343,16 @@ public class RiccosMod implements ModInitializer {
 				new PiastrellaItem(b, new Item.Properties().setId(ik(pid)).useBlockDescriptionPrefix(), coccio)));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> piastrelle.forEach(out::accept));
+
+		// Vasi da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
+		List<Item> vasiFiori = new ArrayList<>();
+		for (net.minecraft.world.item.DyeColor dc : net.minecraft.world.item.DyeColor.values()) {
+			Identifier fid2 = id("vaso_fiori_" + dc.getSerializedName());
+			Item it = Registry.register(BuiltInRegistries.ITEM, fid2, new VasoFioriItem(new Item.Properties().setId(ik(fid2)), dc.getId() + 1));
+			VasiFiori.ITEM[dc.getId()] = it;
+			vasiFiori.add(it);
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> vasiFiori.forEach(out::accept));
 
 		// Vasaio: villager nuovo, lavora al tornio, vende vasi colorati e cocci
 		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poiVasaio =

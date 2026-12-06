@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_azure_bluet"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_azure_bluet"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_azure_bluet"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_azure_bluet"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_azure_bluet"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_azure_bluet"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_azure_bluet"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_azure_bluet"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_azure_bluet"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_azure_bluet"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_azure_bluet"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_azure_bluet"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_azure_bluet"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_azure_bluet"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_azure_bluet"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_azure_bluet"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_azure_bluet"
+  }
+ }
+}

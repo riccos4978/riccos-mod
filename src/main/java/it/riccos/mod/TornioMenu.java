@@ -45,7 +45,12 @@ public class TornioMenu extends ItemCombinerMenu {
 	}
 
 	static boolean eVaso(ItemStack s) {
-		return s.is(Items.DECORATED_POT) || coloreDelVaso(s.getItem()) != null;
+		return s.is(Items.DECORATED_POT) || coloreDelVaso(s.getItem()) != null || eVasoFiori(s.getItem());
+	}
+
+	/** Vaso da fiori, normale o colorato: al tornio cambia solo il colore. */
+	static boolean eVasoFiori(Item item) {
+		return item == Items.FLOWER_POT || item instanceof VasoFioriItem;
 	}
 
 	static boolean eColore(ItemStack s) {
@@ -59,7 +64,7 @@ public class TornioMenu extends ItemCombinerMenu {
 	/** "red" per riccos:vaso_red, null se non è un vaso colorato. */
 	static String coloreDelVaso(Item item) {
 		var id = BuiltInRegistries.ITEM.getKey(item);
-		return id.getNamespace().equals("riccos") && id.getPath().startsWith("vaso_") ? id.getPath().substring(5) : null;
+		return id.getNamespace().equals("riccos") && id.getPath().startsWith("vaso_") && !id.getPath().startsWith("vaso_fiori_") ? id.getPath().substring(5) : null;
 	}
 
 	/** "red" per minecraft:red_dye, null se non è un colorante. */
@@ -84,6 +89,15 @@ public class TornioMenu extends ItemCombinerMenu {
 		boolean facce = false;
 		for (int i = N; i <= S; i++) facce |= !inputSlots.getItem(i).isEmpty();
 
+		// vasi da fiori: solo colore, niente cocci
+		if (eVasoFiori(vaso.getItem())) {
+			if (facce || col.isEmpty()) return ItemStack.EMPTY;
+			Item fiori = col.is(Items.CLAY_BALL) ? Items.FLOWER_POT
+				: BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vaso_fiori_" + coloreDelColorante(col.getItem())));
+			if (fiori == null || fiori == Items.AIR || fiori == vaso.getItem()) return ItemStack.EMPTY;
+			return new ItemStack(fiori);
+		}
+
 		// che vaso esce
 		Item dest = vaso.getItem();
 		if (col.is(Items.CLAY_BALL)) {
@@ -104,7 +118,7 @@ public class TornioMenu extends ItemCombinerMenu {
 			faccia(inputSlots.getItem(S), vecchie.front()));
 
 		ItemStack out = vaso.transmuteCopy(dest, 1);
-		out.set(DataComponents.POT_DECORATIONS, nuove);
+		out.set(DataComponents.POT_DECORATIONS, Vasi.pulisci(nuove));
 		return out;
 	}
 

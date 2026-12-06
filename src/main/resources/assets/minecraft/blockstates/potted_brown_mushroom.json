@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_brown_mushroom"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_brown_mushroom"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_brown_mushroom"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_brown_mushroom"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_brown_mushroom"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_brown_mushroom"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_brown_mushroom"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_brown_mushroom"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_brown_mushroom"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_brown_mushroom"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_brown_mushroom"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_brown_mushroom"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_brown_mushroom"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_brown_mushroom"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_brown_mushroom"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_brown_mushroom"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_brown_mushroom"
+  }
+ }
+}

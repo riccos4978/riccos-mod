@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_poppy",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/pink",
+  "particle": "riccos:block/vasi_fiori/pink"
+ }
+}

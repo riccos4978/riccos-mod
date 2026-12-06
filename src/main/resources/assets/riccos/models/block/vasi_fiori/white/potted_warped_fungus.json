@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_warped_fungus",
+ "textures": {
+  "flowerpot": "riccos:block/vasi_fiori/white",
+  "particle": "riccos:block/vasi_fiori/white"
+ }
+}

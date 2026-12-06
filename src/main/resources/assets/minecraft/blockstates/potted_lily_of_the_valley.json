@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_lily_of_the_valley"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_lily_of_the_valley"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_lily_of_the_valley"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_lily_of_the_valley"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_lily_of_the_valley"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_lily_of_the_valley"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_lily_of_the_valley"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_lily_of_the_valley"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_lily_of_the_valley"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_lily_of_the_valley"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_lily_of_the_valley"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_lily_of_the_valley"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_lily_of_the_valley"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_lily_of_the_valley"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_lily_of_the_valley"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_lily_of_the_valley"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_lily_of_the_valley"
+  }
+ }
+}

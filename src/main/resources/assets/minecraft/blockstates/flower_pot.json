@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/flower_pot"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/flower_pot"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/flower_pot"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/flower_pot"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/flower_pot"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/flower_pot"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/flower_pot"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/flower_pot"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/flower_pot"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/flower_pot"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/flower_pot"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/flower_pot"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/flower_pot"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/flower_pot"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/flower_pot"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/flower_pot"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/flower_pot"
+  }
+ }
+}

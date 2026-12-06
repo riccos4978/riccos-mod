@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_mangrove_propagule"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_mangrove_propagule"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_mangrove_propagule"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_mangrove_propagule"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_mangrove_propagule"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_mangrove_propagule"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_mangrove_propagule"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_mangrove_propagule"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_mangrove_propagule"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_mangrove_propagule"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_mangrove_propagule"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_mangrove_propagule"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_mangrove_propagule"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_mangrove_propagule"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_mangrove_propagule"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_mangrove_propagule"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_mangrove_propagule"
+  }
+ }
+}

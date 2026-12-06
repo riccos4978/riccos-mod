@@ -108,5 +108,21 @@
  "advancements.riccos.vasaio.vasaio_maestro.description": "Compra la corona o lo smeraldo da un Vasaio maestro",
  "advancements.riccos.vasaio.collezionista.title": "Collezionista di cocci",
  "advancements.riccos.vasaio.collezionista.description": "Trova tutti i cocci nuovi",
- "block.riccos.piastrella": "Piastrella: %s"
+ "block.riccos.piastrella": "Piastrella: %s",
+ "item.riccos.vaso_fiori_white": "Vaso da fiori bianco",
+ "item.riccos.vaso_fiori_orange": "Vaso da fiori arancione",
+ "item.riccos.vaso_fiori_magenta": "Vaso da fiori magenta",
+ "item.riccos.vaso_fiori_light_blue": "Vaso da fiori azzurro",
+ "item.riccos.vaso_fiori_yellow": "Vaso da fiori giallo",
+ "item.riccos.vaso_fiori_lime": "Vaso da fiori lime",
+ "item.riccos.vaso_fiori_pink": "Vaso da fiori rosa",
+ "item.riccos.vaso_fiori_gray": "Vaso da fiori grigio",
+ "item.riccos.vaso_fiori_light_gray": "Vaso da fiori grigio chiaro",
+ "item.riccos.vaso_fiori_cyan": "Vaso da fiori ciano",
+ "item.riccos.vaso_fiori_purple": "Vaso da fiori viola",
+ "item.riccos.vaso_fiori_blue": "Vaso da fiori blu",
+ "item.riccos.vaso_fiori_brown": "Vaso da fiori marrone",
+ "item.riccos.vaso_fiori_green": "Vaso da fiori verde",
+ "item.riccos.vaso_fiori_red": "Vaso da fiori rosso",
+ "item.riccos.vaso_fiori_black": "Vaso da fiori nero"
 }

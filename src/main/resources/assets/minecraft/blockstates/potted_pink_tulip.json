@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "minecraft:block/potted_pink_tulip"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_pink_tulip"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_pink_tulip"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_pink_tulip"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_pink_tulip"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_pink_tulip"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_pink_tulip"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_pink_tulip"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_pink_tulip"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_pink_tulip"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_pink_tulip"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_pink_tulip"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_pink_tulip"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_pink_tulip"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_pink_tulip"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_pink_tulip"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_pink_tulip"
+  }
+ }
+}

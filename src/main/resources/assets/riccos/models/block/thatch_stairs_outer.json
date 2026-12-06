@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "riccos:block/thatch_block",
+    "top": "riccos:block/thatch_block",
+    "side": "riccos:block/thatch_block"
+  }
+}

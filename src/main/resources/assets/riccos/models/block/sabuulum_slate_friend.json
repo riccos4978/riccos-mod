@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "riccos:block/sabuulum_slate_top",
+    "bottom": "riccos:block/sabuulum_slate_top",
+    "side": "riccos:block/sabuulum_slate_friend"
+  }
+}

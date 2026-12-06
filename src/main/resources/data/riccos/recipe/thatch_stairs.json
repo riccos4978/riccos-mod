@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "riccos:thatch"
+ },
+ "result": {
+  "id": "riccos:thatch_stairs",
+  "count": 4
+ }
+}

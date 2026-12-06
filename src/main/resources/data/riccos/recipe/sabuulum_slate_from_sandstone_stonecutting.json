@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:sandstone",
+ "result": {
+  "id": "riccos:sabuulum_slate",
+  "count": 1
+ }
+}

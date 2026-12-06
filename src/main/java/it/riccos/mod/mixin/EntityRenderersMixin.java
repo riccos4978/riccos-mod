@@ -3,6 +3,8 @@ package it.riccos.mod.mixin;
 import it.riccos.mod.CorniceSpettrale;
 import it.riccos.mod.CorniceSpettraleRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
@@ -22,5 +24,11 @@ public abstract class EntityRenderersMixin {
 		EntityRendererProvider<CorniceSpettrale> luminosa = ctx -> new CorniceSpettraleRenderer(ctx);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), normale);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), luminosa);
+		ModelLayerLocation b = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/willow"), "main");
+		ModelLayerLocation c = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/willow"), "main");
+		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.Boat> barca = ctx -> new BoatRenderer(ctx, b);
+		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.ChestBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_boat"), barca);
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_chest_boat"), barcaBaule);
 	}
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riccos:block/terracotta_panels"
+    },
+    "facing=east": {
+      "model": "riccos:block/terracotta_panels",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riccos:block/terracotta_panels",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riccos:block/terracotta_panels",
+      "y": 270
+    }
+  }
+}

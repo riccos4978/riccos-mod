@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": "minecraft:tool/can_shear",
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:flowering_vines"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/flowering_vines"
+}

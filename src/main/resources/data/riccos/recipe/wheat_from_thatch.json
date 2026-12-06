@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "riccos:thatch"
+  }
+ ],
+ "result": {
+  "id": "minecraft:wheat",
+  "count": 4
+ }
+}

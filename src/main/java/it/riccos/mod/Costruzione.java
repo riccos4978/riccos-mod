@@ -1,0 +1,136 @@
+package it.riccos.mod;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** Blocchi da costruzione di BiomeBlocks (CC0): Sablum Slate, pannelli di terracotta, paglia, terra ferruginosa, trifogli, rampicanti fioriti. */
+public final class Costruzione {
+	private static final List<Item> TAB = new ArrayList<>(), NAT = new ArrayList<>();
+
+	private Costruzione() {
+	}
+
+	public enum Coccio implements StringRepresentable {
+		NONE, ANGLER, ARCHER, ARMS_UP, BLADE, BREWER, BURN, DANGER, EXPLORER, FLOW, FRIEND, GUSTER, HEART, HEARTBREAK, HOWL,
+		MINER, MOURNER, PLENTY, PRIZE, SCRAPE, SHEAF, SHELTER, SKULL, SNORT;
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase();
+		}
+	}
+
+	/** Lastra di Sablum: ci appoggi un coccio vanilla e ne prende il disegno. */
+	public static class Sablum extends RotatedPillarBlock {
+		public static final EnumProperty<Coccio> SHERD = EnumProperty.create("sherd", Coccio.class);
+
+		public Sablum(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(SHERD, Coccio.NONE));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(SHERD);
+		}
+
+		@Override
+		protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+			if (stack.is(ItemTags.DECORATED_POT_SHERDS)) {
+				String p = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+				if (p.endsWith("_pottery_sherd")) {
+					String n = p.substring(0, p.length() - "_pottery_sherd".length());
+					for (Coccio c : Coccio.values())
+						if (c.getSerializedName().equals(n) && s.getValue(SHERD) != c) {
+							if (!level.isClientSide()) {
+								level.setBlock(pos, s.setValue(SHERD, c), 3);
+								level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 1.0F);
+								if (!player.getAbilities().instabuild) stack.shrink(1);
+							}
+							return InteractionResult.SUCCESS;
+						}
+				}
+			}
+			return super.useItemOn(stack, s, level, pos, player, hand, hit);
+		}
+	}
+
+	public static class Pannelli extends HorizontalDirectionalBlock {
+		public Pannelli(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(FACING);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+			return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+		}
+	}
+
+	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, List<Item> tab) {
+		Identifier i = Identifier.fromNamespaceAndPath("riccos", nome);
+		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
+		tab.add(Registry.register(BuiltInRegistries.ITEM, i,
+			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
+		return b;
+	}
+
+	private static BlockBehaviour.Properties di(Block b) {
+		return BlockBehaviour.Properties.ofFullCopy(b);
+	}
+
+	public static void registra() {
+		blocco("sabuulum_slate", Sablum::new, di(Blocks.SMOOTH_SANDSTONE), TAB);
+		blocco("terracotta_panels", Pannelli::new, di(Blocks.TERRACOTTA), TAB);
+		Block paglia = blocco("thatch", Block::new, di(Blocks.HAY_BLOCK), TAB);
+		blocco("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, di(Blocks.HAY_BLOCK), TAB);
+		blocco("thatch_slab", SlabBlock::new, di(Blocks.HAY_BLOCK), TAB);
+		blocco("thatch_wall", WallBlock::new, di(Blocks.HAY_BLOCK), TAB);
+		blocco("ferruginous_dirt", Block::new, di(Blocks.DIRT), NAT);
+		blocco("clovers", LeafLitterBlock::new, di(Blocks.PINK_PETALS), NAT);
+		blocco("flowering_vines", VineBlock::new, di(Blocks.VINE), NAT);
+		FireBlock fuoco = (FireBlock) Blocks.FIRE;
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_stairs")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_slab")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_wall")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "flowering_vines")), 15, 100);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "clovers")), 60, 100);
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> TAB.forEach(out::accept));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> NAT.forEach(out::accept));
+	}
+}

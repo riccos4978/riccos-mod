@@ -256,5 +256,18 @@
  "block.riccos.hollow_charcoal_log": "Tronco cavo carbonizzato",
  "block.riccos.crate_of_berries": "Cassa di bacche",
  "block.riccos.crate_of_blueberries": "Cassa di mirtilli",
- "block.riccos.sunflower_crate": "Cassa di girasoli"
+ "block.riccos.sunflower_crate": "Cassa di girasoli",
+ "block.riccos.sabuulum_slate": "Ardesia di Sablum",
+ "block.riccos.terracotta_panels": "Pannelli di terracotta",
+ "block.riccos.thatch": "Paglia",
+ "block.riccos.thatch_stairs": "Scale di paglia",
+ "block.riccos.thatch_slab": "Lastra di paglia",
+ "block.riccos.thatch_wall": "Muretto di paglia",
+ "block.riccos.ferruginous_dirt": "Terra ferruginosa",
+ "block.riccos.clovers": "Trifogli",
+ "block.riccos.flowering_vines": "Rampicanti fioriti",
+ "item.riccos.willow_boat": "Barca di salice",
+ "item.riccos.willow_chest_boat": "Barca di salice con baule",
+ "entity.riccos.willow_boat": "Barca di salice",
+ "entity.riccos.willow_chest_boat": "Barca di salice con baule"
 }

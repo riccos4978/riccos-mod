@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:dirt",
+  "minecraft:red_sand"
+ ],
+ "result": {
+  "id": "riccos:ferruginous_dirt",
+  "count": 2
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "when": { "north": "true" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1" },
+        { "model": "riccos:block/flowering_vines_2" },
+        { "model": "riccos:block/flowering_vines_3" }
+      ]
+    },
+    {
+      "when": { "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1" },
+        { "model": "riccos:block/flowering_vines_2" },
+        { "model": "riccos:block/flowering_vines_3" }
+      ]
+    },
+    {
+      "when": { "east": "true" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 90 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 90 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 90 }
+      ]
+    },
+    {
+      "when": { "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 90 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 90 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 90 }
+      ]
+    },
+    {
+      "when": { "south": "true" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 180 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 180 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 180 }
+      ]
+    },
+    {
+      "when": { "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 180 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 180 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 180 }
+      ]
+    },
+    {
+      "when": { "west": "true" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 270 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 270 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 270 }
+      ]
+    },
+    {
+      "when": { "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "y": 270 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "y": 270 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "y": 270 }
+      ]
+    },
+    {
+      "when": { "up": "true" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "x": 270 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "x": 270 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "x": 270 }
+      ]
+    },
+    {
+      "when": { "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": [
+        { "model": "riccos:block/flowering_vines_1", "uvlock": true, "x": 270 },
+        { "model": "riccos:block/flowering_vines_2", "uvlock": true, "x": 270 },
+        { "model": "riccos:block/flowering_vines_3", "uvlock": true, "x": 270 }
+      ]
+    }
+  ]
+}

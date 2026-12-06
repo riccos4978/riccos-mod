@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/vine",
+  "textures": {
+    "particle": "riccos:block/flowering_vine_1",
+    "vine": "riccos:block/flowering_vine_1"
+  },
+  "render_type": "minecraft:cutout"
+}

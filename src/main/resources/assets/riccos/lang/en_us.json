@@ -256,5 +256,18 @@
  "block.riccos.hollow_charcoal_log": "Hollow Charcoal Log",
  "block.riccos.crate_of_berries": "Crate of Berries",
  "block.riccos.crate_of_blueberries": "Crate of Blueberries",
- "block.riccos.sunflower_crate": "Sunflower Crate"
+ "block.riccos.sunflower_crate": "Sunflower Crate",
+ "block.riccos.sabuulum_slate": "Sablum Slate",
+ "block.riccos.terracotta_panels": "Terracotta Panels",
+ "block.riccos.thatch": "Thatch",
+ "block.riccos.thatch_stairs": "Thatch Stairs",
+ "block.riccos.thatch_slab": "Thatch Slab",
+ "block.riccos.thatch_wall": "Thatch Wall",
+ "block.riccos.ferruginous_dirt": "Ferruginous Dirt",
+ "block.riccos.clovers": "Clovers",
+ "block.riccos.flowering_vines": "Flowering Vines",
+ "item.riccos.willow_boat": "Willow Boat",
+ "item.riccos.willow_chest_boat": "Willow Boat with Chest",
+ "entity.riccos.willow_boat": "Willow Boat",
+ "entity.riccos.willow_chest_boat": "Willow Boat with Chest"
 }

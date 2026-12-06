@@ -1,0 +1,107 @@
+package it.riccos.mod;
+
+import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.VineBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
+/** Camomilla, salgemma e sale, generazione di trifogli e rampicanti fioriti. */
+public final class Natura {
+	private Natura() {
+	}
+
+	/** Rampicanti fioriti: si attaccano ai lati di foglie e tronchi (come le liane vanilla). */
+	public record Rampicanti() implements Feature {
+		public static final MapCodec<Rampicanti> CODEC = MapCodec.unit(new Rampicanti());
+
+		@Override
+		public MapCodec<Rampicanti> codec() {
+			return CODEC;
+		}
+
+		@Override
+		public boolean place(WorldGenLevel level, ChunkGenerator gen, RandomSource r, BlockPos pos) {
+			if (!level.isEmptyBlock(pos)) return false;
+			Block v = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "flowering_vines"));
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				BlockPos n = pos.relative(d);
+				BlockState ns = level.getBlockState(n);
+				if (ns.is(BlockTags.LEAVES) || ns.is(BlockTags.LOGS)) {
+					BlockState s = v.defaultBlockState().setValue(VineBlock.getPropertyForFace(d), true);
+					int len = 1 + r.nextInt(4);
+					BlockPos p = pos;
+					for (int i = 0; i < len && level.isEmptyBlock(p); i++) {
+						level.setBlock(p, s, 2);
+						p = p.below();
+					}
+					return true;
+				}
+			}
+			return false;
+		}
+	}
+
+	private static ResourceKey<PlacedFeature> pf(String n) {
+		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("riccos", n));
+	}
+
+	public static void registra() {
+		Identifier ci = Identifier.fromNamespaceAndPath("riccos", "camomilla");
+		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new FlowerBlock(MobEffects.REGENERATION, 5,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.OXEYE_DAISY).setId(ResourceKey.create(Registries.BLOCK, ci))));
+		Item camI = Registry.register(BuiltInRegistries.ITEM, ci, new BlockItem(cam, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ci)).useBlockDescriptionPrefix()));
+		Identifier si = Identifier.fromNamespaceAndPath("riccos", "salgemma");
+		Block sal = Registry.register(BuiltInRegistries.BLOCK, si, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE)
+			.strength(1.5F).requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, si))));
+		Item salI = Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(sal, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).useBlockDescriptionPrefix()));
+		Identifier sa = Identifier.fromNamespaceAndPath("riccos", "sale");
+		Item sale = Registry.register(BuiltInRegistries.ITEM, sa, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, sa))));
+		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
+			out.accept(camI);
+			out.accept(salI);
+		});
+		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(sale));
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(camI, b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
+			new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW))));
+
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "rampicanti"), Rampicanti.CODEC);
+
+		if (Config.camomillaNelMondo)
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST),
+				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_camomilla"));
+		if (Config.saleNelMondo)
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),
+				GenerationStep.Decoration.UNDERGROUND_ORES, pf("ore_salgemma"));
+		if (Config.trifogliNelMondo)
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS),
+				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_trifogli"));
+		if (Config.rampicantiNelMondo)
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST),
+				GenerationStep.Decoration.VEGETAL_DECORATION, pf("rampicanti_fioriti"));
+	}
+}

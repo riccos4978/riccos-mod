@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "riccos:block/lampadario_pink"
+  },
+  "lit=true": {
+   "model": "riccos:block/lampadario_pink_acceso"
+  }
+ }
+}

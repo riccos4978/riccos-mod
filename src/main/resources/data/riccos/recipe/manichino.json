@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " H ",
+  "STS",
+  " S "
+ ],
+ "key": {
+  "H": "minecraft:hay_block",
+  "T": "minecraft:target",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:manichino"
+ }
+}

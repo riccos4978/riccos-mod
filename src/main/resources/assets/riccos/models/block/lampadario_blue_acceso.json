@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/lampadario_template",
+ "textures": {
+  "c": "minecraft:block/blue_candle_lit"
+ }
+}

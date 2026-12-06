@@ -15,6 +15,7 @@ public final class Config {
 	public static boolean crostataZuccaPiazzabile = true;
 	public static boolean vasiA64 = true;
 	public static boolean mirtilliNelMondo = true;
+	public static boolean camomillaNelMondo = true, saleNelMondo = true, trifogliNelMondo = true, rampicantiNelMondo = true;
 
 	private Config() {
 	}
@@ -43,6 +44,10 @@ public final class Config {
 		crostataZuccaPiazzabile = leggi(letto, "vanilla_changes", "placeable_pumpkin_pie", true, out);
 		vasiA64 = leggi(letto, "vanilla_changes", "decorated_pot_stack_64", true, out);
 		mirtilliNelMondo = leggi(letto, "worldgen", "blueberries", true, out);
+		camomillaNelMondo = leggi(letto, "worldgen", "chamomile", true, out);
+		saleNelMondo = leggi(letto, "worldgen", "salt", true, out);
+		trifogliNelMondo = leggi(letto, "worldgen", "clovers", true, out);
+		rampicantiNelMondo = leggi(letto, "worldgen", "flowering_vines", true, out);
 		try {
 			Files.writeString(p, g.toJson(out));
 		} catch (Exception e) {

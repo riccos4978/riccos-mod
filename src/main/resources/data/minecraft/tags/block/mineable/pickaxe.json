@@ -137,6 +137,24 @@
   "riccos:black_terracotta_panels",
   "riccos:deepslate_stairs",
   "riccos:deepslate_slab",
-  "riccos:deepslate_wall"
+  "riccos:deepslate_wall",
+  "riccos:salgemma",
+  "riccos:lampadario",
+  "riccos:lampadario_white",
+  "riccos:lampadario_light_gray",
+  "riccos:lampadario_gray",
+  "riccos:lampadario_black",
+  "riccos:lampadario_brown",
+  "riccos:lampadario_red",
+  "riccos:lampadario_orange",
+  "riccos:lampadario_yellow",
+  "riccos:lampadario_lime",
+  "riccos:lampadario_green",
+  "riccos:lampadario_cyan",
+  "riccos:lampadario_light_blue",
+  "riccos:lampadario_blue",
+  "riccos:lampadario_purple",
+  "riccos:lampadario_magenta",
+  "riccos:lampadario_pink"
  ]
 }

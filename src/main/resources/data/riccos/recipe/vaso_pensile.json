@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "decorations",
+ "ingredients": [
+  "minecraft:flower_pot",
+  "minecraft:iron_chain"
+ ],
+ "result": {
+  "id": "riccos:vaso_pensile"
+ }
+}

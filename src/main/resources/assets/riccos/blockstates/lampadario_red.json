@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "riccos:block/lampadario_red"
+  },
+  "lit=true": {
+   "model": "riccos:block/lampadario_red_acceso"
+  }
+ }
+}

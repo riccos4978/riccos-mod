@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "facing=north,ora=0": {
+   "model": "riccos:block/orologio_0"
+  },
+  "facing=north,ora=1": {
+   "model": "riccos:block/orologio_1"
+  },
+  "facing=north,ora=2": {
+   "model": "riccos:block/orologio_2"
+  },
+  "facing=north,ora=3": {
+   "model": "riccos:block/orologio_3"
+  },
+  "facing=north,ora=4": {
+   "model": "riccos:block/orologio_4"
+  },
+  "facing=north,ora=5": {
+   "model": "riccos:block/orologio_5"
+  },
+  "facing=north,ora=6": {
+   "model": "riccos:block/orologio_6"
+  },
+  "facing=north,ora=7": {
+   "model": "riccos:block/orologio_7"
+  },
+  "facing=north,ora=8": {
+   "model": "riccos:block/orologio_8"
+  },
+  "facing=north,ora=9": {
+   "model": "riccos:block/orologio_9"
+  },
+  "facing=north,ora=10": {
+   "model": "riccos:block/orologio_10"
+  },
+  "facing=north,ora=11": {
+   "model": "riccos:block/orologio_11"
+  },
+  "facing=east,ora=0": {
+   "model": "riccos:block/orologio_0",
+   "y": 90
+  },
+  "facing=east,ora=1": {
+   "model": "riccos:block/orologio_1",
+   "y": 90
+  },
+  "facing=east,ora=2": {
+   "model": "riccos:block/orologio_2",
+   "y": 90
+  },
+  "facing=east,ora=3": {
+   "model": "riccos:block/orologio_3",
+   "y": 90
+  },
+  "facing=east,ora=4": {
+   "model": "riccos:block/orologio_4",
+   "y": 90
+  },
+  "facing=east,ora=5": {
+   "model": "riccos:block/orologio_5",
+   "y": 90
+  },
+  "facing=east,ora=6": {
+   "model": "riccos:block/orologio_6",
+   "y": 90
+  },
+  "facing=east,ora=7": {
+   "model": "riccos:block/orologio_7",
+   "y": 90
+  },
+  "facing=east,ora=8": {
+   "model": "riccos:block/orologio_8",
+   "y": 90
+  },
+  "facing=east,ora=9": {
+   "model": "riccos:block/orologio_9",
+   "y": 90
+  },
+  "facing=east,ora=10": {
+   "model": "riccos:block/orologio_10",
+   "y": 90
+  },
+  "facing=east,ora=11": {
+   "model": "riccos:block/orologio_11",
+   "y": 90
+  },
+  "facing=south,ora=0": {
+   "model": "riccos:block/orologio_0",
+   "y": 180
+  },
+  "facing=south,ora=1": {
+   "model": "riccos:block/orologio_1",
+   "y": 180
+  },
+  "facing=south,ora=2": {
+   "model": "riccos:block/orologio_2",
+   "y": 180
+  },
+  "facing=south,ora=3": {
+   "model": "riccos:block/orologio_3",
+   "y": 180
+  },
+  "facing=south,ora=4": {
+   "model": "riccos:block/orologio_4",
+   "y": 180
+  },
+  "facing=south,ora=5": {
+   "model": "riccos:block/orologio_5",
+   "y": 180
+  },
+  "facing=south,ora=6": {
+   "model": "riccos:block/orologio_6",
+   "y": 180
+  },
+  "facing=south,ora=7": {
+   "model": "riccos:block/orologio_7",
+   "y": 180
+  },
+  "facing=south,ora=8": {
+   "model": "riccos:block/orologio_8",
+   "y": 180
+  },
+  "facing=south,ora=9": {
+   "model": "riccos:block/orologio_9",
+   "y": 180
+  },
+  "facing=south,ora=10": {
+   "model": "riccos:block/orologio_10",
+   "y": 180
+  },
+  "facing=south,ora=11": {
+   "model": "riccos:block/orologio_11",
+   "y": 180
+  },
+  "facing=west,ora=0": {
+   "model": "riccos:block/orologio_0",
+   "y": 270
+  },
+  "facing=west,ora=1": {
+   "model": "riccos:block/orologio_1",
+   "y": 270
+  },
+  "facing=west,ora=2": {
+   "model": "riccos:block/orologio_2",
+   "y": 270
+  },
+  "facing=west,ora=3": {
+   "model": "riccos:block/orologio_3",
+   "y": 270
+  },
+  "facing=west,ora=4": {
+   "model": "riccos:block/orologio_4",
+   "y": 270
+  },
+  "facing=west,ora=5": {
+   "model": "riccos:block/orologio_5",
+   "y": 270
+  },
+  "facing=west,ora=6": {
+   "model": "riccos:block/orologio_6",
+   "y": 270
+  },
+  "facing=west,ora=7": {
+   "model": "riccos:block/orologio_7",
+   "y": 270
+  },
+  "facing=west,ora=8": {
+   "model": "riccos:block/orologio_8",
+   "y": 270
+  },
+  "facing=west,ora=9": {
+   "model": "riccos:block/orologio_9",
+   "y": 270
+  },
+  "facing=west,ora=10": {
+   "model": "riccos:block/orologio_10",
+   "y": 270
+  },
+  "facing=west,ora=11": {
+   "model": "riccos:block/orologio_11",
+   "y": 270
+  }
+ }
+}

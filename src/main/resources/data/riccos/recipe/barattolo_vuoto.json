@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "#minecraft:wooden_buttons"
+ ],
+ "result": {
+  "id": "riccos:barattolo_vuoto"
+ }
+}

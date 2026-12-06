@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "decorations",
+ "ingredients": [
+  "riccos:candelabro_brown",
+  "minecraft:iron_chain"
+ ],
+ "result": {
+  "id": "riccos:lampadario_brown"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "f": "riccos:block/orologio_5",
+  "w": "minecraft:block/dark_oak_planks",
+  "particle": "minecraft:block/dark_oak_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    2,
+    15
+   ],
+   "to": [
+    14,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#w",
+     "cullface": "south"
+    },
+    "east": {
+     "uv": [
+      0,
+      2,
+      1,
+      14
+     ],
+     "texture": "#w"
+    },
+    "west": {
+     "uv": [
+      0,
+      2,
+      1,
+      14
+     ],
+     "texture": "#w"
+    },
+    "up": {
+     "uv": [
+      2,
+      0,
+      14,
+      1
+     ],
+     "texture": "#w"
+    },
+    "down": {
+     "uv": [
+      2,
+      0,
+      14,
+      1
+     ],
+     "texture": "#w"
+    }
+   }
+  }
+ ]
+}

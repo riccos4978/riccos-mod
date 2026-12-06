@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_vuoto",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_vuoto",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ],
+     "name": "riccos:barattolo_vuoto"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

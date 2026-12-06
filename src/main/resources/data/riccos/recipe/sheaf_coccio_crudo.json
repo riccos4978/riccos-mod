@@ -3,10 +3,10 @@
  "category": "misc",
  "ingredients": [
   "minecraft:sheaf_pottery_sherd",
-  "minecraft:clay"
+  "minecraft:clay_ball"
  ],
  "result": {
   "id": "riccos:sheaf_coccio_crudo",
-  "count": 2
+  "count": 1
  }
 }

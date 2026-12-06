@@ -338,6 +338,14 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
+		// Giro dell'argilla: vaso crudo (4 palline a rombo) e mattone crudo (2 palline), da cuocere
+		Identifier vcid = id("vaso_crudo");
+		Block vasoCrudo = Registry.register(BuiltInRegistries.BLOCK, vcid, new VasoBlockCrudo(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).noOcclusion().setId(bk(vcid))));
+		Item vasoCrudoItem = Registry.register(BuiltInRegistries.ITEM, vcid, new BlockItem(vasoCrudo, new Item.Properties().setId(ik(vcid)).useBlockDescriptionPrefix()));
+		Identifier mcid = id("mattone_crudo");
+		Item mattoneCrudo = Registry.register(BuiltInRegistries.ITEM, mcid, new Item(new Item.Properties().setId(ik(mcid))));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> { out.accept(vasoCrudoItem); out.accept(mattoneCrudo); });
+
 		// Vasi da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
 		List<Item> vasiFiori = new ArrayList<>();
 		for (net.minecraft.world.item.DyeColor dc : net.minecraft.world.item.DyeColor.values()) {

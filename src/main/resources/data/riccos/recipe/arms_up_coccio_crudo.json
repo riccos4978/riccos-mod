@@ -3,10 +3,10 @@
  "category": "misc",
  "ingredients": [
   "minecraft:arms_up_pottery_sherd",
-  "minecraft:clay"
+  "minecraft:clay_ball"
  ],
  "result": {
   "id": "riccos:arms_up_coccio_crudo",
-  "count": 2
+  "count": 1
  }
 }

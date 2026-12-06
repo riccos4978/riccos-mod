@@ -124,5 +124,7 @@
  "item.riccos.vaso_fiori_green": "Green Flower Pot",
  "item.riccos.vaso_fiori_red": "Red Flower Pot",
  "item.riccos.vaso_fiori_black": "Black Flower Pot",
- "gui.riccos.recipebook.cottura": "Showing Kilnable"
+ "gui.riccos.recipebook.cottura": "Showing Kilnable",
+ "block.riccos.vaso_crudo": "Unfired Pot",
+ "item.riccos.mattone_crudo": "Unfired Brick"
 }

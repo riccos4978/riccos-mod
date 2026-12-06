@@ -124,5 +124,7 @@
  "item.riccos.vaso_fiori_green": "Vaso da fiori verde",
  "item.riccos.vaso_fiori_red": "Vaso da fiori rosso",
  "item.riccos.vaso_fiori_black": "Vaso da fiori nero",
- "gui.riccos.recipebook.cottura": "Mostra solo cuocibili"
+ "gui.riccos.recipebook.cottura": "Mostra solo cuocibili",
+ "block.riccos.vaso_crudo": "Vaso crudo",
+ "item.riccos.mattone_crudo": "Mattone crudo"
 }

@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": "riccos:vaso_crudo",
+ "result": {
+  "id": "minecraft:decorated_pot"
+ },
+ "experience": 0.3,
+ "cookingtime": 200
+}

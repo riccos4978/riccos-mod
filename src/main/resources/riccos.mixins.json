@@ -9,7 +9,8 @@
   "DecoratedPotRecipeMixin",
   "DecoratedPotBlockEntityMixin",
   "FlowerPotBlockMixin",
-  "RecipeManagerMixin"
+  "RecipeManagerMixin",
+  "ItemRemainderMixin"
  ],
  "injectors": {
   "defaultRequire": 1

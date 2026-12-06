@@ -307,5 +307,22 @@
  "block.riccos.quartz_wall": "Quartz Wall",
  "block.riccos.smooth_quartz_wall": "Smooth Quartz Wall",
  "block.riccos.quartz_brick_wall": "Quartz Brick Wall",
- "block.riccos.packed_mud_wall": "Packed Mud Wall"
+ "block.riccos.packed_mud_wall": "Packed Mud Wall",
+ "block.riccos.white_terracotta_panels": "White Terracotta Panels",
+ "block.riccos.orange_terracotta_panels": "Orange Terracotta Panels",
+ "block.riccos.magenta_terracotta_panels": "Magenta Terracotta Panels",
+ "block.riccos.light_blue_terracotta_panels": "Light Blue Terracotta Panels",
+ "block.riccos.yellow_terracotta_panels": "Yellow Terracotta Panels",
+ "block.riccos.lime_terracotta_panels": "Lime Terracotta Panels",
+ "block.riccos.pink_terracotta_panels": "Pink Terracotta Panels",
+ "block.riccos.gray_terracotta_panels": "Gray Terracotta Panels",
+ "block.riccos.light_gray_terracotta_panels": "Light Gray Terracotta Panels",
+ "block.riccos.cyan_terracotta_panels": "Cyan Terracotta Panels",
+ "block.riccos.purple_terracotta_panels": "Purple Terracotta Panels",
+ "block.riccos.blue_terracotta_panels": "Blue Terracotta Panels",
+ "block.riccos.brown_terracotta_panels": "Brown Terracotta Panels",
+ "block.riccos.green_terracotta_panels": "Green Terracotta Panels",
+ "block.riccos.red_terracotta_panels": "Red Terracotta Panels",
+ "block.riccos.black_terracotta_panels": "Black Terracotta Panels",
+ "itemGroup.riccos": "riccos's mod"
 }

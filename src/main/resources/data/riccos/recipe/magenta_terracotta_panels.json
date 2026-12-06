@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "minecraft:magenta_terracotta"
+ },
+ "result": {
+  "id": "riccos:magenta_terracotta_panels",
+  "count": 4
+ }
+}

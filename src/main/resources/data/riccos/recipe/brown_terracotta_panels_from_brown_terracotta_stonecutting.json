@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:brown_terracotta",
+ "result": {
+  "id": "riccos:brown_terracotta_panels",
+  "count": 1
+ }
+}

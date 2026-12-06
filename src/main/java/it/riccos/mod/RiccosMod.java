@@ -390,5 +390,6 @@ public class RiccosMod implements ModInitializer {
 
 		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
+		Costruzione.schedaCreativo();
 	}
 }

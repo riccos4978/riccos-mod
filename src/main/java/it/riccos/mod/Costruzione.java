@@ -113,9 +113,26 @@ public final class Costruzione {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
+	/** Scheda del creativo con tutte le aggiunte della mod (da chiamare dopo aver registrato tutto). */
+	public static void schedaCreativo() {
+		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli");
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", "riccos"),
+			net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
+				.title(net.minecraft.network.chat.Component.translatable("itemGroup.riccos"))
+				.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", "forno_vasaio"))))
+				.displayItems((params, out) -> {
+					for (Item i : BuiltInRegistries.ITEM) {
+						Identifier k = BuiltInRegistries.ITEM.getKey(i);
+						if (k.getNamespace().equals("riccos") && !nascosti.contains(k.getPath())) out.accept(i);
+					}
+				}).build());
+	}
+
 	public static void registra() {
 		blocco("sabuulum_slate", Sablum::new, di(Blocks.SMOOTH_SANDSTONE), TAB);
 		blocco("terracotta_panels", Pannelli::new, di(Blocks.TERRACOTTA), TAB);
+		for (String c : new String[] {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"})
+			blocco(c + "_terracotta_panels", Pannelli::new, di(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta"))), TAB);
 		Block paglia = blocco("thatch", Block::new, di(Blocks.HAY_BLOCK), TAB);
 		blocco("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, di(Blocks.HAY_BLOCK), TAB);
 		blocco("thatch_slab", SlabBlock::new, di(Blocks.HAY_BLOCK), TAB);

@@ -127,6 +127,22 @@
   "riccos:quartz_wall",
   "riccos:smooth_quartz_wall",
   "riccos:quartz_brick_wall",
-  "riccos:packed_mud_wall"
+  "riccos:packed_mud_wall",
+  "riccos:white_terracotta_panels",
+  "riccos:orange_terracotta_panels",
+  "riccos:magenta_terracotta_panels",
+  "riccos:light_blue_terracotta_panels",
+  "riccos:yellow_terracotta_panels",
+  "riccos:lime_terracotta_panels",
+  "riccos:pink_terracotta_panels",
+  "riccos:gray_terracotta_panels",
+  "riccos:light_gray_terracotta_panels",
+  "riccos:cyan_terracotta_panels",
+  "riccos:purple_terracotta_panels",
+  "riccos:blue_terracotta_panels",
+  "riccos:brown_terracotta_panels",
+  "riccos:green_terracotta_panels",
+  "riccos:red_terracotta_panels",
+  "riccos:black_terracotta_panels"
  ]
 }

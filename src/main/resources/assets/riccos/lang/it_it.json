@@ -307,5 +307,22 @@
  "block.riccos.quartz_wall": "Muretto di quarzo",
  "block.riccos.smooth_quartz_wall": "Muretto di quarzo liscio",
  "block.riccos.quartz_brick_wall": "Muretto di mattoni di quarzo",
- "block.riccos.packed_mud_wall": "Muretto di fango compatto"
+ "block.riccos.packed_mud_wall": "Muretto di fango compatto",
+ "block.riccos.white_terracotta_panels": "Pannelli di terracotta bianca",
+ "block.riccos.orange_terracotta_panels": "Pannelli di terracotta arancione",
+ "block.riccos.magenta_terracotta_panels": "Pannelli di terracotta magenta",
+ "block.riccos.light_blue_terracotta_panels": "Pannelli di terracotta azzurra",
+ "block.riccos.yellow_terracotta_panels": "Pannelli di terracotta gialla",
+ "block.riccos.lime_terracotta_panels": "Pannelli di terracotta lime",
+ "block.riccos.pink_terracotta_panels": "Pannelli di terracotta rosa",
+ "block.riccos.gray_terracotta_panels": "Pannelli di terracotta grigia",
+ "block.riccos.light_gray_terracotta_panels": "Pannelli di terracotta grigio chiaro",
+ "block.riccos.cyan_terracotta_panels": "Pannelli di terracotta ciano",
+ "block.riccos.purple_terracotta_panels": "Pannelli di terracotta viola",
+ "block.riccos.blue_terracotta_panels": "Pannelli di terracotta blu",
+ "block.riccos.brown_terracotta_panels": "Pannelli di terracotta marrone",
+ "block.riccos.green_terracotta_panels": "Pannelli di terracotta verde",
+ "block.riccos.red_terracotta_panels": "Pannelli di terracotta rossa",
+ "block.riccos.black_terracotta_panels": "Pannelli di terracotta nera",
+ "itemGroup.riccos": "riccos's mod"
 }

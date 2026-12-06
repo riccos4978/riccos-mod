@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "terracotta_panels_dye",
+ "pattern": [
+  "###",
+  "#D#",
+  "###"
+ ],
+ "key": {
+  "#": "riccos:terracotta_panels",
+  "D": "minecraft:light_blue_dye"
+ },
+ "result": {
+  "id": "riccos:light_blue_terracotta_panels",
+  "count": 8
+ }
+}

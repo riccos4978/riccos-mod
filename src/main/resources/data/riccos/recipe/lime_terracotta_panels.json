@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "minecraft:lime_terracotta"
+ },
+ "result": {
+  "id": "riccos:lime_terracotta_panels",
+  "count": 4
+ }
+}

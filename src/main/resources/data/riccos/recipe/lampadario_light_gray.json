@@ -1,6 +1,6 @@
 {
  "type": "minecraft:crafting_shapeless",
- "category": "decorations",
+ "category": "misc",
  "ingredients": [
   "riccos:candelabro_light_gray",
   "minecraft:iron_chain"

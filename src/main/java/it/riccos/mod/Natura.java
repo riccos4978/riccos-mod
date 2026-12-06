@@ -94,7 +94,7 @@ public final class Natura {
 		blocco("salt_stairs", p -> new net.minecraft.world.level.block.StairBlock(sb.defaultBlockState(), p) {}, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
 		blocco("salt_slab", net.minecraft.world.level.block.SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
 		blocco("salt_wall", net.minecraft.world.level.block.WallBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
-		blocco("salt_sack", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL), saleTab);
+		blocco("salt_sack", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK), saleTab);
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> saleTab.forEach(out::accept));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(camI);

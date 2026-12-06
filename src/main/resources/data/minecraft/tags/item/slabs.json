@@ -18,6 +18,19 @@
   "riccos:green_terracotta_slab",
   "riccos:red_terracotta_slab",
   "riccos:black_terracotta_slab",
-  "riccos:thatch_slab"
+  "riccos:thatch_slab",
+  "riccos:cracked_stone_brick_slab",
+  "riccos:chiseled_stone_brick_slab",
+  "riccos:deepslate_slab",
+  "riccos:cracked_deepslate_brick_slab",
+  "riccos:cracked_deepslate_tile_slab",
+  "riccos:netherrack_slab",
+  "riccos:cracked_nether_brick_slab",
+  "riccos:basalt_slab",
+  "riccos:smooth_basalt_slab",
+  "riccos:polished_basalt_slab",
+  "riccos:end_stone_slab",
+  "riccos:quartz_brick_slab",
+  "riccos:packed_mud_slab"
  ]
 }

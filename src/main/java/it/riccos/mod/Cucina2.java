@@ -121,17 +121,17 @@ public final class Cucina2 {
 		}
 
 		@Override
-		public boolean isValidBonemealTarget(LevelReader l, BlockPos p, BlockState s) {
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos p, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
 			return s.getValue(AGE) < 3;
 		}
 
 		@Override
-		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, RandomSource r, BlockPos p, BlockState s) {
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, RandomSource r, BlockPos p, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
 			return true;
 		}
 
 		@Override
-		public void performBonemeal(ServerLevel level, RandomSource r, BlockPos pos, BlockState s) {
+		public void performBonemeal(ServerLevel level, RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
 			level.setBlock(pos, s.setValue(AGE, Math.min(3, s.getValue(AGE) + 1 + r.nextInt(2))), 2);
 		}
 	}

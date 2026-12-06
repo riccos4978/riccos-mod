@@ -30,7 +30,7 @@ public final class CucinaScreens {
 	}
 
 	public static class Tagliere extends AbstractContainerScreen<Cucina.TagliereMenu> {
-		private static final Identifier TEX = Identifier.withDefaultNamespace("textures/gui/container/crafting_table.png");
+		private static final Identifier TEX = Identifier.fromNamespaceAndPath("riccos", "textures/gui/container/tagliere.png");
 
 		public Tagliere(Cucina.TagliereMenu m, Inventory inv, Component t) {
 			super(m, inv, t);

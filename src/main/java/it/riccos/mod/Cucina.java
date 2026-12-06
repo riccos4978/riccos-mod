@@ -83,7 +83,7 @@ public final class Cucina {
 	public record RicettaPentola(List<Predicate<ItemStack>> ingr, Item contenitore, Item risultato, int quanti, int tempo) {
 	}
 
-	/** ingredienti senza ordine (griglia 3x3); risultato e quantità. */
+	/** ingredienti senza ordine (6 slot); risultato e quantità. */
 	public record RicettaTagliere(List<Predicate<ItemStack>> ingr, Item risultato, int quanti) {
 	}
 
@@ -398,7 +398,7 @@ public final class Cucina {
 	}
 
 	public static class TagliereMenu extends AbstractContainerMenu {
-		final SimpleContainer griglia = new SimpleContainer(9) {
+		final SimpleContainer griglia = new SimpleContainer(6) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -429,14 +429,14 @@ public final class Cucina {
 					super.onTake(p, st);
 				}
 			});
-			for (int r = 0; r < 3; r++)
+			for (int r = 0; r < 2; r++)
 				for (int k = 0; k < 3; k++) addSlot(new Slot(griglia, r * 3 + k, 30 + k * 18, 17 + r * 18, Slot.Section.INPUT));
 			addStandardInventorySlots(inv, 8, 84);
 		}
 
 		RicettaTagliere trova() {
 			List<ItemStack> l = new ArrayList<>();
-			for (int i = 0; i < 9; i++) l.add(griglia.getItem(i));
+			for (int i = 0; i < 6; i++) l.add(griglia.getItem(i));
 			for (RicettaTagliere r : TAGLIERE) if (abbina(r.ingr(), l) != null) return r;
 			return null;
 		}
@@ -452,7 +452,7 @@ public final class Cucina {
 			RicettaTagliere r = trova();
 			if (r == null) return;
 			List<ItemStack> l = new ArrayList<>();
-			for (int i = 0; i < 9; i++) l.add(griglia.getItem(i));
+			for (int i = 0; i < 6; i++) l.add(griglia.getItem(i));
 			int[] uso = abbina(r.ingr(), l);
 			for (int u : uso) {
 				ItemStack st = griglia.getItem(u);
@@ -488,14 +488,14 @@ public final class Cucina {
 				int volte = 0;
 				while (s.hasItem() && volte++ < 64) {
 					ItemStack r = s.getItem().copy();
-					if (!moveItemStackTo(r, 10, 46, true)) break;
+					if (!moveItemStackTo(r, 7, 43, true)) break;
 					consuma();
 				}
 				return ItemStack.EMPTY;
 			}
-			if (i < 10) {
-				if (!moveItemStackTo(st, 10, 46, true)) return ItemStack.EMPTY;
-			} else if (!moveItemStackTo(st, 1, 10, false)) return ItemStack.EMPTY;
+			if (i < 7) {
+				if (!moveItemStackTo(st, 7, 43, true)) return ItemStack.EMPTY;
+			} else if (!moveItemStackTo(st, 1, 7, false)) return ItemStack.EMPTY;
 			if (st.isEmpty()) s.setByPlayer(ItemStack.EMPTY);
 			else s.setChanged();
 			return copia;

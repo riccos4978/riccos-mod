@@ -4,8 +4,8 @@
  "decorators": [
   {
    "type": "riccos:tralci",
-   "probabilita": 0.6,
-   "lunghezza": 7
+   "probabilita": 0.35,
+   "lunghezza": 6
   }
  ],
  "foliage_placer": {

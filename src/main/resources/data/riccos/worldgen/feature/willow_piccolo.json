@@ -4,7 +4,7 @@
  "decorators": [
   {
    "type": "riccos:tralci",
-   "probabilita": 0.5,
+   "probabilita": 0.25,
    "lunghezza": 3
   }
  ],

@@ -52,7 +52,7 @@ public final class Salice {
 	}
 
 	public static void registra() {
-		WoodType legno = WoodType.OAK;
+		WoodType legno = new WoodType("willow", BlockSetType.DEFAULT_WOOD);
 		BlockSetType set = BlockSetType.DEFAULT_WOOD;
 		Block log = blocco("willow_log", RotatedPillarBlock::new, come(Blocks.OAK_LOG), COSTRUZIONE);
 		Block wood = blocco("willow_wood", RotatedPillarBlock::new, come(Blocks.OAK_WOOD), COSTRUZIONE);
@@ -78,9 +78,9 @@ public final class Salice {
 		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id("willow_hanging_sign"), new HangingSignItem(hsign, whsign,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
 		Block shelf = blocco("willow_shelf", ShelfBlock::new, come(Blocks.OAK_SHELF), COSTRUZIONE);
-		Block leaves = blocco("willow_leaves", p -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
+		Block leaves = blocco("willow_leaves", p -> new UntintedParticleLeavesBlock(0.01F, net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF4E6E22), java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id("willow"));
-		TreeGrower grower = new TreeGrower(WeightedList.of(), WeightedList.of(), WeightedList.of(), albero);
+		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
 		blocco("willow_sapling", p -> new SaplingBlock(grower, p) {}, come(Blocks.OAK_SAPLING), NATURA);
 		TRALCI = blocco("willow_fronds", TralciBlock::new, come(Blocks.VINE), NATURA);
 

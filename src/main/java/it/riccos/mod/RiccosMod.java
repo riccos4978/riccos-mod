@@ -338,6 +338,8 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
+		Salice.registra();
+
 		// Giro dell'argilla: vaso crudo (4 palline a rombo) e mattone crudo (2 palline), da cuocere
 		Identifier vcid = id("vaso_crudo");
 		Block vasoCrudo = Registry.register(BuiltInRegistries.BLOCK, vcid, new VasoBlockCrudo(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).noOcclusion().setId(bk(vcid))));

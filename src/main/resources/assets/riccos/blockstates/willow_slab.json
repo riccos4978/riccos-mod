@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/willow_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/willow_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/willow_slab_top"
+  }
+ }
+}

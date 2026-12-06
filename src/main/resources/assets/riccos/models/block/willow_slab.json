@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "riccos:block/willow_planks",
+  "side": "riccos:block/willow_planks",
+  "top": "riccos:block/willow_planks"
+ }
+}

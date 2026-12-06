@@ -75,7 +75,7 @@ public class TroncoCavoBlock extends BaseEntityBlock implements SimpleWaterlogge
 
 	@Override
 	protected FluidState getFluidState(BlockState s) {
-		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
+		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
 	}
 
 	@Override

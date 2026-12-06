@@ -13,9 +13,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_white",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "1"
         }
        }
@@ -24,9 +24,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_orange",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "2"
         }
        }
@@ -35,9 +35,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_magenta",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "3"
         }
        }
@@ -46,9 +46,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_light_blue",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "4"
         }
        }
@@ -57,9 +57,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_yellow",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "5"
         }
        }
@@ -68,9 +68,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_lime",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "6"
         }
        }
@@ -79,9 +79,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_pink",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "7"
         }
        }
@@ -90,9 +90,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_gray",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "8"
         }
        }
@@ -101,9 +101,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_light_gray",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "9"
         }
        }
@@ -112,9 +112,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_cyan",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "10"
         }
        }
@@ -123,9 +123,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_purple",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "11"
         }
        }
@@ -134,9 +134,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_blue",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "12"
         }
        }
@@ -145,9 +145,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_brown",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "13"
         }
        }
@@ -156,9 +156,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_green",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "14"
         }
        }
@@ -167,9 +167,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_red",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "15"
         }
        }
@@ -178,9 +178,9 @@
        "type": "minecraft:item",
        "name": "riccos:vaso_fiori_black",
        "condition": {
-        "type": "minecraft:block_state_property",
-        "block": "minecraft:potted_birch_sapling",
-        "properties": {
+        "type": "minecraft:match_block",
+        "blocks": "minecraft:potted_birch_sapling",
+        "state": {
          "colore": "16"
         }
        }

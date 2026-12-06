@@ -338,18 +338,6 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
-		// Piastrelle: 8 terracotta + un coccio al banco da lavoro = 8 piastrelle col motivo del coccio
-		List<Item> piastrelle = new ArrayList<>();
-		for (Identifier src : sorgenti) {
-			Item coccio = BuiltInRegistries.ITEM.getValue(src);
-			Identifier pid = id("piastrella_" + src.getPath().replace("_pottery_sherd", ""));
-			Block b = Registry.register(BuiltInRegistries.BLOCK, pid,
-				new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).setId(bk(pid))));
-			piastrelle.add(Registry.register(BuiltInRegistries.ITEM, pid,
-				new PiastrellaItem(b, new Item.Properties().setId(ik(pid)).useBlockDescriptionPrefix(), coccio)));
-		}
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> piastrelle.forEach(out::accept));
-
 		// Vasi da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
 		List<Item> vasiFiori = new ArrayList<>();
 		for (net.minecraft.world.item.DyeColor dc : net.minecraft.world.item.DyeColor.values()) {

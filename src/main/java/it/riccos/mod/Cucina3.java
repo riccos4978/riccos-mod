@@ -396,6 +396,9 @@ public final class Cucina3 {
 			ctx.modify(libro, b -> b.set(DataComponents.WRITTEN_BOOK_CONTENT, libro())));
 
 		if (Config.cuoco) cuoco();
+		// carne marcia nella compostiera (50%)
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(Items.ROTTEN_FLESH, b -> b.set(DataComponents.COMPOSTABLE,
+			new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))));
 		if (Config.zuppe16) net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
 			for (Item z : new Item[] {Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.BEETROOT_SOUP, Items.SUSPICIOUS_STEW})
 				ctx.modify(z, b -> b.set(DataComponents.MAX_STACK_SIZE, 16));

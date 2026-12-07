@@ -255,7 +255,7 @@ public final class Cucina3 {
 	}
 
 	static void cuoco() {
-t.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("cuoco"));
+		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("cuoco"));
 		java.util.Set<BlockState> stati = java.util.Set.copyOf(Cucina.PENTOLA_BLOCCO.getStateDefinition().getPossibleStates());
 		var ph = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, poi, new net.minecraft.world.entity.ai.village.poi.PoiType(stati, 1, 1));
 		net.minecraft.world.entity.ai.village.poi.PoiTypes.registerBlockStates(ph, stati);
@@ -264,8 +264,6 @@ t.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Regist
 		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, id("cuoco"), new net.minecraft.world.entity.npc.villager.VillagerProfession(
 			Component.translatable("entity.riccos.villager.cuoco"), h -> h.is(poi), h -> h.is(poi),
 			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER, scambi));
-
-		net.fabricmc.fabric.api.creativetab.v1.Creat
 	}
 
 	public static void registra() {

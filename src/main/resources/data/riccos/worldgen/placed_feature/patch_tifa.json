@@ -10,7 +10,7 @@
   },
   {
    "type": "minecraft:heightmap",
-   "heightmap": "WORLD_SURFACE_WG"
+   "heightmap": "OCEAN_FLOOR_WG"
   },
   {
    "type": "minecraft:biome"
@@ -46,8 +46,8 @@
     "type": "minecraft:all_of",
     "predicates": [
      {
-      "type": "minecraft:matching_blocks",
-      "blocks": "minecraft:air"
+      "type": "minecraft:matching_fluids",
+      "fluids": "minecraft:water"
      },
      {
       "type": "minecraft:matching_blocks",
@@ -65,61 +65,13 @@
        "minecraft:dirt",
        "minecraft:mud",
        "minecraft:sand",
-       "minecraft:podzol"
+       "minecraft:clay",
+       "minecraft:gravel"
       ],
       "offset": [
        0,
        -1,
        0
-      ]
-     },
-     {
-      "type": "minecraft:any_of",
-      "predicates": [
-       {
-        "type": "minecraft:matching_fluids",
-        "fluids": [
-         "minecraft:water"
-        ],
-        "offset": [
-         1,
-         -1,
-         0
-        ]
-       },
-       {
-        "type": "minecraft:matching_fluids",
-        "fluids": [
-         "minecraft:water"
-        ],
-        "offset": [
-         -1,
-         -1,
-         0
-        ]
-       },
-       {
-        "type": "minecraft:matching_fluids",
-        "fluids": [
-         "minecraft:water"
-        ],
-        "offset": [
-         0,
-         -1,
-         1
-        ]
-       },
-       {
-        "type": "minecraft:matching_fluids",
-        "fluids": [
-         "minecraft:water"
-        ],
-        "offset": [
-         0,
-         -1,
-         -1
-        ]
-       }
       ]
      }
     ]

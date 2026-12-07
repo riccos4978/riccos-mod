@@ -46,6 +46,53 @@ public final class Fiori {
 		}
 	}
 
+	/** Tifa: la parte bassa sta solo in acqua (waterloggata), radicata su terra, fango, sabbia, argilla o ghiaia. */
+	public static class Tifa extends DoublePlantBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
+		public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+
+		public Tifa(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(WATERLOGGED);
+		}
+
+		@Override
+		protected boolean mayPlaceOn(BlockState s, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+			return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(Blocks.CLAY) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+			var fl = ctx.getLevel().getFluidState(ctx.getClickedPos());
+			if (!fl.is(net.minecraft.world.level.material.Fluids.WATER) || !fl.isSource()) return null;
+			if (!ctx.getLevel().getFluidState(ctx.getClickedPos().above()).isEmpty()) return null;
+			BlockState s = super.getStateForPlacement(ctx);
+			return s == null ? null : s.setValue(WATERLOGGED, true);
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+			if (state.getValue(HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER && !state.getValue(WATERLOGGED)) return false;
+			return super.canSurvive(state, level, pos);
+		}
+
+		@Override
+		protected net.minecraft.world.level.material.FluidState getFluidState(BlockState s) {
+			return s.getValue(WATERLOGGED) ? net.minecraft.world.level.material.Fluids.WATER.getSource() : super.getFluidState(s);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction d, BlockPos nPos, BlockState nState, net.minecraft.util.RandomSource r) {
+			if (s.getValue(WATERLOGGED)) ticks.scheduleTick(pos, net.minecraft.world.level.material.Fluids.WATER, net.minecraft.world.level.material.Fluids.WATER.getTickDelay(level));
+			return super.updateShape(s, level, ticks, pos, d, nPos, nState, r);
+		}
+	}
+
 	static Identifier id(String n) {
 		return Identifier.fromNamespaceAndPath("riccos", n);
 	}
@@ -82,12 +129,16 @@ public final class Fiori {
 		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
 		Block ste = blocco("stella_alpina", new FlowerBlock(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
 		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
-		Block tifa = blocco("tifa", new DoublePlantBlock(pr("tifa", Blocks.PEONY)));
+		Block tifa = blocco("tifa", new Tifa(pr("tifa", Blocks.PEONY)));
 		oggetto("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
 		Block nin = blocco("ninfea_fiorita", new LilyPadBlock(pr("ninfea_fiorita", Blocks.LILY_PAD)) {});
 		oggetto("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
 		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
 		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
+		for (Block f : new Block[] {lav, ste}) {
+			String n = "potted_" + BuiltInRegistries.BLOCK.getKey(f).getPath();
+			blocco(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
+		}
 		for (String t : TAPPETI) {
 			Block b = blocco(t, new FlowerBedBlock(pr(t, Blocks.WILDFLOWERS), 3) {});
 			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));

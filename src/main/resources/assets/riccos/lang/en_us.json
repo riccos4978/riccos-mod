@@ -698,5 +698,7 @@
  "block.riccos.fiori_arancioni": "Orange Petals",
  "block.riccos.fiori_magenta": "Magenta Wildflowers",
  "block.riccos.fiori_rossi": "Red Wildflowers",
- "item.riccos.baccello_glicine": "Wisteria Pod"
+ "item.riccos.baccello_glicine": "Wisteria Pod",
+ "block.riccos.potted_lavanda": "Potted Lavender",
+ "block.riccos.potted_stella_alpina": "Potted Edelweiss"
 }

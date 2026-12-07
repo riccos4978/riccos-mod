@@ -683,5 +683,7 @@
  "block.riccos.fiori_arancioni": "Petali arancioni",
  "block.riccos.fiori_magenta": "Fiori magenta",
  "block.riccos.fiori_rossi": "Fiori rossi",
- "item.riccos.baccello_glicine": "Baccello di glicine"
+ "item.riccos.baccello_glicine": "Baccello di glicine",
+ "block.riccos.potted_lavanda": "Lavanda in vaso",
+ "block.riccos.potted_stella_alpina": "Stella alpina in vaso"
 }

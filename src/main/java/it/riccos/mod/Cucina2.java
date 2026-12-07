@@ -209,25 +209,15 @@ public final class Cucina2 {
 
 		// pentola
 		Item zPom = piatto("zuppa_pomodoro", 6, 7, Items.BOWL, 16);
-		Item zCip = piatto("zuppa_cipolle", 7, 8, Items.BOWL, 16);
-		Item invo = piatto("involtini_lattuga", 7, 8, null, 16);
-		Item rFun = piatto("risotto_funghi", 7, 8, Items.BOWL, 16);
 		Item rZuc = piatto("risotto_zucca", 7, 8, Items.BOWL, 16);
 		Item rPol = piatto("riso_pollo", 8, 9, Items.BOWL, 16);
 		Item frit = piatto("frittata", 7, 8, null, 16);
-		Item zCar = piatto("zuppa_carne", 8, 9, Items.BOWL, 16);
-		Item verd = piatto("verdure_vapore", 6, 7, Items.BOWL, 16);
 		Item spez = piatto("spezzatino_montone", 8, 9, Items.BOWL, 16);
 		var P = Cucina.PENTOLA;
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(pomodoro), Cucina.di(pomodoro), Cucina.di(Items.BAKED_POTATO)), Items.BOWL, zPom, 1, 200));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(cipolla), Cucina.di(cipolla), Cucina.di(fetta)), Items.BOWL, zCip, 1, 200));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(lattuga), Cucina.di(lattuga), CARNE, Cucina.di(Items.CARROT)), null, invo, 2, 200));
-		P.add(new Cucina.RicettaPentola(List.of(R, FUNGO, Cucina.di(fetta)), Items.BOWL, rFun, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(R, Cucina.di(Items.PUMPKIN), Cucina.di(cipolla)), Items.BOWL, rZuc, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(R, Cucina.di(Items.COOKED_CHICKEN), Cucina.di(Items.CARROT)), Items.BOWL, rPol, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.EGG), Cucina.di(fetta), Cucina.di(cipolla)), null, frit, 1, 200));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_BEEF), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.CARROT), Cucina.di(cipolla)), Items.BOWL, zCar, 1, 200));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.CARROT), Cucina.di(Items.POTATO), Cucina.di(Items.BEETROOT), Cucina.di(cipolla)), Items.BOWL, verd, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_MUTTON), Cucina.di(Items.POTATO), Cucina.di(Items.CARROT), Cucina.di(pomodoro)), Items.BOWL, spez, 1, 200));
 		for (Cucina.RicettaPentola r : P) if (r.contenitore() != null) Cucina.CONTENITORE.put(r.risultato(), r.contenitore());
 

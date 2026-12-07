@@ -34,7 +34,7 @@ public class TralciDecorator extends TreeDecorator {
 			if (!ctx.isAir(giu) || ctx.random().nextFloat() >= probabilita) continue;
 			int n = 1 + ctx.random().nextInt(lunghezza);
 			for (int i = 0; i < n && ctx.isAir(giu); i++) {
-				ctx.setBlock(giu, Salice.TRALCI.defaultBlockState());
+				ctx.setBlock(giu, Salice.TRALCI.defaultBlockState().setValue(TralciBlock.PUNTA, i == n - 1 || !ctx.isAir(giu.below())));
 				giu = giu.below();
 			}
 		}

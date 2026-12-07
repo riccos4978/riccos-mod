@@ -17,8 +17,23 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class TralciBlock extends Block {
 	private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
 
+	/** Ultimo pezzo in basso: fili tagliati ad altezze diverse, come le liane delle bacche luminose. */
+	public static final net.minecraft.world.level.block.state.properties.BooleanProperty PUNTA =
+		net.minecraft.world.level.block.state.properties.BooleanProperty.create("punta");
+
 	public TralciBlock(Properties props) {
 		super(props);
+		registerDefaultState(defaultBlockState().setValue(PUNTA, true));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+		b.add(PUNTA);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+		return defaultBlockState().setValue(PUNTA, !ctx.getLevel().getBlockState(ctx.getClickedPos().below()).is(this));
 	}
 
 	@Override
@@ -35,6 +50,7 @@ public class TralciBlock extends Block {
 	@Override
 	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir, BlockPos nPos, BlockState nState, RandomSource random) {
 		if (dir == Direction.UP && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
+		if (dir == Direction.DOWN) return state.setValue(PUNTA, !nState.is(this));
 		return super.updateShape(state, level, ticks, pos, dir, nPos, nState, random);
 	}
 }

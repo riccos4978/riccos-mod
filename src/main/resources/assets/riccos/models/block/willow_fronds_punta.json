@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "riccos:block/willow_fronds_punta"
+ }
+}

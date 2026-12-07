@@ -126,6 +126,24 @@ public final class Costruzione {
 		return "costruzione";
 	}
 
+	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
+	static final String[] GRUPPI_CUCINA = {
+		"pentola|fornello|tagliere|credenza.*|ricettario|cappello_cuoco|grembiule",
+		"sale|farina|impasto.*|pomodoro|cipolla|lattuga|riso|mirtilli|fetta_formaggio|forma_formaggio|fiore_secco_.*",
+		"cassa_.*|crate.*|.*_crate|barile_.*|sacco_riso",
+		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",
+		"salsa_pomodoro|succo_.*|sidro_mele|cioccolata_calda|te_.*",
+		"zuppa.*|risotto.*|riso_.*|pure_patate|verdure_vapore|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*|uovo_tegamino|frittata|carne_secca|patata_ripiena",
+		"bruschetta|focaccia|pane_.*|panino_.*",
+		"insalata_.*|involt.*|spiedino_.*|macedonia|piatto_formaggi",
+		"pollo_arrosto|prosciutto_miele|zucca_ripiena",
+		"torta_.*|crostata_.*"};
+
+	static int gruppoCucina(String n) {
+		for (int i = 0; i < GRUPPI_CUCINA.length; i++) if (n.matches(GRUPPI_CUCINA[i])) return i;
+		return GRUPPI_CUCINA.length;
+	}
+
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli");
 		String[][] schede = {{"costruzione", "terracotta_panels"}, {"natura", "willow_sapling"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}};
@@ -135,12 +153,16 @@ public final class Costruzione {
 					.title(net.minecraft.network.chat.Component.translatable("itemGroup.riccos." + sc[0]))
 					.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", sc[1]))))
 					.displayItems((params, out) -> {
+						java.util.List<Item> lista = new java.util.ArrayList<>();
 						for (Item i : BuiltInRegistries.ITEM) {
 							Identifier k = BuiltInRegistries.ITEM.getKey(i);
 							String n = k.getPath();
 							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
-							if (categoria(n).equals(sc[0])) out.accept(i);
+							if (categoria(n).equals(sc[0])) lista.add(i);
 						}
+						if (sc[0].equals("cucina")) lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppoCucina(BuiltInRegistries.ITEM.getKey(i).getPath()))
+							.thenComparing(i -> BuiltInRegistries.ITEM.getKey(i).getPath()));
+						lista.forEach(out::accept);
 					}).build());
 		}
 	}

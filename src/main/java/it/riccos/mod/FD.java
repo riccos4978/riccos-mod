@@ -493,9 +493,11 @@ public final class FD {
 		NOURISHMENT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id("nourishment"), new Nutrimento());
 
 		List<JsonObject> blocchi = new ArrayList<>();
+		java.util.Map<String, String> resti = new java.util.HashMap<>();
 		for (JsonElement el : leggi("oggetti.json")) {
 			JsonObject o = el.getAsJsonObject();
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
+			if (o.has("resto")) resti.put("riccos:" + n, o.get("resto").getAsString());
 			switch (k) {
 				case "item" -> reg(n, new Item(proprieta(n, o)));
 				case "knife" -> {
@@ -554,8 +556,8 @@ public final class FD {
 			for (JsonElement x : o.getAsJsonArray("ingr")) in.add(ingr(x));
 			Item out = item(o.get("out").getAsString());
 			if (out == Items.AIR) continue;
-			Item cont = out.getDefaultInstance().get(net.minecraft.core.component.DataComponents.USE_REMAINDER) != null
-				? out.getDefaultInstance().get(net.minecraft.core.component.DataComponents.USE_REMAINDER).convertInto().create().getItem() : null;
+			String oid = o.get("out").getAsString();
+			Item cont = resti.containsKey(oid) ? item(resti.get(oid)) : Cucina.CONTENITORE.get(out);
 			if (cont == null && BuiltInRegistries.ITEM.getKey(out).getNamespace().equals("minecraft")) cont = Items.BOWL;
 			Cucina.PENTOLA.add(new Cucina.RicettaPentola(in, cont, out, o.get("n").getAsInt(), o.get("tempo").getAsInt()));
 			if (cont != null) Cucina.CONTENITORE.put(out, cont);

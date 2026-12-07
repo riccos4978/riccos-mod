@@ -456,5 +456,15 @@
  "item.riccos.panino_salmone_verdure": "Panino col salmone e verdure",
  "item.riccos.panino_pollo_verdure": "Panino col pollo e verdure",
  "item.riccos.cappello_cuoco": "Cappello da cuoco",
- "item.riccos.grembiule": "Grembiule"
+ "item.riccos.grembiule": "Grembiule",
+ "item.riccos.te_misto": "Tè misto",
+ "item.riccos.te_misto.con": "Tè misto (%s e %s)",
+ "block.riccos.bottiglie": "Bottiglie",
+ "block.riccos.bottiglia_modello": "Bottiglia",
+ "fiore.riccos.fiore_secco_camomilla": "camomilla",
+ "fiore.riccos.fiore_secco_margherita": "margherita",
+ "fiore.riccos.fiore_secco_fiordaliso": "fiordaliso",
+ "fiore.riccos.fiore_secco_papavero": "papavero",
+ "fiore.riccos.fiore_secco_allium": "allium",
+ "fiore.riccos.fiore_secco_dente_di_leone": "dente di leone"
 }

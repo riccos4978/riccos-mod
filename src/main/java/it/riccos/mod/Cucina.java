@@ -99,6 +99,8 @@ public final class Cucina {
 	public static final List<RicettaPentola> PENTOLA = new ArrayList<>();
 	public static final List<RicettaTagliere> TAGLIERE = new ArrayList<>();
 	static final Map<Item, Item> CONTENITORE = new HashMap<>();
+	/** Ritocchi al risultato di una ricetta (es. effetti del tè misto). */
+	public static final Map<RicettaPentola, java.util.function.UnaryOperator<ItemStack>> RIFINITURA = new java.util.IdentityHashMap<>();
 
 	/** Trova quale slot usa ogni ingrediente (ogni slot una volta sola); null se non combacia. */
 	static int[] abbina(List<Predicate<ItemStack>> ingr, List<ItemStack> slot) {
@@ -221,6 +223,8 @@ public final class Cucina {
 			boolean cambiato = prima != (be.caldo == 1);
 			if (r != null && be.caldo == 1) {
 				ItemStack out = new ItemStack(r.risultato(), r.quanti());
+				var fin = RIFINITURA.get(r);
+				if (fin != null) out = fin.apply(out);
 				int dest = r.contenitore() == null ? 8 : 6;
 				if (sta(be.items.get(dest), out)) {
 					be.totale = r.tempo();

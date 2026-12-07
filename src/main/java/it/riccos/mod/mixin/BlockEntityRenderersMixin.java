@@ -20,5 +20,7 @@ public abstract class BlockEntityRenderersMixin {
 	private static void riccos$troncoCavo(WritableRegistry<BlockEntityRendererProvider<?, ?>> reg, CallbackInfo ci) {
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "tronco_cavo")),
 			(BlockEntityRendererProvider<it.riccos.mod.TroncoCavoBlockEntity, TroncoCavoRenderer.Stato>) TroncoCavoRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "bottiglie")),
+			(BlockEntityRendererProvider<it.riccos.mod.Bottiglie.BE, it.riccos.mod.BottiglieRenderer.Stato>) it.riccos.mod.BottiglieRenderer::new);
 	}
 }

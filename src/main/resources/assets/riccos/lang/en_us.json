@@ -456,5 +456,15 @@
  "item.riccos.panino_salmone_verdure": "Salmone Veggie Sandwich",
  "item.riccos.panino_pollo_verdure": "Pollo Veggie Sandwich",
  "item.riccos.cappello_cuoco": "Chef Hat",
- "item.riccos.grembiule": "Apron"
+ "item.riccos.grembiule": "Apron",
+ "item.riccos.te_misto": "Mixed Tea",
+ "item.riccos.te_misto.con": "Mixed Tea (%s and %s)",
+ "block.riccos.bottiglie": "Bottles",
+ "block.riccos.bottiglia_modello": "Bottle",
+ "fiore.riccos.fiore_secco_camomilla": "Chamomile",
+ "fiore.riccos.fiore_secco_margherita": "Oxeye Daisy",
+ "fiore.riccos.fiore_secco_fiordaliso": "Cornflower",
+ "fiore.riccos.fiore_secco_papavero": "Poppy",
+ "fiore.riccos.fiore_secco_allium": "Allium",
+ "fiore.riccos.fiore_secco_dente_di_leone": "Dandelion"
 }

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "tipo=0": {
+   "model": "riccos:block/bottiglia/bottiglia_allungata"
+  },
+  "tipo=1": {
+   "model": "riccos:block/bottiglia/salsa_pomodoro"
+  },
+  "tipo=2": {
+   "model": "riccos:block/bottiglia/salsa_pomodoro_3"
+  },
+  "tipo=3": {
+   "model": "riccos:block/bottiglia/salsa_pomodoro_2"
+  },
+  "tipo=4": {
+   "model": "riccos:block/bottiglia/salsa_pomodoro_1"
+  },
+  "tipo=5": {
+   "model": "riccos:block/bottiglia/succo_anguria"
+  },
+  "tipo=6": {
+   "model": "riccos:block/bottiglia/sidro_mele"
+  },
+  "tipo=7": {
+   "model": "riccos:block/bottiglia/succo_bacche"
+  },
+  "tipo=8": {
+   "model": "riccos:block/bottiglia/succo_mirtilli"
+  },
+  "tipo=9": {
+   "model": "riccos:block/bottiglia/succo_carota"
+  }
+ }
+}

@@ -87,7 +87,8 @@ public final class Cucina3 {
 	}
 
 	static Item bevanda(String n, float cosce, float sat, Item resto) {
-		return reg(n, new Item(ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(resto)));
+		Item.Properties p = ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(resto);
+		return reg(n, resto == Items.GLASS_BOTTLE ? new Item(p) : new Bottiglie.Bottiglia(p));
 	}
 
 	static Item te(String n, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> eff, int tick) {
@@ -205,7 +206,12 @@ public final class Cucina3 {
 			.append(Component.literal("Ricettario\n\n").withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED))
 			.append("Tutte le ricette della cucina.\n\nPrima la Pentola (va su un fuoco acceso), poi il Tagliere.")));
 		pp.add(Filterable.passThrough(Component.literal("\n\n\n      PENTOLA").withStyle(ChatFormatting.BOLD)));
-		for (Cucina.RicettaPentola r : Cucina.PENTOLA) pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), r.contenitore())));
+		boolean mistoFatto = false;
+		for (Cucina.RicettaPentola r : Cucina.PENTOLA) if (Cucina.RIFINITURA.containsKey(r)) {
+			if (!mistoFatto) pp.add(Filterable.passThrough(Component.empty().append(Component.literal("Tè misto\n\n").withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED))
+				.append("- Bottiglia di vetro\n- 2 fiori secchi diversi\n- Secchio d'acqua\n\nDà entrambi gli effetti, a metà durata.")));
+			mistoFatto = true;
+		} else pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), r.contenitore())));
 		pp.add(Filterable.passThrough(Component.literal("\n\n\n      TAGLIERE").withStyle(ChatFormatting.BOLD)));
 		for (Cucina.RicettaTagliere r : Cucina.TAGLIERE) pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), null)));
 		if (pp.size() > 100) pp = pp.subList(0, 100);
@@ -217,11 +223,11 @@ public final class Cucina3 {
 		Item sale = it("sale"), mirtilli = it("mirtilli");
 
 		// salsa di pomodoro: 4 dosi, ogni uso torna la bottiglia con una dose in meno
-		Item bott = reg("bottiglia_allungata", new Item(ip("bottiglia_allungata").stacksTo(16)));
-		Item s1 = reg("salsa_pomodoro_1", new Item(ip("salsa_pomodoro_1").stacksTo(16).craftRemainder(bott)));
-		Item s2 = reg("salsa_pomodoro_2", new Item(ip("salsa_pomodoro_2").stacksTo(16).craftRemainder(s1)));
-		Item s3 = reg("salsa_pomodoro_3", new Item(ip("salsa_pomodoro_3").stacksTo(16).craftRemainder(s2)));
-		Item s4 = reg("salsa_pomodoro", new Item(ip("salsa_pomodoro").stacksTo(16).craftRemainder(s3)));
+		Item bott = reg("bottiglia_allungata", new Bottiglie.Bottiglia(ip("bottiglia_allungata").stacksTo(16)));
+		Item s1 = reg("salsa_pomodoro_1", new Bottiglie.Bottiglia(ip("salsa_pomodoro_1").stacksTo(16).craftRemainder(bott)));
+		Item s2 = reg("salsa_pomodoro_2", new Bottiglie.Bottiglia(ip("salsa_pomodoro_2").stacksTo(16).craftRemainder(s1)));
+		Item s3 = reg("salsa_pomodoro_3", new Bottiglie.Bottiglia(ip("salsa_pomodoro_3").stacksTo(16).craftRemainder(s2)));
+		Item s4 = reg("salsa_pomodoro", new Bottiglie.Bottiglia(ip("salsa_pomodoro").stacksTo(16).craftRemainder(s3)));
 		TAB.remove(s1); TAB.remove(s2); TAB.remove(s3);
 		var SALSA = Cucina.di(s4, s3, s2, s1);
 		var P = Cucina.PENTOLA;
@@ -262,11 +268,35 @@ public final class Cucina3 {
 		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 2400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
 			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 1200}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 2400},
 			{"allium", net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 1200}, {"dente_di_leone", net.minecraft.world.effect.MobEffects.SATURATION, 7}};
-		for (Object[] t : tisane) {
+		Item misto = te("te_misto", net.minecraft.world.effect.MobEffects.ABSORPTION, 0);
+		Item[] secchi = new Item[tisane.length];
+		for (int k = 0; k < tisane.length; k++) {
+			Object[] t = tisane[k];
 			Item secco = reg("fiore_secco_" + t[0], new Item(ip("fiore_secco_" + t[0])));
+			secchi[k] = secco;
 			@SuppressWarnings("unchecked")
 			Item tea = te("te_" + t[0], (net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) t[1], (Integer) t[2]);
 			P.add(new Cucina.RicettaPentola(List.of(Cucina.di(secco), Cucina.di(secco), Cucina.di(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, tea, 1, 200));
+		}
+		// tè misto: 2 fiori diversi, entrambi gli effetti a metà durata
+		for (int a = 0; a < tisane.length; a++) for (int b = a + 1; b < tisane.length; b++) {
+			@SuppressWarnings("unchecked")
+			var ea = new net.minecraft.world.effect.MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) tisane[a][1], Math.max(4, (Integer) tisane[a][2] / 2), 0);
+			@SuppressWarnings("unchecked")
+			var eb = new net.minecraft.world.effect.MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) tisane[b][1], Math.max(4, (Integer) tisane[b][2] / 2), 0);
+			Item fa = secchi[a], fb = secchi[b];
+			var r = new Cucina.RicettaPentola(List.of(Cucina.di(fa), Cucina.di(fb), Cucina.di(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, misto, 1, 200);
+			P.add(r);
+			Cucina.RIFINITURA.put(r, st -> {
+				st.set(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumable.builder().consumeSeconds(1.6F)
+					.animation(net.minecraft.world.item.ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false)
+					.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(List.of(new net.minecraft.world.effect.MobEffectInstance(ea), new net.minecraft.world.effect.MobEffectInstance(eb))))
+					.build());
+				st.set(DataComponents.ITEM_NAME, Component.translatable("item.riccos.te_misto.con",
+					Component.translatable("fiore.riccos." + BuiltInRegistries.ITEM.getKey(fa).getPath()),
+					Component.translatable("fiore.riccos." + BuiltInRegistries.ITEM.getKey(fb).getPath())));
+				return st;
+			});
 		}
 
 		indossabile("cappello_cuoco", net.minecraft.world.entity.EquipmentSlot.HEAD);

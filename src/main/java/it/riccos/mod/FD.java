@@ -228,7 +228,7 @@ public final class FD {
 				ItemStack p = porzione(level);
 				if (ciotola && !player.isCreative()) st.shrink(1);
 				if (!player.getInventory().add(p)) Block.popResource(level, pos, p);
-				level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.0F);
 				dopo(s, level, pos);
 			}
 			return InteractionResult.SUCCESS;
@@ -239,7 +239,7 @@ public final class FD {
 		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 			if (rimaste(s) <= 0) {
 				if (!level.isClientSide()) {
-					level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.8F, 0.8F);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 0.8F);
 					level.removeBlock(pos, false);
 				}
 				return InteractionResult.SUCCESS;
@@ -387,7 +387,7 @@ public final class FD {
 				if (!level.isClientSide()) {
 					be.sopra = st.copyWithCount(1);
 					if (!player.isCreative()) st.shrink(1);
-					level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1F, 0.8F);
 					be.aggiorna();
 				}
 				return InteractionResult.SUCCESS;

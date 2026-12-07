@@ -44,8 +44,8 @@ public class FDRenderer implements BlockEntityRenderer<FD.TagliereBE, FDRenderer
 		if (s.item.isEmpty()) return;
 		pose.pushPose();
 		pose.translate(0.5, 0.08, 0.5);
-		pose.mulPose(Axis.YP.rotationDegrees(s.angolo));
-		pose.mulPose(Axis.XP.rotationDegrees(90));
+		pose.rotateDegrees(Axis.YP, s.angolo);
+		pose.rotateDegrees(Axis.XP, 90);
 		pose.scale(0.6F, 0.6F, 0.6F);
 		s.item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		pose.popPose();

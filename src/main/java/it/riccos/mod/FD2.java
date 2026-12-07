@@ -233,11 +233,6 @@ public final class FD2 {
 		}
 
 		@Override
-		protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-			return simpleCodec(PadellaBlock::new);
-		}
-
-		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 			b.add(FACING, SUPPORT);
 		}
@@ -300,7 +295,8 @@ public final class FD2 {
 		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 			if (!(level.getBlockEntity(pos) instanceof PadellaBE be) || be.oggetti.get(0).isEmpty()) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
-				player.getInventory().placeItemBackInInventory(be.oggetti.get(0).copy());
+				ItemStack c = be.oggetti.get(0).copy();
+				if (!player.getInventory().add(c)) player.drop(c, false);
 				be.oggetti.set(0, ItemStack.EMPTY);
 				be.aggiorna();
 			}
@@ -332,7 +328,7 @@ public final class FD2 {
 			if (sopra.is(Blocks.BROWN_MUSHROOM)) level.setBlock(su, colonia("brown").defaultBlockState(), 3);
 			else if (sopra.is(Blocks.RED_MUSHROOM)) level.setBlock(su, colonia("red").defaultBlockState(), 3);
 			else if ((sopra.is(BlockTags.CROPS) || sopra.is(BlockTags.SAPLINGS)) && sopra.getBlock() instanceof BonemealableBlock b
-				&& r.nextFloat() < 0.2F && b.isValidBonemealTarget(level, su, sopra)) b.performBonemeal(level, r, su, sopra);
+				&& r.nextFloat() < 0.2F && b.isValidBonemealTarget(level, su, sopra, net.minecraft.world.level.block.BonemealSource.MOB)) b.performBonemeal(level, r, su, sopra, net.minecraft.world.level.block.BonemealSource.MOB);
 		}
 
 		@Override
@@ -438,7 +434,7 @@ public final class FD2 {
 		@Override
 		protected boolean canSurvive(BlockState s, LevelReader level, BlockPos pos) {
 			BlockState sotto = level.getBlockState(pos.below());
-			return sotto.getBlock() instanceof TerraRicca || sotto.is(BlockTags.MUSHROOM_GROW_BLOCK);
+			return sotto.getBlock() instanceof TerraRicca || sotto.is(Blocks.MYCELIUM) || sotto.is(Blocks.PODZOL);
 		}
 
 		@Override
@@ -510,7 +506,7 @@ public final class FD2 {
 				if (p.getY() > level.getMinY() && level.getBlockState(p).canBeReplaced()) {
 					if (!level.isClientSide()) {
 						level.setBlock(p, defaultBlockState(), 3);
-						level.playSound(null, p, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1F, 1F);
+						level.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1F, 1F);
 						if (!player.isCreative()) st.shrink(1);
 					}
 					return InteractionResult.SUCCESS;
@@ -539,7 +535,7 @@ public final class FD2 {
 			if (!e.isSuppressingBounce() && dist > 1) {
 				var v = e.getDeltaMovement();
 				e.setDeltaMovement(v.x, Math.min(0.8, 0.12 * dist), v.z);
-				e.hurtMarked = true;
+				e.needsSync = true;
 			}
 		}
 	}
@@ -632,13 +628,13 @@ public final class FD2 {
 		blocco("organic_compost", new Compost(bp("organic_compost", Blocks.DIRT)));
 		blocco("brown_mushroom_colony", new Colonia(bp("brown_mushroom_colony", Blocks.BROWN_MUSHROOM), Items.BROWN_MUSHROOM));
 		blocco("red_mushroom_colony", new Colonia(bp("red_mushroom_colony", Blocks.RED_MUSHROOM), Items.RED_MUSHROOM));
-		blocco("rope", new Corda(bp("rope", Blocks.WHITE_WOOL).noCollision().strength(0.2F)));
-		blocco("safety_net", new Rete(bp("safety_net", Blocks.WHITE_WOOL).strength(0.2F).noOcclusion()));
+		blocco("rope", new Corda(bp("rope", Blocks.HAY_BLOCK).noCollision().strength(0.2F)));
+		blocco("safety_net", new Rete(bp("safety_net", Blocks.HAY_BLOCK).strength(0.2F).noOcclusion()));
 		blocco("straw_bale", new RotatedPillarBlock(bp("straw_bale", Blocks.HAY_BLOCK)));
-		blocco("canvas_rug", new CarpetBlock(bp("canvas_rug", Blocks.WHITE_CARPET)));
-		blocco("tatami", new Tatami(bp("tatami", Blocks.WHITE_WOOL)));
-		blocco("half_tatami_mat", new MezzoTatami(bp("half_tatami_mat", Blocks.WHITE_CARPET)));
-		blocco("full_tatami_mat", new TatamiIntero(bp("full_tatami_mat", Blocks.WHITE_CARPET)));
+		blocco("canvas_rug", new CarpetBlock(bp("canvas_rug", Blocks.MOSS_CARPET)));
+		blocco("tatami", new Tatami(bp("tatami", Blocks.HAY_BLOCK)));
+		blocco("half_tatami_mat", new MezzoTatami(bp("half_tatami_mat", Blocks.MOSS_CARPET)));
+		blocco("full_tatami_mat", new TatamiIntero(bp("full_tatami_mat", Blocks.MOSS_CARPET)));
 		Registry.register(BuiltInRegistries.ITEM, id("canvas"), new Item(ip("canvas")));
 
 		Block padella = Registry.register(BuiltInRegistries.BLOCK, id("skillet"), new PadellaBlock(bp("skillet", Blocks.IRON_BLOCK).strength(0.5F, 6F).noOcclusion()));

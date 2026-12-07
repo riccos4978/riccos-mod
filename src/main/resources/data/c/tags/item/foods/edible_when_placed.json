@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:apple_pie",
+   "required": false
+  },
+  {
+   "id": "riccos:sweet_berry_cheesecake",
+   "required": false
+  },
+  {
+   "id": "riccos:chocolate_pie",
+   "required": false
+  },
+  "#riccos:feasts"
+ ]
+}

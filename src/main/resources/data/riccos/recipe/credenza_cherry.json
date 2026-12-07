@@ -1,14 +1,15 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "group": "fd_cabinet",
  "key": {
-  "S": "minecraft:cherry_slab",
-  "T": "minecraft:cherry_trapdoor"
+  "D": "minecraft:cherry_trapdoor",
+  "_": "minecraft:cherry_slab"
  },
  "pattern": [
-  "SSS",
-  "T T",
-  "SSS"
+  "___",
+  "D D",
+  "___"
  ],
  "result": {
   "count": 1,

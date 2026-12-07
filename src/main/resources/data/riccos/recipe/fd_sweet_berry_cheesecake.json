@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "fd_sweet_berry_cheesecake",
+ "key": {
+  "O": "riccos:pie_crust",
+  "m": "#c:drinks/milk",
+  "s": "minecraft:sweet_berries"
+ },
+ "pattern": [
+  "sss",
+  "sss",
+  "mOm"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:sweet_berry_cheesecake"
+ }
+}

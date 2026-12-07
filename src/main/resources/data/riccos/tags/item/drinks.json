@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:milk_bottle",
+   "required": false
+  },
+  {
+   "id": "riccos:sidro_mele",
+   "required": false
+  },
+  {
+   "id": "riccos:succo_anguria",
+   "required": false
+  },
+  {
+   "id": "riccos:cioccolata_calda",
+   "required": false
+  }
+ ]
+}

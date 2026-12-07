@@ -1,0 +1,53 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:cake",
+   "required": false
+  },
+  {
+   "id": "minecraft:cookie",
+   "required": false
+  },
+  {
+   "id": "riccos:cake_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:apple_pie_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:sweet_berry_cheesecake_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:chocolate_pie_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:pumpkin_pie_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:sweet_berry_cookie",
+   "required": false
+  },
+  {
+   "id": "riccos:honey_cookie",
+   "required": false
+  },
+  {
+   "id": "riccos:melon_popsicle",
+   "required": false
+  },
+  {
+   "id": "riccos:glow_berry_custard",
+   "required": false
+  },
+  {
+   "id": "riccos:macedonia",
+   "required": false
+  }
+ ]
+}

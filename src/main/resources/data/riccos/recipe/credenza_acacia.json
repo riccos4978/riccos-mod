@@ -1,14 +1,15 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "group": "fd_cabinet",
  "key": {
-  "S": "minecraft:acacia_slab",
-  "T": "minecraft:acacia_trapdoor"
+  "D": "minecraft:acacia_trapdoor",
+  "_": "minecraft:acacia_slab"
  },
  "pattern": [
-  "SSS",
-  "T T",
-  "SSS"
+  "___",
+  "D D",
+  "___"
  ],
  "result": {
   "count": 1,

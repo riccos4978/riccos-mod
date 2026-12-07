@@ -1,14 +1,15 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "group": "fd_cabinet",
  "key": {
-  "S": "minecraft:bamboo_slab",
-  "T": "minecraft:bamboo_trapdoor"
+  "D": "minecraft:bamboo_trapdoor",
+  "_": "minecraft:bamboo_slab"
  },
  "pattern": [
-  "SSS",
-  "T T",
-  "SSS"
+  "___",
+  "D D",
+  "___"
  ],
  "result": {
   "count": 1,

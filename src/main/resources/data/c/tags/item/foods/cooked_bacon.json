@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cooked_bacon",
+   "required": false
+  }
+ ]
+}

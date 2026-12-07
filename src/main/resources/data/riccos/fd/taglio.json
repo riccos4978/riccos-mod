@@ -1,0 +1,1479 @@
+[
+ {
+  "in": [
+   "minecraft:crimson_door",
+   "minecraft:crimson_trapdoor",
+   "minecraft:crimson_sign",
+   "minecraft:crimson_hanging_sign",
+   "minecraft:crimson_fence",
+   "minecraft:crimson_fence_gate",
+   "minecraft:crimson_pressure_plate",
+   "minecraft:crimson_button",
+   "riccos:credenza_crimson"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:crimson_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:bamboo_chest_raft",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:bamboo_raft",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:warped_door",
+   "minecraft:warped_trapdoor",
+   "minecraft:warped_sign",
+   "minecraft:warped_hanging_sign",
+   "minecraft:warped_fence",
+   "minecraft:warped_fence_gate",
+   "minecraft:warped_pressure_plate",
+   "minecraft:warped_button",
+   "riccos:credenza_warped"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:warped_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:furnace_minecart",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:minecart",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:furnace",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:block.metal.break"
+ },
+ {
+  "in": "minecraft:dark_oak_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:dark_oak_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:leather_horse_armor",
+  "tool": "#c:tools/shear",
+  "out": [
+   {
+    "id": "minecraft:leather",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:dark_oak_door",
+   "minecraft:dark_oak_trapdoor",
+   "minecraft:dark_oak_sign",
+   "minecraft:dark_oak_hanging_sign",
+   "minecraft:dark_oak_fence",
+   "minecraft:dark_oak_fence_gate",
+   "minecraft:dark_oak_pressure_plate",
+   "minecraft:dark_oak_button",
+   "minecraft:dark_oak_boat",
+   "riccos:credenza_dark_oak"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:dark_oak_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:acacia_door",
+   "minecraft:acacia_trapdoor",
+   "minecraft:acacia_sign",
+   "minecraft:acacia_hanging_sign",
+   "minecraft:acacia_fence",
+   "minecraft:acacia_fence_gate",
+   "minecraft:acacia_pressure_plate",
+   "minecraft:acacia_button",
+   "minecraft:acacia_boat",
+   "riccos:credenza_acacia"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:acacia_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:amethyst_block",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:amethyst_shard",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:spruce_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:spruce_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:jungle_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:jungle_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:deepslate",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:cobbled_deepslate",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:oak_door",
+   "minecraft:oak_trapdoor",
+   "minecraft:oak_sign",
+   "minecraft:oak_hanging_sign",
+   "minecraft:oak_fence",
+   "minecraft:oak_fence_gate",
+   "minecraft:oak_pressure_plate",
+   "minecraft:oak_button",
+   "minecraft:oak_boat",
+   "riccos:credenza_oak"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:oak_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:birch_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:birch_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:chest_minecart",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:minecart",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:block.metal.break"
+ },
+ {
+  "in": "minecraft:hopper_minecart",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:minecart",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:hopper",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:block.metal.break"
+ },
+ {
+  "in": [
+   "minecraft:spruce_door",
+   "minecraft:spruce_trapdoor",
+   "minecraft:spruce_sign",
+   "minecraft:spruce_hanging_sign",
+   "minecraft:spruce_fence",
+   "minecraft:spruce_fence_gate",
+   "minecraft:spruce_pressure_plate",
+   "minecraft:spruce_button",
+   "minecraft:spruce_boat",
+   "riccos:credenza_spruce"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:spruce_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:leather_helmet",
+   "minecraft:leather_chestplate",
+   "minecraft:leather_leggings",
+   "minecraft:leather_boots"
+  ],
+  "tool": "#c:tools/shear",
+  "out": [
+   {
+    "id": "minecraft:leather",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:acacia_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:acacia_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:jungle_door",
+   "minecraft:jungle_trapdoor",
+   "minecraft:jungle_sign",
+   "minecraft:jungle_hanging_sign",
+   "minecraft:jungle_fence",
+   "minecraft:jungle_fence_gate",
+   "minecraft:jungle_pressure_plate",
+   "minecraft:jungle_button",
+   "minecraft:jungle_boat",
+   "riccos:credenza_jungle"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:jungle_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:bamboo_door",
+   "minecraft:bamboo_trapdoor",
+   "minecraft:bamboo_sign",
+   "minecraft:bamboo_hanging_sign",
+   "minecraft:bamboo_fence",
+   "minecraft:bamboo_fence_gate",
+   "minecraft:bamboo_pressure_plate",
+   "minecraft:bamboo_button",
+   "minecraft:bamboo_raft",
+   "riccos:credenza_bamboo"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:bamboo_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:birch_door",
+   "minecraft:birch_trapdoor",
+   "minecraft:birch_sign",
+   "minecraft:birch_hanging_sign",
+   "minecraft:birch_fence",
+   "minecraft:birch_fence_gate",
+   "minecraft:birch_pressure_plate",
+   "minecraft:birch_button",
+   "minecraft:birch_boat",
+   "riccos:credenza_birch"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:birch_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": [
+   "minecraft:mangrove_door",
+   "minecraft:mangrove_trapdoor",
+   "minecraft:mangrove_sign",
+   "minecraft:mangrove_hanging_sign",
+   "minecraft:mangrove_fence",
+   "minecraft:mangrove_fence_gate",
+   "minecraft:mangrove_pressure_plate",
+   "minecraft:mangrove_button",
+   "minecraft:mangrove_boat",
+   "riccos:credenza_mangrove"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:mangrove_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:quartz_block",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:quartz",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:nether_bricks",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:nether_brick",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cherry_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:cherry_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:mangrove_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:mangrove_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:oak_chest_boat",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:oak_boat",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:chest",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:saddle",
+  "tool": "#c:tools/shear",
+  "out": [
+   {
+    "id": "minecraft:leather",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:iron_nugget",
+    "n": 2,
+    "p": 0.5
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:bricks",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:brick",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:tnt_minecart",
+  "tool": "#minecraft:hoes",
+  "out": [
+   {
+    "id": "minecraft:minecart",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:tnt",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:block.metal.break"
+ },
+ {
+  "in": [
+   "minecraft:cherry_door",
+   "minecraft:cherry_trapdoor",
+   "minecraft:cherry_sign",
+   "minecraft:cherry_hanging_sign",
+   "minecraft:cherry_fence",
+   "minecraft:cherry_fence_gate",
+   "minecraft:cherry_pressure_plate",
+   "minecraft:cherry_button",
+   "minecraft:cherry_boat",
+   "riccos:credenza_cherry"
+  ],
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:cherry_planks",
+    "n": 1,
+    "p": 0.75
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:stone",
+  "tool": "#minecraft:pickaxes",
+  "out": [
+   {
+    "id": "minecraft:cobblestone",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:mutton",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:mutton_chops",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:red_tulip",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:red_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cooked_mutton",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cooked_mutton_chops",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:oxeye_daisy",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:light_gray_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:bamboo_block",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_bamboo_block",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:straw",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:jungle_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_jungle_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:pumpkin",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:pumpkin_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:pink_tulip",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:pink_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:smoked_ham",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:cooked_porkchop",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:beef",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:minced_beef",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:riso",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:riso",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:straw",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:ink_sac",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:black_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:kelp_roll",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:kelp_roll_slice",
+    "n": 3,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cake",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cake_slice",
+    "n": 7,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:lily_of_the_valley",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:white_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:oak_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_oak_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "riccos:apple_pie",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:apple_pie_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:pumpkin_pie",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:pumpkin_pie_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:crimson_stem",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_crimson_stem",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:spruce_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_spruce_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:white_tulip",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:light_gray_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:poppy",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:red_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cherry_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_cherry_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:gravel",
+  "tool": "#minecraft:shovels",
+  "out": [
+   {
+    "id": "minecraft:gravel",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:flint",
+    "n": 1,
+    "p": 0.1
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:wither_rose",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:black_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:salmon",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:salmon_slice",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cherry_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_cherry_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:dark_oak_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_dark_oak_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:cooked_salmon",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cooked_salmon_slice",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cooked_chicken",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cooked_chicken_cuts",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cornflower",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:blue_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:birch_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_birch_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:porkchop",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:bacon",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:sweet_berry_cheesecake",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:sweet_berry_cheesecake_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:ham",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:porkchop",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "riccos:chocolate_pie",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:chocolate_pie_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:torchflower",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:orange_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:jungle_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_jungle_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "riccos:cabbage",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cabbage_leaf",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:cod",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cod_slice",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:clay",
+  "tool": "#minecraft:shovels",
+  "out": [
+   {
+    "id": "minecraft:clay_ball",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:birch_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_birch_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:acacia_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_acacia_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:cooked_cod",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:cooked_cod_slice",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:dandelion",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:yellow_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:chicken",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:chicken_cuts",
+    "n": 2,
+    "p": 1.0
+   },
+   {
+    "id": "minecraft:bone_meal",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:blue_orchid",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:light_blue_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:warped_hyphae",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_warped_hyphae",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:orange_tulip",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:orange_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:warped_stem",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_warped_stem",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:dark_oak_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_dark_oak_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:mangrove_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_mangrove_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:allium",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:magenta_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:azure_bluet",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:light_gray_dye",
+    "n": 2,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "#c:foods/dough",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:raw_pasta",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "minecraft:spruce_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_spruce_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:acacia_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_acacia_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:oak_log",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_oak_log",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:crimson_hyphae",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_crimson_hyphae",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:mangrove_wood",
+  "tool": "#minecraft:axes",
+  "out": [
+   {
+    "id": "minecraft:stripped_mangrove_wood",
+    "n": 1,
+    "p": 1.0
+   },
+   {
+    "id": "riccos:tree_bark",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "in": "minecraft:melon",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "minecraft:melon_slice",
+    "n": 9,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ }
+]

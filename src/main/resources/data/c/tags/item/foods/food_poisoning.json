@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:impasto",
+   "required": false
+  },
+  {
+   "id": "riccos:raw_pasta",
+   "required": false
+  },
+  {
+   "id": "riccos:chicken_cuts",
+   "required": false
+  },
+  {
+   "id": "riccos:nether_salad",
+   "required": false
+  }
+ ]
+}

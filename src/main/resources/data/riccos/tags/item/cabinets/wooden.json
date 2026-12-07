@@ -1,0 +1,49 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:credenza_oak",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_spruce",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_birch",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_jungle",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_acacia",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_dark_oak",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_mangrove",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_cherry",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_bamboo",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_crimson",
+   "required": false
+  },
+  {
+   "id": "riccos:credenza_warped",
+   "required": false
+  }
+ ]
+}

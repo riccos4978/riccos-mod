@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:cooked_salmon",
+   "required": false
+  },
+  {
+   "id": "riccos:cooked_salmon_slice",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:bowl",
+   "required": false
+  },
+  {
+   "id": "minecraft:glass_bottle",
+   "required": false
+  },
+  {
+   "id": "minecraft:bucket",
+   "required": false
+  }
+ ]
+}

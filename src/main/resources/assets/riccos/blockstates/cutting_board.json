@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "riccos:block/fd/cutting_board",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "riccos:block/fd/cutting_board"
+  },
+  "facing=south": {
+   "model": "riccos:block/fd/cutting_board",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/fd/cutting_board",
+   "y": 270
+  }
+ }
+}

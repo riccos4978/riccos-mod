@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:cooked_porkchop",
+   "required": false
+  },
+  "#c:foods/cooked_bacon"
+ ]
+}

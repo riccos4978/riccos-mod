@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "minecraft:dried_kelp",
+  "R": "riccos:riso_cotto",
+  "X": "#c:foods/vegetable"
+ },
+ "pattern": [
+  "RXR",
+  "###"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:kelp_roll"
+ }
+}

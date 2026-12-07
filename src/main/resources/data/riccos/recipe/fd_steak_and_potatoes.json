@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:baked_potato",
+  "minecraft:cooked_beef",
+  "minecraft:bowl",
+  "#c:crops/onion",
+  "riccos:riso_cotto"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:steak_and_potatoes"
+ }
+}

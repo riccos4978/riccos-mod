@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:mutton",
+   "required": false
+  },
+  {
+   "id": "riccos:mutton_chops",
+   "required": false
+  }
+ ]
+}

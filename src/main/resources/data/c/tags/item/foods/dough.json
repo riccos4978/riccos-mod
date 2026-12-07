@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "#c:foods/dough/wheat",
+  {
+   "id": "riccos:impasto",
+   "required": false
+  }
+ ]
+}

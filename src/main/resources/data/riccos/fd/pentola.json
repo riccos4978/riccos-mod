@@ -1,0 +1,232 @@
+[
+ {
+  "ingr": [
+   "#c:foods/safe_raw_fish",
+   "riccos:salsa_pomodoro",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:zuppa_pesce",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "minecraft:brown_mushroom",
+   "minecraft:red_mushroom",
+   "#c:crops/rice",
+   [
+    "minecraft:carrot",
+    "minecraft:potato"
+   ]
+  ],
+  "out": "riccos:mushroom_rice",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "minecraft:glow_berries",
+   "#c:drinks/milk",
+   "#c:eggs",
+   "minecraft:sugar"
+  ],
+  "out": "riccos:glow_berry_custard",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_cod",
+   "#c:crops/potato",
+   "#c:eggs",
+   "#c:crops/tomato"
+  ],
+  "out": "riccos:baked_cod_stew",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/pasta",
+   "#c:eggs",
+   "minecraft:dried_kelp",
+   "#c:foods/raw_pork"
+  ],
+  "out": "riccos:noodle_soup",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/cabbage",
+   [
+    "#c:foods/raw_meat",
+    "#c:foods/safe_raw_fish",
+    "#c:foods/vegetable",
+    "#c:mushrooms"
+   ]
+  ],
+  "out": "riccos:cabbage_rolls",
+  "n": 1,
+  "tempo": 100
+ },
+ {
+  "ingr": [
+   "minecraft:rotten_flesh",
+   "minecraft:bone_meal",
+   "#c:foods/raw_meat",
+   "#c:crops/rice"
+  ],
+  "out": "riccos:dog_food",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "minecraft:brown_mushroom",
+   "minecraft:red_mushroom"
+  ],
+  "out": "minecraft:mushroom_stew",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "riccos:minced_beef",
+   "#c:foods/pasta",
+   "riccos:salsa_pomodoro"
+  ],
+  "out": "riccos:polpette_salsa",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/rice",
+   "#c:eggs",
+   "#c:crops/carrot",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:fried_rice",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/beetroot",
+   "#c:crops/beetroot",
+   "#c:crops/beetroot"
+  ],
+  "out": "minecraft:beetroot_soup",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/carrot",
+   "#c:crops/potato",
+   "#c:crops/beetroot",
+   "#c:foods/leafy_green"
+  ],
+  "out": "riccos:vegetable_soup",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/safe_raw_fish",
+   "#c:foods/pasta",
+   "#c:crops/tomato",
+   "minecraft:ink_sac"
+  ],
+  "out": "riccos:squid_ink_pasta",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:bones",
+   [
+    "minecraft:glow_berries",
+    "#c:mushrooms",
+    "minecraft:hanging_roots",
+    "minecraft:glow_lichen"
+   ]
+  ],
+  "out": "riccos:bone_broth",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/onion",
+   "#c:crops/onion",
+   "#c:foods/bread",
+   "#c:drinks/milk"
+  ],
+  "out": "riccos:onion_soup",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/potato",
+   "minecraft:rabbit",
+   "#c:crops/carrot",
+   [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom"
+   ]
+  ],
+  "out": "minecraft:rabbit_stew",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_mutton",
+   "#c:foods/pasta",
+   "riccos:salsa_pomodoro"
+  ],
+  "out": "riccos:pasta_with_mutton_chop",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_beef",
+   "#c:crops/carrot",
+   "#c:crops/potato"
+  ],
+  "out": "riccos:manzo_umido",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "riccos:pumpkin_slice",
+   "#c:foods/leafy_green",
+   "#c:foods/raw_pork",
+   "#c:drinks/milk"
+  ],
+  "out": "riccos:zuppa_zucca",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/dough",
+   "#c:crops/cabbage",
+   "#c:crops/onion",
+   [
+    "#c:foods/raw_chicken",
+    "#c:foods/raw_pork",
+    "#c:foods/raw_beef",
+    "minecraft:brown_mushroom"
+   ]
+  ],
+  "out": "riccos:dumplings",
+  "n": 2,
+  "tempo": 200
+ }
+]

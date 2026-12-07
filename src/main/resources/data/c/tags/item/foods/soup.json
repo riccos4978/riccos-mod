@@ -1,0 +1,37 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:bone_broth",
+   "required": false
+  },
+  {
+   "id": "riccos:manzo_umido",
+   "required": false
+  },
+  {
+   "id": "riccos:vegetable_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:chicken_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:zuppa_pesce",
+   "required": false
+  },
+  {
+   "id": "riccos:zuppa_zucca",
+   "required": false
+  },
+  {
+   "id": "riccos:baked_cod_stew",
+   "required": false
+  },
+  {
+   "id": "riccos:noodle_soup",
+   "required": false
+  }
+ ]
+}

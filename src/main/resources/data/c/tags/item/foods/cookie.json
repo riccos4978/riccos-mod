@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:honey_cookie",
+   "required": false
+  },
+  {
+   "id": "riccos:sweet_berry_cookie",
+   "required": false
+  }
+ ]
+}

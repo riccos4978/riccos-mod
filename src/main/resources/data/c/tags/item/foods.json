@@ -1,0 +1,36 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:salsa_pomodoro",
+   "required": false
+  },
+  {
+   "id": "riccos:pie_crust",
+   "required": false
+  },
+  {
+   "id": "riccos:pumpkin_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:ham",
+   "required": false
+  },
+  {
+   "id": "riccos:smoked_ham",
+   "required": false
+  },
+  {
+   "id": "riccos:dog_food",
+   "required": false
+  },
+  "#riccos:snacks",
+  "#riccos:meals",
+  "#riccos:sweets",
+  "#c:foods/leafy_green",
+  "#c:foods/dough",
+  "#c:foods/pasta",
+  "#c:foods/cooked_egg"
+ ]
+}

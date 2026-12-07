@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cabbage_seeds",
+   "required": false
+  },
+  {
+   "id": "riccos:riso",
+   "required": false
+  },
+  {
+   "id": "riccos:pomodoro",
+   "required": false
+  }
+ ]
+}

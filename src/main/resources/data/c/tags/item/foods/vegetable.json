@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cipolla",
+   "required": false
+  },
+  {
+   "id": "riccos:pomodoro",
+   "required": false
+  }
+ ]
+}

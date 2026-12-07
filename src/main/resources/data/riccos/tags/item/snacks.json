@@ -1,0 +1,57 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:barbecue_stick",
+   "required": false
+  },
+  {
+   "id": "riccos:egg_sandwich",
+   "required": false
+  },
+  {
+   "id": "riccos:panino_pollo_verdure",
+   "required": false
+  },
+  {
+   "id": "riccos:panino_manzo_verdure",
+   "required": false
+  },
+  {
+   "id": "riccos:panino_maiale_verdure",
+   "required": false
+  },
+  {
+   "id": "riccos:panino_montone_verdure",
+   "required": false
+  },
+  {
+   "id": "riccos:dumplings",
+   "required": false
+  },
+  {
+   "id": "riccos:patata_ripiena",
+   "required": false
+  },
+  {
+   "id": "riccos:cabbage_rolls",
+   "required": false
+  },
+  {
+   "id": "riccos:salmon_roll",
+   "required": false
+  },
+  {
+   "id": "riccos:cod_roll",
+   "required": false
+  },
+  {
+   "id": "riccos:kelp_roll",
+   "required": false
+  },
+  {
+   "id": "riccos:kelp_roll_slice",
+   "required": false
+  }
+ ]
+}

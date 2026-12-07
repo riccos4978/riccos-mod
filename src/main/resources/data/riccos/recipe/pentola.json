@@ -1,15 +1,19 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
- "pattern": [
-  "IBI",
-  "III"
- ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "B": "minecraft:bowl"
+  "S": "minecraft:wooden_shovel",
+  "W": "#c:buckets/water",
+  "b": "minecraft:brick",
+  "i": "#c:ingots/iron"
  },
+ "pattern": [
+  "bSb",
+  "iWi",
+  "iii"
+ ],
  "result": {
+  "count": 1,
   "id": "riccos:pentola"
  }
 }

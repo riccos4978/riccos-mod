@@ -1,0 +1,125 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:mushroom_stew",
+   "required": false
+  },
+  {
+   "id": "minecraft:beetroot_soup",
+   "required": false
+  },
+  {
+   "id": "minecraft:rabbit_stew",
+   "required": false
+  },
+  {
+   "id": "riccos:insalata_mista",
+   "required": false
+  },
+  {
+   "id": "riccos:riso_cotto",
+   "required": false
+  },
+  {
+   "id": "riccos:bone_broth",
+   "required": false
+  },
+  {
+   "id": "riccos:manzo_umido",
+   "required": false
+  },
+  {
+   "id": "riccos:vegetable_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:zuppa_pesce",
+   "required": false
+  },
+  {
+   "id": "riccos:chicken_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:fried_rice",
+   "required": false
+  },
+  {
+   "id": "riccos:zuppa_zucca",
+   "required": false
+  },
+  {
+   "id": "riccos:baked_cod_stew",
+   "required": false
+  },
+  {
+   "id": "riccos:noodle_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:onion_soup",
+   "required": false
+  },
+  {
+   "id": "riccos:bacon_and_eggs",
+   "required": false
+  },
+  {
+   "id": "riccos:ratatouille",
+   "required": false
+  },
+  {
+   "id": "riccos:steak_and_potatoes",
+   "required": false
+  },
+  {
+   "id": "riccos:polpette_salsa",
+   "required": false
+  },
+  {
+   "id": "riccos:pasta_with_mutton_chop",
+   "required": false
+  },
+  {
+   "id": "riccos:mushroom_rice",
+   "required": false
+  },
+  {
+   "id": "riccos:roasted_mutton_chops",
+   "required": false
+  },
+  {
+   "id": "riccos:vegetable_noodles",
+   "required": false
+  },
+  {
+   "id": "riccos:squid_ink_pasta",
+   "required": false
+  },
+  {
+   "id": "riccos:grilled_salmon",
+   "required": false
+  },
+  {
+   "id": "riccos:roast_chicken",
+   "required": false
+  },
+  {
+   "id": "riccos:stuffed_pumpkin",
+   "required": false
+  },
+  {
+   "id": "riccos:honey_glazed_ham",
+   "required": false
+  },
+  {
+   "id": "riccos:shepherds_pie",
+   "required": false
+  },
+  {
+   "id": "riccos:gleaming_salad",
+   "required": false
+  }
+ ]
+}

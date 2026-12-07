@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cabbage_crate",
+   "required": false
+  }
+ ]
+}

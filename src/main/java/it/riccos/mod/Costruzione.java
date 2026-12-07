@@ -117,6 +117,7 @@ public final class Costruzione {
 	/** Scheda del creativo con tutte le aggiunte della mod (da chiamare dopo aver registrato tutto). */
 	/** Quattro schede: costruzione, cucina, ceramica, legni e natura. */
 	static String categoria(String n) {
+		if (FD.IDS.contains(n)) return n.endsWith("_knife") || n.equals("cutting_board") ? "cucina" : "cucina";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|corona).*")) return "ceramica";
 		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma).*") && !n.contains("shutter")) return "natura";
 		if (n.matches(".*(marmellata|barattolo|barile|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"

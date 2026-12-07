@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cabbage",
+   "required": false
+  },
+  {
+   "id": "riccos:cabbage_leaf",
+   "required": false
+  }
+ ]
+}

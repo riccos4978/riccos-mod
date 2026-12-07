@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:sweet_berries",
+  "minecraft:honey_bottle",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries",
+  "riccos:smoked_ham",
+  "minecraft:sweet_berries",
+  "riccos:riso_cotto",
+  "minecraft:bowl",
+  "riccos:riso_cotto"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:prosciutto_miele"
+ }
+}

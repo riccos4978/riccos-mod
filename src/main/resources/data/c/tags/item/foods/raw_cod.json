@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:cod",
+   "required": false
+  },
+  {
+   "id": "riccos:cod_slice",
+   "required": false
+  }
+ ]
+}

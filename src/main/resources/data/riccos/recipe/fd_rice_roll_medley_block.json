@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:kelp_roll_slice",
+  "riccos:kelp_roll_slice",
+  "riccos:kelp_roll_slice",
+  "riccos:salmon_roll",
+  "riccos:salmon_roll",
+  "riccos:salmon_roll",
+  "riccos:cod_roll",
+  "minecraft:bowl",
+  "riccos:cod_roll"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:rice_roll_medley_block"
+ }
+}

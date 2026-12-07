@@ -1,14 +1,15 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "group": "fd_cabinet",
  "key": {
-  "S": "minecraft:mangrove_slab",
-  "T": "minecraft:mangrove_trapdoor"
+  "D": "minecraft:mangrove_trapdoor",
+  "_": "minecraft:mangrove_slab"
  },
  "pattern": [
-  "SSS",
-  "T T",
-  "SSS"
+  "___",
+  "D D",
+  "___"
  ],
  "result": {
   "count": 1,

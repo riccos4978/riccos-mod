@@ -1,0 +1,9 @@
+{
+ "parent": "riccos:block/fd/template_pie_slice2",
+ "textures": {
+  "bottom": "riccos:block/fd/pie_bottom",
+  "inner": "riccos:block/fd/apple_pie_inner",
+  "side": "riccos:block/fd/pie_side",
+  "top": "riccos:block/fd/apple_pie_top"
+ }
+}

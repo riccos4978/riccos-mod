@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:salmon_slice",
+  "riccos:salmon_slice",
+  "riccos:riso_cotto"
+ ],
+ "result": {
+  "count": 2,
+  "id": "riccos:salmon_roll"
+ }
+}

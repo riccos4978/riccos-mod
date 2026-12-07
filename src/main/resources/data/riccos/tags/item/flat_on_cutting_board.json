@@ -1,0 +1,25 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:trident",
+   "required": false
+  },
+  {
+   "id": "minecraft:spyglass",
+   "required": false
+  },
+  {
+   "id": "supplementaries:quiver",
+   "required": false
+  },
+  {
+   "id": "autumnity:turkey",
+   "required": false
+  },
+  {
+   "id": "autumnity:cooked_turkey",
+   "required": false
+  }
+ ]
+}

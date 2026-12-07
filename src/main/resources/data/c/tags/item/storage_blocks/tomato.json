@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:cassa_pomodori",
+   "required": false
+  }
+ ]
+}

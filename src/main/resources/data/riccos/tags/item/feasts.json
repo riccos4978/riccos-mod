@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:pollo_arrosto",
+   "required": false
+  },
+  {
+   "id": "riccos:zucca_ripiena",
+   "required": false
+  },
+  {
+   "id": "riccos:shepherds_pie_block",
+   "required": false
+  },
+  {
+   "id": "riccos:prosciutto_miele",
+   "required": false
+  },
+  {
+   "id": "riccos:gleaming_salad_block",
+   "required": false
+  },
+  {
+   "id": "riccos:rice_roll_medley_block",
+   "required": false
+  }
+ ]
+}

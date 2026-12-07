@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/fd/template_crop_cross",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "cross": "riccos:block/fd/cabbages_stage7"
+ }
+}

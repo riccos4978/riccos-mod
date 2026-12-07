@@ -1,0 +1,775 @@
+[
+ {
+  "id": "apple_pie",
+  "kind": "feast",
+  "porzione": "apple_pie_slice",
+  "servings": 4,
+  "ciotola": false
+ },
+ {
+  "id": "apple_pie_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "MOVEMENT_SPEED",
+     600,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bacon",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.3,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "bacon_and_eggs",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "baked_cod_stew",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "barbecue_stick",
+  "kind": "item",
+  "food": {
+   "n": 8,
+   "s": 0.9,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "beef_patty",
+  "kind": "item",
+  "food": {
+   "n": 4,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "bone_broth",
+  "kind": "item",
+  "food": {
+   "n": 8,
+   "s": 0.7,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "cabbage",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.4,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cabbage_crate",
+  "kind": "crate"
+ },
+ {
+  "id": "cabbage_leaf",
+  "kind": "item",
+  "food": {
+   "n": 1,
+   "s": 0.4,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cabbage_rolls",
+  "kind": "item",
+  "food": {
+   "n": 5,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cabbage_seeds",
+  "kind": "seeds"
+ },
+ {
+  "id": "cake_slice",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.1,
+   "always": false,
+   "eff": [
+    [
+     "MOVEMENT_SPEED",
+     400,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "chicken_cuts",
+  "kind": "item",
+  "food": {
+   "n": 1,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "HUNGER",
+     600,
+     0,
+     0.3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "chicken_soup",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "chocolate_pie",
+  "kind": "feast",
+  "porzione": "chocolate_pie_slice",
+  "servings": 4,
+  "ciotola": false
+ },
+ {
+  "id": "chocolate_pie_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "MOVEMENT_SPEED",
+     600,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cod_roll",
+  "kind": "item",
+  "food": {
+   "n": 7,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cod_slice",
+  "kind": "item",
+  "food": {
+   "n": 1,
+   "s": 0.1,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_bacon",
+  "kind": "item",
+  "food": {
+   "n": 4,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_chicken_cuts",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_cod_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_mutton_chops",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_salmon_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cutting_board",
+  "kind": "cutting_board"
+ },
+ {
+  "id": "diamond_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "dog_food",
+  "kind": "item",
+  "food": {
+   "n": 4,
+   "s": 0.2,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "dumplings",
+  "kind": "item",
+  "food": {
+   "n": 8,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "egg_sandwich",
+  "kind": "item",
+  "food": {
+   "n": 8,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "flint_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "fried_rice",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "gleaming_salad",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "gleaming_salad_block",
+  "kind": "feast",
+  "porzione": "gleaming_salad",
+  "servings": 4,
+  "ciotola": true
+ },
+ {
+  "id": "glow_berry_custard",
+  "kind": "item",
+  "food": {
+   "n": 7,
+   "s": 0.6,
+   "always": true,
+   "eff": [
+    [
+     "GLOWING",
+     100,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "golden_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "grilled_salmon",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "ham",
+  "kind": "item",
+  "food": {
+   "n": 5,
+   "s": 0.3,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "honey_cookie",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.1,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "honey_glazed_ham",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "iron_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "kelp_roll",
+  "kind": "item",
+  "food": {
+   "n": 0,
+   "s": 0,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "kelp_roll_slice",
+  "kind": "item",
+  "food": {
+   "n": 6,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "melon_popsicle",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.2,
+   "always": true,
+   "eff": []
+  }
+ },
+ {
+  "id": "milk_bottle",
+  "kind": "item",
+  "drink": true,
+  "resto": "minecraft:glass_bottle",
+  "milk": true
+ },
+ {
+  "id": "minced_beef",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.3,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "mug",
+  "kind": "item"
+ },
+ {
+  "id": "mushroom_rice",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "mutton_chops",
+  "kind": "item",
+  "food": {
+   "n": 1,
+   "s": 0.3,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "nether_salad",
+  "kind": "item",
+  "food": {
+   "n": 5,
+   "s": 0.4,
+   "always": false,
+   "eff": [
+    [
+     "CONFUSION",
+     240,
+     0,
+     0.3
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "netherite_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "noodle_soup",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "onion_soup",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "pasta_with_mutton_chop",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "pie_crust",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.2,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "pumpkin_pie_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "MOVEMENT_SPEED",
+     600,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pumpkin_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.3,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "ratatouille",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "raw_pasta",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "HUNGER",
+     600,
+     0,
+     0.3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rice_roll_medley_block",
+  "kind": "feast",
+  "porzione": "rice_roll_medley",
+  "servings": 8,
+  "ciotola": false
+ },
+ {
+  "id": "roast_chicken",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "roasted_mutton_chops",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "rotten_tomato",
+  "kind": "item"
+ },
+ {
+  "id": "salmon_roll",
+  "kind": "item",
+  "food": {
+   "n": 7,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "salmon_slice",
+  "kind": "item",
+  "food": {
+   "n": 1,
+   "s": 0.1,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "shepherds_pie",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "shepherds_pie_block",
+  "kind": "feast",
+  "porzione": "shepherds_pie",
+  "servings": 4,
+  "ciotola": true
+ },
+ {
+  "id": "smoked_ham",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "squid_ink_pasta",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "steak_and_potatoes",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "straw",
+  "kind": "item"
+ },
+ {
+  "id": "stuffed_pumpkin",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "sweet_berry_cheesecake",
+  "kind": "feast",
+  "porzione": "sweet_berry_cheesecake_slice",
+  "servings": 4,
+  "ciotola": false
+ },
+ {
+  "id": "sweet_berry_cheesecake_slice",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.3,
+   "always": false,
+   "eff": [
+    [
+     "MOVEMENT_SPEED",
+     600,
+     0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sweet_berry_cookie",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.1,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "tree_bark",
+  "kind": "item"
+ },
+ {
+  "id": "vegetable_noodles",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.75,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "vegetable_soup",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.8,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ }
+]

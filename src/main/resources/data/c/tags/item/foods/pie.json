@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:apple_pie_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:sweet_berry_cheesecake_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:chocolate_pie_slice",
+   "required": false
+  },
+  {
+   "id": "riccos:pumpkin_pie_slice",
+   "required": false
+  }
+ ]
+}

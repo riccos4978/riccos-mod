@@ -296,7 +296,7 @@ public final class FD2 {
 			if (!(level.getBlockEntity(pos) instanceof PadellaBE be) || be.oggetti.get(0).isEmpty()) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
 				ItemStack c = be.oggetti.get(0).copy();
-				if (!player.getInventory().add(c)) player.drop(c, false);
+				if (!player.getInventory().add(c)) Block.popResource(level, pos.above(), c);
 				be.oggetti.set(0, ItemStack.EMPTY);
 				be.aggiorna();
 			}

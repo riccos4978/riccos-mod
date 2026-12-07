@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "misc",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": "riccos:camomilla",
+ "result": {
+  "id": "riccos:fiore_secco_camomilla"
+ }
+}

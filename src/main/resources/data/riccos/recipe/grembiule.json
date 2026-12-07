@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "W": "minecraft:white_wool",
+  "L": "minecraft:leather"
+ },
+ "pattern": [
+  "L L",
+  "WWW",
+  "W W"
+ ],
+ "result": {
+  "id": "riccos:grembiule",
+  "count": 1
+ }
+}

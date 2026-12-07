@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "W": "minecraft:white_wool",
+  "P": "minecraft:paper"
+ },
+ "pattern": [
+  "WWW",
+  "P P"
+ ],
+ "result": {
+  "id": "riccos:cappello_cuoco",
+  "count": 1
+ }
+}

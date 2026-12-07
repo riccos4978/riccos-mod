@@ -86,8 +86,22 @@ public final class Cucina3 {
 		return reg(n, new Item(p));
 	}
 
-	static Item bevanda(String n, float cosce, float sat) {
-		return reg(n, new Item(ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(Items.GLASS_BOTTLE)));
+	static Item bevanda(String n, float cosce, float sat, Item resto) {
+		return reg(n, new Item(ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(resto)));
+	}
+
+	static Item te(String n, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> eff, int tick) {
+		var c = net.minecraft.world.item.component.Consumable.builder().consumeSeconds(1.6F)
+			.animation(net.minecraft.world.item.ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false)
+			.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(new net.minecraft.world.effect.MobEffectInstance(eff, tick, 0)))
+			.build();
+		return reg(n, new Item(ip(n).stacksTo(16).component(DataComponents.CONSUMABLE, c).usingConvertsTo(Items.GLASS_BOTTLE)));
+	}
+
+	static Item indossabile(String n, net.minecraft.world.entity.EquipmentSlot slot) {
+		var eq = net.minecraft.world.item.equipment.Equippable.builder(slot)
+			.setAsset(ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, id(n))).build();
+		return reg(n, new Item(ip(n).stacksTo(1).component(DataComponents.EQUIPPABLE, eq)));
 	}
 
 	static Item it(String n) {
@@ -218,16 +232,16 @@ public final class Cucina3 {
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON), Cucina.di(Items.BREAD), SALSA), Items.BOWL, polp, 1, 200));
 
 		// succhi (boccali, torna la bottiglia di vetro)
-		Item sAng = bevanda("succo_anguria", 1.5F, 1.5F);
-		Item sMel = bevanda("sidro_mele", 2, 2);
-		Item cioc = bevanda("cioccolata_calda", 2, 2);
-		Item sBac = bevanda("succo_bacche", 1.5F, 1.5F);
-		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F);
-		Item sCar = bevanda("succo_carota", 1.5F, 1.5F);
-		Item vetro = Items.GLASS_BOTTLE;
+		Item sAng = bevanda("succo_anguria", 1.5F, 1.5F, bott);
+		Item sMel = bevanda("sidro_mele", 2, 2, bott);
+		Item cioc = bevanda("cioccolata_calda", 2, 2, Items.GLASS_BOTTLE);
+		Item sBac = bevanda("succo_bacche", 1.5F, 1.5F, bott);
+		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F, bott);
+		Item sCar = bevanda("succo_carota", 1.5F, 1.5F, bott);
+		Item vetro = bott;
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.SUGAR)), vetro, sAng, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.APPLE), Cucina.di(Items.APPLE), Cucina.di(Items.SUGAR)), vetro, sMel, 1, 200));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.MILK_BUCKET), Cucina.di(Items.SUGAR)), vetro, cioc, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.MILK_BUCKET), Cucina.di(Items.SUGAR)), Items.GLASS_BOTTLE, cioc, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SUGAR)), vetro, sBac, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(Items.SUGAR)), vetro, sMir, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.SUGAR)), vetro, sCar, 1, 200));
@@ -240,7 +254,23 @@ public final class Cucina3 {
 			float c = (Float) p[2];
 			Item pan = piatto((String) p[0], c, c * 2, null, 16);
 			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(Items.BREAD), Cucina.di(fetta), Cucina.di((Item) p[1])), pan, 2));
+			Item ver = piatto(p[0] + "_verdure", c + 0.5F, c * 2 + 1, null, 16);
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(Items.BREAD), Cucina.di(fetta), Cucina.di((Item) p[1]), Cucina.di(lattuga), Cucina.di(pomodoro)), ver, 2));
 		}
+
+		// fiori essiccati e tè (boccale, torna la bottiglia di vetro)
+		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 2400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
+			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 1200}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 2400},
+			{"allium", net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 1200}, {"dente_di_leone", net.minecraft.world.effect.MobEffects.SATURATION, 7}};
+		for (Object[] t : tisane) {
+			Item secco = reg("fiore_secco_" + t[0], new Item(ip("fiore_secco_" + t[0])));
+			@SuppressWarnings("unchecked")
+			Item tea = te("te_" + t[0], (net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) t[1], (Integer) t[2]);
+			P.add(new Cucina.RicettaPentola(List.of(Cucina.di(secco), Cucina.di(secco), Cucina.di(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, tea, 1, 200));
+		}
+
+		indossabile("cappello_cuoco", net.minecraft.world.entity.EquipmentSlot.HEAD);
+		indossabile("grembiule", net.minecraft.world.entity.EquipmentSlot.CHEST);
 
 		// piatti grandi a porzioni (in pentola, con la ciotola)
 		Object[][] feste = {{"pollo_arrosto", 3F, 7F}, {"prosciutto_miele", 3.5F, 8F}, {"zucca_ripiena", 3F, 7F}};

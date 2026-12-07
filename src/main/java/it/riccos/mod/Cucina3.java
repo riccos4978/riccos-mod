@@ -376,7 +376,9 @@ public final class Cucina3 {
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(fetta)), piatto("pane_formaggio", 3.5F, 7, null, 16), 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(RiccosMod.BARATTOLO_MIELE_ITEM)), piatto("pane_miele", 3.5F, 7, null, 16), 1));
 		for (String g : RiccosMod.MARMELLATE)
-			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(java.util.Arrays.copyOfRange(Marmellate.LIVELLI.get(g), 1, 5))), piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(java.util.Arrays.copyOfRange(Marmellate.LIVELLI.get(g), 1, 5))), g.equals("chorus") ? reg("pane_marmellata_chorus", new Item(ip("pane_marmellata_chorus").stacksTo(16).food(cibo(3.5F, 7),
+				net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(Config.raggioChorus, true)).build())))
+				: piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO),
 			Cucina.di(fetta), Cucina.di(Items.COOKED_BEEF)), piatto("patata_ripiena", 3.5F, 7, null, 16), 4));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BOWL), Cucina.di(fetta), Cucina.di(fetta), Cucina.di(Items.APPLE), Cucina.di(Items.SWEET_BERRIES)),

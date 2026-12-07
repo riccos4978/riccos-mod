@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_right_normal_2",
+ "textures": {
+  "base": "riccos:block/shutter/oak_shutter",
+  "particle": "minecraft:block/oak_planks"
+ }
+}

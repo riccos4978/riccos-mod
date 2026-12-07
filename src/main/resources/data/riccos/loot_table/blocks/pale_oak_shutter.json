@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:pale_oak_shutter"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/pale_oak_shutter"
+}

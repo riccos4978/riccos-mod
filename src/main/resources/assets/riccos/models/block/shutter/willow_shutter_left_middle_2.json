@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_left_middle_2",
+ "textures": {
+  "base": "riccos:block/shutter/willow_shutter",
+  "particle": "riccos:block/willow_planks"
+ }
+}

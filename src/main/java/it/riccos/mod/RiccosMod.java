@@ -352,6 +352,7 @@ public class RiccosMod implements ModInitializer {
 		Cucina.registra();
 		Cucina2.registra();
 		Bottiglie.registra();
+		Persiane.registra();
 		Cucina3.registra();
 		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "sunflower_crate"}) {
 			Identifier cid = id(c);

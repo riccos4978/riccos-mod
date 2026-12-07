@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/shutter/dark_oak_shutter"
+ }
+}

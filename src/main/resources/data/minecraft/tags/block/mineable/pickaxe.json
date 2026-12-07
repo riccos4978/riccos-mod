@@ -160,6 +160,14 @@
   "riccos:salt_stairs",
   "riccos:salt_slab",
   "riccos:salt_wall",
-  "riccos:pentola"
+  "riccos:pentola",
+  "riccos:copper_shutter",
+  "riccos:waxed_copper_shutter",
+  "riccos:exposed_copper_shutter",
+  "riccos:waxed_exposed_copper_shutter",
+  "riccos:weathered_copper_shutter",
+  "riccos:waxed_weathered_copper_shutter",
+  "riccos:oxidized_copper_shutter",
+  "riccos:waxed_oxidized_copper_shutter"
  ]
 }

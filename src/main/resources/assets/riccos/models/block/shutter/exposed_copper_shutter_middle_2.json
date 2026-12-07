@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_middle_2",
+ "textures": {
+  "base": "riccos:block/shutter/exposed_copper_shutter",
+  "particle": "minecraft:block/exposed_copper"
+ }
+}

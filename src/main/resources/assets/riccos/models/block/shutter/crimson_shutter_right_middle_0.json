@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_right_middle_0",
+ "textures": {
+  "base": "riccos:block/shutter/crimson_shutter",
+  "particle": "minecraft:block/crimson_planks"
+ }
+}

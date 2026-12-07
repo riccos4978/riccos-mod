@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "riccos:exposed_copper_shutter",
+  "minecraft:honeycomb"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:waxed_exposed_copper_shutter"
+ }
+}

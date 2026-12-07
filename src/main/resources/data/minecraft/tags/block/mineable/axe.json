@@ -62,6 +62,20 @@
   "riccos:cassa_barbabietole",
   "riccos:cassa_lattughe",
   "riccos:cassa_pomodori",
-  "riccos:cassa_cipolle"
+  "riccos:cassa_cipolle",
+  "riccos:oak_shutter",
+  "riccos:spruce_shutter",
+  "riccos:birch_shutter",
+  "riccos:jungle_shutter",
+  "riccos:acacia_shutter",
+  "riccos:dark_oak_shutter",
+  "riccos:mangrove_shutter",
+  "riccos:cherry_shutter",
+  "riccos:pale_oak_shutter",
+  "riccos:bamboo_shutter",
+  "riccos:crimson_shutter",
+  "riccos:warped_shutter",
+  "riccos:willow_shutter",
+  "riccos:charcoal_shutter"
  ]
 }

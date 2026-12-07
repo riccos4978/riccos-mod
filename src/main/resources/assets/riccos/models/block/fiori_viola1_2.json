@@ -1,8 +1,1 @@
-{
- "parent": "minecraft:block/flowerbed_2",
- "render_type": "minecraft:cutout",
- "textures": {
-  "flowerbed": "riccos:block/fiori_viola1",
-  "stem": "riccos:block/fiori_stem"
- }
-}
+{"ambientocclusion": false, "textures": {"particle": "riccos:block/fiori_viola1", "flowerbed": "riccos:block/fiori_viola1", "stem": "riccos:block/fiori_stem"}, "elements": [{"from": [0, 1, 8], "to": [8, 1, 16], "faces": {"up": {"uv": [0, 8, 8, 16], "texture": "#flowerbed"}, "down": {"uv": [0, 16, 8, 8], "texture": "#flowerbed"}}}, {"from": [0, 1, 8], "to": [8, 1, 16], "faces": {"up": {"uv": [0, 8, 8, 16], "texture": "#flowerbed"}, "down": {"uv": [0, 16, 8, 8], "texture": "#flowerbed"}}}, {"from": [4.5, 0, 12.0], "to": [4.5, 1, 13.0], "faces": {"east": {"uv": [0, 6, 1, 7], "texture": "#stem", "tintindex": 1}, "west": {"uv": [0, 6, 1, 7], "texture": "#stem", "tintindex": 1}}}, {"from": [4.0, 0, 12.5], "to": [5.0, 1, 12.5], "faces": {"north": {"uv": [0, 6, 1, 7], "texture": "#stem", "tintindex": 1}, "south": {"uv": [0, 6, 1, 7], "texture": "#stem", "tintindex": 1}}}], "render_type": "minecraft:cutout"}

@@ -1,8 +1,1 @@
-{
- "parent": "minecraft:block/flowerbed_3",
- "render_type": "minecraft:cutout",
- "textures": {
-  "flowerbed": "riccos:block/fiori_rossi3",
-  "stem": "riccos:block/fiori_stem"
- }
-}
+{"ambientocclusion": false, "textures": {"particle": "riccos:block/fiori_rossi3", "flowerbed": "riccos:block/fiori_rossi3", "stem": "riccos:block/fiori_stem"}, "elements": [{"from": [8, 2, 8], "to": [16, 2, 16], "faces": {"up": {"uv": [8, 8, 16, 16], "texture": "#flowerbed"}, "down": {"uv": [8, 16, 16, 8], "texture": "#flowerbed"}}}, {"from": [12.0, 0, 12.5], "to": [12.0, 2, 13.5], "faces": {"east": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}, "west": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}}}, {"from": [11.5, 0, 13.0], "to": [12.5, 2, 13.0], "faces": {"north": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}, "south": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}}}, {"from": [14.5, 0, 9.0], "to": [14.5, 2, 10.0], "faces": {"east": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}, "west": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}}}, {"from": [14.0, 0, 9.5], "to": [15.0, 2, 9.5], "faces": {"north": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}, "south": {"uv": [0, 5, 1, 7], "texture": "#stem", "tintindex": 1}}}], "render_type": "minecraft:cutout"}

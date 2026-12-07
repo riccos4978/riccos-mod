@@ -287,8 +287,8 @@ public final class Persiane {
 		String[] st = {"copper", "exposed_copper", "weathered_copper", "oxidized_copper"};
 		Block[] norm = new Block[4], cer = new Block[4];
 		for (int k = 0; k < 4; k++) {
-			norm[k] = reg(st[k] + "_shutter", Blocks.COPPER_DOOR, true);
-			cer[k] = reg("waxed_" + st[k] + "_shutter", Blocks.COPPER_DOOR, true);
+			norm[k] = reg(st[k] + "_shutter", Blocks.IRON_DOOR, true);
+			cer[k] = reg("waxed_" + st[k] + "_shutter", Blocks.IRON_DOOR, true);
 			CERA.put(norm[k], cer[k]);
 			TOGLI_CERA.put(cer[k], norm[k]);
 		}

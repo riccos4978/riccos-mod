@@ -161,6 +161,9 @@ public final class Costruzione {
 		"insalata_.*|.*_salad|involt.*|spiedino_.*|barbecue_stick|macedonia|piatto_formaggi",
 		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",
 		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
+	static final String[] GRUPPI_CERAMICA = {
+		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori).*", "vaso_fiori_.*",
+		"modello_corona", "corona_rame", "corona_ferro", "corona_oro", "corona_diamante", "corona_netherite"};
 	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
@@ -208,7 +211,7 @@ public final class Costruzione {
 							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
 							if (categoria(n).equals(sc[0])) lista.add(i);
 						}
-						String[] g = sc[0].equals("cucina") ? GRUPPI_CUCINA : sc[0].equals("natura") ? GRUPPI_NATURA : sc[0].equals("costruzione") ? GRUPPI_COSTRUZIONE : new String[0];
+						String[] g = sc[0].equals("cucina") ? GRUPPI_CUCINA : sc[0].equals("natura") ? GRUPPI_NATURA : sc[0].equals("costruzione") ? GRUPPI_COSTRUZIONE : GRUPPI_CERAMICA;
 						boolean forme = !sc[0].equals("cucina");
 						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
 							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));

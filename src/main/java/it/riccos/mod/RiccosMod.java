@@ -199,7 +199,7 @@ public class RiccosMod implements ModInitializer {
 					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)
 					.usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE).useItemDescriptionPrefix()
 					.component(DataComponents.CONSUMABLE, m.equals("chorus")
-						? net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(8.0F)).build()
+						? net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(8.0F, true)).build()
 						: Consumables.DEFAULT_FOOD)));
 			barattoli.add(tieni[0]);
 		}

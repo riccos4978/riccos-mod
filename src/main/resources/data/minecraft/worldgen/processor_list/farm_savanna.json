@@ -23,12 +23,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": {
-      "Name": "riccos:pomodori",
-      "Properties": {
-       "age": "0"
-      }
-     }
+     "output_state": "riccos:pomodori"
     },
     {
      "input_predicate": {
@@ -39,12 +34,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": {
-      "Name": "riccos:cipolle",
-      "Properties": {
-       "age": "0"
-      }
-     }
+     "output_state": "riccos:cipolle"
     },
     {
      "input_predicate": {
@@ -55,12 +45,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": {
-      "Name": "riccos:lattughe",
-      "Properties": {
-       "age": "0"
-      }
-     }
+     "output_state": "riccos:lattughe"
     }
    ]
   }

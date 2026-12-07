@@ -1,7 +1,7 @@
 {
  "textures": {
-  "t": "riccos:item/succo_mirtilli",
-  "particle": "riccos:item/succo_mirtilli"
+  "t": "riccos:block/bottiglia/succo_mirtilli",
+  "particle": "riccos:block/bottiglia/succo_mirtilli"
  },
  "elements": [
   {

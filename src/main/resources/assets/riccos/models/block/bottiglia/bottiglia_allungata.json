@@ -1,7 +1,7 @@
 {
  "textures": {
-  "t": "riccos:item/bottiglia_allungata",
-  "particle": "riccos:item/bottiglia_allungata"
+  "t": "riccos:block/bottiglia/bottiglia_allungata",
+  "particle": "riccos:block/bottiglia/bottiglia_allungata"
  },
  "elements": [
   {

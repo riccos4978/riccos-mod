@@ -1,7 +1,7 @@
 {
  "textures": {
-  "t": "riccos:item/sidro_mele",
-  "particle": "riccos:item/sidro_mele"
+  "t": "riccos:block/bottiglia/sidro_mele",
+  "particle": "riccos:block/bottiglia/sidro_mele"
  },
  "elements": [
   {

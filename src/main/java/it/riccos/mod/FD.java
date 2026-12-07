@@ -510,10 +510,6 @@ public final class FD {
 				default -> blocchi.add(o);
 			}
 		}
-		// cavolo
-		Item[] seme = new Item[1];
-		Block cavoli = blocco("cabbages", new Cucina2.Coltura(bp("cabbages", Blocks.BEETROOTS), () -> seme[0]));
-		seme[0] = reg("cabbage_seeds", new BlockItem(cavoli, ip("cabbage_seeds").useItemDescriptionPrefix()));
 		for (JsonObject o : blocchi) {
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			Block b = switch (k) {

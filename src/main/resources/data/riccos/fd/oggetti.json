@@ -87,20 +87,6 @@
   "resto": "minecraft:bowl"
  },
  {
-  "id": "cabbage",
-  "kind": "item",
-  "food": {
-   "n": 2,
-   "s": 0.4,
-   "always": false,
-   "eff": []
-  }
- },
- {
-  "id": "cabbage_crate",
-  "kind": "crate"
- },
- {
   "id": "cabbage_leaf",
   "kind": "item",
   "food": {

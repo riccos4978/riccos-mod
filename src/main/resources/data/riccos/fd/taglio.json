@@ -1131,7 +1131,7 @@
   "sound": "minecraft:item.axe.strip"
  },
  {
-  "in": "riccos:cabbage",
+  "in": "riccos:lattuga",
   "tool": "#c:tools/knife",
   "out": [
    {

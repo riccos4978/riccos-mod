@@ -8,9 +8,9 @@
   "#c:crops/tomato",
   "minecraft:golden_carrot",
   "#c:crops/beetroot",
-  "riccos:cabbage",
+  "riccos:lattuga",
   "minecraft:bowl",
-  "riccos:cabbage"
+  "riccos:lattuga"
  ],
  "result": {
   "count": 1,

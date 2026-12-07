@@ -34,7 +34,6 @@ public abstract class ItemMixin {
 		}
 		Block blocco;
 		if ((Object) this == Items.PUMPKIN_PIE && it.riccos.mod.Config.crostataZuccaPiazzabile) blocco = RiccosMod.CROSTATA_ZUCCA;
-		else if ((Object) this == Items.HONEY_BOTTLE && it.riccos.mod.Config.mieleNelBarattolo) blocco = RiccosMod.BARATTOLO_MIELE;
 		else return;
 		BlockPlaceContext pc = new BlockPlaceContext(ctx);
 		if (!pc.canPlace()) return;

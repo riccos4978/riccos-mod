@@ -1,13 +1,220 @@
 {
- "variants": {
-  "barattoli=1": {
-   "model": "riccos:block/marmellata_zucca_1"
+ "multipart": [
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m101"
+   }
   },
-  "barattoli=2": {
-   "model": "riccos:block/marmellata_zucca_2"
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m102"
+   }
   },
-  "barattoli=3": {
-   "model": "riccos:block/marmellata_zucca_3"
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m103"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m104"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m201"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m202"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m203"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m204"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m211"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m212"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m213"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m214"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m301"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m302"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m303"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m304"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m311"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m312"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m313"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m314"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m321"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m322"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m323"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_zucca_m324"
+   }
   }
- }
+ ]
 }

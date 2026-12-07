@@ -189,20 +189,7 @@ public class RiccosMod implements ModInitializer {
 
 		// Barattoli di vetro: marmellate (si mangiano, lasciano la bottiglia), biscotti, miele (bottiglia vanilla)
 		List<Item> barattoli = new ArrayList<>();
-		for (String m : MARMELLATE) {
-			Identifier mid2 = id("marmellata_" + m);
-			Item[] tieni = new Item[1];
-			Block b = Registry.register(BuiltInRegistries.BLOCK, mid2,
-				new BarattoliBlock(lucePerBarattoli(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(mid2)), m), () -> tieni[0]));
-			tieni[0] = Registry.register(BuiltInRegistries.ITEM, mid2,
-				new BlockItem(b, new Item.Properties().setId(ik(mid2)).stacksTo(16)
-					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)
-					.usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE).useItemDescriptionPrefix()
-					.component(DataComponents.CONSUMABLE, m.equals("chorus")
-						? net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(8.0F, true)).build()
-						: Consumables.DEFAULT_FOOD)));
-			barattoli.add(tieni[0]);
-		}
+
 		Identifier bisc = id("barattolo_biscotti");
 		Item[] tieniB = new Item[1];
 		Block bb = Registry.register(BuiltInRegistries.BLOCK, bisc,
@@ -358,6 +345,9 @@ public class RiccosMod implements ModInitializer {
 		Cucina2.registra();
 		Bottiglie.registra();
 		Persiane.registra();
+		Marmellate.registra();
+		Sale.registra();
+		Miele.registra();
 		Cucina3.registra();
 		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "sunflower_crate"}) {
 			Identifier cid = id(c);

@@ -254,6 +254,20 @@ public final class Cucina3 {
 		}
 	}
 
+	static void cuoco() {
+t.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("cuoco"));
+		java.util.Set<BlockState> stati = java.util.Set.copyOf(Cucina.PENTOLA_BLOCCO.getStateDefinition().getPossibleStates());
+		var ph = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, poi, new net.minecraft.world.entity.ai.village.poi.PoiType(stati, 1, 1));
+		net.minecraft.world.entity.ai.village.poi.PoiTypes.registerBlockStates(ph, stati);
+		var scambi = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<ResourceKey<net.minecraft.world.item.trading.TradeSet>>();
+		for (int liv = 1; liv <= 5; liv++) scambi.put(liv, ResourceKey.create(Registries.TRADE_SET, id("cuoco/level_" + liv)));
+		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, id("cuoco"), new net.minecraft.world.entity.npc.villager.VillagerProfession(
+			Component.translatable("entity.riccos.villager.cuoco"), h -> h.is(poi), h -> h.is(poi),
+			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER, scambi));
+
+		net.fabricmc.fabric.api.creativetab.v1.Creat
+	}
+
 	public static void registra() {
 		Item pomodoro = it("pomodoro"), cipolla = it("cipolla"), lattuga = it("lattuga"), fetta = it("fetta_formaggio");
 		Item sale = it("sale"), mirtilli = it("mirtilli");
@@ -311,7 +325,7 @@ public final class Cucina3 {
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(fetta)), piatto("pane_formaggio", 3.5F, 7, null, 16), 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(RiccosMod.BARATTOLO_MIELE_ITEM)), piatto("pane_miele", 3.5F, 7, null, 16), 1));
 		for (String g : RiccosMod.MARMELLATE)
-			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(it("marmellata_" + g))), piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(java.util.Arrays.copyOfRange(Marmellate.LIVELLI.get(g), 1, 5))), piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO),
 			Cucina.di(fetta), Cucina.di(Items.COOKED_BEEF)), piatto("patata_ripiena", 3.5F, 7, null, 16), 4));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BOWL), Cucina.di(fetta), Cucina.di(fetta), Cucina.di(Items.APPLE), Cucina.di(Items.SWEET_BERRIES)),
@@ -319,9 +333,9 @@ public final class Cucina3 {
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.STICK), Cucina.di(Items.STICK), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE),
 			Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES)), piatto("spiedino_frutta", 2, 4, Items.STICK, 16), 2));
 		// fiori essiccati e tè (boccale, torna la bottiglia di vetro)
-		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 2400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
-			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 1200}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 2400},
-			{"allium", net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 1200}, {"dente_di_leone", net.minecraft.world.effect.MobEffects.SATURATION, 7}};
+		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
+			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 400}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400},
+			{"allium", net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 400}, {"dente_di_leone", net.minecraft.world.effect.MobEffects.SATURATION, 7}};
 		Item misto = te("te_misto", net.minecraft.world.effect.MobEffects.ABSORPTION, 0);
 		Item[] secchi = new Item[tisane.length];
 		for (int k = 0; k < tisane.length; k++) {
@@ -366,7 +380,7 @@ public final class Cucina3 {
 		}
 		var FUNGO = Cucina.di(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_CHICKEN), Cucina.di(Items.COOKED_CHICKEN), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT)), Items.BOWL, festeI[0], 1, 400));
-		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.HONEY_BOTTLE), Cucina.di(Items.APPLE), Cucina.di(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(RiccosMod.BARATTOLO_MIELE_ITEM), Cucina.di(Items.APPLE), Cucina.di(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.PUMPKIN), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), FUNGO, Cucina.di(fetta)), Items.BOWL, festeI[2], 1, 400));
 		for (Cucina.RicettaPentola r : P) if (r.contenitore() != null) Cucina.CONTENITORE.put(r.risultato(), r.contenitore());
 
@@ -383,16 +397,11 @@ public final class Cucina3 {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx ->
 			ctx.modify(libro, b -> b.set(DataComponents.WRITTEN_BOOK_CONTENT, libro())));
 
-		// cuoco: lavora alla pentola
-		ResourceKey<net.minecraft.world.entity.ai.village.poi.PoiType> poi = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("cuoco"));
-		java.util.Set<BlockState> stati = java.util.Set.copyOf(Cucina.PENTOLA_BLOCCO.getStateDefinition().getPossibleStates());
-		var ph = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, poi, new net.minecraft.world.entity.ai.village.poi.PoiType(stati, 1, 1));
-		net.minecraft.world.entity.ai.village.poi.PoiTypes.registerBlockStates(ph, stati);
-		var scambi = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<ResourceKey<net.minecraft.world.item.trading.TradeSet>>();
-		for (int liv = 1; liv <= 5; liv++) scambi.put(liv, ResourceKey.create(Registries.TRADE_SET, id("cuoco/level_" + liv)));
-		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, id("cuoco"), new net.minecraft.world.entity.npc.villager.VillagerProfession(
-			Component.translatable("entity.riccos.villager.cuoco"), h -> h.is(poi), h -> h.is(poi),
-			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER, scambi));
+		if (Config.cuoco) cuoco();
+		if (Config.zuppe16) net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
+			for (Item z : new Item[] {Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.BEETROOT_SOUP, Items.SUSPICIOUS_STEW})
+				ctx.modify(z, b -> b.set(DataComponents.MAX_STACK_SIZE, 16));
+		});
 
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS).register(out -> TAB.forEach(out::accept));
 	}

@@ -10,7 +10,9 @@
   "DecoratedPotBlockEntityMixin",
   "FlowerPotBlockMixin",
   "RecipeManagerMixin",
-  "ItemRemainderMixin"
+  "ItemRemainderMixin",
+  "BiomeMixin",
+  "BeehiveBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1

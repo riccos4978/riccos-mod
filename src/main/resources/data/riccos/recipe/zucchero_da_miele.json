@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_miele"
+ ],
+ "result": {
+  "id": "minecraft:sugar",
+  "count": 3
+ }
+}

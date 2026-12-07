@@ -7,22 +7,6 @@
      "input_predicate": {
       "block": "minecraft:wheat",
       "predicate_type": "minecraft:random_block_match",
-      "probability": 0.15
-     },
-     "location_predicate": {
-      "predicate_type": "minecraft:always_true"
-     },
-     "output_state": {
-      "id": "riccos:cespuglio_mirtilli",
-      "properties": {
-       "age": "3"
-      }
-     }
-    },
-    {
-     "input_predicate": {
-      "block": "minecraft:wheat",
-      "predicate_type": "minecraft:random_block_match",
       "probability": 0.3
      },
      "location_predicate": {
@@ -40,6 +24,54 @@
       "predicate_type": "minecraft:always_true"
      },
      "output_state": "minecraft:potatoes"
+    },
+    {
+     "input_predicate": {
+      "block": "minecraft:wheat",
+      "predicate_type": "minecraft:random_block_match",
+      "probability": 0.12
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "riccos:pomodori",
+      "Properties": {
+       "age": "0"
+      }
+     }
+    },
+    {
+     "input_predicate": {
+      "block": "minecraft:wheat",
+      "predicate_type": "minecraft:random_block_match",
+      "probability": 0.12
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "riccos:cipolle",
+      "Properties": {
+       "age": "0"
+      }
+     }
+    },
+    {
+     "input_predicate": {
+      "block": "minecraft:wheat",
+      "predicate_type": "minecraft:random_block_match",
+      "probability": 0.12
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "riccos:lattughe",
+      "Properties": {
+       "age": "0"
+      }
+     }
     }
    ]
   }

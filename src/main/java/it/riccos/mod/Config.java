@@ -28,6 +28,18 @@ public final class Config {
 		return v;
 	}
 
+	private static int leggiN(JsonObject o, String sez, String k, int def, JsonObject out) {
+		int v = def;
+		if (o != null && o.has(sez) && o.getAsJsonObject(sez).has(k)) v = o.getAsJsonObject(sez).get(k).getAsInt();
+		if (!out.has(sez)) out.add(sez, new JsonObject());
+		out.getAsJsonObject(sez).addProperty(k, v);
+		return v;
+	}
+
+	public static boolean zuppe16 = true, cuoco = true;
+	public static int pausaMorsi = 20;
+	public static float raggioChorus = 8;
+
 	public static void carica() {
 		Path p = FabricLoader.getInstance().getConfigDir().resolve("riccos.json");
 		Gson g = new GsonBuilder().setPrettyPrinting().create();
@@ -39,7 +51,10 @@ public final class Config {
 		}
 		JsonObject out = new JsonObject();
 		lanterneAMuro = leggi(letto, "vanilla_changes", "wall_lanterns", true, out);
-		mieleNelBarattolo = leggi(letto, "vanilla_changes", "honey_bottle_jar", true, out);
+		zuppe16 = leggi(letto, "vanilla_changes", "stew_stack_16", true, out);
+		pausaMorsi = leggiN(letto, "jam", "bite_cooldown_ticks", 20, out);
+		raggioChorus = leggiN(letto, "jam", "chorus_radius", 8, out);
+		cuoco = leggi(letto, "villagers", "cook", true, out);
 		libriPiazzabili = leggi(letto, "vanilla_changes", "placeable_books", true, out);
 		crostataZuccaPiazzabile = leggi(letto, "vanilla_changes", "placeable_pumpkin_pie", true, out);
 		vasiA64 = leggi(letto, "vanilla_changes", "decorated_pot_stack_64", true, out);

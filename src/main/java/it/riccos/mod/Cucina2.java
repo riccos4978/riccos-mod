@@ -262,14 +262,8 @@ public final class Cucina2 {
 					new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
 		});
 
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA),
-			GenerationStep.Decoration.VEGETAL_DECORATION, pf("pomodori_selvatici"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST),
-			GenerationStep.Decoration.VEGETAL_DECORATION, pf("cipolle_selvatiche"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.SUNFLOWER_PLAINS, Biomes.FLOWER_FOREST),
-			GenerationStep.Decoration.VEGETAL_DECORATION, pf("lattughe_selvatiche"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP),
-			GenerationStep.Decoration.VEGETAL_DECORATION, pf("riso_selvatico"));
+		// le colture selvatiche non nascono più: si trovano negli orti dei villaggi e dal cuoco
+		TAB.removeIf(i -> BuiltInRegistries.ITEM.getKey(i).getPath().contains("selvatic"));
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> TAB.forEach(out::accept));
 	}

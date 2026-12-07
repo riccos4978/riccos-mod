@@ -687,5 +687,16 @@
  "block.riccos.wheat_seeds_bag": "Wheat Seeds Bag",
  "block.riccos.pumpkin_seeds_bag": "Pumpkin Seeds Bag",
  "block.riccos.melon_seeds_bag": "Melon Seeds Bag",
- "block.riccos.beetroot_seeds_bag": "Beetroot Seeds Bag"
+ "block.riccos.beetroot_seeds_bag": "Beetroot Seeds Bag",
+ "block.riccos.lavanda": "Lavender",
+ "block.riccos.stella_alpina": "Edelweiss",
+ "block.riccos.tifa": "Cattail",
+ "block.riccos.ninfea_fiorita": "Flowering Lily Pad",
+ "block.riccos.glicine": "Wisteria",
+ "block.riccos.fiori_azzurri": "Blue Wildflowers",
+ "block.riccos.fiori_viola": "Violet Petals",
+ "block.riccos.fiori_arancioni": "Orange Petals",
+ "block.riccos.fiori_magenta": "Magenta Wildflowers",
+ "block.riccos.fiori_rossi": "Red Wildflowers",
+ "item.riccos.baccello_glicine": "Wisteria Pod"
 }

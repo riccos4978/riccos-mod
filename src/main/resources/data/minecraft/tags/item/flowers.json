@@ -1,6 +1,12 @@
 {
  "replace": false,
  "values": [
-  "riccos:camomilla"
+  "riccos:camomilla",
+  "riccos:tifa",
+  "riccos:fiori_azzurri",
+  "riccos:fiori_viola",
+  "riccos:fiori_arancioni",
+  "riccos:fiori_magenta",
+  "riccos:fiori_rossi"
  ]
 }

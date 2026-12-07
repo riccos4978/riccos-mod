@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "riccos:tifa",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "riccos:tifa"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "riccos:blocks/tifa"
+}

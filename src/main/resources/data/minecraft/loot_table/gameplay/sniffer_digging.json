@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:gift",
+ "pools": [
+  {
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:torchflower_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:pitcher_pod"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:ninfea_fiorita"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:baccello_glicine"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fiori_viola"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fiori_arancioni"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "minecraft:gameplay/sniffer_digging"
+}

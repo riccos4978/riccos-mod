@@ -1,0 +1,103 @@
+package it.riccos.mod;
+
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.FlowerBedBlock;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.LilyPadBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
+/** Fiori nuovi: lavanda, stella alpina, tifa, tappeti colorati; ninfea fiorita e glicine (Riverbank Wisteria, MIT) dallo sniffer. */
+public final class Fiori {
+	private Fiori() {
+	}
+
+	/** Glicine: pende da foglie, tronchi o dal lato sotto di un blocco pieno. */
+	public static class Glicine extends TralciBlock {
+		public Glicine(Properties p) {
+			super(p);
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+			BlockState s = level.getBlockState(pos.above());
+			return s.is(this) || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.isFaceSturdy(level, pos.above(), net.minecraft.core.Direction.DOWN);
+		}
+	}
+
+	static Identifier id(String n) {
+		return Identifier.fromNamespaceAndPath("riccos", n);
+	}
+
+	static BlockBehaviour.Properties pr(String n, Block base) {
+		return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)));
+	}
+
+	static Item.Properties ip(String n) {
+		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
+	}
+
+	static Block blocco(String n, Block b) {
+		return Registry.register(BuiltInRegistries.BLOCK, id(n), b);
+	}
+
+	static Item oggetto(String n, Item i) {
+		return Registry.register(BuiltInRegistries.ITEM, id(n), i);
+	}
+
+	private static ResourceKey<PlacedFeature> pf(String n) {
+		return ResourceKey.create(Registries.PLACED_FEATURE, id(n));
+	}
+
+	@SafeVarargs
+	private static void genera(String n, ResourceKey<Biome>... biomi) {
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(biomi), GenerationStep.Decoration.VEGETAL_DECORATION, pf(n));
+	}
+
+	public static final String[] TAPPETI = {"fiori_azzurri", "fiori_viola", "fiori_arancioni", "fiori_magenta", "fiori_rossi"};
+
+	public static void registra() {
+		Block lav = blocco("lavanda", new FlowerBlock(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
+		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
+		Block ste = blocco("stella_alpina", new FlowerBlock(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
+		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
+		Block tifa = blocco("tifa", new DoublePlantBlock(pr("tifa", Blocks.PEONY)));
+		oggetto("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
+		Block nin = blocco("ninfea_fiorita", new LilyPadBlock(pr("ninfea_fiorita", Blocks.LILY_PAD)) {});
+		oggetto("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
+		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
+		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
+		for (String t : TAPPETI) {
+			Block b = blocco(t, new FlowerBedBlock(pr(t, Blocks.WILDFLOWERS), 3) {});
+			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
+		}
+
+		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+		genera("patch_stella_alpina", Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.CHERRY_GROVE);
+		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
+		genera("patch_fiori_azzurri", Biomes.RIVER, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.SWAMP);
+		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
+		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+	}
+}

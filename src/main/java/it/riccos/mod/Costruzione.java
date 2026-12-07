@@ -119,7 +119,7 @@ public final class Costruzione {
 	static String categoria(String n) {
 		if (FD.IDS.contains(n)) return n.endsWith("_knife") || n.equals("cutting_board") ? "cucina" : "cucina";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|corona).*")) return "ceramica";
-		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma).*") && !n.contains("shutter")) return "natura";
+		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*") && !n.contains("shutter")) return "natura";
 		if (n.matches(".*(marmellata|barattolo|barile|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|cappello_cuoco|grembiule|"

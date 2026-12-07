@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "riccos:block/tifa_bottom"
+  },
+  "half=upper": {
+   "model": "riccos:block/tifa_top"
+  }
+ }
+}

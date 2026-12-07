@@ -672,5 +672,16 @@
  "block.riccos.golden_carrot_crate": "Cassa di carote d'oro",
  "block.riccos.kiwi_egg_crate": "Cassa di uova di kiwi",
  "block.riccos.kiwifruit_crate": "Cassa di kiwi",
- "block.riccos.cookie_bag": "Sacchetto di Biscotti"
+ "block.riccos.cookie_bag": "Sacchetto di Biscotti",
+ "block.riccos.lavanda": "Lavanda",
+ "block.riccos.stella_alpina": "Stella alpina",
+ "block.riccos.tifa": "Tifa",
+ "block.riccos.ninfea_fiorita": "Ninfea fiorita",
+ "block.riccos.glicine": "Glicine",
+ "block.riccos.fiori_azzurri": "Fiori azzurri",
+ "block.riccos.fiori_viola": "Petali viola",
+ "block.riccos.fiori_arancioni": "Petali arancioni",
+ "block.riccos.fiori_magenta": "Fiori magenta",
+ "block.riccos.fiori_rossi": "Fiori rossi",
+ "item.riccos.baccello_glicine": "Baccello di glicine"
 }

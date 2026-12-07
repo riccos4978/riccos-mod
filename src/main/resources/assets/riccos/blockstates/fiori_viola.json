@@ -1,0 +1,428 @@
+{
+ "multipart": [
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1"
+    }
+   ],
+   "when": {
+    "facing": "north"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 90
+    }
+   ],
+   "when": {
+    "facing": "east"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 180
+    }
+   ],
+   "when": {
+    "facing": "south"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 270
+    }
+   ],
+   "when": {
+    "facing": "west"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2"
+    }
+   ],
+   "when": {
+    "facing": "north",
+    "flower_amount": "2|3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 90
+    }
+   ],
+   "when": {
+    "facing": "east",
+    "flower_amount": "2|3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 180
+    }
+   ],
+   "when": {
+    "facing": "south",
+    "flower_amount": "2|3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 270
+    }
+   ],
+   "when": {
+    "facing": "west",
+    "flower_amount": "2|3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3"
+    }
+   ],
+   "when": {
+    "facing": "north",
+    "flower_amount": "3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 90
+    }
+   ],
+   "when": {
+    "facing": "east",
+    "flower_amount": "3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 180
+    }
+   ],
+   "when": {
+    "facing": "south",
+    "flower_amount": "3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 270
+    }
+   ],
+   "when": {
+    "facing": "west",
+    "flower_amount": "3|4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4"
+    }
+   ],
+   "when": {
+    "facing": "north",
+    "flower_amount": "4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 90
+    }
+   ],
+   "when": {
+    "facing": "east",
+    "flower_amount": "4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 180
+    }
+   ],
+   "when": {
+    "facing": "south",
+    "flower_amount": "4"
+   }
+  },
+  {
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 270
+    }
+   ],
+   "when": {
+    "facing": "west",
+    "flower_amount": "4"
+   }
+  }
+ ]
+}

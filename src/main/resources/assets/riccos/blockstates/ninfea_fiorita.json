@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "riccos:block/ninfea_fiorita"
+   },
+   {
+    "model": "riccos:block/ninfea_fiorita",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/ninfea_fiorita",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/ninfea_fiorita",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "riccos:camomilla"
+  "riccos:camomilla",
+  "riccos:lavanda",
+  "riccos:stella_alpina"
  ]
 }

@@ -340,6 +340,7 @@ public class RiccosMod implements ModInitializer {
 		Barche.registra();
 		Costruzione.registra();
 		Natura.registra();
+		Fiori.registra();
 		Decorazioni.registra();
 		Cucina.registra();
 		Cucina2.registra();

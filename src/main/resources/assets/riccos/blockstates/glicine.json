@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "punta=false": [
+   {
+    "model": "riccos:block/glicine"
+   },
+   {
+    "model": "riccos:block/glicine_lit"
+   }
+  ],
+  "punta=true": [
+   {
+    "model": "riccos:block/glicine_punta"
+   },
+   {
+    "model": "riccos:block/glicine_punta_lit"
+   }
+  ]
+ }
+}

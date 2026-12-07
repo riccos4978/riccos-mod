@@ -2,6 +2,11 @@
  "replace": false,
  "values": [
   "riccos:flowering_vines",
-  "riccos:clovers"
+  "riccos:clovers",
+  "riccos:fiori_azzurri",
+  "riccos:fiori_viola",
+  "riccos:fiori_arancioni",
+  "riccos:fiori_magenta",
+  "riccos:fiori_rossi"
  ]
 }

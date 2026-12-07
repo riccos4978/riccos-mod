@@ -98,11 +98,6 @@ public final class Bottiglie {
 		}
 
 		@Override
-		protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-			return simpleCodec(Blocco::new);
-		}
-
-		@Override
 		public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
 			return new BE(pos, s);
 		}
@@ -156,7 +151,7 @@ public final class Bottiglie {
 			if (level != null && !level.isClientSide()) {
 				bottiglie.add(mano.copyWithCount(1));
 				if (!pl.isCreative()) mano.shrink(1);
-				level.playSound(null, getBlockPos(), SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.7F, 1.3F);
+				level.playSound(null, getBlockPos(), SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7F, 1.3F);
 				aggiorna();
 			}
 			return true;

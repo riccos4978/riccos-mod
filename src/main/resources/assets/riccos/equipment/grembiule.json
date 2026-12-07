@@ -1,6 +1,6 @@
 {
  "layers": {
-  "humanoid": [
+  "humanoid_leggings": [
    {
     "dyeable": {
      "color_when_undyed": -1

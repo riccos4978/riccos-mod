@@ -131,20 +131,47 @@ public final class Cucina {
 
 	public static class PentolaBlock extends BaseEntityBlock {
 		private static final VoxelShape FORMA = Shapes.or(box(2, 0, 2, 14, 10, 14), box(0, 7, 5, 16, 9, 11));
+		public static final net.minecraft.world.level.block.state.properties.BooleanProperty SUPPORTO =
+			net.minecraft.world.level.block.state.properties.BooleanProperty.create("supporto");
 
 		public PentolaBlock(Properties p) {
 			super(p);
-			registerDefaultState(defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+			registerDefaultState(defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(SUPPORTO, false));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(HorizontalDirectionalBlock.FACING);
+			b.add(HorizontalDirectionalBlock.FACING, SUPPORTO);
+		}
+
+		static boolean fuocoSotto(net.minecraft.world.level.BlockGetter l, BlockPos pos) {
+			BlockState sotto = l.getBlockState(pos.below());
+			return sotto.getBlock() instanceof CampfireBlock || sotto.getBlock() instanceof Cucina3.Fornello;
 		}
 
 		@Override
 		public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-			return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, ctx.getHorizontalDirection().getOpposite());
+			return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, ctx.getHorizontalDirection().getOpposite())
+				.setValue(SUPPORTO, fuocoSotto(ctx.getLevel(), ctx.getClickedPos()));
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess t, BlockPos pos,
+				Direction d, BlockPos np, BlockState ns, net.minecraft.util.RandomSource r) {
+			return d == Direction.DOWN ? s.setValue(SUPPORTO, fuocoSotto(level, pos)) : s;
+		}
+
+		/** Il fumo del fuoco esce dalla cima della pentola. */
+		@Override
+		public void animateTick(BlockState s, Level level, BlockPos pos, net.minecraft.util.RandomSource r) {
+			BlockState sotto = level.getBlockState(pos.below());
+			boolean acceso = (sotto.getBlock() instanceof CampfireBlock && sotto.getValue(CampfireBlock.LIT))
+				|| (sotto.getBlock() instanceof Cucina3.Fornello && sotto.getValue(Cucina3.Fornello.LIT));
+			if (acceso && r.nextFloat() < 0.11F)
+				for (int i = 0; i < r.nextInt(2) + 2; i++)
+					level.addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
+						pos.getX() + 0.5 + r.nextDouble() / 4 * (r.nextBoolean() ? 1 : -1), pos.getY() + 0.7,
+						pos.getZ() + 0.5 + r.nextDouble() / 4 * (r.nextBoolean() ? 1 : -1), 0.0, 0.07, 0.0);
 		}
 
 		@Override
@@ -203,7 +230,8 @@ public final class Cucina {
 
 		static boolean scaldata(Level level, BlockPos pos) {
 			BlockState sotto = level.getBlockState(pos.below());
-			return sotto.getBlock() instanceof CampfireBlock && sotto.getValue(CampfireBlock.LIT);
+			return (sotto.getBlock() instanceof CampfireBlock && sotto.getValue(CampfireBlock.LIT))
+				|| (sotto.getBlock() instanceof Cucina3.Fornello && sotto.getValue(Cucina3.Fornello.LIT));
 		}
 
 		static boolean sta(ItemStack in, ItemStack dentro) {

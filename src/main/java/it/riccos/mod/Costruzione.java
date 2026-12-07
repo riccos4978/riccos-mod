@@ -115,18 +115,34 @@ public final class Costruzione {
 	}
 
 	/** Scheda del creativo con tutte le aggiunte della mod (da chiamare dopo aver registrato tutto). */
+	/** Quattro schede: costruzione, cucina, ceramica, legni e natura. */
+	static String categoria(String n) {
+		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|corona).*")) return "ceramica";
+		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma).*") && !n.contains("shutter")) return "natura";
+		if (n.matches(".*(marmellata|barattolo|barile|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
+			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
+			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|cappello_cuoco|grembiule|"
+			+ "^sale$|mirtilli|cupcake|biscott).*")) return "cucina";
+		return "costruzione";
+	}
+
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli");
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", "riccos"),
-			net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
-				.title(net.minecraft.network.chat.Component.translatable("itemGroup.riccos"))
-				.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", "forno_vasaio"))))
-				.displayItems((params, out) -> {
-					for (Item i : BuiltInRegistries.ITEM) {
-						Identifier k = BuiltInRegistries.ITEM.getKey(i);
-						if (k.getNamespace().equals("riccos") && !nascosti.contains(k.getPath())) out.accept(i);
-					}
-				}).build());
+		String[][] schede = {{"costruzione", "terracotta_panels"}, {"natura", "willow_sapling"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}};
+		for (String[] sc : schede) {
+			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),
+				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
+					.title(net.minecraft.network.chat.Component.translatable("itemGroup.riccos." + sc[0]))
+					.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", sc[1]))))
+					.displayItems((params, out) -> {
+						for (Item i : BuiltInRegistries.ITEM) {
+							Identifier k = BuiltInRegistries.ITEM.getKey(i);
+							String n = k.getPath();
+							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
+							if (categoria(n).equals(sc[0])) out.accept(i);
+						}
+					}).build());
+		}
 	}
 
 	/** Foglie, arboscello, tralci, trifogli e rampicanti nel compostiera (30%, come le foglie vanilla). */

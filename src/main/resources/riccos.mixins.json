@@ -12,7 +12,8 @@
   "RecipeManagerMixin",
   "ItemRemainderMixin",
   "BiomeMixin",
-  "BeehiveBlockMixin"
+  "BeehiveBlockMixin",
+  "CampfireBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1

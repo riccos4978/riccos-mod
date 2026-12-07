@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/orientable_with_bottom",
+ "textures": {
+  "bottom": "riccos:block/stove_bottom",
+  "front": "riccos:block/stove_front_on",
+  "side": "riccos:block/stove_side",
+  "top": "riccos:block/stove_top_on",
+  "particle": "riccos:block/stove_side"
+ }
+}

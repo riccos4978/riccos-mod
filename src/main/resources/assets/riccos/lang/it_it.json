@@ -531,5 +531,10 @@
  "item.riccos.marmellata_zucca_3": "Marmellata di zucca (3/4)",
  "item.riccos.marmellata_chorus_1": "Marmellata di chorus (1/4)",
  "item.riccos.marmellata_chorus_2": "Marmellata di chorus (2/4)",
- "item.riccos.marmellata_chorus_3": "Marmellata di chorus (3/4)"
+ "item.riccos.marmellata_chorus_3": "Marmellata di chorus (3/4)",
+ "block.riccos.fornello": "Fornello",
+ "itemGroup.riccos.costruzione": "riccos: costruzione",
+ "itemGroup.riccos.cucina": "riccos: cucina",
+ "itemGroup.riccos.ceramica": "riccos: ceramica",
+ "itemGroup.riccos.natura": "riccos: legni e natura"
 }

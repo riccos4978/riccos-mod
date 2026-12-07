@@ -179,6 +179,65 @@ public final class Cucina3 {
 		}
 	}
 
+	/** Fornello in mattoni (Farmer's Delight): fonte di calore per la pentola. Si accende con l'acciarino, si spegne con la pala. */
+	public static class Fornello extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
+		public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = BlockStateProperties.LIT;
+		static final com.mojang.serialization.MapCodec<Fornello> CODEC = simpleCodec(Fornello::new);
+
+		public Fornello(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+		}
+
+		@Override
+		protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+			return CODEC;
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(FACING, LIT);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+		}
+
+		@Override
+		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+			boolean acceso = s.getValue(LIT);
+			if (!acceso && (st.is(Items.FLINT_AND_STEEL) || st.is(Items.FIRE_CHARGE))) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, s.setValue(LIT, true), 11);
+					level.playSound(null, pos, st.is(Items.FIRE_CHARGE) ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1F, 1F);
+					if (st.is(Items.FIRE_CHARGE)) { if (!player.isCreative()) st.shrink(1); }
+					else st.hurtAndBreak(1, player, hand);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (acceso && st.is(net.minecraft.tags.ItemTags.SHOVELS)) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, s.setValue(LIT, false), 11);
+					level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1F);
+					st.hurtAndBreak(1, player, hand);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			return super.useItemOn(st, s, level, pos, player, hand, hit);
+		}
+
+		@Override
+		public void animateTick(BlockState s, Level level, BlockPos pos, net.minecraft.util.RandomSource r) {
+			if (!s.getValue(LIT)) return;
+			if (r.nextInt(10) == 0) level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.6F, 1F, false);
+			Direction f = s.getValue(FACING);
+			double x = pos.getX() + 0.5 + f.getStepX() * 0.52, z = pos.getZ() + 0.5 + f.getStepZ() * 0.52;
+			level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + (r.nextDouble() - 0.5) * 0.4 * Math.abs(f.getStepZ()), pos.getY() + 0.3,
+				z + (r.nextDouble() - 0.5) * 0.4 * Math.abs(f.getStepX()), 0, 0, 0);
+		}
+	}
+
 	static String nome(Item i) {
 		return new ItemStack(i).getHoverName().getString();
 	}
@@ -366,7 +425,7 @@ public final class Cucina3 {
 		}
 
 		indossabile("cappello_cuoco", net.minecraft.world.entity.EquipmentSlot.HEAD);
-		indossabile("grembiule", net.minecraft.world.entity.EquipmentSlot.CHEST);
+		indossabile("grembiule", net.minecraft.world.entity.EquipmentSlot.LEGS);
 
 		// piatti grandi a porzioni (in pentola, con la ciotola)
 		Object[][] feste = {{"pollo_arrosto", 3F, 7F}, {"prosciutto_miele", 3.5F, 8F}, {"zucca_ripiena", 3F, 7F}};
@@ -381,6 +440,10 @@ public final class Cucina3 {
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(Items.COOKED_PORKCHOP), Cucina.di(RiccosMod.BARATTOLO_MIELE_ITEM), Cucina.di(Items.APPLE), Cucina.di(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.PUMPKIN), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), FUNGO, Cucina.di(fetta)), Items.BOWL, festeI[2], 1, 400));
 		for (Cucina.RicettaPentola r : P) if (r.contenitore() != null) Cucina.CONTENITORE.put(r.risultato(), r.contenitore());
+
+		// fornello in mattoni (Farmer's Delight)
+		Block forn = blocco("fornello", new Fornello(pr("fornello", Blocks.BRICKS).lightLevel(st -> st.getValue(BlockStateProperties.LIT) ? 13 : 0)));
+		reg("fornello", new BlockItem(forn, ip("fornello").useBlockDescriptionPrefix()));
 
 		// credenze (Farmer's Delight)
 		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped", "willow"}) {

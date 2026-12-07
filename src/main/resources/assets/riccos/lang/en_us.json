@@ -531,5 +531,10 @@
  "item.riccos.marmellata_zucca_3": "Pumpkin Jam (3/4)",
  "item.riccos.marmellata_chorus_1": "Chorus Jam (1/4)",
  "item.riccos.marmellata_chorus_2": "Chorus Jam (2/4)",
- "item.riccos.marmellata_chorus_3": "Chorus Jam (3/4)"
+ "item.riccos.marmellata_chorus_3": "Chorus Jam (3/4)",
+ "block.riccos.fornello": "Stove",
+ "itemGroup.riccos.costruzione": "riccos: building",
+ "itemGroup.riccos.cucina": "riccos: kitchen",
+ "itemGroup.riccos.ceramica": "riccos: pottery",
+ "itemGroup.riccos.natura": "riccos: woods and nature"
 }

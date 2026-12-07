@@ -7,6 +7,7 @@
   "l": "riccos:block/barattoli/coperchio",
   "c": "riccos:block/barattoli/tovagliolo",
   "f": "riccos:block/barattoli/spago",
-  "particle": "riccos:block/barattoli/vetro"
+  "particle": "riccos:block/barattoli/vetro",
+  "k": "riccos:block/barattoli/sughero"
  }
 }

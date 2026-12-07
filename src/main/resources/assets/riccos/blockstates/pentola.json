@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,supporto=false": {
    "model": "riccos:block/pentola"
   },
-  "facing=east": {
+  "facing=north,supporto=true": {
+   "model": "riccos:block/pentola_supporto"
+  },
+  "facing=east,supporto=false": {
    "model": "riccos:block/pentola",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,supporto=true": {
+   "model": "riccos:block/pentola_supporto",
+   "y": 90
+  },
+  "facing=south,supporto=false": {
    "model": "riccos:block/pentola",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,supporto=true": {
+   "model": "riccos:block/pentola_supporto",
+   "y": 180
+  },
+  "facing=west,supporto=false": {
    "model": "riccos:block/pentola",
+   "y": 270
+  },
+  "facing=west,supporto=true": {
+   "model": "riccos:block/pentola_supporto",
    "y": 270
   }
  }

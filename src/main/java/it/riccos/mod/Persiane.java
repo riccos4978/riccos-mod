@@ -140,7 +140,7 @@ public final class Persiane {
 
 		@Override
 		protected FluidState getFluidState(BlockState s) {
-			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
+			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
 		}
 
 		@Override
@@ -225,7 +225,7 @@ public final class Persiane {
 				if (!player.isCreative()) st.shrink(1);
 			} else if (st.is(ItemTags.AXES) && (TOGLI_CERA.containsKey(this) || RASCHIA.containsKey(this))) {
 				nuovo = TOGLI_CERA.containsKey(this) ? TOGLI_CERA.get(this) : RASCHIA.get(this);
-				snd = TOGLI_CERA.containsKey(this) ? SoundEvents.AXE_WAX_OFF : SoundEvents.AXE_SCRAPE;
+				snd = TOGLI_CERA.containsKey(this) ? SoundEvents.AXE_WAX_OFF.value() : SoundEvents.AXE_SCRAPE.value();
 				st.hurtAndBreak(1, player, hand);
 			}
 			if (nuovo == null) return super.useItemOn(st, s, level, pos, player, hand, hit);

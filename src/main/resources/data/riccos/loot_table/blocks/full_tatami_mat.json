@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:full_tatami_mat",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "riccos:full_tatami_mat",
+      "state": {
+       "part": "foot"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "random_sequence": "riccos:blocks/full_tatami_mat"
+}

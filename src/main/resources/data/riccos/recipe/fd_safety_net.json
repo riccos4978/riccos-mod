@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "r": "riccos:rope"
+ },
+ "pattern": [
+  "rr",
+  "rr"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:safety_net"
+ }
+}

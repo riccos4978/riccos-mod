@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "riccos:block/fd/tatami_mat_half",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "riccos:block/fd/tatami_mat_half"
+  },
+  "facing=south": {
+   "model": "riccos:block/fd/tatami_mat_half",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/fd/tatami_mat_half",
+   "y": 270
+  }
+ }
+}

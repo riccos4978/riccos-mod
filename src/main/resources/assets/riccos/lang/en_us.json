@@ -700,5 +700,19 @@
  "block.riccos.fiori_rossi": "Red Wildflowers",
  "item.riccos.baccello_glicine": "Wisteria Pod",
  "block.riccos.potted_lavanda": "Potted Lavender",
- "block.riccos.potted_stella_alpina": "Potted Edelweiss"
+ "block.riccos.potted_stella_alpina": "Potted Edelweiss",
+ "block.riccos.skillet": "Skillet",
+ "block.riccos.rope": "Rope",
+ "block.riccos.safety_net": "Safety Net",
+ "item.riccos.canvas": "Canvas",
+ "block.riccos.canvas_rug": "Canvas Rug",
+ "block.riccos.tatami": "Tatami Block",
+ "block.riccos.full_tatami_mat": "Full Tatami Mat",
+ "block.riccos.half_tatami_mat": "Half Tatami Mat",
+ "block.riccos.straw_bale": "Straw Bale",
+ "block.riccos.rich_soil": "Rich Soil",
+ "block.riccos.rich_soil_farmland": "Rich Soil Farmland",
+ "block.riccos.organic_compost": "Organic Compost",
+ "block.riccos.brown_mushroom_colony": "Brown Mushroom Colony",
+ "block.riccos.red_mushroom_colony": "Red Mushroom Colony"
 }

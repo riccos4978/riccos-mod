@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "fd_full_tatami_mat",
+ "ingredients": [
+  "riccos:half_tatami_mat",
+  "riccos:half_tatami_mat"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:full_tatami_mat"
+ }
+}

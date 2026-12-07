@@ -685,5 +685,19 @@
  "block.riccos.fiori_rossi": "Fiori rossi",
  "item.riccos.baccello_glicine": "Baccello di glicine",
  "block.riccos.potted_lavanda": "Lavanda in vaso",
- "block.riccos.potted_stella_alpina": "Stella alpina in vaso"
+ "block.riccos.potted_stella_alpina": "Stella alpina in vaso",
+ "block.riccos.skillet": "Padella",
+ "block.riccos.rope": "Corda",
+ "block.riccos.safety_net": "Rete di sicurezza",
+ "item.riccos.canvas": "Tela",
+ "block.riccos.canvas_rug": "Tappeto di tela",
+ "block.riccos.tatami": "Blocco di tatami",
+ "block.riccos.full_tatami_mat": "Tappeto tatami intero",
+ "block.riccos.half_tatami_mat": "Tappeto tatami a metà",
+ "block.riccos.straw_bale": "Balla di paglia",
+ "block.riccos.rich_soil": "Terra ricca",
+ "block.riccos.rich_soil_farmland": "Terra ricca arata",
+ "block.riccos.organic_compost": "Compost organico",
+ "block.riccos.brown_mushroom_colony": "Colonia di funghi marroni",
+ "block.riccos.red_mushroom_colony": "Colonia di funghi rossi"
 }

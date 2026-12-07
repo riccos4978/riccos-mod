@@ -180,7 +180,7 @@ public final class Cucina3 {
 	}
 
 	/** Fornello in mattoni (Farmer's Delight): fonte di calore per la pentola. Si accende con l'acciarino, si spegne con la pala. */
-	public static class Fornello extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
+	public static class Fornello extends net.minecraft.world.level.block.HorizontalDirectionalBlock implements net.minecraft.world.level.block.EntityBlock {
 		public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = BlockStateProperties.LIT;
 
 		public Fornello(Properties p) {
@@ -218,7 +218,26 @@ public final class Cucina3 {
 				}
 				return InteractionResult.SUCCESS;
 			}
+			if (hit.getDirection() == Direction.UP && st.has(DataComponents.FOOD) && level.getBlockEntity(pos) instanceof FD2.FornelloBE be && be.libero()) {
+				if (!level.isClientSide()) {
+					ItemStack c = player.isCreative() ? st.copy() : st;
+					if (!be.metti(c)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
+				}
+				return InteractionResult.SUCCESS;
+			}
 			return super.useItemOn(st, s, level, pos, player, hand, hit);
+		}
+
+		@Override
+		public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
+			return new FD2.FornelloBE(pos, s);
+		}
+
+		@Override
+		@SuppressWarnings("unchecked")
+		public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState s, net.minecraft.world.level.block.entity.BlockEntityType<T> t) {
+			return level.isClientSide() || t != FD2.FORNELLO_BE ? null : (l, p, st, be) -> FD2.FornelloBE.tick(l, p, st, (FD2.FornelloBE) be);
 		}
 
 		@Override

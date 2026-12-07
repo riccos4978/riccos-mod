@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "riccos:block/fd/straw_bale_horizontal",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "riccos:block/fd/straw_bale"
+  },
+  "axis=z": {
+   "model": "riccos:block/fd/straw_bale_horizontal",
+   "x": 90
+  }
+ }
+}

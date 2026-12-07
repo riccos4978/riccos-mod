@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "riccos:block/fd/straw_bale_end",
+  "side": "riccos:block/fd/straw_bale_side"
+ }
+}

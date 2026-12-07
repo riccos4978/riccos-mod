@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "riccos:block/fd/rich_soil"
+   },
+   {
+    "model": "riccos:block/fd/rich_soil",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/fd/rich_soil",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/fd/rich_soil",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -114,11 +114,13 @@ public final class Costruzione {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
-	/** Scheda del creativo con tutte le aggiunte della mod (da chiamare dopo aver registrato tutto). */
-	/** Quattro schede: costruzione, cucina, ceramica, legni e natura. */
+	/** Quattro schede: costruzione, natura (legni e piante), cucina, ceramica. */
 	static String categoria(String n) {
-		if (FD.IDS.contains(n)) return n.endsWith("_knife") || n.equals("cutting_board") ? "cucina" : "cucina";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|corona).*")) return "ceramica";
+		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet")) return "cucina";
+		if (n.matches("rope|safety_net|straw_bale|canvas|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "costruzione";
+		if (n.matches("rich_soil.*|organic_compost|.*_mushroom_colony")) return "natura";
+		if (FD.IDS.contains(n)) return "cucina";
 		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*") && !n.contains("shutter")) return "natura";
 		if (n.matches(".*(marmellata|barattolo|barile|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
@@ -127,22 +129,67 @@ public final class Costruzione {
 		return "costruzione";
 	}
 
+	/** Gruppi di ogni scheda, nell'ordine in cui compaiono. */
+	static final String[] GRUPPI_COSTRUZIONE = {
+		"terracotta_panels|.*_terracotta_panels",
+		"terracotta_(stairs|slab|wall)|.*_terracotta_(stairs|slab|wall)",
+		".*_concrete_wall",
+		".*_(stairs|slab|wall)",
+		"sabuulum_slate|thatch.*|straw_bale",
+		".*_shutter",
+		"rope|safety_net|canvas|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
+		"candelabro.*|lampadario.*|teschio_candela|cornice_.*|manichino|cappello_paglia"};
+	static final String[] GRUPPI_NATURA = {
+		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
+		"willow_(leaves|sapling|fronds)",
+		"charcoal_.*",
+		"(stripped_)?hollow_.*",
+		"camomilla|lavanda|stella_alpina|tifa|ninfea_fiorita|baccello_glicine",
+		"clovers|fiori_.*|flowering_vines",
+		"rich_soil.*|organic_compost|.*_mushroom_colony|ferruginous_dirt|salgemma"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
-		"pentola|fornello|tagliere|credenza.*|ricettario|cappello_cuoco|grembiule",
-		"sale|farina|impasto.*|pomodoro|cipolla|lattuga|riso|mirtilli|fetta_formaggio|forma_formaggio|fiore_secco_.*",
-		"cassa_.*|crate.*|.*_crate|barile_.*|sacco_riso",
+		"pentola|fornello|skillet|tagliere|cutting_board|.*_knife|credenza_.*|ricettario|cappello_cuoco|grembiule",
+		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|cabbage_leaf|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
+		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
+		"cassa_.*|.*crate.*|barile_.*|sacco_riso|.*_bag",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",
 		"salsa_pomodoro|succo_.*|sidro_mele|cioccolata_calda|te_.*",
-		"zuppa.*|risotto.*|riso_.*|pure_patate|verdure_vapore|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*|uovo_tegamino|frittata|carne_secca|patata_ripiena",
-		"bruschetta|focaccia|pane_.*|panino_.*",
-		"insalata_.*|involt.*|spiedino_.*|macedonia|piatto_formaggi",
-		"pollo_arrosto|prosciutto_miele|zucca_ripiena",
-		"torta_.*|crostata_.*"};
+		"zuppa.*|.*_soup|.*_stew|bone_broth|noodle_soup|risotto.*|riso_.*|.*rice.*|ratatouille|.*pasta.*|vegetable_noodles|dumplings|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*",
+		"pure_patate|mashed_potatoes|diced_potatoes.*|steak_and_potatoes|patata_ripiena|uovo_tegamino|frittata|omelette|bacon_and_eggs|grilled_salmon|roasted_mutton_chops|carne_secca|cabbage_rolls|.*_roll|kelp_roll.*|dog_food",
+		"bruschetta|focaccia|toast.*|pane_.*|panino_.*|.*sandwich.*|.*hamburger.*",
+		"insalata_.*|.*_salad|involt.*|spiedino_.*|barbecue_stick|macedonia|piatto_formaggi",
+		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",
+		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
+	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal",
+		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
+	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
+		"pressure_plate", "button", "sign", "hanging_sign", "shelf", "boat", "chest_boat", "leaves", "sapling", "fronds"};
+
+	static int gruppo(String[] g, String n) {
+		for (int i = 0; i < g.length; i++) if (n.matches(g[i])) return i;
+		return g.length;
+	}
 
 	static int gruppoCucina(String n) {
-		for (int i = 0; i < GRUPPI_CUCINA.length; i++) if (n.matches(GRUPPI_CUCINA[i])) return i;
-		return GRUPPI_CUCINA.length;
+		return gruppo(GRUPPI_CUCINA, n);
+	}
+
+	/** Chiave d'ordine dentro al gruppo: materiale (legni nell'ordine vanilla), poi forma, poi colore. */
+	static String chiave(String n) {
+		int col = 99, leg = 99, forma = 99;
+		String m = n.replace("stripped_", "");
+		for (int i = 0; i < COLORI.length; i++) if (m.startsWith(COLORI[i] + "_") && (col == 99 || COLORI[i].length() > COLORI[col].length())) col = i;
+		if (col != 99) m = m.substring(COLORI[col].length() + 1);
+		else for (int i = 0; i < COLORI.length; i++) if (m.endsWith("_" + COLORI[i]) && (col == 99 || COLORI[i].length() > COLORI[col].length())) col = i;
+		if (col != 99 && m.endsWith("_" + COLORI[col])) m = m.substring(0, m.length() - COLORI[col].length() - 1);
+		for (int i = 0; i < FORME.length; i++) if (n.equals(FORME[i]) || n.endsWith("_" + FORME[i])) forma = i;
+		if (forma != 99 && m.endsWith("_" + FORME[forma])) m = m.substring(0, m.length() - FORME[forma].length() - 1);
+		else if (forma != 99 && FORME[forma].startsWith("stripped_")) m = m.substring(0, m.lastIndexOf('_'));
+		for (int i = 0; i < LEGNI.length; i++) if ((m.equals(LEGNI[i]) || m.startsWith(LEGNI[i] + "_")) && (leg == 99 || LEGNI[i].length() > LEGNI[leg].length())) leg = i;
+		String mat = leg != 99 && !m.startsWith("hollow") ? String.format("%02d", leg) : m;
+		return mat + "|" + String.format("%02d|%02d", forma == 99 ? 0 : forma, col) + "|" + n;
 	}
 
 	public static void schedaCreativo() {
@@ -161,8 +208,10 @@ public final class Costruzione {
 							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
 							if (categoria(n).equals(sc[0])) lista.add(i);
 						}
-						if (sc[0].equals("cucina")) lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppoCucina(BuiltInRegistries.ITEM.getKey(i).getPath()))
-							.thenComparing(i -> BuiltInRegistries.ITEM.getKey(i).getPath()));
+						String[] g = sc[0].equals("cucina") ? GRUPPI_CUCINA : sc[0].equals("natura") ? GRUPPI_NATURA : sc[0].equals("costruzione") ? GRUPPI_COSTRUZIONE : new String[0];
+						boolean forme = !sc[0].equals("cucina");
+						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
+							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));
 						lista.forEach(out::accept);
 					}).build());
 		}

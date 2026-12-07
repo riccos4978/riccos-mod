@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "fd_tatami",
+ "ingredients": [
+  "riccos:full_tatami_mat",
+  "riccos:full_tatami_mat"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:tatami"
+ }
+}

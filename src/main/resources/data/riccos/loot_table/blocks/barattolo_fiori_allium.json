@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:barattolo_fiori_allium",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_fiori_allium",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_fiori_allium",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

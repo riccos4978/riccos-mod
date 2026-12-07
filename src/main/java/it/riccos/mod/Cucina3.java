@@ -218,9 +218,46 @@ public final class Cucina3 {
 		return new WrittenBookContent(Filterable.passThrough("Ricettario"), "Cuoco", 0, pp, true);
 	}
 
+	static ResourceKey<Block> bk2(Identifier i) {
+		return ResourceKey.create(Registries.BLOCK, i);
+	}
+
+	static ResourceKey<Item> ik2(Identifier i) {
+		return ResourceKey.create(Registries.ITEM, i);
+	}
+
+	static void barattoli() {
+		Identifier miele = id("barattolo_miele");
+		RiccosMod.BARATTOLO_MIELE_ITEM = Registry.register(BuiltInRegistries.ITEM, miele, new BlockItem(RiccosMod.BARATTOLO_MIELE, new Item.Properties().setId(ik2(miele)).stacksTo(16)
+			.food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.1f).build(), Consumables.HONEY_BOTTLE)
+			.usingConvertsTo(BuiltInRegistries.ITEM.getValue(id("barattolo_vuoto"))).craftRemainder(BuiltInRegistries.ITEM.getValue(id("barattolo_vuoto"))).useItemDescriptionPrefix()));
+		TAB.add(RiccosMod.BARATTOLO_MIELE_ITEM);
+		// barattolo di lucciole (luce 8, con lucciole che volano) e barattoli di fiori secchi
+		Identifier luc = id("barattolo_lucciole");
+		Item[] tieniL = new Item[1];
+		Block lucB = Registry.register(BuiltInRegistries.BLOCK, luc, new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak()
+			.lightLevel(st -> 8).setId(bk2(luc)), () -> tieniL[0]) {
+			@Override
+			public void animateTick(BlockState st, net.minecraft.world.level.Level l, net.minecraft.core.BlockPos p, net.minecraft.util.RandomSource r) {
+				if (r.nextInt(4) == 0) l.addParticle(net.minecraft.core.particles.ParticleTypes.FIREFLY, p.getX() + 0.3 + r.nextDouble() * 0.4, p.getY() + 0.2 + r.nextDouble() * 0.3, p.getZ() + 0.3 + r.nextDouble() * 0.4, 0, 0, 0);
+			}
+		});
+		tieniL[0] = Registry.register(BuiltInRegistries.ITEM, luc, new BlockItem(lucB, new Item.Properties().setId(ik2(luc)).stacksTo(16).useItemDescriptionPrefix()));
+		TAB.add(tieniL[0]);
+		for (String f : new String[] {"camomilla", "margherita", "fiordaliso", "papavero", "allium", "dente_di_leone"}) {
+			Identifier fi = id("barattolo_fiori_" + f);
+			Item[] tf = new Item[1];
+			Block fb = Registry.register(BuiltInRegistries.BLOCK, fi, new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk2(fi)), () -> tf[0]));
+			tf[0] = Registry.register(BuiltInRegistries.ITEM, fi, new BlockItem(fb, new Item.Properties().setId(ik2(fi)).stacksTo(16)
+				.craftRemainder(BuiltInRegistries.ITEM.getValue(id("barattolo_vuoto"))).useItemDescriptionPrefix()));
+			TAB.add(tf[0]);
+		}
+	}
+
 	public static void registra() {
 		Item pomodoro = it("pomodoro"), cipolla = it("cipolla"), lattuga = it("lattuga"), fetta = it("fetta_formaggio");
 		Item sale = it("sale"), mirtilli = it("mirtilli");
+		barattoli();
 
 		// salsa di pomodoro: 4 dosi, ogni uso torna la bottiglia con una dose in meno
 		Item bott = reg("bottiglia_allungata", new Bottiglie.Bottiglia(ip("bottiglia_allungata").stacksTo(16)));
@@ -264,6 +301,23 @@ public final class Cucina3 {
 			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(Items.BREAD), Cucina.di(fetta), Cucina.di((Item) p[1]), Cucina.di(lattuga), Cucina.di(pomodoro)), ver, 2));
 		}
 
+
+		// altri cibi
+		var cs = net.minecraft.world.item.component.Consumable.builder().consumeSeconds(0.8F).animation(net.minecraft.world.item.ItemUseAnimation.EAT)
+			.sound(SoundEvents.GENERIC_EAT).build();
+		Item carneSecca = reg("carne_secca", new Item(ip("carne_secca").stacksTo(64).food(cibo(2.5F, 6), cs)));
+		for (Item m : new Item[] {Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON})
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(m), Cucina.di(sale)), carneSecca, 2));
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(fetta)), piatto("pane_formaggio", 3.5F, 7, null, 16), 1));
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(RiccosMod.BARATTOLO_MIELE_ITEM)), piatto("pane_miele", 3.5F, 7, null, 16), 1));
+		for (String g : RiccosMod.MARMELLATE)
+			T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(it("marmellata_" + g))), piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO), Cucina.di(Items.BAKED_POTATO),
+			Cucina.di(fetta), Cucina.di(Items.COOKED_BEEF)), piatto("patata_ripiena", 3.5F, 7, null, 16), 4));
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BOWL), Cucina.di(fetta), Cucina.di(fetta), Cucina.di(Items.APPLE), Cucina.di(Items.SWEET_BERRIES)),
+			piatto("piatto_formaggi", 4, 8, Items.BOWL, 16), 1));
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.STICK), Cucina.di(Items.STICK), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE),
+			Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES)), piatto("spiedino_frutta", 2, 4, Items.STICK, 16), 2));
 		// fiori essiccati e tè (boccale, torna la bottiglia di vetro)
 		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 2400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
 			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 1200}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 2400},

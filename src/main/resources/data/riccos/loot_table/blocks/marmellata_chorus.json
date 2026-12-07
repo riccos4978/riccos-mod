@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:marmellata_chorus",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:marmellata_chorus",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:marmellata_chorus",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

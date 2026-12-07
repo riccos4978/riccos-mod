@@ -47,6 +47,7 @@ public class RiccosMod implements ModInitializer {
 	public static Item MIRTILLI;
 	public static Block CROSTATA_ZUCCA;
 	public static Block BARATTOLO_MIELE;
+	public static Item BARATTOLO_MIELE_ITEM;
 	public static Block MODELLO_CORNICE;
 	public static Block PILA_LIBRI;
 	public static net.minecraft.world.level.block.entity.BlockEntityType<PilaLibriBlockEntity> PILA_LIBRI_BE;
@@ -66,7 +67,7 @@ public class RiccosMod implements ModInitializer {
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
 	public static Item CORNICE_LUMINOSA_ITEM;
-	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose"};
+	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus"};
 	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
@@ -76,7 +77,7 @@ public class RiccosMod implements ModInitializer {
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
 		"campana", "ancora", "stella", "chiave", "smeraldo"};
-	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca", "mele", "chorus"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
 		return ResourceKey.create(Registries.BLOCK, i);
@@ -196,7 +197,10 @@ public class RiccosMod implements ModInitializer {
 			tieni[0] = Registry.register(BuiltInRegistries.ITEM, mid2,
 				new BlockItem(b, new Item.Properties().setId(ik(mid2)).stacksTo(16)
 					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build(), Consumables.DEFAULT_FOOD)
-					.usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE).useItemDescriptionPrefix()));
+					.usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE).useItemDescriptionPrefix()
+					.component(DataComponents.CONSUMABLE, m.equals("chorus")
+						? net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(8.0F)).build()
+						: Consumables.DEFAULT_FOOD)));
 			barattoli.add(tieni[0]);
 		}
 		Identifier bisc = id("barattolo_biscotti");
@@ -208,7 +212,8 @@ public class RiccosMod implements ModInitializer {
 		barattoli.add(tieniB[0]);
 		Identifier miele = id("barattolo_miele");
 		BARATTOLO_MIELE = Registry.register(BuiltInRegistries.BLOCK, miele,
-			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(miele)), () -> Items.HONEY_BOTTLE));
+			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(miele)), () -> BARATTOLO_MIELE_ITEM));
+
 
 		// Corone: elmi veri con la texture della corona
 		ArmorMaterial[] base = {ArmorMaterials.COPPER, ArmorMaterials.IRON, ArmorMaterials.GOLD, ArmorMaterials.DIAMOND, ArmorMaterials.NETHERITE};

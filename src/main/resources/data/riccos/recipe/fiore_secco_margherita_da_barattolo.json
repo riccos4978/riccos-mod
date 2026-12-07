@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_fiori_margherita"
+ ],
+ "result": {
+  "id": "riccos:fiore_secco_margherita",
+  "count": 8
+ }
+}

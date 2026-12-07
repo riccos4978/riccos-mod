@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "F": "riccos:fiore_secco_dente_di_leone",
+  "J": "riccos:barattolo_vuoto"
+ },
+ "pattern": [
+  "FFF",
+  "FJF",
+  "FFF"
+ ],
+ "result": {
+  "id": "riccos:barattolo_fiori_dente_di_leone",
+  "count": 1
+ }
+}

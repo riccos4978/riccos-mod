@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " M ",
+  "SES",
+  "WWW"
+ ],
+ "key": {
+  "M": "riccos:marmellata_mele",
+  "S": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "W": "minecraft:wheat"
+ },
+ "result": {
+  "id": "riccos:crostata_mele",
+  "count": 1
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_fiori_allium"
+ ],
+ "result": {
+  "id": "riccos:fiore_secco_allium",
+  "count": 8
+ }
+}

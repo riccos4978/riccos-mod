@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:sugar",
+  "minecraft:chorus_fruit",
+  "minecraft:chorus_fruit",
+  "minecraft:chorus_fruit"
+ ],
+ "result": {
+  "id": "riccos:marmellata_chorus",
+  "count": 1
+ }
+}

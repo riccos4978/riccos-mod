@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:barattolo_fiori_dente_di_leone",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_fiori_dente_di_leone",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:barattolo_fiori_dente_di_leone",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_fiori_dente_di_leone"
+ ],
+ "result": {
+  "id": "riccos:fiore_secco_dente_di_leone",
+  "count": 8
+ }
+}

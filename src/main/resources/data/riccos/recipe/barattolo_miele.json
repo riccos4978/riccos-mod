@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_vuoto",
+  "minecraft:honey_bottle"
+ ],
+ "result": {
+  "id": "riccos:barattolo_miele",
+  "count": 1
+ }
+}

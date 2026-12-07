@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:barattolo_vuoto",
+  "minecraft:firefly_bush"
+ ],
+ "result": {
+  "id": "riccos:barattolo_lucciole",
+  "count": 1
+ }
+}

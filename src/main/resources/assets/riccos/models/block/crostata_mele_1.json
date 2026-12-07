@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "riccos:block/crostate/mele_top",
+  "top": "riccos:block/crostate/mele_top",
+  "side": "riccos:block/crostate/mele_side",
+  "inner": "riccos:block/crostate/mele_inner",
+  "bottom": "riccos:block/crostate/mele_bottom"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    8,
+    4,
+    8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#top",
+     "uv": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      1,
+      8,
+      8
+     ],
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#side",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#inner",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      1,
+      12,
+      8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#inner",
+     "uv": [
+      8,
+      12,
+      15,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

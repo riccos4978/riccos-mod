@@ -4,18 +4,18 @@
  "decorators": [
   {
    "type": "riccos:tralci",
-   "probabilita": 0.35,
+   "probabilita": 0.6,
    "lunghezza": 6
   }
  ],
  "foliage_placer": {
   "type": "minecraft:cherry_foliage_placer",
-  "corner_hole_chance": 0.25,
-  "hanging_leaves_chance": 0.6,
-  "hanging_leaves_extension_chance": 0.6,
-  "height": 5,
+  "corner_hole_chance": 0.3,
+  "hanging_leaves_chance": 0.75,
+  "hanging_leaves_extension_chance": 0.7,
+  "height": 4,
   "offset": 0,
-  "radius": 4,
+  "radius": 5,
   "wide_bottom_layer_hole_chance": 0.25
  },
  "foliage_provider": {
@@ -29,11 +29,13 @@
  "ignore_vines": true,
  "minimum_size": {
   "type": "minecraft:two_layers_feature_size",
+  "limit": 1,
+  "lower_size": 0,
   "upper_size": 2
  },
  "trunk_placer": {
   "type": "minecraft:straight_trunk_placer",
-  "base_height": 7,
+  "base_height": 8,
   "height_rand_a": 2,
   "height_rand_b": 1
  },

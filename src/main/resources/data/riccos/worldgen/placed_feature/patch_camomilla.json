@@ -3,7 +3,7 @@
  "placement": [
   {
    "type": "minecraft:rarity_filter",
-   "chance": 6
+   "chance": 12
   },
   {
    "type": "minecraft:in_square"
@@ -17,26 +17,26 @@
   },
   {
    "type": "minecraft:count",
-   "count": 24
+   "count": 14
   },
   {
    "type": "minecraft:offset",
    "x": {
     "type": "minecraft:trapezoid",
-    "max": 6,
-    "min": -6,
-    "plateau": 0
-   },
-   "y": {
-    "type": "minecraft:trapezoid",
     "max": 2,
     "min": -2,
     "plateau": 0
    },
+   "y": {
+    "type": "minecraft:trapezoid",
+    "max": 1,
+    "min": -1,
+    "plateau": 0
+   },
    "z": {
     "type": "minecraft:trapezoid",
-    "max": 6,
-    "min": -6,
+    "max": 2,
+    "min": -2,
     "plateau": 0
    }
   },

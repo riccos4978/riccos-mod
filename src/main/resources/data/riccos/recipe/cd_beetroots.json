@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:not",
+   "value": {
+    "condition": "fabric:all_mods_loaded",
+    "values": [
+     "farmersdelight"
+    ]
+   }
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:cassa_barbabietole"
+ ],
+ "result": {
+  "count": 9,
+  "id": "minecraft:beetroot"
+ }
+}

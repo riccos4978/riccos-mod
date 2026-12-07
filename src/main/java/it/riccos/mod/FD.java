@@ -529,6 +529,20 @@ public final class FD {
 			};
 			if (b != null) reg(n, new BlockItem(b, ip(n).stacksTo(k.equals("feast") ? 1 : 64).useBlockDescriptionPrefix()));
 		}
+		// casse e sacchi (Crate Delight, MIT)
+		for (JsonElement el : leggi("casse.json")) {
+			String n = el.getAsString();
+			Block b = blocco(n, new Block(bp(n, n.endsWith("_bag") ? Blocks.HAY_BLOCK : Blocks.OAK_PLANKS)));
+			reg(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+		}
+		// case dello chef nei villaggi (Chefs Delight, MIT)
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+			var pools = server.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+			for (String v : new String[] {"plains", "desert", "savanna", "snowy", "taiga"}) {
+				casa(pools, "minecraft:village/" + v + "/houses", "riccos:village/houses/" + v + "_chef_house", 3);
+				casa(pools, "minecraft:village/" + v + "/houses", "riccos:village/houses/" + v + "_cook_house", 3);
+			}
+		});
 		TAGLIERE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("cutting_board"), new BlockEntityType<>(TagliereBE::new, Set.of(TAGLIERE)));
 
 		// ricette: tolgo le nostre per gli oggetti che ora usano quelle della Farmer's Delight
@@ -554,6 +568,17 @@ public final class FD {
 		}
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS)
 			.register(out -> TAB.forEach(out::accept));
+	}
+
+	static void casa(Registry<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> pools, String pool, String nbt, int peso) {
+		var p = pools.getValue(Identifier.parse(pool));
+		if (p == null) return;
+		var el = net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement.single(nbt)
+			.apply(net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID);
+		for (int i = 0; i < peso; i++) p.templates.add(el);
+		List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement, Integer>> raw = new ArrayList<>(p.rawTemplates);
+		raw.add(com.mojang.datafixers.util.Pair.of(el, peso));
+		p.rawTemplates = raw;
 	}
 
 	static Item.Properties proprieta(String n, JsonObject o) {

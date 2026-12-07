@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:foods/bread",
+  "riccos:beef_patty",
+  "#c:foods/cooked_egg"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:hamburger_with_egg"
+ }
+}

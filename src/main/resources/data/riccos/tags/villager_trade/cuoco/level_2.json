@@ -4,6 +4,16 @@
   "riccos:cuoco/2/formaggio",
   "riccos:cuoco/2/pomodori",
   "riccos:cuoco/2/cipolle",
-  "riccos:cuoco/2/lattuga"
+  "riccos:cuoco/2/lattuga",
+  "riccos:cuoco/2/chef_tomato_emerald",
+  "riccos:cuoco/2/chef_cabbage_emerald",
+  "riccos:cuoco/2/chef_emerald_cooked_rice",
+  "riccos:cuoco/2/chef_emerald_melon_juice",
+  "riccos:cuoco/2/cook_emerald_bacon_sandwich",
+  "riccos:cuoco/2/cook_apple_emerald",
+  "riccos:cuoco/2/cook_tomato_emerald",
+  "riccos:cuoco/2/cook_cabbage_emerald",
+  "riccos:cuoco/2/cook_emerald_chicken_sandwich",
+  "riccos:cuoco/2/cook_onion_emerald"
  ]
 }

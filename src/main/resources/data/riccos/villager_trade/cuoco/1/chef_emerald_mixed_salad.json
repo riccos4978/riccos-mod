@@ -1,0 +1,11 @@
+{
+ "gives": {
+  "id": "riccos:insalata_mista"
+ },
+ "max_uses": 12,
+ "reputation_discount": 0.05,
+ "wants": {
+  "id": "minecraft:emerald"
+ },
+ "xp": 3
+}

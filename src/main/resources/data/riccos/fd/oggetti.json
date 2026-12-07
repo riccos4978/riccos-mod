@@ -771,5 +771,347 @@
    "eff": []
   },
   "resto": "minecraft:bowl"
+ },
+ {
+  "id": "wooden_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "stone_knife",
+  "kind": "knife"
+ },
+ {
+  "id": "diced_potatoes",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "chocolate_popsicle",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "omelette",
+  "kind": "item",
+  "food": {
+   "n": 6,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "cooked_rice_with_chicken_cuts",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "cooked_rice_with_beef",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "cooked_rice_with_porkchop",
+  "kind": "item",
+  "food": {
+   "n": 14,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "creamy_pasta_with_ham",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "creamy_pasta_with_chicken_cuts",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "mashed_potatoes",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "diced_potatoes_with_chicken_cuts",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "diced_potatoes_with_beef",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "diced_potatoes_with_porkchop",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "diced_potatoes_with_egg_and_tomato",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "potato_salad",
+  "kind": "item",
+  "food": {
+   "n": 6,
+   "s": 0.6,
+   "always": false,
+   "eff": []
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "chicken_salad",
+  "kind": "item",
+  "food": {
+   "n": 6,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "carrot_soup",
+  "kind": "item",
+  "food": {
+   "n": 12,
+   "s": 0.6,
+   "always": false,
+   "eff": [
+    [
+     "NOURISHMENT",
+     6000,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "resto": "minecraft:bowl"
+ },
+ {
+  "id": "simple_hamburger",
+  "kind": "item",
+  "food": {
+   "n": 8,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "hamburger_with_egg",
+  "kind": "item",
+  "food": {
+   "n": 9,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "loaded_hamburger",
+  "kind": "item",
+  "food": {
+   "n": 13,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "chicken_sandwich_with_egg_and_tomato",
+  "kind": "item",
+  "food": {
+   "n": 11,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "steak_sandwich",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "porkchop_sandwich",
+  "kind": "item",
+  "food": {
+   "n": 10,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "egg_with_bacon_sandwich",
+  "kind": "item",
+  "food": {
+   "n": 11,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "tomato_sandwich",
+  "kind": "item",
+  "food": {
+   "n": 7,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "bread_slice",
+  "kind": "item",
+  "food": {
+   "n": 2,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "toast",
+  "kind": "item",
+  "food": {
+   "n": 3,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "toast_with_egg",
+  "kind": "item",
+  "food": {
+   "n": 5,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
+ },
+ {
+  "id": "toast_with_chocolate",
+  "kind": "item",
+  "food": {
+   "n": 5,
+   "s": 0.5,
+   "always": false,
+   "eff": []
+  }
  }
 ]

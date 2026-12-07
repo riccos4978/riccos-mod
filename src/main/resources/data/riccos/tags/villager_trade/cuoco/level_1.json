@@ -3,6 +3,14 @@
   "riccos:cuoco/1/grano",
   "riccos:cuoco/1/carote",
   "riccos:cuoco/1/farina",
-  "riccos:cuoco/1/ricettario"
+  "riccos:cuoco/1/ricettario",
+  "riccos:cuoco/1/chef_emerald_bacon_and_eggs",
+  "riccos:cuoco/1/chef_emerald_mixed_salad",
+  "riccos:cuoco/1/chef_onion_emerald",
+  "riccos:cuoco/1/cook_minced_beef_emerald",
+  "riccos:cuoco/1/cook_chicken_cuts_emerald",
+  "riccos:cuoco/1/cook_egg_emerald",
+  "riccos:cuoco/1/cook_bacon_emerald",
+  "riccos:cuoco/1/cook_emerald_egg_sandwich"
  ]
 }

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:foods/cooked_egg",
+  "riccos:toast"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:toast_with_egg"
+ }
+}

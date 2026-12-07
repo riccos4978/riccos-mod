@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/fd/creamy_pasta_with_ham"
+ }
+}

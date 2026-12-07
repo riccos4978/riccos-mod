@@ -146,7 +146,7 @@ public final class Costruzione {
 	}
 
 	public static void schedaCreativo() {
-		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli");
+		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni");
 		String[][] schede = {{"costruzione", "terracotta_panels"}, {"natura", "willow_sapling"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),

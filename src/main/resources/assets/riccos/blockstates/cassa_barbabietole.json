@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "riccos:block/cassa_barbabietole"
+   "model": "riccos:block/crate_cassa_barbabietole"
   }
  }
 }

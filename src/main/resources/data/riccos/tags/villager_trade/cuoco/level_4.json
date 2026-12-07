@@ -1,6 +1,18 @@
 {
  "values": [
   "riccos:cuoco/4/sale",
-  "riccos:cuoco/4/camomilla"
+  "riccos:cuoco/4/camomilla",
+  "riccos:cuoco/4/chef_emerald_pasta_with_mutton_chop",
+  "riccos:cuoco/4/chef_raw_pasta_emerald",
+  "riccos:cuoco/4/chef_wheat_dough_emerald",
+  "riccos:cuoco/4/chef_emerald_steak_and_potatoes",
+  "riccos:cuoco/4/chef_emerald_roasted_mutton_chops",
+  "riccos:cuoco/4/cook_emerald_milk_bottle",
+  "riccos:cuoco/4/cook_milk_bucket_emerald",
+  "riccos:cuoco/4/cook_emerald_fruit_salad",
+  "riccos:cuoco/4/cook_emerald_mixed_salad",
+  "riccos:cuoco/4/cook_honey_bottle_emerald",
+  "riccos:cuoco/4/cook_emerald_barbecue_stick",
+  "riccos:cuoco/4/cook_sweet_berries_emerald"
  ]
 }

@@ -2,6 +2,17 @@
  "values": [
   "riccos:cuoco/3/mirtilli",
   "riccos:cuoco/3/zuppa_zucca",
-  "riccos:cuoco/3/riso"
+  "riccos:cuoco/3/riso",
+  "riccos:cuoco/3/chef_emerald_apple_pie",
+  "riccos:cuoco/3/chef_pie_crust_emerald",
+  "riccos:cuoco/3/chef_ham_emerald",
+  "riccos:cuoco/3/chef_emerald_beef_stew",
+  "riccos:cuoco/3/chef_rice_emerald",
+  "riccos:cuoco/3/cook_emerald_apple_cider",
+  "riccos:cuoco/3/cook_mutton_chops_emerald",
+  "riccos:cuoco/3/cook_emerald_melon_juice",
+  "riccos:cuoco/3/cook_emerald_hamburger",
+  "riccos:cuoco/3/cook_melon_emerald",
+  "riccos:cuoco/3/cook_pumpkin_slice_emerald"
  ]
 }

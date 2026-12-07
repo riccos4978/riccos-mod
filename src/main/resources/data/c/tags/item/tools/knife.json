@@ -20,6 +20,14 @@
   {
    "id": "riccos:netherite_knife",
    "required": false
+  },
+  {
+   "id": "riccos:wooden_knife",
+   "required": false
+  },
+  {
+   "id": "riccos:stone_knife",
+   "required": false
   }
  ]
 }

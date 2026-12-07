@@ -228,5 +228,128 @@
   "out": "riccos:dumplings",
   "n": 2,
   "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:crops/carrot",
+   "#c:crops/carrot"
+  ],
+  "out": "riccos:carrot_soup",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:crops/rice",
+   "#c:foods/raw_beef"
+  ],
+  "out": "riccos:cooked_rice_with_beef",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:crops/rice",
+   "minecraft:porkchop"
+  ],
+  "out": "riccos:cooked_rice_with_porkchop",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_chicken",
+   "riccos:diced_potatoes",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:diced_potatoes_with_chicken_cuts",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "minecraft:porkchop",
+   "riccos:diced_potatoes",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:diced_potatoes_with_porkchop",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:crops/rice",
+   "#c:foods/raw_chicken"
+  ],
+  "out": "riccos:cooked_rice_with_chicken_cuts",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "riccos:diced_potatoes",
+   "#c:foods/cooked_egg",
+   "#c:crops/tomato",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:diced_potatoes_with_egg_and_tomato",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "riccos:diced_potatoes",
+   "riccos:diced_potatoes"
+  ],
+  "out": "riccos:mashed_potatoes",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_beef",
+   "riccos:diced_potatoes",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:diced_potatoes_with_beef",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:eggs",
+   "riccos:diced_potatoes",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:potato_salad",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:foods/pasta",
+   "#c:foods/raw_chicken",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:creamy_pasta_with_chicken_cuts",
+  "n": 1,
+  "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:drinks/milk",
+   "#c:foods/pasta",
+   "riccos:ham",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:creamy_pasta_with_ham",
+  "n": 1,
+  "tempo": 400
  }
 ]

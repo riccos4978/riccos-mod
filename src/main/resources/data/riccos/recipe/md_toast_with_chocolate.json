@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:cocoa_beans",
+  "riccos:toast"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:toast_with_chocolate"
+ }
+}

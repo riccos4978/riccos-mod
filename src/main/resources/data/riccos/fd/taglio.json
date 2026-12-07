@@ -1475,5 +1475,29 @@
    }
   ],
   "sound": null
+ },
+ {
+  "in": "minecraft:potato",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:diced_potatoes",
+    "n": 1,
+    "p": 1.0
+   }
+  ],
+  "sound": null
+ },
+ {
+  "in": "#c:foods/bread",
+  "tool": "#c:tools/knife",
+  "out": [
+   {
+    "id": "riccos:bread_slice",
+    "n": 4,
+    "p": 1.0
+   }
+  ],
+  "sound": null
  }
 ]

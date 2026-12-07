@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "down": "riccos:block/crate/rice_bag_bottom",
+  "east": "riccos:block/crate/rice_bag_side",
+  "north": "riccos:block/crate/rice_bag_side_tied",
+  "particle": "riccos:block/crate/melon_seeds_bag_top",
+  "south": "riccos:block/crate/rice_bag_side_tied",
+  "up": "riccos:block/crate/melon_seeds_bag_top",
+  "west": "riccos:block/crate/rice_bag_side"
+ }
+}

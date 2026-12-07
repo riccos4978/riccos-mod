@@ -1,0 +1,1 @@
+Texture dei barattoli: Fruits Delight (LGPL-2.1). Toast e cibi: More Delight (MIT). Casse: Crate Delight (MIT). Cibi, blocchi e modelli: Farmer's Delight (MIT). Case dei villaggi e skin dello chef: Chefs Delight (MIT).

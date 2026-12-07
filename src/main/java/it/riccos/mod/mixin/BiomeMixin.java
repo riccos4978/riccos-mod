@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Il sale vicino impedisce a neve e ghiaccio di formarsi. */
 @Mixin(Biome.class)
 public abstract class BiomeMixin {
-	@Inject(method = "shouldSnow", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "shouldSnow", at = @At("RETURN"), cancellable = true)
 	private void riccos$neve(LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
+		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
 	}
 
-	@Inject(method = "shouldFreeze(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "shouldFreeze(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z", at = @At("RETURN"), cancellable = true)
 	private void riccos$ghiaccio(LevelReader level, BlockPos pos, boolean bordi, CallbackInfoReturnable<Boolean> cir) {
-		if (level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
+		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
 	}
 }

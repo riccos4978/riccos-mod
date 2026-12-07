@@ -4,10 +4,9 @@
   "s": "riccos:block/barattoli/marmellata_bacche",
   "t": "riccos:block/barattoli/marmellata_bacche_top",
   "g": "riccos:block/barattoli/vetro",
-  "l": "riccos:block/barattoli/coperchio",
-  "c": "riccos:block/barattoli/tovagliolo",
+  "l": "riccos:block/barattoli/sughero",
+  "c": "riccos:block/barattoli/sughero",
   "f": "riccos:block/barattoli/spago",
-  "particle": "riccos:block/barattoli/vetro",
-  "k": "riccos:block/barattoli/sughero"
+  "particle": "riccos:block/barattoli/vetro"
  }
 }

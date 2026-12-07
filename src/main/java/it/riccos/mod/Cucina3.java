@@ -182,16 +182,10 @@ public final class Cucina3 {
 	/** Fornello in mattoni (Farmer's Delight): fonte di calore per la pentola. Si accende con l'acciarino, si spegne con la pala. */
 	public static class Fornello extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
 		public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = BlockStateProperties.LIT;
-		static final com.mojang.serialization.MapCodec<Fornello> CODEC = simpleCodec(Fornello::new);
 
 		public Fornello(Properties p) {
 			super(p);
 			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
-		}
-
-		@Override
-		protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
-			return CODEC;
 		}
 
 		@Override

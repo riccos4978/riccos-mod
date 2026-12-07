@@ -151,7 +151,7 @@ public final class Bottiglie {
 			if (level != null && !level.isClientSide()) {
 				bottiglie.add(mano.copyWithCount(1));
 				if (!pl.isCreative()) mano.shrink(1);
-				level.playSound(null, getBlockPos(), SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7F, 1.3F);
+				level.playSound(null, getBlockPos(), SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7F, 1.3F);
 				aggiorna();
 			}
 			return true;

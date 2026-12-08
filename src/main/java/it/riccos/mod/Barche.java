@@ -34,10 +34,10 @@ public final class Barche {
 			.noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10).build(kb));
 		BARCA_BAULE = Registry.register(BuiltInRegistries.ENTITY_TYPE, kc, EntityType.Builder.<ChestBoat>of((t, l) -> new ChestBoat(t, l, () -> BARCA_BAULE_ITEM), MobCategory.MISC)
 			.noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10).build(kc));
-		BARCA_ITEM = Registry.register(BuiltInRegistries.ITEM, id("willow_boat"), new BoatItem(BARCA,
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_boat"))).stacksTo(1)));
-		BARCA_BAULE_ITEM = Registry.register(BuiltInRegistries.ITEM, id("willow_chest_boat"), new BoatItem(BARCA_BAULE,
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_chest_boat"))).stacksTo(1)));
+		BARCA_ITEM = Registry.register(BuiltInRegistries.ITEM, id("willow_boat"), new BoatItem(
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_boat"))).stacksTo(1).spawns(BARCA).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.BOAT)));
+		BARCA_BAULE_ITEM = Registry.register(BuiltInRegistries.ITEM, id("willow_chest_boat"), new BoatItem(
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_chest_boat"))).stacksTo(1).spawns(BARCA_BAULE).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.BOAT)));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(out -> {
 			out.accept(BARCA_ITEM);
 			out.accept(BARCA_BAULE_ITEM);

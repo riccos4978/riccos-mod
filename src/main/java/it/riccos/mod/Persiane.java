@@ -221,7 +221,7 @@ public final class Persiane {
 			SoundEvent snd = null;
 			if (st.is(Items.HONEYCOMB) && CERA.containsKey(this)) {
 				nuovo = CERA.get(this);
-				snd = SoundEvents.HONEYCOMB_WAX_ON;
+				snd = SoundEvents.HONEYCOMB_WAX_ON.value();
 				if (!player.isCreative()) st.shrink(1);
 			} else if (st.is(ItemTags.AXES) && (TOGLI_CERA.containsKey(this) || RASCHIA.containsKey(this))) {
 				nuovo = TOGLI_CERA.containsKey(this) ? TOGLI_CERA.get(this) : RASCHIA.get(this);

@@ -270,7 +270,8 @@ public final class Decorazioni {
 		Item[] tieni = new Item[1];
 		Block b = Registry.register(BuiltInRegistries.BLOCK, bv, new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT)
 			.noOcclusion().instabreak().setId(ResourceKey.create(Registries.BLOCK, bv)), () -> tieni[0]));
-		tieni[0] = Registry.register(BuiltInRegistries.ITEM, bv, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bv)).useBlockDescriptionPrefix()));
+		tieni[0] = Registry.register(BuiltInRegistries.ITEM, bv, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bv)).useBlockDescriptionPrefix()
+			.dispensed(ResourceKey.create(Registries.DISPENSE_BEHAVIOR, bv))));
 		TAB.add(tieni[0]);
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> TAB.forEach(out::accept));
 	}

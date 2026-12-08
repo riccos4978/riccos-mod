@@ -34,9 +34,32 @@ public final class Fiori {
 	}
 
 	/** Glicine: pende da foglie, tronchi o dal lato sotto di un blocco pieno. */
-	public static class Glicine extends TralciBlock {
+	public static class Glicine extends TralciBlock implements net.minecraft.world.level.block.BonemealableBlock {
 		public Glicine(Properties p) {
 			super(p);
+		}
+
+		BlockPos fondo(LevelReader l, BlockPos pos) {
+			BlockPos p = pos;
+			while (l.getBlockState(p.below()).is(this)) p = p.below();
+			return p.below();
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return l.getBlockState(fondo(l, pos)).isAir();
+		}
+
+		@Override
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			BlockPos f = fondo(l, pos);
+			l.setBlock(f, defaultBlockState().setValue(PUNTA, true), 3);
+			l.setBlock(f.above(), l.getBlockState(f.above()).setValue(PUNTA, false), 3);
 		}
 
 		@Override
@@ -93,6 +116,28 @@ public final class Fiori {
 		}
 	}
 
+	/** Fiore piccolo che con la farina d'ossa ne fa cadere un altro. */
+	public static class FioreBonemeal extends FlowerBlock implements net.minecraft.world.level.block.BonemealableBlock {
+		public FioreBonemeal(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> eff, float sec, Properties p) {
+			super(eff, sec, p);
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
+		}
+	}
+
 	static Identifier id(String n) {
 		return Identifier.fromNamespaceAndPath("riccos", n);
 	}
@@ -125,9 +170,9 @@ public final class Fiori {
 	public static final String[] TAPPETI = {"fiori_azzurri", "fiori_viola", "fiori_arancioni", "fiori_magenta", "fiori_rossi"};
 
 	public static void registra() {
-		Block lav = blocco("lavanda", new FlowerBlock(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
+		Block lav = blocco("lavanda", new FioreBonemeal(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
 		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
-		Block ste = blocco("stella_alpina", new FlowerBlock(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
+		Block ste = blocco("stella_alpina", new FioreBonemeal(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
 		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
 		Block tifa = blocco("tifa", new Tifa(pr("tifa", Blocks.PEONY)));
 		oggetto("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
@@ -146,7 +191,7 @@ public final class Fiori {
 
 		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
 		genera("patch_stella_alpina", Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.CHERRY_GROVE);
-		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
+		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
 		genera("patch_fiori_azzurri", Biomes.RIVER, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.SWAMP);
 		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);

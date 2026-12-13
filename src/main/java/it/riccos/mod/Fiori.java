@@ -195,5 +195,15 @@ public final class Fiori {
 		genera("patch_fiori_azzurri", Biomes.RIVER, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.SWAMP);
 		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		// Colture selvatiche di Farmer's Delight (MIT): barbabietola, carota, patata, cipolla, pomodoro (cavolo tolto).
+		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes"}) {
+			Block b = blocco(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));
+			oggetto(c, new BlockItem(b, ip(c).useBlockDescriptionPrefix()));
+		}
+		genera("patch_wild_beetroots", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA);
+		genera("patch_wild_carrots", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.PLAINS);
+		genera("patch_wild_potatoes", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST);
+		genera("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+		genera("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
 	}
 }

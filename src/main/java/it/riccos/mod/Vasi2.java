@@ -200,7 +200,7 @@ public final class Vasi2 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (be.piante.size() >= 3 || !(st.getItem() instanceof BlockItem fb) || !(fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || fb.getBlock() instanceof net.minecraft.world.level.block.FlowerBedBlock)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (be.piante.size() >= 3 || !(st.getItem() instanceof BlockItem fb) || !fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || fb.getBlock() instanceof net.minecraft.world.level.block.FlowerBedBlock) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!level.isClientSide()) {
 				be.piante.add(st.copyWithCount(1));
 				if (!player.isCreative()) st.shrink(1);

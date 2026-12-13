@@ -71,6 +71,14 @@ public final class Fango {
 			COLORATI.get("_slab").put(c, blocco(c + "_mud_brick_slab", SlabBlock::new, Blocks.MUD_BRICK_SLAB));
 			COLORATI.get("_wall").put(c, blocco(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
 		}
+		// mattoni colorati classici (16 colori), si fanno col pennello sui mattoni vanilla o con 8 mattoni e un colorante
+		for (DyeColor dc : DyeColor.values()) {
+			String c = dc.getSerializedName();
+			Block pieno = blocco(c + "_bricks", Block::new, Blocks.BRICKS);
+			blocco(c + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, Blocks.BRICK_STAIRS);
+			blocco(c + "_brick_slab", SlabBlock::new, Blocks.BRICK_SLAB);
+			blocco(c + "_brick_wall", WallBlock::new, Blocks.BRICK_WALL);
+		}
 		// mattoni di terracotta (naturale e 16 colori) e di argilla cruda, con scale, lastre e muretti
 		java.util.List<String> pre = new java.util.ArrayList<>(java.util.List.of("terracotta", "clay"));
 		for (DyeColor dc : DyeColor.values()) pre.add(dc.getSerializedName() + "_terracotta");
@@ -95,6 +103,8 @@ public final class Fango {
 				metti("mud" + f, c, BuiltInRegistries.BLOCK.getValue(id(mud)));
 				metti("tb" + f, c, BuiltInRegistries.BLOCK.getValue(id(tb)));
 			}
+			metti("br", c, BuiltInRegistries.BLOCK.getValue(id(c + "_bricks")));
+			for (String f : new String[] {"_stairs", "_slab", "_wall"}) metti("br" + f, c, BuiltInRegistries.BLOCK.getValue(id(c + "_brick" + f)));
 			metti("terracotta", c, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta")));
 			metti("agr", c, BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo_" + c)));
 			metti("fio", c, BuiltInRegistries.BLOCK.getValue(id("fioriera_" + c)));
@@ -103,6 +113,7 @@ public final class Fango {
 		base(BuiltInRegistries.BLOCK.getValue(id("terracotta_bricks")), "tb");
 		for (String f : new String[] {"_stairs", "_slab", "_wall"}) base(BuiltInRegistries.BLOCK.getValue(id("terracotta_brick" + f)), "tb" + f);
 		base(Blocks.TERRACOTTA, "terracotta");
+		base(Blocks.BRICKS, "br"); base(Blocks.BRICK_STAIRS, "br_stairs"); base(Blocks.BRICK_SLAB, "br_slab"); base(Blocks.BRICK_WALL, "br_wall");
 		base(BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo")), "agr");
 		base(BuiltInRegistries.BLOCK.getValue(id("fioriera")), "fio");
 

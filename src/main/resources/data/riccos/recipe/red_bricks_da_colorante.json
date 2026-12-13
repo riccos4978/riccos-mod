@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "mattoni_colorati",
+ "key": {
+  "#": "minecraft:bricks",
+  "C": "minecraft:red_dye"
+ },
+ "pattern": [
+  "###",
+  "#C#",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:red_bricks",
+  "count": 8
+ }
+}

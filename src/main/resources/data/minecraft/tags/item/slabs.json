@@ -58,6 +58,22 @@
   "riccos:green_terracotta_brick_slab",
   "riccos:red_terracotta_brick_slab",
   "riccos:black_terracotta_brick_slab",
-  "riccos:clay_brick_slab"
+  "riccos:clay_brick_slab",
+  "riccos:white_brick_slab",
+  "riccos:orange_brick_slab",
+  "riccos:magenta_brick_slab",
+  "riccos:light_blue_brick_slab",
+  "riccos:yellow_brick_slab",
+  "riccos:lime_brick_slab",
+  "riccos:pink_brick_slab",
+  "riccos:gray_brick_slab",
+  "riccos:light_gray_brick_slab",
+  "riccos:cyan_brick_slab",
+  "riccos:purple_brick_slab",
+  "riccos:blue_brick_slab",
+  "riccos:brown_brick_slab",
+  "riccos:green_brick_slab",
+  "riccos:red_brick_slab",
+  "riccos:black_brick_slab"
  ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:orange_bricks",
+  "result": {
+    "id": "riccos:orange_brick_stairs"
+  }
+}

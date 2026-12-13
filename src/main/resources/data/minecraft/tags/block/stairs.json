@@ -61,6 +61,22 @@
   "riccos:green_terracotta_brick_stairs",
   "riccos:red_terracotta_brick_stairs",
   "riccos:black_terracotta_brick_stairs",
-  "riccos:clay_brick_stairs"
+  "riccos:clay_brick_stairs",
+  "riccos:white_brick_stairs",
+  "riccos:orange_brick_stairs",
+  "riccos:magenta_brick_stairs",
+  "riccos:light_blue_brick_stairs",
+  "riccos:yellow_brick_stairs",
+  "riccos:lime_brick_stairs",
+  "riccos:pink_brick_stairs",
+  "riccos:gray_brick_stairs",
+  "riccos:light_gray_brick_stairs",
+  "riccos:cyan_brick_stairs",
+  "riccos:purple_brick_stairs",
+  "riccos:blue_brick_stairs",
+  "riccos:brown_brick_stairs",
+  "riccos:green_brick_stairs",
+  "riccos:red_brick_stairs",
+  "riccos:black_brick_stairs"
  ]
 }

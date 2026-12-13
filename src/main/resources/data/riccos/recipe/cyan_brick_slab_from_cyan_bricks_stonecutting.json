@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:cyan_bricks",
+  "result": {
+    "count": 2,
+    "id": "riccos:cyan_brick_slab"
+  }
+}

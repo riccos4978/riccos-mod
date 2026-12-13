@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/mattoni/gray_bricks",
+    "side": "riccos:block/mattoni/gray_bricks",
+    "top": "riccos:block/mattoni/gray_bricks"
+  }
+}

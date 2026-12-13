@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:clay_bricks",
+  "result": {
+    "id": "riccos:clay_brick_wall"
+  }
+}

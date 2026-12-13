@@ -40,6 +40,24 @@
   "riccos:brown_mud_brick_slab",
   "riccos:green_mud_brick_slab",
   "riccos:red_mud_brick_slab",
-  "riccos:black_mud_brick_slab"
+  "riccos:black_mud_brick_slab",
+  "riccos:terracotta_brick_slab",
+  "riccos:white_terracotta_brick_slab",
+  "riccos:orange_terracotta_brick_slab",
+  "riccos:magenta_terracotta_brick_slab",
+  "riccos:light_blue_terracotta_brick_slab",
+  "riccos:yellow_terracotta_brick_slab",
+  "riccos:lime_terracotta_brick_slab",
+  "riccos:pink_terracotta_brick_slab",
+  "riccos:gray_terracotta_brick_slab",
+  "riccos:light_gray_terracotta_brick_slab",
+  "riccos:cyan_terracotta_brick_slab",
+  "riccos:purple_terracotta_brick_slab",
+  "riccos:blue_terracotta_brick_slab",
+  "riccos:brown_terracotta_brick_slab",
+  "riccos:green_terracotta_brick_slab",
+  "riccos:red_terracotta_brick_slab",
+  "riccos:black_terracotta_brick_slab",
+  "riccos:clay_brick_slab"
  ]
 }

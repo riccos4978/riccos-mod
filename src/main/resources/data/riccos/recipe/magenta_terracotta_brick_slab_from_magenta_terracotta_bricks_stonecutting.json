@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:magenta_terracotta_bricks",
+  "result": {
+    "count": 2,
+    "id": "riccos:magenta_terracotta_brick_slab"
+  }
+}

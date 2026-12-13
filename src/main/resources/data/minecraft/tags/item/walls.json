@@ -70,6 +70,24 @@
   "riccos:brown_mud_brick_wall",
   "riccos:green_mud_brick_wall",
   "riccos:red_mud_brick_wall",
-  "riccos:black_mud_brick_wall"
+  "riccos:black_mud_brick_wall",
+  "riccos:terracotta_brick_wall",
+  "riccos:white_terracotta_brick_wall",
+  "riccos:orange_terracotta_brick_wall",
+  "riccos:magenta_terracotta_brick_wall",
+  "riccos:light_blue_terracotta_brick_wall",
+  "riccos:yellow_terracotta_brick_wall",
+  "riccos:lime_terracotta_brick_wall",
+  "riccos:pink_terracotta_brick_wall",
+  "riccos:gray_terracotta_brick_wall",
+  "riccos:light_gray_terracotta_brick_wall",
+  "riccos:cyan_terracotta_brick_wall",
+  "riccos:purple_terracotta_brick_wall",
+  "riccos:blue_terracotta_brick_wall",
+  "riccos:brown_terracotta_brick_wall",
+  "riccos:green_terracotta_brick_wall",
+  "riccos:red_terracotta_brick_wall",
+  "riccos:black_terracotta_brick_wall",
+  "riccos:clay_brick_wall"
  ]
 }

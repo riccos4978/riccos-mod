@@ -71,6 +71,16 @@ public final class Fango {
 			COLORATI.get("_slab").put(c, blocco(c + "_mud_brick_slab", SlabBlock::new, Blocks.MUD_BRICK_SLAB));
 			COLORATI.get("_wall").put(c, blocco(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
 		}
+		// mattoni di terracotta (naturale e 16 colori) e di argilla cruda, con scale, lastre e muretti
+		java.util.List<String> pre = new java.util.ArrayList<>(java.util.List.of("terracotta", "clay"));
+		for (DyeColor dc : DyeColor.values()) pre.add(dc.getSerializedName() + "_terracotta");
+		for (String p : pre) {
+			Block base = p.equals("clay") ? Blocks.MUD_BRICKS : Blocks.BRICKS;
+			Block pieno = blocco(p + "_bricks", Block::new, base);
+			blocco(p + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, p.equals("clay") ? Blocks.MUD_BRICK_STAIRS : Blocks.BRICK_STAIRS);
+			blocco(p + "_brick_slab", SlabBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_SLAB : Blocks.BRICK_SLAB);
+			blocco(p + "_brick_wall", WallBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_WALL : Blocks.BRICK_WALL);
+		}
 		// pennello colorato di Nekoma: "nekomasfixed:<colore>_dyed_brush"
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			var st = player.getItemInHand(hand);

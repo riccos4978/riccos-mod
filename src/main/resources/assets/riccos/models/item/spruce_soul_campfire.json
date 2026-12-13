@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/campfire/spruce_campfire_base",
+  "layer1": "riccos:item/campfire/soul_campfire_flame"
+ }
+}

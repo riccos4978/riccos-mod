@@ -172,8 +172,9 @@ public final class Legna {
 			Registry.register(BuiltInRegistries.ITEM, id(cp), new BlockItem(ce, ip(cp).useBlockDescriptionPrefix()));
 		}
 		// falò di salice e pioppo (Nemo's Campfires, MIT): normale, delle anime, di rame
-		for (String l : new String[] {"willow", "poplar"})
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow"})
 			for (String v : new String[] {"", "soul_", "copper_"}) {
+				if (l.equals("oak") && !v.equals("copper_")) continue;
 				String n = l + "_" + v + "campfire";
 				Block f = Registry.register(BuiltInRegistries.BLOCK, id(n), new net.minecraft.world.level.block.CampfireBlock(!v.equals("soul_"), v.equals("soul_") ? 2 : 1,
 					bp(n, v.equals("soul_") ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE)));

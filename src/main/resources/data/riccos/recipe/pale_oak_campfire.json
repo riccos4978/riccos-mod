@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "campfires",
+  "key": {
+    "C": "#minecraft:coals",
+    "L": "#minecraft:pale_oak_logs",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " S ",
+    "SCS",
+    "LLL"
+  ],
+  "result": {
+    "id": "riccos:pale_oak_campfire"
+  }
+}

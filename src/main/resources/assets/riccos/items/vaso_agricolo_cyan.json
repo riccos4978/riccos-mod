@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:block/vasi2/vaso_agricolo_cyan"
+  "model": "riccos:block/vasi2/vaso_agricolo_cyan_vuoto"
  }
 }

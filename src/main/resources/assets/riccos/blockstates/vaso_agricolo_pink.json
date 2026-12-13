@@ -1,17 +1,47 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,terra=0": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_vuoto"
+  },
+  "facing=north,terra=1": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_terra"
+  },
+  "facing=north,terra=2": {
    "model": "riccos:block/vasi2/vaso_agricolo_pink"
   },
-  "facing=east": {
+  "facing=east,terra=0": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_vuoto",
+   "y": 90
+  },
+  "facing=east,terra=1": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_terra",
+   "y": 90
+  },
+  "facing=east,terra=2": {
    "model": "riccos:block/vasi2/vaso_agricolo_pink",
    "y": 90
   },
-  "facing=south": {
+  "facing=south,terra=0": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_vuoto",
+   "y": 180
+  },
+  "facing=south,terra=1": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_terra",
+   "y": 180
+  },
+  "facing=south,terra=2": {
    "model": "riccos:block/vasi2/vaso_agricolo_pink",
    "y": 180
   },
-  "facing=west": {
+  "facing=west,terra=0": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_vuoto",
+   "y": 270
+  },
+  "facing=west,terra=1": {
+   "model": "riccos:block/vasi2/vaso_agricolo_pink_terra",
+   "y": 270
+  },
+  "facing=west,terra=2": {
    "model": "riccos:block/vasi2/vaso_agricolo_pink",
    "y": 270
   }

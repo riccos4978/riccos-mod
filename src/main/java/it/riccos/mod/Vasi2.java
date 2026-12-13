@@ -63,6 +63,8 @@ public final class Vasi2 {
 	/** Un vaso che contiene piante: agricolo (1 coltura) o fioriera (2 fiori). */
 	public static class Vaso extends BaseEntityBlock {
 		public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+		/** vaso da agricoltura: 0 vuoto, 1 terra, 2 terra arata (zappa) */
+		public static final net.minecraft.world.level.block.state.properties.IntegerProperty TERRA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("terra", 0, 2);
 		final boolean agricolo;
 		private static final VoxelShape AGR = box(1, 0, 1, 15, 8, 15);
 		private static final VoxelShape FIO_NS = box(0, 0, 5, 16, 6, 11), FIO_EO = box(5, 0, 0, 11, 6, 16);
@@ -70,12 +72,12 @@ public final class Vasi2 {
 		public Vaso(Properties p, boolean agricolo) {
 			super(p);
 			this.agricolo = agricolo;
-			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(TERRA, 0));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(FACING);
+			b.add(FACING, TERRA);
 		}
 
 		@Override
@@ -108,6 +110,25 @@ public final class Vasi2 {
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 			if (!(level.getBlockEntity(pos) instanceof BE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (agricolo) {
+				int terra = s.getValue(TERRA);
+				// riempi di terra, poi zappa
+				if (terra == 0 && st.is(Items.DIRT)) {
+					if (!level.isClientSide()) {
+						level.setBlockAndUpdate(pos, s.setValue(TERRA, 1));
+						if (!player.isCreative()) st.shrink(1);
+						level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (terra == 1 && st.is(net.minecraft.tags.ItemTags.HOES)) {
+					if (!level.isClientSide()) {
+						level.setBlockAndUpdate(pos, s.setValue(TERRA, 2));
+						level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+						st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (terra < 2) return InteractionResult.TRY_WITH_EMPTY_HAND;
 				if (st.is(Items.BONE_MEAL) && be.coltura() != null && !be.maturo()) {
 					if (!level.isClientSide()) {
 						be.eta = Math.min(be.coltura().getMaxAge(), be.eta + 2 + level.getRandom().nextInt(2));

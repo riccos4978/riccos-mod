@@ -1809,5 +1809,9 @@
   "block.riccos.sandstone_pebbles": "Sassi di arenaria",
   "item.riccos.sandstone_pebbles": "Sassi di arenaria",
   "block.riccos.red_sandstone_pebbles": "Sassi di arenaria rossa",
-  "item.riccos.red_sandstone_pebbles": "Sassi di arenaria rossa"
+  "item.riccos.red_sandstone_pebbles": "Sassi di arenaria rossa",
+  "block.riccos.nido_gallina": "Nido di gallina",
+  "item.riccos.nido_gallina": "Nido di gallina",
+  "block.riccos.neve_dentro": "Neve",
+  "item.riccos.neve_dentro": "Neve"
 }

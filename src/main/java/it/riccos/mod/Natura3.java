@@ -1,0 +1,451 @@
+package it.riccos.mod;
+
+import java.util.List;
+
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** Muschio colorato che si allarga col farina d'ossa, nido di gallina, neve dentro piante e recinzioni, fiori alti nei vasi decorati. */
+public final class Natura3 {
+	public static Block NEVE;
+	public static BlockEntityType<NeveBE> NEVE_BE;
+
+	private Natura3() {
+	}
+
+	static Identifier id(String n) {
+		return Identifier.fromNamespaceAndPath("riccos", n);
+	}
+
+	// ======================= muschio colorato =======================
+
+	/** Come il muschio vanilla: col farina d'ossa si allarga sui blocchi vicini e ci mette sopra il tappeto del suo colore (niente azalee). */
+	public static class Muschio extends Block implements BonemealableBlock {
+		private final String colore;
+
+		public Muschio(Properties p, String colore) {
+			super(p);
+			this.colore = colore;
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos p, BlockState s, BonemealSource src) {
+			return l.getBlockState(p.above()).isAir();
+		}
+
+		@Override
+		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos p, BlockState s, BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos p, BlockState s, BonemealSource src) {
+			Block tappeto = BuiltInRegistries.BLOCK.getValue(id(colore + "_moss_carpet"));
+			int raggio = 1 + r.nextInt(2) + 1;
+			for (int dx = -raggio; dx <= raggio; dx++)
+				for (int dz = -raggio; dz <= raggio; dz++) {
+					if (Math.abs(dx) == raggio && Math.abs(dz) == raggio && r.nextBoolean()) continue; // angoli un po' tondi
+					for (int dy = 2; dy >= -2; dy--) {
+						BlockPos q = p.offset(dx, dy, dz);
+						BlockState b = l.getBlockState(q);
+						if (!(b.is(BlockTags.MOSS_REPLACEABLE) || b.is(this)) || !l.getBlockState(q.above()).isAir()) continue;
+						if (!b.is(this)) l.setBlock(q, defaultBlockState(), 2);
+						if (r.nextFloat() < 0.35F && tappeto.defaultBlockState().canSurvive(l, q.above())) l.setBlock(q.above(), tappeto.defaultBlockState(), 2);
+						break;
+					}
+				}
+		}
+	}
+
+	// ======================= nido di gallina =======================
+
+	public enum TipoUovo implements StringRepresentable {
+		BIANCO, MARRONE, BLU;
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase();
+		}
+
+		Item item() {
+			return switch (this) {
+				case MARRONE -> Items.BROWN_EGG;
+				case BLU -> Items.BLUE_EGG;
+				default -> Items.EGG;
+			};
+		}
+
+		static TipoUovo di(ItemStack s) {
+			if (s.is(Items.EGG)) return BIANCO;
+			if (s.is(Items.BROWN_EGG)) return MARRONE;
+			if (s.is(Items.BLUE_EGG)) return BLU;
+			return null;
+		}
+	}
+
+	/** Nido di paglia: le galline ci depongono (le uova vicine finiscono dentro) e, con una gallina accanto, le uova si schiudono. */
+	public static class Nido extends Block {
+		public static final IntegerProperty UOVA = IntegerProperty.create("uova", 0, 3);
+		public static final EnumProperty<TipoUovo> TIPO = EnumProperty.create("tipo", TipoUovo.class);
+		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 4, 15);
+
+		public Nido(Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(UOVA, 0).setValue(TIPO, TipoUovo.BIANCO));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(UOVA, TIPO);
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return FORMA;
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
+			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
+			if (d == Direction.DOWN && !s.canSurvive(l, p)) return Blocks.AIR.defaultBlockState();
+			return super.updateShape(s, l, t, p, d, np, n, r);
+		}
+
+		@Override
+		protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
+			if (!l.isClientSide() && !old.is(this)) l.scheduleTick(p, this, 40);
+		}
+
+		@Override
+		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
+			TipoUovo t = TipoUovo.di(st);
+			if (t == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			int n = s.getValue(UOVA);
+			if (n >= 3 || (n > 0 && s.getValue(TIPO) != t)) return InteractionResult.FAIL;
+			if (!l.isClientSide()) {
+				l.setBlockAndUpdate(p, s.setValue(UOVA, n + 1).setValue(TIPO, t));
+				if (!pl.isCreative()) st.shrink(1);
+				l.playSound(null, p, SoundEvents.CHICKEN_EGG, SoundSource.BLOCKS, 0.7F, 1.0F);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
+			int n = s.getValue(UOVA);
+			if (n == 0) return InteractionResult.PASS;
+			if (!l.isClientSide()) {
+				l.setBlockAndUpdate(p, s.setValue(UOVA, n - 1));
+				if (!pl.getInventory().add(new ItemStack(s.getValue(TIPO).item()))) Block.popResource(l, p, new ItemStack(s.getValue(TIPO).item()));
+				l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+			l.scheduleTick(p, this, 40);
+			int n = s.getValue(UOVA);
+			// raccoglie le uova deposte lì vicino
+			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(1.5, 0.5, 1.5))) {
+				TipoUovo t = TipoUovo.di(it.getItem());
+				if (t == null || n >= 3 || (n > 0 && s.getValue(TIPO) != t)) continue;
+				int quante = Math.min(3 - n, it.getItem().getCount());
+				it.getItem().shrink(quante);
+				if (it.getItem().isEmpty()) it.discard();
+				n += quante;
+				s = s.setValue(UOVA, n).setValue(TIPO, t);
+				l.setBlockAndUpdate(p, s);
+			}
+			// cova: con una gallina adulta accanto, ogni tanto un uovo si schiude
+			if (n > 0 && r.nextInt(90) == 0) {
+				List<Chicken> galline = l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(2.0), c -> !c.isBaby());
+				if (!galline.isEmpty()) {
+					Chicken pulcino = EntityType.CHICKEN.create(l, EntitySpawnReason.BREEDING);
+					if (pulcino != null) {
+						pulcino.setAge(-24000);
+						pulcino.snapTo(p.getX() + 0.5, p.getY() + 0.2, p.getZ() + 0.5, r.nextFloat() * 360F, 0);
+						l.addFreshEntity(pulcino);
+						l.playSound(null, p, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 1.4F);
+						l.setBlockAndUpdate(p, s.setValue(UOVA, n - 1));
+					}
+				}
+			}
+		}
+	}
+
+	// ======================= neve dentro piante e recinzioni (come in Bedrock) =======================
+
+	/** Blocchi che possono stare dentro la neve: piante basse, staccionate, cancelli, pannelli e sbarre. */
+	public static boolean accettaNeve(BlockState s) {
+		Block b = s.getBlock();
+		if (b instanceof DoublePlantBlock || b instanceof CropBlock || b instanceof StemBlock) return false;
+		if (b instanceof VegetationBlock && !(b instanceof WaterlilyBlock)) return !s.hasProperty(BlockStateProperties.WATERLOGGED) || !s.getValue(BlockStateProperties.WATERLOGGED);
+		if (b instanceof FenceBlock || b instanceof FenceGateBlock || b instanceof IronBarsBlock) return !s.hasProperty(BlockStateProperties.WATERLOGGED) || !s.getValue(BlockStateProperties.WATERLOGGED);
+		return false;
+	}
+
+	public static class NeveBE extends BlockEntity {
+		public BlockState dentro = Blocks.AIR.defaultBlockState();
+
+		public NeveBE(BlockPos p, BlockState s) {
+			super(NEVE_BE, p, s);
+		}
+
+		void aggiorna() {
+			setChanged();
+			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+		}
+
+		@Override
+		protected void loadAdditional(ValueInput in) {
+			super.loadAdditional(in);
+			dentro = in.read("dentro", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+		}
+
+		@Override
+		protected void saveAdditional(ValueOutput out) {
+			super.saveAdditional(out);
+			out.store("dentro", BlockState.CODEC, dentro);
+		}
+
+		@Override
+		public Packet<ClientGamePacketListener> getUpdatePacket() {
+			return ClientboundBlockEntityDataPacket.create(this);
+		}
+
+		@Override
+		public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+			return saveWithoutMetadata(registries);
+		}
+	}
+
+	public static class Neve extends BaseEntityBlock {
+		public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
+		private static final VoxelShape[] STRATI = new VoxelShape[9];
+
+		static {
+			for (int i = 0; i <= 8; i++) STRATI[i] = Block.box(0, 0, 0, 16, i * 2, 16);
+		}
+
+		public Neve(Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(LAYERS, 1));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(LAYERS);
+		}
+
+		@Override
+		protected RenderShape getRenderShape(BlockState s) {
+			return RenderShape.MODEL;
+		}
+
+		@Override
+		public BlockEntity newBlockEntity(BlockPos p, BlockState s) {
+			return new NeveBE(p, s);
+		}
+
+		static BlockState dentro(BlockGetter l, BlockPos p) {
+			return l.getBlockEntity(p) instanceof NeveBE be ? be.dentro : Blocks.AIR.defaultBlockState();
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return Shapes.or(STRATI[s.getValue(LAYERS)], dentro(l, p).getShape(l, p, c));
+		}
+
+		@Override
+		protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return Shapes.or(STRATI[s.getValue(LAYERS) - 1], dentro(l, p).getCollisionShape(l, p, c));
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
+			BlockState sotto = l.getBlockState(p.below());
+			return Block.isFaceFull(sotto.getCollisionShape(l, p.below()), Direction.UP) || sotto.is(BlockTags.LEAVES);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
+			if (!(l.getBlockEntity(p) instanceof NeveBE be)) return s;
+			BlockState nuovo = be.dentro.updateShape(l, t, p, d, np, n, r);
+			if (nuovo.isAir()) return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, s.getValue(LAYERS));
+			if (nuovo != be.dentro) {
+				be.dentro = nuovo;
+				be.setChanged();
+				if (l instanceof Level lv) lv.sendBlockUpdated(p, s, s, 3);
+			}
+			if (d == Direction.DOWN && !s.canSurvive(l, p)) return nuovo;
+			return s;
+		}
+
+		@Override
+		protected boolean isRandomlyTicking(BlockState s) {
+			return true;
+		}
+
+		@Override
+		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+			// si scioglie con la luce, come la neve vanilla
+			if (l.getBrightness(LightLayer.BLOCK, p) > 11) l.setBlockAndUpdate(p, dentro(l, p));
+		}
+	}
+
+	/** Mette la neve dentro un blocco che la accetta. */
+	public static boolean innevaBlocco(net.minecraft.world.level.LevelAccessor l, BlockPos p, int strati) {
+		BlockState s = l.getBlockState(p);
+		if (!accettaNeve(s)) return false;
+		l.setBlock(p, NEVE.defaultBlockState().setValue(Neve.LAYERS, strati), 3);
+		if (l.getBlockEntity(p) instanceof NeveBE be) {
+			be.dentro = s;
+			be.aggiorna();
+			return true;
+		}
+		l.setBlock(p, s, 3);
+		return false;
+	}
+
+	// ======================= fiori alti nei vasi decorati =======================
+
+	/** Interfaccia aggiunta al vaso decorato vanilla (mixin): il fiore alto piantato dentro. */
+	public interface FioreVaso {
+		BlockState riccos$fiore();
+
+		void riccos$setFiore(BlockState s);
+	}
+
+	public static void registra() {
+		Fango.blocco("nido_gallina", Nido::new, Blocks.HAY_BLOCK);
+
+		Identifier in = id("neve_dentro");
+		NEVE = Registry.register(BuiltInRegistries.BLOCK, in, new Neve(BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, in))));
+		NEVE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, in, new BlockEntityType<>(NeveBE::new, java.util.Set.of(NEVE)));
+
+		UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
+			ItemStack st = pl.getItemInHand(h);
+			BlockPos p = hit.getBlockPos();
+			BlockState s = l.getBlockState(p);
+			// neve: sul blocco stesso, o sul terreno sotto una pianta
+			if (st.is(Items.SNOW)) {
+				if (s.is(NEVE)) {
+					int n = s.getValue(Neve.LAYERS);
+					if (n >= 8) return InteractionResult.PASS;
+					if (!l.isClientSide()) {
+						l.setBlockAndUpdate(p, s.setValue(Neve.LAYERS, n + 1));
+						if (!pl.isCreative()) st.shrink(1);
+						l.playSound(null, p, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				BlockPos q = accettaNeve(s) ? p : (hit.getDirection() == Direction.UP && accettaNeve(l.getBlockState(p.above())) ? p.above() : null);
+				if (q == null || !NEVE.defaultBlockState().canSurvive(l, q)) return InteractionResult.PASS;
+				if (!l.isClientSide()) {
+					if (innevaBlocco(l, q, 1)) {
+						if (!pl.isCreative()) st.shrink(1);
+						l.playSound(null, q, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+			// fiore alto nel vaso decorato: accovacciati con il fiore in mano
+			if (s.getBlock() instanceof DecoratedPotBlock && pl.isShiftKeyDown() && l.getBlockEntity(p) instanceof DecoratedPotBlockEntity be && be instanceof FioreVaso fv) {
+				if (fv.riccos$fiore() == null && st.getItem() instanceof BlockItem bi && bi.getBlock() instanceof DoublePlantBlock) {
+					if (!l.isClientSide()) {
+						fv.riccos$setFiore(bi.getBlock().defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+						if (!pl.isCreative()) st.shrink(1);
+						be.setChanged();
+						l.sendBlockUpdated(p, s, s, 3);
+						l.playSound(null, p, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1F, 1F);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (fv.riccos$fiore() != null && st.isEmpty()) {
+					if (!l.isClientSide()) {
+						ItemStack fiore = new ItemStack(fv.riccos$fiore().getBlock());
+						fv.riccos$setFiore(null);
+						if (!pl.getInventory().add(fiore)) Block.popResource(l, p, fiore);
+						be.setChanged();
+						l.sendBlockUpdated(p, s, s, 3);
+						l.playSound(null, p, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1F, 1F);
+					}
+					return InteractionResult.SUCCESS;
+				}
+			}
+			return InteractionResult.PASS;
+		});
+
+		// rompendo la neve resta la pianta (come in Bedrock); rompendo il vaso esce anche il fiore
+		PlayerBlockBreakEvents.BEFORE.register((l, pl, p, s, be) -> {
+			if (s.is(NEVE) && be instanceof NeveBE n) {
+				l.levelEvent(2001, p, Block.getId(s));
+				if (!pl.isCreative()) Block.popResource(l, p, new ItemStack(Items.SNOWBALL, s.getValue(Neve.LAYERS)));
+				l.setBlock(p, n.dentro, 3);
+				return false;
+			}
+			return true;
+		});
+		PlayerBlockBreakEvents.AFTER.register((l, pl, p, s, be) -> {
+			if (be instanceof FioreVaso fv && fv.riccos$fiore() != null && !pl.isCreative())
+				Block.popResource(l, p, new ItemStack(fv.riccos$fiore().getBlock()));
+		});
+	}
+}

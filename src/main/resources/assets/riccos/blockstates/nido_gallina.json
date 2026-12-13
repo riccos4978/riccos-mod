@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "tipo=bianco,uova=0": {
+      "model": "riccos:block/natura/nido_gallina_0"
+    },
+    "tipo=bianco,uova=1": {
+      "model": "riccos:block/natura/nido_gallina_1_bianco"
+    },
+    "tipo=bianco,uova=2": {
+      "model": "riccos:block/natura/nido_gallina_2_bianco"
+    },
+    "tipo=bianco,uova=3": {
+      "model": "riccos:block/natura/nido_gallina_3_bianco"
+    },
+    "tipo=marrone,uova=0": {
+      "model": "riccos:block/natura/nido_gallina_0"
+    },
+    "tipo=marrone,uova=1": {
+      "model": "riccos:block/natura/nido_gallina_1_marrone"
+    },
+    "tipo=marrone,uova=2": {
+      "model": "riccos:block/natura/nido_gallina_2_marrone"
+    },
+    "tipo=marrone,uova=3": {
+      "model": "riccos:block/natura/nido_gallina_3_marrone"
+    },
+    "tipo=blu,uova=0": {
+      "model": "riccos:block/natura/nido_gallina_0"
+    },
+    "tipo=blu,uova=1": {
+      "model": "riccos:block/natura/nido_gallina_1_blu"
+    },
+    "tipo=blu,uova=2": {
+      "model": "riccos:block/natura/nido_gallina_2_blu"
+    },
+    "tipo=blu,uova=3": {
+      "model": "riccos:block/natura/nido_gallina_3_blu"
+    }
+  }
+}

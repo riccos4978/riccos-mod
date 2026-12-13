@@ -1824,5 +1824,9 @@
   "block.riccos.sandstone_pebbles": "Sandstone Pebbles",
   "item.riccos.sandstone_pebbles": "Sandstone Pebbles",
   "block.riccos.red_sandstone_pebbles": "Red Sandstone Pebbles",
-  "item.riccos.red_sandstone_pebbles": "Red Sandstone Pebbles"
+  "item.riccos.red_sandstone_pebbles": "Red Sandstone Pebbles",
+  "block.riccos.nido_gallina": "Chicken Nest",
+  "item.riccos.nido_gallina": "Chicken Nest",
+  "block.riccos.neve_dentro": "Snow",
+  "item.riccos.neve_dentro": "Snow"
 }

@@ -126,7 +126,7 @@ public final class Natura2 {
 	public static void registra() {
 		for (String f : FOGLIE) Fango.blocco("foglie_secche_" + f, LeafLitterBlock::new, Blocks.LEAF_LITTER);
 		for (String m : MUSCHI) {
-			Fango.blocco(m + "_moss_block", Block::new, Blocks.MOSS_BLOCK);
+			Fango.blocco(m + "_moss_block", p -> new Natura3.Muschio(p, m), Blocks.MOSS_BLOCK);
 			Fango.blocco(m + "_moss_carpet", CarpetBlock::new, Blocks.MOSS_CARPET);
 		}
 		for (String m : new String[] {"orange", "yellow"}) Fango.blocco(m + "_shrub", BushBlock::new, Blocks.BUSH);
@@ -353,6 +353,8 @@ public final class Natura2 {
 						l.setBlock(p, abeteInnevato.withPropertiesOf(s), 2);
 						fatto = true;
 					}
+					// piante basse nei biomi innevati: nascono già con la neve dentro
+					if (k == 0 && Natura3.accettaNeve(s) && l.getBiome(p).value().coldEnoughToSnow(p, l.getSeaLevel())) fatto |= Natura3.innevaBlocco(l, p, 1);
 				}
 			}
 		return fatto;
@@ -362,7 +364,10 @@ public final class Natura2 {
 	public static void nevica(net.minecraft.server.level.ServerLevel l, BlockPos top) {
 		BlockPos p = top.below();
 		BlockState s = l.getBlockState(p);
-		if (s.is(Blocks.SPRUCE_LEAVES) && l.isRaining() && l.getBiome(p).value().coldEnoughToSnow(p, l.getSeaLevel()))
-			l.setBlockAndUpdate(p, abeteInnevato.withPropertiesOf(s));
+		if (!l.isRaining() || !l.getBiome(top).value().coldEnoughToSnow(top, l.getSeaLevel())) return;
+		if (s.is(Blocks.SPRUCE_LEAVES)) l.setBlockAndUpdate(p, abeteInnevato.withPropertiesOf(s));
+		// neve dentro piante, staccionate e sbarre (come in Bedrock)
+		if (Natura3.accettaNeve(l.getBlockState(top))) Natura3.innevaBlocco(l, top, 1);
+		else if (Natura3.accettaNeve(s)) Natura3.innevaBlocco(l, p, 1);
 	}
 }

@@ -49,9 +49,35 @@ public abstract class DecoratedPotRendererMixin {
 		return Identifier.fromNamespaceAndPath("riccos", "entity/decorated_pot/" + VasoRender.colore + "/" + nome);
 	}
 
+	@Unique
+	private static net.minecraft.client.renderer.block.BlockModelResolver riccos$resolver;
+
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("TAIL"))
 	private void riccos$leggiColore(DecoratedPotBlockEntity be, DecoratedPotRenderState st, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay o, CallbackInfo ci) {
 		((ColoreVaso) st).riccos$setColore(VasoBlock.colore(be.getBlockState()));
+		it.riccos.mod.FioreRenderState fr = (it.riccos.mod.FioreRenderState) st;
+		net.minecraft.world.level.block.state.BlockState fiore = ((it.riccos.mod.Natura3.FioreVaso) be).riccos$fiore();
+		fr.riccos$setHaFiore(fiore != null);
+		if (fiore == null) return;
+		if (riccos$resolver == null) riccos$resolver = new net.minecraft.client.renderer.block.BlockModelResolver(net.minecraft.client.Minecraft.getInstance().getModelManager());
+		riccos$resolver.update(fr.riccos$basso(), fiore, net.minecraft.client.renderer.entity.DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+		riccos$resolver.update(fr.riccos$alto(), fiore.setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),
+			net.minecraft.client.renderer.entity.DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+	}
+
+	/** Il fiore alto esce centrato dal collo del vaso: la metà di sotto resta nascosta dentro. */
+	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("TAIL"))
+	private void riccos$fiore(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
+		it.riccos.mod.FioreRenderState fr = (it.riccos.mod.FioreRenderState) st;
+		if (!fr.riccos$haFiore()) return;
+		ps.pushPose();
+		ps.translate(0.5F, 0.32F, 0.5F);
+		ps.scale(0.5F, 0.93F, 0.5F);
+		ps.translate(-0.5F, 0F, -0.5F);
+		fr.riccos$basso().submit(ps, c, st.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+		ps.translate(0F, 1F, 0F);
+		fr.riccos$alto().submit(ps, c, st.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+		ps.popPose();
 	}
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("HEAD"))

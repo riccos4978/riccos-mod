@@ -8,6 +8,24 @@
         "processors": "minecraft:empty",
         "projection": "rigid"
       },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riccos:tana_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riccos:tana_3",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
       "weight": 1
     }
   ]

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/vaso_fiori_crudo"
+  "model": "riccos:block/vaso_fiori_crudo"
  }
 }

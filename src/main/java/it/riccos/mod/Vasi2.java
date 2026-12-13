@@ -274,7 +274,14 @@ public final class Vasi2 {
 				}
 			});
 		}
-		Registry.register(BuiltInRegistries.ITEM, id("vaso_fiori_crudo"), new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("vaso_fiori_crudo")))));
+		blocco("vaso_fiori_crudo", new Block(pr("vaso_fiori_crudo", Blocks.CLAY).instabreak()) {
+			private static final VoxelShape FORMA = box(5, 0, 5, 11, 6, 11);
+
+			@Override
+			protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+				return FORMA;
+			}
+		});
 		TIPO = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("vaso_piante"), new BlockEntityType<>(BE::new, java.util.Set.copyOf(BLOCCHI)));
 	}
 }

@@ -62,6 +62,11 @@ public final class Cucina2 {
 		protected ItemLike getBaseSeedId() {
 			return seme.get();
 		}
+		@Override
+		protected void randomTick(BlockState s, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource r) {
+			super.randomTick(s, level, pos, r);
+			FD3.sali(level.getBlockState(pos), level, pos);
+		}
 	}
 
 	/** Riso: si pianta in acqua bassa su terra/fango/terra arata, 4 stadi. */

@@ -830,5 +830,17 @@
   "block.riccos.black_hanging_canvas_sign": "Black Hanging Canvas Sign",
   "item.riccos.black_hanging_canvas_sign": "Black Hanging Canvas Sign",
   "block.riccos.black_canvas_wall_sign": "Black Canvas Wall Sign",
-  "block.riccos.black_wall_hanging_canvas_sign": "Black Wall Hanging Canvas Sign"
+  "block.riccos.black_wall_hanging_canvas_sign": "Black Wall Hanging Canvas Sign",
+  "block.riccos.rice_bale": "Rice Bale",
+  "item.riccos.rice_bale": "Rice Bale",
+  "block.riccos.wooden_basket": "Wooden Basket",
+  "item.riccos.wooden_basket": "Wooden Basket",
+  "block.riccos.bamboo_basket": "Bamboo Basket",
+  "item.riccos.bamboo_basket": "Bamboo Basket",
+  "block.riccos.rope_fence": "Rope Fence",
+  "item.riccos.rope_fence": "Rope Fence",
+  "block.riccos.rope_fence_gate": "Rope Fence Gate",
+  "item.riccos.rope_fence_gate": "Rope Fence Gate",
+  "block.riccos.tomatoes_on_rope": "Tomato Vine",
+  "container.riccos.basket": "Basket"
 }

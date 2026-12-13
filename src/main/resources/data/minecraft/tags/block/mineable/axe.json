@@ -76,6 +76,10 @@
   "riccos:crimson_shutter",
   "riccos:warped_shutter",
   "riccos:willow_shutter",
-  "riccos:charcoal_shutter"
+  "riccos:charcoal_shutter",
+  "riccos:wooden_basket",
+  "riccos:bamboo_basket",
+  "riccos:rope_fence",
+  "riccos:rope_fence_gate"
  ]
 }

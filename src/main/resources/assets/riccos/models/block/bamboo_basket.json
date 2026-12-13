@@ -1,0 +1,9 @@
+{
+  "parent": "riccos:block/template_basket",
+  "textures": {
+    "bottom": "riccos:block/bamboo_basket_bottom",
+    "handle": "riccos:block/bamboo_basket_handle",
+    "side": "riccos:block/bamboo_basket_side",
+    "top": "riccos:block/bamboo_basket_top"
+  }
+}

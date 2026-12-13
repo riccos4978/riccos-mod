@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "riccos:block/rice_bale",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "riccos:block/rice_bale",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "riccos:block/rice_bale",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "riccos:block/rice_bale",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "riccos:block/rice_bale"
+    },
+    "facing=west": {
+      "model": "riccos:block/rice_bale",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

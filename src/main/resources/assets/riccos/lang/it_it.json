@@ -815,5 +815,17 @@
   "block.riccos.black_hanging_canvas_sign": "Cartello di tela appeso nero",
   "item.riccos.black_hanging_canvas_sign": "Cartello di tela appeso nero",
   "block.riccos.black_canvas_wall_sign": "Cartello di tela a parete nero",
-  "block.riccos.black_wall_hanging_canvas_sign": "Cartello di tela appeso a parete nero"
+  "block.riccos.black_wall_hanging_canvas_sign": "Cartello di tela appeso a parete nero",
+  "block.riccos.rice_bale": "Balla di riso",
+  "item.riccos.rice_bale": "Balla di riso",
+  "block.riccos.wooden_basket": "Cesto di legno",
+  "item.riccos.wooden_basket": "Cesto di legno",
+  "block.riccos.bamboo_basket": "Cesto di bambù",
+  "item.riccos.bamboo_basket": "Cesto di bambù",
+  "block.riccos.rope_fence": "Recinzione di corda",
+  "item.riccos.rope_fence": "Recinzione di corda",
+  "block.riccos.rope_fence_gate": "Cancello di corda",
+  "item.riccos.rope_fence_gate": "Cancello di corda",
+  "block.riccos.tomatoes_on_rope": "Pomodori sulla corda",
+  "container.riccos.basket": "Cesto"
 }

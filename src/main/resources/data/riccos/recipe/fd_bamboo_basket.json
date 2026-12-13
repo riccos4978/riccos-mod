@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "riccos:canvas"
+    },
+    "/": {
+      "item": "minecraft:bamboo"
+    }
+  },
+  "pattern": [
+    "/ /",
+    "# #",
+    "/#/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "riccos:bamboo_basket"
+  }
+}

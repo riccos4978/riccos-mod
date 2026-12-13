@@ -32,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -638,7 +639,14 @@ public final class FD2 {
 		Registry.register(BuiltInRegistries.ITEM, id("canvas"), new Item(ip("canvas")));
 
 		Block padella = Registry.register(BuiltInRegistries.BLOCK, id("skillet"), new PadellaBlock(bp("skillet", Blocks.IRON_BLOCK).strength(0.5F, 6F).noOcclusion()));
-		Registry.register(BuiltInRegistries.ITEM, id("skillet"), new BlockItem(padella, ip("skillet").sword(ToolMaterial.IRON, 4F, -3.1F).useBlockDescriptionPrefix()));
+		Registry.register(BuiltInRegistries.ITEM, id("skillet"), new BlockItem(padella, ip("skillet").sword(ToolMaterial.IRON, 4F, -3.1F).useBlockDescriptionPrefix()) {
+			@Override
+			public InteractionResult useOn(UseOnContext ctx) {
+				// la padella si piazza solo accovacciandosi, come nell'originale
+				if (ctx.getPlayer() == null || !ctx.getPlayer().isShiftKeyDown()) return InteractionResult.PASS;
+				return super.useOn(ctx);
+			}
+		});
 		PADELLA_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("skillet"), new BlockEntityType<>(PadellaBE::new, Set.of(padella)));
 		Block fornello = BuiltInRegistries.BLOCK.getValue(id("fornello"));
 		FORNELLO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("fornello"), new BlockEntityType<>(FornelloBE::new, Set.of(fornello)));

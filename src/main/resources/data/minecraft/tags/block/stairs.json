@@ -27,6 +27,22 @@
   "riccos:quartz_brick_stairs",
   "riccos:packed_mud_stairs",
   "riccos:deepslate_stairs",
-  "riccos:salt_stairs"
+  "riccos:salt_stairs",
+  "riccos:white_mud_brick_stairs",
+  "riccos:orange_mud_brick_stairs",
+  "riccos:magenta_mud_brick_stairs",
+  "riccos:light_blue_mud_brick_stairs",
+  "riccos:yellow_mud_brick_stairs",
+  "riccos:lime_mud_brick_stairs",
+  "riccos:pink_mud_brick_stairs",
+  "riccos:gray_mud_brick_stairs",
+  "riccos:light_gray_mud_brick_stairs",
+  "riccos:cyan_mud_brick_stairs",
+  "riccos:purple_mud_brick_stairs",
+  "riccos:blue_mud_brick_stairs",
+  "riccos:brown_mud_brick_stairs",
+  "riccos:green_mud_brick_stairs",
+  "riccos:red_mud_brick_stairs",
+  "riccos:black_mud_brick_stairs"
  ]
 }

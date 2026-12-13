@@ -338,6 +338,7 @@ public class RiccosMod implements ModInitializer {
 		Tela.registra();
 		Legna.registra();
 		Vasi2.registra();
+		Fango.registra();
 		Varianti.registra();
 		TroncoCavo.registra();
 		Barche.registra();

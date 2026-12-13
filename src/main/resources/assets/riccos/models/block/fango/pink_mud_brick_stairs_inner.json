@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "riccos:block/fango/pink_mud_bricks",
+    "side": "riccos:block/fango/pink_mud_bricks",
+    "top": "riccos:block/fango/pink_mud_bricks"
+  }
+}

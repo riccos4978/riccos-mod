@@ -54,6 +54,22 @@
   "riccos:quartz_brick_wall",
   "riccos:packed_mud_wall",
   "riccos:deepslate_wall",
-  "riccos:salt_wall"
+  "riccos:salt_wall",
+  "riccos:white_mud_brick_wall",
+  "riccos:orange_mud_brick_wall",
+  "riccos:magenta_mud_brick_wall",
+  "riccos:light_blue_mud_brick_wall",
+  "riccos:yellow_mud_brick_wall",
+  "riccos:lime_mud_brick_wall",
+  "riccos:pink_mud_brick_wall",
+  "riccos:gray_mud_brick_wall",
+  "riccos:light_gray_mud_brick_wall",
+  "riccos:cyan_mud_brick_wall",
+  "riccos:purple_mud_brick_wall",
+  "riccos:blue_mud_brick_wall",
+  "riccos:brown_mud_brick_wall",
+  "riccos:green_mud_brick_wall",
+  "riccos:red_mud_brick_wall",
+  "riccos:black_mud_brick_wall"
  ]
 }

@@ -1276,5 +1276,21 @@
   "block.riccos.clay_brick_slab": "Lastra di mattoni di argilla",
   "item.riccos.clay_brick_slab": "Lastra di mattoni di argilla",
   "block.riccos.clay_brick_wall": "Muretto di mattoni di argilla",
-  "item.riccos.clay_brick_wall": "Muretto di mattoni di argilla"
+  "item.riccos.clay_brick_wall": "Muretto di mattoni di argilla",
+  "item.riccos.pennello_white": "Pennello bianco",
+  "item.riccos.pennello_orange": "Pennello arancione",
+  "item.riccos.pennello_magenta": "Pennello magenta",
+  "item.riccos.pennello_light_blue": "Pennello azzurro",
+  "item.riccos.pennello_yellow": "Pennello giallo",
+  "item.riccos.pennello_lime": "Pennello lime",
+  "item.riccos.pennello_pink": "Pennello rosa",
+  "item.riccos.pennello_gray": "Pennello grigio",
+  "item.riccos.pennello_light_gray": "Pennello grigio chiaro",
+  "item.riccos.pennello_cyan": "Pennello ciano",
+  "item.riccos.pennello_purple": "Pennello viola",
+  "item.riccos.pennello_blue": "Pennello blu",
+  "item.riccos.pennello_brown": "Pennello marrone",
+  "item.riccos.pennello_green": "Pennello verde",
+  "item.riccos.pennello_red": "Pennello rosso",
+  "item.riccos.pennello_black": "Pennello nero"
 }

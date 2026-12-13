@@ -1291,5 +1291,21 @@
   "block.riccos.clay_brick_slab": "Clay Brick Slab",
   "item.riccos.clay_brick_slab": "Clay Brick Slab",
   "block.riccos.clay_brick_wall": "Clay Brick Wall",
-  "item.riccos.clay_brick_wall": "Clay Brick Wall"
+  "item.riccos.clay_brick_wall": "Clay Brick Wall",
+  "item.riccos.pennello_white": "White Paintbrush",
+  "item.riccos.pennello_orange": "Orange Paintbrush",
+  "item.riccos.pennello_magenta": "Magenta Paintbrush",
+  "item.riccos.pennello_light_blue": "Light Blue Paintbrush",
+  "item.riccos.pennello_yellow": "Yellow Paintbrush",
+  "item.riccos.pennello_lime": "Lime Paintbrush",
+  "item.riccos.pennello_pink": "Pink Paintbrush",
+  "item.riccos.pennello_gray": "Gray Paintbrush",
+  "item.riccos.pennello_light_gray": "Light Gray Paintbrush",
+  "item.riccos.pennello_cyan": "Cyan Paintbrush",
+  "item.riccos.pennello_purple": "Purple Paintbrush",
+  "item.riccos.pennello_blue": "Blue Paintbrush",
+  "item.riccos.pennello_brown": "Brown Paintbrush",
+  "item.riccos.pennello_green": "Green Paintbrush",
+  "item.riccos.pennello_red": "Red Paintbrush",
+  "item.riccos.pennello_black": "Black Paintbrush"
 }

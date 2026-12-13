@@ -81,23 +81,82 @@ public final class Fango {
 			blocco(p + "_brick_slab", SlabBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_SLAB : Blocks.BRICK_SLAB);
 			blocco(p + "_brick_wall", WallBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_WALL : Blocks.BRICK_WALL);
 		}
-		// pennello colorato di Nekoma: "nekomasfixed:<colore>_dyed_brush"
+		// pennelli colorati nostri (16): pennello + colorante
+		for (DyeColor dc : DyeColor.values()) {
+			String n = "pennello_" + dc.getSerializedName();
+			Registry.register(BuiltInRegistries.ITEM, id(n), new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n))).durability(64)));
+		}
+		// tabella dei blocchi colorabili: famiglia+forma -> colore -> blocco
+		for (DyeColor dc : DyeColor.values()) {
+			String c = dc.getSerializedName();
+			for (String f : FORME) {
+				String mud = f.isEmpty() ? c + "_mud_bricks" : c + "_mud_brick" + f;
+				String tb = f.isEmpty() ? c + "_terracotta_bricks" : c + "_terracotta_brick" + f;
+				metti("mud" + f, c, BuiltInRegistries.BLOCK.getValue(id(mud)));
+				metti("tb" + f, c, BuiltInRegistries.BLOCK.getValue(id(tb)));
+			}
+			metti("terracotta", c, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta")));
+			metti("agr", c, BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo_" + c)));
+			metti("fio", c, BuiltInRegistries.BLOCK.getValue(id("fioriera_" + c)));
+		}
+		base(Blocks.MUD_BRICKS, "mud"); base(Blocks.MUD_BRICK_STAIRS, "mud_stairs"); base(Blocks.MUD_BRICK_SLAB, "mud_slab"); base(Blocks.MUD_BRICK_WALL, "mud_wall");
+		base(BuiltInRegistries.BLOCK.getValue(id("terracotta_bricks")), "tb");
+		for (String f : new String[] {"_stairs", "_slab", "_wall"}) base(BuiltInRegistries.BLOCK.getValue(id("terracotta_brick" + f)), "tb" + f);
+		base(Blocks.TERRACOTTA, "terracotta");
+		base(BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo")), "agr");
+		base(BuiltInRegistries.BLOCK.getValue(id("fioriera")), "fio");
+
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			var st = player.getItemInHand(hand);
-			Identifier k = BuiltInRegistries.ITEM.getKey(st.getItem());
-			if (!k.getNamespace().equals("nekomasfixed") || !k.getPath().endsWith("_dyed_brush")) return InteractionResult.PASS;
-			String colore = k.getPath().substring(0, k.getPath().length() - "_dyed_brush".length());
-			BlockState s = level.getBlockState(hit.getBlockPos());
-			String f = forma(s.getBlock());
-			if (f == null) return InteractionResult.PASS;
-			Block nuovo = COLORATI.get(f).get(colore);
+			String colore = colorePennello(st.getItem());
+			if (colore == null) return InteractionResult.PASS;
+			var pos = hit.getBlockPos();
+			BlockState s = level.getBlockState(pos);
+			String fam = FAMIGLIA.get(s.getBlock());
+			if (fam == null) return InteractionResult.PASS;
+			Block nuovo = TABELLA.getOrDefault(fam, Map.of()).get(colore);
 			if (nuovo == null || nuovo == s.getBlock()) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
-				level.setBlockAndUpdate(hit.getBlockPos(), copia(s, nuovo));
-				level.playSound(null, hit.getBlockPos(), SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
+				// i vasi tengono le piante che hanno dentro
+				java.util.List<net.minecraft.world.item.ItemStack> piante = null;
+				int eta = 0;
+				if (level.getBlockEntity(pos) instanceof Vasi2.BE be) {
+					piante = new java.util.ArrayList<>(be.piante);
+					eta = be.eta;
+					be.piante.clear();
+				}
+				level.setBlockAndUpdate(pos, copia(s, nuovo));
+				if (piante != null && level.getBlockEntity(pos) instanceof Vasi2.BE be2) {
+					be2.piante.addAll(piante);
+					be2.eta = eta;
+					be2.aggiorna();
+				}
+				level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
 				if (!player.isCreative()) st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 			}
 			return InteractionResult.SUCCESS;
 		});
 	}
+
+	static final Map<Block, String> FAMIGLIA = new HashMap<>();
+	static final Map<String, Map<String, Block>> TABELLA = new HashMap<>();
+
+	static void metti(String fam, String colore, Block b) {
+		if (b == null || b == Blocks.AIR) return;
+		TABELLA.computeIfAbsent(fam, k -> new HashMap<>()).put(colore, b);
+		FAMIGLIA.put(b, fam);
+	}
+
+	static void base(Block b, String fam) {
+		if (b != null && b != Blocks.AIR) FAMIGLIA.put(b, fam);
+	}
+
+	/** Il colore di un pennello: nostro (riccos:pennello_rosso...) o di Nekoma (nekomasfixed:red_dyed_brush). */
+	static String colorePennello(Item it) {
+		Identifier k = BuiltInRegistries.ITEM.getKey(it);
+		if (k.getNamespace().equals("riccos") && k.getPath().startsWith("pennello_")) return k.getPath().substring("pennello_".length());
+		if (k.getNamespace().equals("nekomasfixed") && k.getPath().endsWith("_dyed_brush")) return k.getPath().substring(0, k.getPath().length() - "_dyed_brush".length());
+		return null;
+	}
+
 }

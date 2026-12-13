@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "tools",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "minecraft:blue_dye"
+ ],
+ "result": {
+  "id": "riccos:pennello_blue"
+ }
+}

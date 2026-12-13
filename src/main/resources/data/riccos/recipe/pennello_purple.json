@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "tools",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "minecraft:purple_dye"
+ ],
+ "result": {
+  "id": "riccos:pennello_purple"
+ }
+}

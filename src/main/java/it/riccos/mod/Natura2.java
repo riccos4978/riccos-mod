@@ -138,7 +138,6 @@ public final class Natura2 {
 		feature("sottobosco_pioppo", Natura2::sottobosco);
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
-		feature("tana", Natura2::tana);
 		feature("abete_innevato", Natura2::abeti);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
@@ -146,8 +145,6 @@ public final class Natura2 {
 			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.PALE_GARDEN));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
 			Biomes.DESERT, Biomes.BEACH, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
-		aggiungi("tana", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
-			Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.PLAINS, Biomes.MEADOW, Biomes.WINDSWEPT_FOREST, dappled));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 	}
 

@@ -1,5 +1,7 @@
 name: inspect
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-latest
@@ -13,5 +15,8 @@ jobs:
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
           mkdir -p out && cd out && unzip -q -o "$J" 'data/minecraft/worldgen/feature/coral*' 'data/minecraft/worldgen/feature/warm_ocean_vegetation.json' 'data/minecraft/worldgen/placed_feature/warm_ocean_vegetation.json' 'data/minecraft/structure/pillager_outpost/*' 'data/minecraft/worldgen/template_pool/pillager_outpost/*' 'data/minecraft/recipe/oak_planks.json' 'data/minecraft/advancement/recipes/building_blocks/oak_planks.json' && cd ..
-      - uses: actions/upload-artifact@v4
-        with: { name: dump, path: out }
+      - run: |
+          cd out && git init -q && git checkout -q -b dump
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm dump
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" dump

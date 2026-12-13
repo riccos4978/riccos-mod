@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:granite",
-  "result": {
-    "id": "riccos:granite_pillar",
-    "count": 1
-  }
-}

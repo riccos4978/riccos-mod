@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_tuff",
-  "result": {
-    "id": "riccos:tuff_pillar",
-    "count": 1
-  }
-}

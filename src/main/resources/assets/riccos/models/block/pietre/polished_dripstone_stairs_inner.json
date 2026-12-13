@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs_inner",
+  "textures": {
+    "bottom": "riccos:block/pietre/polished_dripstone",
+    "side": "riccos:block/pietre/polished_dripstone",
+    "top": "riccos:block/pietre/polished_dripstone"
+  }
+}

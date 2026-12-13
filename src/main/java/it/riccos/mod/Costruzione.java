@@ -124,7 +124,7 @@ public final class Costruzione {
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
 		if (n.matches(".*campfire|pennello_.*")) return "decorazioni";
-		if (n.matches(".*(willow|charcoal|hollow|stump|segheria).*")) return "legna";
+		if (n.matches(".*(willow|charcoal|hollow|stump|segheria).*|carved_.*")) return "legna";
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
 		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet|rice_bale|canvas")) return "cucina";
 		if (FD.IDS.contains(n)) return "cucina";
@@ -138,10 +138,11 @@ public final class Costruzione {
 	/** Gruppi di ogni scheda, nell'ordine in cui compaiono: in costruzione prima i blocchi colorati, poi quelli nuovi. */
 	static final String[] GRUPPI_COSTRUZIONE = {
 		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
+		"terracotta_shingle.*|" + COLORATI.replace(".*", "terracotta_shingle.*"),
 		COLORATI.replace(".*", "terracotta_(stairs|slab|wall)") + "|terracotta_(stairs|slab|wall)",
 		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)",
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
-		".*_pillar",
+		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*|polished_dripstone.*)",
 		COLORATI,
 		".*_(stairs|slab|wall)",
 		"sabuulum_slate|thatch.*|straw_bale"};
@@ -150,7 +151,7 @@ public final class Costruzione {
 		"willow_(leaves|sapling|fronds)",
 		"charcoal_.*",
 		"(stripped_)?hollow_.*",
-		"segheria", ".*_stump"};
+		"segheria", ".*_stump", "carved_.*"};
 	static final String[] GRUPPI_NATURA = {
 		"camomilla|lavanda|lavanda_alta|stella_alpina|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",

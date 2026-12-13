@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "minecraft:jungle_slab"
+  },
+  "result": {
+    "id": "riccos:carved_jungle",
+    "count": 1
+  }
+}

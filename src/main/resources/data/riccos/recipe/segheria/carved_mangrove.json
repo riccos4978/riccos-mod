@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:mangrove_planks",
+  "result": {
+    "id": "riccos:carved_mangrove",
+    "count": 1
+  }
+}

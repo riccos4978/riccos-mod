@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/pietre/gray_terracotta_shingle_slab"
+    },
+    "type=top": {
+      "model": "riccos:block/pietre/gray_terracotta_shingle_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/pietre/gray_terracotta_shingles"
+    }
+  }
+}

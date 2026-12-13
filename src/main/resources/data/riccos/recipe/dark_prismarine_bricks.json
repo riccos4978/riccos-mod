@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "minecraft:dark_prismarine"
+  },
+  "result": {
+    "id": "riccos:dark_prismarine_bricks",
+    "count": 4
+  }
+}

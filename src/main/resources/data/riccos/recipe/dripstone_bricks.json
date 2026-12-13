@@ -6,7 +6,7 @@
     "##"
   ],
   "key": {
-    "#": "minecraft:dripstone_block"
+    "#": "riccos:polished_dripstone"
   },
   "result": {
     "id": "riccos:dripstone_bricks",

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:polished_dark_prismarine",
+  "result": {
+    "id": "riccos:smooth_dark_prismarine",
+    "count": 1
+  }
+}

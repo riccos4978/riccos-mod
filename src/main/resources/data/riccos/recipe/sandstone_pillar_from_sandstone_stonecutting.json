@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sandstone",
-  "result": {
-    "id": "riccos:sandstone_pillar",
-    "count": 1
-  }
-}

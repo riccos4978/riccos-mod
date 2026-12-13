@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column_horizontal",
-  "textures": {
-    "side": "riccos:block/pietre/diorite_pillar_side",
-    "end": "riccos:block/pietre/diorite_pillar_top"
-  }
-}

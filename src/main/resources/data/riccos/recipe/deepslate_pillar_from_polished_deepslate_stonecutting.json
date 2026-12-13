@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_deepslate",
-  "result": {
-    "id": "riccos:deepslate_pillar",
-    "count": 1
-  }
-}

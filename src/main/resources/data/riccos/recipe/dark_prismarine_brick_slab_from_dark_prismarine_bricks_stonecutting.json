@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:dark_prismarine_bricks",
+  "result": {
+    "id": "riccos:dark_prismarine_brick_slab",
+    "count": 2
+  }
+}

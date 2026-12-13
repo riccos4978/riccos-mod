@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "riccos:block/carved/carved_pale_oak",
+    "end": "riccos:block/carved/carved_pale_oak_top"
+  }
+}

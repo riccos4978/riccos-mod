@@ -113,6 +113,27 @@
     "riccos:red_sandstone_brick_wall",
     "riccos:basalt_brick_wall",
     "riccos:ferruginous_mud_brick_wall",
-    "riccos:dripstone_wall"
+    "riccos:dripstone_wall",
+    "riccos:dark_prismarine_brick_wall",
+    "riccos:polished_dark_prismarine_wall",
+    "riccos:smooth_dark_prismarine_wall",
+    "riccos:polished_dripstone_wall",
+    "riccos:terracotta_shingle_wall",
+    "riccos:white_terracotta_shingle_wall",
+    "riccos:orange_terracotta_shingle_wall",
+    "riccos:magenta_terracotta_shingle_wall",
+    "riccos:light_blue_terracotta_shingle_wall",
+    "riccos:yellow_terracotta_shingle_wall",
+    "riccos:lime_terracotta_shingle_wall",
+    "riccos:pink_terracotta_shingle_wall",
+    "riccos:gray_terracotta_shingle_wall",
+    "riccos:light_gray_terracotta_shingle_wall",
+    "riccos:cyan_terracotta_shingle_wall",
+    "riccos:purple_terracotta_shingle_wall",
+    "riccos:blue_terracotta_shingle_wall",
+    "riccos:brown_terracotta_shingle_wall",
+    "riccos:green_terracotta_shingle_wall",
+    "riccos:red_terracotta_shingle_wall",
+    "riccos:black_terracotta_shingle_wall"
   ]
 }

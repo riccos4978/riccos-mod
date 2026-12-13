@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs_outer",
+  "textures": {
+    "bottom": "riccos:block/pietre/dark_prismarine_bricks",
+    "side": "riccos:block/pietre/dark_prismarine_bricks",
+    "top": "riccos:block/pietre/dark_prismarine_bricks"
+  }
+}

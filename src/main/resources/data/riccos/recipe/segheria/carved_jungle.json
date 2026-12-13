@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:jungle_planks",
+  "result": {
+    "id": "riccos:carved_jungle",
+    "count": 1
+  }
+}

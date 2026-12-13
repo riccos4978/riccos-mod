@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:blue_terracotta_shingles",
+  "result": {
+    "id": "riccos:blue_terracotta_shingle_slab",
+    "count": 2
+  }
+}

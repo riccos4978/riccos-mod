@@ -15,18 +15,15 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.*;
 
-/** Pilastri per le pietre, mattoni per i set che non li hanno, set di dripstone e fango rosso. */
+/** Mattoni per i set che non li hanno, set di dripstone e fango rosso. */
 public final class Pietre {
-	/** nome del pilastro → blocco vanilla di cui copia le proprietà */
-	static final String[][] PILASTRI = {
-		{"stone", "stone"}, {"granite", "polished_granite"}, {"diorite", "polished_diorite"}, {"andesite", "polished_andesite"},
-		{"deepslate", "polished_deepslate"}, {"tuff", "polished_tuff"}, {"dripstone", "dripstone_block"}, {"blackstone", "polished_blackstone"},
-		{"sandstone", "cut_sandstone"}, {"red_sandstone", "cut_red_sandstone"}, {"end_stone", "end_stone"}, {"prismarine", "prismarine"},
-		{"cinnabar", "polished_cinnabar"}, {"sulfur", "polished_sulfur"}, {"mud", "packed_mud"}};
 	static final String[][] MATTONI = {
 		{"granite", "polished_granite"}, {"diorite", "polished_diorite"}, {"andesite", "polished_andesite"}, {"dripstone", "dripstone_block"},
 		{"sandstone", "cut_sandstone"}, {"red_sandstone", "cut_red_sandstone"}, {"basalt", "smooth_basalt"}};
 
+	static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
+	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "crimson", "warped"};
 	static Block fangoRosso;
 
 	private Pietre() {
@@ -44,18 +41,24 @@ public final class Pietre {
 	}
 
 	public static void registra() {
-		for (String[] p : PILASTRI) Fango.blocco(p[0] + "_pillar", RotatedPillarBlock::new, v(p[1]));
 		for (String[] m : MATTONI) set(m[0] + "_brick", m[0] + "_bricks", v(m[1]));
 		// dripstone: scale, lastre e muretti del blocco
 		Block dr = Blocks.DRIPSTONE_BLOCK;
 		Fango.blocco("dripstone_stairs", p -> new StairBlock(dr.defaultBlockState(), p) {}, dr);
 		Fango.blocco("dripstone_slab", SlabBlock::new, dr);
 		Fango.blocco("dripstone_wall", WallBlock::new, dr);
+		// da Missing Blocks (MIT, LegendStudios)
+		set("dark_prismarine_brick", "dark_prismarine_bricks", Blocks.DARK_PRISMARINE);
+		set("polished_dark_prismarine", "polished_dark_prismarine", Blocks.DARK_PRISMARINE);
+		set("smooth_dark_prismarine", "smooth_dark_prismarine", Blocks.DARK_PRISMARINE);
+		set("polished_dripstone", "polished_dripstone", Blocks.DRIPSTONE_BLOCK);
+		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
+		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", v(c + "_terracotta"));
+		for (String w : LEGNI) Fango.blocco("carved_" + w, Block::new, v(w + "_planks"));
 		// fango rosso
 		fangoRosso = Fango.blocco("ferruginous_mud", MudBlock::new, Blocks.MUD);
 		Fango.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);
 		set("ferruginous_mud_brick", "ferruginous_mud_bricks", Blocks.MUD_BRICKS);
-		Fango.blocco("ferruginous_mud_pillar", RotatedPillarBlock::new, Blocks.PACKED_MUD);
 
 		// bottiglia d'acqua sulla terra ferruginosa → fango rosso
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {

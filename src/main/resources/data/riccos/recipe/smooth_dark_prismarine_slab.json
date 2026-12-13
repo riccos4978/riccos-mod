@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "riccos:smooth_dark_prismarine"
+  },
+  "result": {
+    "id": "riccos:smooth_dark_prismarine_slab",
+    "count": 6
+  }
+}

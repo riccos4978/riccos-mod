@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "minecraft:honey_bottle",
+     "name": "riccos:barattolo_miele",
      "modifier": [
       {
        "type": "minecraft:set_count",

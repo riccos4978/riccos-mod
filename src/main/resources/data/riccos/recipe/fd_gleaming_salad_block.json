@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   "minecraft:glow_berries",
-  "minecraft:honey_bottle",
+  "riccos:barattolo_miele",
   "minecraft:glow_berries",
   "#c:crops/tomato",
   "minecraft:golden_carrot",

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=y,capitello=true": {
+      "model": "riccos:block/pilastri/sandstone_pillar_capitello"
+    },
+    "axis=z,capitello=true": {
+      "model": "riccos:block/pilastri/sandstone_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x,capitello=true": {
+      "model": "riccos:block/pilastri/sandstone_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,capitello=false": {
+      "model": "riccos:block/pilastri/sandstone_pillar"
+    },
+    "axis=z,capitello=false": {
+      "model": "riccos:block/pilastri/sandstone_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x,capitello=false": {
+      "model": "riccos:block/pilastri/sandstone_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

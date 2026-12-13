@@ -26,6 +26,46 @@ public final class Pietre {
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "crimson", "warped"};
 	static Block fangoRosso;
 
+	static final String[] PILASTRI = {"stone", "granite", "diorite", "andesite", "deepslate", "tuff", "dripstone", "blackstone", "sandstone", "red_sandstone",
+		"end_stone", "prismarine", "cinnabar", "sulfur", "mud", "ferruginous_mud"};
+	static final String[] BASI_PILASTRI = {"stone", "polished_granite", "polished_diorite", "polished_andesite", "polished_deepslate", "polished_tuff", "dripstone_block",
+		"polished_blackstone", "cut_sandstone", "cut_red_sandstone", "end_stone", "prismarine", "polished_cinnabar", "polished_sulfur", "packed_mud", "packed_mud"};
+
+	/** Pilastro con capitello: il blocco più in alto di una colonna ha il capitello, quelli sotto sono fusto dritto. */
+	public static class Pilastro extends RotatedPillarBlock {
+		public static final net.minecraft.world.level.block.state.properties.BooleanProperty CAPITELLO =
+			net.minecraft.world.level.block.state.properties.BooleanProperty.create("capitello");
+
+		public Pilastro(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(CAPITELLO, true));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, net.minecraft.world.level.block.state.BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(CAPITELLO);
+		}
+
+		private net.minecraft.world.level.block.state.BlockState calcola(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.state.BlockState sopra) {
+			boolean continua = sopra.is(this) && sopra.getValue(AXIS) == net.minecraft.core.Direction.Axis.Y;
+			return s.setValue(CAPITELLO, s.getValue(AXIS) == net.minecraft.core.Direction.Axis.Y && !continua);
+		}
+
+		@Override
+		public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c) {
+			net.minecraft.world.level.block.state.BlockState s = super.getStateForPlacement(c);
+			return s == null ? null : calcola(s, c.getLevel().getBlockState(c.getClickedPos().above()));
+		}
+
+		@Override
+		protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.LevelReader level,
+				net.minecraft.world.level.ScheduledTickAccess t, BlockPos pos, net.minecraft.core.Direction dir, BlockPos nPos,
+				net.minecraft.world.level.block.state.BlockState n, net.minecraft.util.RandomSource r) {
+			return dir == net.minecraft.core.Direction.UP ? calcola(s, n) : s;
+		}
+	}
+
 	private Pietre() {
 	}
 
@@ -56,6 +96,15 @@ public final class Pietre {
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
 		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", v(c + "_terracotta"));
 		for (String w : LEGNI) Fango.blocco("carved_" + w, Block::new, v(w + "_planks"));
+		Fango.blocco("carved_bamboo", Block::new, Blocks.BAMBOO_PLANKS);
+		Fango.blocco("carved_poplar", Block::new, v("poplar_planks"));
+		Fango.blocco("carved_willow", Block::new, Blocks.OAK_PLANKS);
+		Fango.blocco("carved_charcoal", Block::new, Blocks.OAK_PLANKS);
+		for (int i = 0; i < PILASTRI.length; i++) {
+			String n = PILASTRI[i];
+			boolean cap = n.equals("sandstone") || n.equals("blackstone");
+			Fango.blocco(n + "_pillar", cap ? Pilastro::new : RotatedPillarBlock::new, v(BASI_PILASTRI[i]));
+		}
 		// fango rosso
 		fangoRosso = Fango.blocco("ferruginous_mud", MudBlock::new, Blocks.MUD);
 		Fango.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);

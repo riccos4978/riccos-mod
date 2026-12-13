@@ -143,6 +143,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_COSTRUZIONE = {
 		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)|polished_dripstone.*",
 		"polished_packed_mud.*",
+		".*_pillar",
 		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
 		"clay_brick.*",

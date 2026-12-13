@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "riccos:block/pilastri/sulfur_pillar"
+    },
+    "axis=z": {
+      "model": "riccos:block/pilastri/sulfur_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "riccos:block/pilastri/sulfur_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

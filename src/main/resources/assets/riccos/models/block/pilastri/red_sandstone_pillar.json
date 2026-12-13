@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "riccos:block/pilastri/red_sandstone_pillar_side",
+    "end": "riccos:block/pilastri/red_sandstone_pillar_top"
+  }
+}

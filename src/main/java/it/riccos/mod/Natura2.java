@@ -138,6 +138,7 @@ public final class Natura2 {
 		feature("sottobosco_pioppo", Natura2::sottobosco);
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
+		feature("terra_ferruginosa", Natura2::ferruginosa);
 		feature("abete_innevato", Natura2::abeti);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
@@ -145,8 +146,12 @@ public final class Natura2 {
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST));
-		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
-			Biomes.DESERT, Biomes.BEACH, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
+		net.minecraft.tags.TagKey<Biome> innevati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
+		net.minecraft.tags.TagKey<Biome> ghiacciati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
+		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
+			BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(innevati).negate()).and(BiomeSelectors.tag(ghiacciati).negate()));
+		aggiungi("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
@@ -418,6 +423,26 @@ public final class Natura2 {
 		return true;
 	}
 
+	/** Chiazze di terra ferruginosa nella taiga secolare (una ogni 3 chunk circa, bordi irregolari). */
+	private static boolean ferruginosa(WorldGenLevel l, RandomSource r, BlockPos o) {
+		if (r.nextInt(3) != 0) return false;
+		Block terra = blocco("ferruginous_dirt");
+		BlockPos c = new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8));
+		double rx = 2 + r.nextDouble() * 2.5, rz = 2 + r.nextDouble() * 2.5;
+		boolean fatto = false;
+		for (int dx = -5; dx <= 5; dx++)
+			for (int dz = -5; dz <= 5; dz++) {
+				if (dx * dx / (rx * rx) + dz * dz / (rz * rz) > 1 + r.nextFloat() * 0.45) continue;
+				BlockPos q = terreno(l, c.offset(dx, 0, dz)).below();
+				BlockState s = l.getBlockState(q);
+				if (!s.is(Blocks.GRASS_BLOCK) && !s.is(Blocks.PODZOL) && !s.is(Blocks.COARSE_DIRT) && !s.is(Blocks.DIRT)) continue;
+				l.setBlock(q, terra.defaultBlockState(), 2);
+				if (r.nextInt(3) == 0 && l.getBlockState(q.below()).is(Blocks.DIRT)) l.setBlock(q.below(), terra.defaultBlockState(), 2);
+				fatto = true;
+			}
+		return fatto;
+	}
+
 	/** Sassi sparsi: pietra e ciottolo nei prati, arenaria nel deserto e sulle spiagge, arenaria rossa nelle badlands. */
 	private static boolean sassi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
@@ -427,8 +452,9 @@ public final class Natura2 {
 			String tipo;
 			if (sotto.is(Blocks.SAND)) tipo = "sandstone";
 			else if (sotto.is(Blocks.RED_SAND) || sotto.is(BlockTags.TERRACOTTA)) tipo = "red_sandstone";
-			else if (erboso(sotto)) tipo = r.nextBoolean() ? "stone" : "cobblestone";
+			else if (erboso(sotto) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.MUD)) tipo = r.nextBoolean() ? "stone" : "cobblestone";
 			else continue;
+			if (sotto.is(Blocks.SNOW_BLOCK) || sotto.is(Blocks.POWDER_SNOW)) continue;
 			if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) continue;
 			l.setBlock(p, blocco(tipo + "_pebbles").defaultBlockState().setValue(Sassi.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
 				.setValue(Sassi.SASSI, 1 + r.nextInt(4)), 2);

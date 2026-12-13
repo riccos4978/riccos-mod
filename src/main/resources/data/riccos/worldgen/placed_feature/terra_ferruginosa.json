@@ -1,0 +1,8 @@
+{
+  "feature": "riccos:terra_ferruginosa",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

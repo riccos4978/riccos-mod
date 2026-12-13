@@ -18,6 +18,7 @@ public class NeveRenderer implements BlockEntityRenderer<Natura3.NeveBE, NeveRen
 	public static class Stato extends BlockEntityRenderState {
 		public final BlockModelRenderState modello = new BlockModelRenderState();
 		public boolean vuoto = true;
+		public Vec3 spostamento = Vec3.ZERO;
 	}
 
 	private final BlockModelResolver resolver;
@@ -35,11 +36,18 @@ public class NeveRenderer implements BlockEntityRenderer<Natura3.NeveBE, NeveRen
 	public void extractRenderState(Natura3.NeveBE be, Stato s, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay crumb) {
 		BlockEntityRenderState.extractBase(be, s, crumb);
 		s.vuoto = be.dentro.isAir();
-		if (!s.vuoto) resolver.update(s.modello, be.dentro, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+		if (s.vuoto) return;
+		resolver.update(s.modello, be.dentro, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+		// come in Bedrock: la pianta resta dov'era, con lo stesso spostamento casuale di quando è fuori dalla neve
+		s.spostamento = be.dentro.getOffset(be.getBlockPos());
 	}
 
 	@Override
 	public void submit(Stato s, PoseStack pose, SubmitNodeCollector out, CameraRenderState cam) {
-		if (!s.vuoto) s.modello.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+		if (s.vuoto) return;
+		pose.pushPose();
+		pose.translate(s.spostamento.x, s.spostamento.y, s.spostamento.z);
+		s.modello.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+		pose.popPose();
 	}
 }

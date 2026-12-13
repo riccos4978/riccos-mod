@@ -70,12 +70,17 @@ public abstract class DecoratedPotRendererMixin {
 	private void riccos$fiore(DecoratedPotRenderState st, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam, CallbackInfo ci) {
 		it.riccos.mod.FioreRenderState fr = (it.riccos.mod.FioreRenderState) st;
 		if (!fr.riccos$haFiore()) return;
+		// metà di sotto stretta, dentro il collo del vaso; metà di sopra più larga, fuori dal vaso
 		ps.pushPose();
 		ps.translate(0.5F, 0.32F, 0.5F);
 		ps.scale(0.5F, 0.93F, 0.5F);
 		ps.translate(-0.5F, 0F, -0.5F);
 		fr.riccos$basso().submit(ps, c, st.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
-		ps.translate(0F, 1F, 0F);
+		ps.popPose();
+		ps.pushPose();
+		ps.translate(0.5F, 0.32F + 0.93F, 0.5F);
+		ps.scale(0.85F, 0.93F, 0.85F);
+		ps.translate(-0.5F, 0F, -0.5F);
 		fr.riccos$alto().submit(ps, c, st.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
 		ps.popPose();
 	}

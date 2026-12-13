@@ -408,18 +408,8 @@ public final class Natura3 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			// fiore alto nel vaso decorato: accovacciati con il fiore in mano
+			// vasi decorati che hanno ancora un fiore alto (funzione tolta): accovacciati a mano vuota per riprenderlo
 			if (s.getBlock() instanceof DecoratedPotBlock && pl.isShiftKeyDown() && l.getBlockEntity(p) instanceof DecoratedPotBlockEntity be && be instanceof FioreVaso fv) {
-				if (fv.riccos$fiore() == null && st.getItem() instanceof BlockItem bi && bi.getBlock() instanceof DoublePlantBlock) {
-					if (!l.isClientSide()) {
-						fv.riccos$setFiore(bi.getBlock().defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-						if (!pl.isCreative()) st.shrink(1);
-						be.setChanged();
-						l.sendBlockUpdated(p, s, s, 3);
-						l.playSound(null, p, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1F, 1F);
-					}
-					return InteractionResult.SUCCESS;
-				}
 				if (fv.riccos$fiore() != null && st.isEmpty()) {
 					if (!l.isClientSide()) {
 						ItemStack fiore = new ItemStack(fv.riccos$fiore().getBlock());

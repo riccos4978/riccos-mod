@@ -127,11 +127,26 @@ public final class Vasi2 {
 					}
 					return InteractionResult.SUCCESS;
 				}
-				if (terra == 1 && st.is(net.minecraft.tags.ItemTags.HOES)) {
+				if (terra == 1 && be.piante.isEmpty() && st.is(net.minecraft.tags.ItemTags.HOES)) {
 					if (!level.isClientSide()) {
 						level.setBlockAndUpdate(pos, s.setValue(TERRA, 2));
 						level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 						st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				// terra non zappata: fino a 4 piantine (fiori, felci, erba, alberelli) oppure una sola pianta alta 2
+				if (terra == 1) {
+					if (!(st.getItem() instanceof BlockItem pb)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+					Block pianta = pb.getBlock();
+					boolean alta = pianta instanceof net.minecraft.world.level.block.DoublePlantBlock;
+					if (!alta && !piantina(pianta)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+					if (be.alta() || be.piante.size() >= 4 || (alta && !be.piante.isEmpty())) return InteractionResult.FAIL;
+					if (!level.isClientSide()) {
+						be.piante.add(st.copyWithCount(1));
+						if (!player.isCreative()) st.shrink(1);
+						level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
+						be.aggiorna();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -169,7 +184,10 @@ public final class Vasi2 {
 		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 			if (!(level.getBlockEntity(pos) instanceof BE be) || be.piante.isEmpty()) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
-				if (agricolo) {
+				if (agricolo && be.coltura() == null) {
+					ItemStack f = be.piante.remove(be.piante.size() - 1);
+					if (!player.getInventory().add(f)) Block.popResource(level, pos, f);
+				} else if (agricolo) {
 					if (!be.maturo()) return InteractionResult.PASS;
 					// raccolto: quello che darebbe la coltura matura, poi ricresce dall'inizio
 					for (ItemStack d : Block.getDrops(be.stato(), (ServerLevel) level, pos, null, player, ItemStack.EMPTY)) Block.popResource(level, pos.above(), d);
@@ -183,6 +201,21 @@ public final class Vasi2 {
 			}
 			return InteractionResult.SUCCESS;
 		}
+	}
+
+	/** Piantine che stanno nel vaso da giardino non zappato (4 per vaso). */
+	static boolean piantina(Block b) {
+		BlockState d = b.defaultBlockState();
+		if (b instanceof CropBlock || b instanceof net.minecraft.world.level.block.DoublePlantBlock || b instanceof net.minecraft.world.level.block.StemBlock) return false;
+		return d.is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || d.is(net.minecraft.tags.BlockTags.SAPLINGS) || b instanceof net.minecraft.world.level.block.FlowerBedBlock
+			|| b instanceof net.minecraft.world.level.block.TallGrassBlock || b instanceof net.minecraft.world.level.block.BushBlock || b instanceof net.minecraft.world.level.block.MushroomBlock
+			|| b instanceof net.minecraft.world.level.block.DryVegetationBlock;
+	}
+
+	/** Al posto del fiore a tappeto si disegna il suo mazzetto. */
+	static BlockState mazzetto(Block b) {
+		Block m = BuiltInRegistries.BLOCK.getValue(id("mazzetto_" + BuiltInRegistries.BLOCK.getKey(b).getPath()));
+		return m != null && m != net.minecraft.world.level.block.Blocks.AIR ? m.defaultBlockState() : null;
 	}
 
 	public static class BE extends BlockEntity {
@@ -207,9 +240,17 @@ public final class Vasi2 {
 			if (i >= piante.size() || !(piante.get(i).getItem() instanceof BlockItem bi)) return null;
 			if (bi.getBlock() instanceof CropBlock c) return c.getStateForAge(Math.min(eta, c.getMaxAge()));
 			BlockState d = bi.getBlock().defaultBlockState();
-			// fiori a tappeto: pieni (4 fiori) dentro la fioriera
-			if (d.hasProperty(BlockStateProperties.FLOWER_AMOUNT)) d = d.setValue(BlockStateProperties.FLOWER_AMOUNT, 4);
+			// fiori a tappeto: si disegna il loro mazzetto, fatto apposta per i vasi
+			if (d.hasProperty(BlockStateProperties.FLOWER_AMOUNT)) {
+				BlockState m = mazzetto(bi.getBlock());
+				return m != null ? m : d.setValue(BlockStateProperties.FLOWER_AMOUNT, 4);
+			}
+			if (d.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) d = d.setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
 			return d;
+		}
+
+		public boolean alta() {
+			return !piante.isEmpty() && piante.get(0).getItem() instanceof BlockItem bi && bi.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock;
 		}
 
 		BlockState stato() {
@@ -235,7 +276,7 @@ public final class Vasi2 {
 		protected void loadAdditional(ValueInput in) {
 			super.loadAdditional(in);
 			piante.clear();
-			for (int i = 0; i < 3; i++) in.read("p" + i, ItemStack.OPTIONAL_CODEC).filter(st -> !st.isEmpty()).ifPresent(piante::add);
+			for (int i = 0; i < 4; i++) in.read("p" + i, ItemStack.OPTIONAL_CODEC).filter(st -> !st.isEmpty()).ifPresent(piante::add);
 			eta = in.getIntOr("eta", 0);
 		}
 

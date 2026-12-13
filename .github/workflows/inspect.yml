@@ -14,7 +14,7 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          mkdir -p out && find ~/.gradle -name "*26.4*client*.jar" | head > out/jars.txt; C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out && unzip -q -o "$C" 'assets/minecraft/textures/block/pink_petals*' 'assets/minecraft/textures/block/wildflowers*' 'assets/minecraft/textures/block/leaf_litter*' 'assets/minecraft/textures/block/flower_pot*' 'assets/minecraft/textures/item/feather.png' 'assets/minecraft/textures/item/egg*' 'assets/minecraft/textures/item/*egg*' || true; cd ..
+          mkdir -p out && find ~/.gradle -name "*26.4*client*.jar" | head > out/jars.txt; C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out && unzip -q -o "$C" 'assets/minecraft/textures/block/pink_petals*' 'assets/minecraft/textures/block/wildflowers*' 'assets/minecraft/textures/block/leaf_litter*' 'assets/minecraft/textures/block/flower_pot*' 'assets/minecraft/textures/item/feather.png' 'assets/minecraft/textures/block/water_still.png*' 'assets/minecraft/textures/block/lily_pad.png' 'assets/minecraft/textures/item/egg*' 'assets/minecraft/textures/item/*egg*' || true; cd ..
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

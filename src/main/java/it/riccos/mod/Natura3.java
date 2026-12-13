@@ -327,6 +327,8 @@ public final class Natura3 {
 		@Override
 		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
 			if (!(l.getBlockEntity(p) instanceof NeveBE be)) return s;
+			// appena piazzata la pianta dentro non è ancora salvata: non toccare niente
+			if (be.dentro.isAir()) return s;
 			BlockState nuovo = be.dentro.updateShape(l, t, p, d, np, n, r);
 			if (nuovo.isAir()) return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, s.getValue(LAYERS));
 			if (nuovo != be.dentro) {

@@ -276,13 +276,18 @@ public final class Natura2 {
 	/** Funghi a mensola sui fianchi dei tronchi: chiari sulle betulle, scuri sulle querce scure. */
 	private static boolean funghi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
-		for (int i = 0; i < 6; i++) {
-			BlockPos base = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
-			for (int h = 1; h < 8; h++) {
-				BlockPos p = base.above(h);
+		for (int i = 0; i < 24; i++) {
+			// parto dalla cima del tronco e scendo: l'heightmap senza foglie si ferma sopra il legno
+			BlockPos cima = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
+			for (int h = 1; h < 24; h++) {
+				BlockPos p = cima.below(h);
 				BlockState s = l.getBlockState(p);
 				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : s.is(Blocks.DARK_OAK_LOG) ? blocco("fungo_mensola") : null;
-				if (fungo == null) continue;
+				if (fungo == null) {
+					if (!s.isAir() && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS)) break;
+					continue;
+				}
+				if (r.nextInt(3) != 0) continue;
 				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 				BlockPos q = p.relative(d);
 				if (!l.getBlockState(q).isAir()) continue;
@@ -291,7 +296,6 @@ public final class Natura2 {
 				break;
 			}
 		}
-		// i tronchi sono già lì: cerco anche nelle colonne vicino al punto di partenza
 		return fatto;
 	}
 

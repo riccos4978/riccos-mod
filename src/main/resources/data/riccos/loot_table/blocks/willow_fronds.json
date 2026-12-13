@@ -1,20 +1,20 @@
 {
- "type": "minecraft:block",
- "pools": [
-  {
-   "condition": {
-    "type": "minecraft:match_tool",
-    "predicate": {
-     "items": "minecraft:shears"
-    }
-   },
-   "entries": [
+  "type": "minecraft:block",
+  "pools": [
     {
-     "type": "minecraft:item",
-     "name": "riccos:willow_fronds"
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "items": "minecraft:shears"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riccos:willow_fronds"
+        }
+      ],
+      "rolls": 1
     }
-   ],
-   "rolls": 1
-  }
- ]
+  ]
 }

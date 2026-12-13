@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:dripstone_bricks"
+  },
+  "result": {
+    "id": "riccos:dripstone_brick_stairs",
+    "count": 4
+  }
+}

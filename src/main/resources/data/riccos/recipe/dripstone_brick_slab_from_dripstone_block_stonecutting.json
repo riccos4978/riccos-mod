@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:dripstone_block",
+  "result": {
+    "id": "riccos:dripstone_brick_slab",
+    "count": 2
+  }
+}

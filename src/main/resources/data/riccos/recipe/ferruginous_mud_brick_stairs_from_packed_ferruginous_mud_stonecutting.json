@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:packed_ferruginous_mud",
+  "result": {
+    "id": "riccos:ferruginous_mud_brick_stairs",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:granite_bricks"
+  },
+  "result": {
+    "id": "riccos:granite_brick_stairs",
+    "count": 4
+  }
+}

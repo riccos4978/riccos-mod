@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "riccos:block/pietre/dripstone_bricks",
+    "side": "riccos:block/pietre/dripstone_bricks",
+    "top": "riccos:block/pietre/dripstone_bricks"
+  }
+}

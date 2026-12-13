@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:red_sandstone_bricks"
+  },
+  "result": {
+    "id": "riccos:red_sandstone_brick_stairs",
+    "count": 4
+  }
+}

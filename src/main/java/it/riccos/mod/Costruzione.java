@@ -115,6 +115,7 @@ public final class Costruzione {
 	}
 
 	/** Sei schede: costruzione, legna, natura, cucina, ceramica, decorazioni. */
+	static Block FERRUGINOSA;
 	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_.*";
 
 	static String categoria(String n) {
@@ -138,6 +139,9 @@ public final class Costruzione {
 	static final String[] GRUPPI_COSTRUZIONE = {
 		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
 		COLORATI.replace(".*", "terracotta_(stairs|slab|wall)") + "|terracotta_(stairs|slab|wall)",
+		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)",
+		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
+		".*_pillar",
 		COLORATI,
 		".*_(stairs|slab|wall)",
 		"sabuulum_slate|thatch.*|straw_bale"};
@@ -254,7 +258,7 @@ public final class Costruzione {
 		blocco("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, di(Blocks.HAY_BLOCK), TAB);
 		blocco("thatch_slab", SlabBlock::new, di(Blocks.HAY_BLOCK), TAB);
 		blocco("thatch_wall", WallBlock::new, di(Blocks.HAY_BLOCK), TAB);
-		blocco("ferruginous_dirt", Block::new, di(Blocks.DIRT), NAT);
+		FERRUGINOSA = blocco("ferruginous_dirt", Block::new, di(Blocks.DIRT), NAT);
 		blocco("clovers", LeafLitterBlock::new, di(Blocks.PINK_PETALS), NAT);
 		blocco("flowering_vines", VineBlock::new, di(Blocks.VINE), NAT);
 		FireBlock fuoco = (FireBlock) Blocks.FIRE;

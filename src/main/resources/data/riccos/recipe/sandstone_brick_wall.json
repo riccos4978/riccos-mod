@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:sandstone_bricks"
+  },
+  "result": {
+    "id": "riccos:sandstone_brick_wall",
+    "count": 6
+  }
+}

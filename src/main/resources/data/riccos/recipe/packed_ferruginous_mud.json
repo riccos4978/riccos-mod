@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "riccos:ferruginous_mud",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "riccos:packed_ferruginous_mud",
+    "count": 1
+  }
+}

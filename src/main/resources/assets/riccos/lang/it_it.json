@@ -1684,5 +1684,6 @@
   "block.riccos.carved_crimson": "Intaglio di legno cremisi",
   "item.riccos.carved_crimson": "Intaglio di legno cremisi",
   "block.riccos.carved_warped": "Intaglio di legno distorto",
-  "item.riccos.carved_warped": "Intaglio di legno distorto"
+  "item.riccos.carved_warped": "Intaglio di legno distorto",
+  "itemGroup.riccos.colorati": "riccos: blocchi colorati"
 }

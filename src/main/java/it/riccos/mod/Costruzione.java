@@ -118,6 +118,8 @@ public final class Costruzione {
 	static Block FERRUGINOSA;
 	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_.*";
 
+	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
+
 	static String categoria(String n) {
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
@@ -132,20 +134,28 @@ public final class Costruzione {
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
 			+ "^sale$|mirtilli|cupcake|biscott).*")) return "cucina";
+		// blocchi da costruzione colorati (e la loro base senza colore) nella scheda dei colorati
+		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return "colorati";
 		return "costruzione";
 	}
 
 	/** Gruppi di ogni scheda, nell'ordine in cui compaiono: in costruzione prima i blocchi colorati, poi quelli nuovi. */
 	static final String[] GRUPPI_COSTRUZIONE = {
-		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
-		"terracotta_shingle.*|" + COLORATI.replace(".*", "terracotta_shingle.*"),
-		COLORATI.replace(".*", "terracotta_(stairs|slab|wall)") + "|terracotta_(stairs|slab|wall)",
-		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)",
+		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)|polished_dripstone.*",
+		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
-		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*|polished_dripstone.*)",
-		COLORATI,
+		"clay_brick.*",
 		".*_(stairs|slab|wall)",
 		"sabuulum_slate|thatch.*|straw_bale"};
+	/** Scheda dei colorati: pannelli, tegole, terracotta, mattoni di terracotta, mattoni, mattoni di fango, cemento. */
+	static final String[] GRUPPI_COLORATI = {
+		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
+		"terracotta_shingle.*|" + COLORATI.replace(".*", "terracotta_shingle.*"),
+		"terracotta_(stairs|slab|wall)|" + COLORATI.replace(".*", "terracotta_(stairs|slab|wall)"),
+		"terracotta_brick.*|" + COLORATI.replace(".*", "terracotta_brick.*"),
+		COLORATI.replace(".*", "brick.*"),
+		COLORATI.replace(".*", "mud_brick.*"),
+		COLORATI.replace(".*", "concrete.*")};
 	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",
@@ -210,7 +220,7 @@ public final class Costruzione {
 
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
-		String[][] schede = {{"costruzione", "terracotta_panels"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "candelabro"}};
+		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "candelabro"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),
 				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
@@ -230,6 +240,7 @@ public final class Costruzione {
 							case "legna" -> GRUPPI_LEGNA;
 							case "decorazioni" -> GRUPPI_DECORAZIONI;
 							case "costruzione" -> GRUPPI_COSTRUZIONE;
+							case "colorati" -> GRUPPI_COLORATI;
 							default -> GRUPPI_CERAMICA;
 						};
 						boolean forme = !sc[0].equals("cucina");

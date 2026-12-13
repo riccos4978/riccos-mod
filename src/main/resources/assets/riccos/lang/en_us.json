@@ -1699,5 +1699,6 @@
   "block.riccos.carved_crimson": "Carved Crimson",
   "item.riccos.carved_crimson": "Carved Crimson",
   "block.riccos.carved_warped": "Carved Warped",
-  "item.riccos.carved_warped": "Carved Warped"
+  "item.riccos.carved_warped": "Carved Warped",
+  "itemGroup.riccos.colorati": "riccos: colored blocks"
 }

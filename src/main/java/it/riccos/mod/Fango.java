@@ -94,35 +94,13 @@ public final class Fango {
 			String n = "pennello_" + dc.getSerializedName();
 			Registry.register(BuiltInRegistries.ITEM, id(n), new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n))).durability(64)));
 		}
-		// tabella dei blocchi colorabili: famiglia+forma -> colore -> blocco
-		for (DyeColor dc : DyeColor.values()) {
-			String c = dc.getSerializedName();
-			for (String f : FORME) {
-				String mud = f.isEmpty() ? c + "_mud_bricks" : c + "_mud_brick" + f;
-				String tb = f.isEmpty() ? c + "_terracotta_bricks" : c + "_terracotta_brick" + f;
-				metti("mud" + f, c, BuiltInRegistries.BLOCK.getValue(id(mud)));
-				metti("tb" + f, c, BuiltInRegistries.BLOCK.getValue(id(tb)));
-			}
-			metti("br", c, BuiltInRegistries.BLOCK.getValue(id(c + "_bricks")));
-			for (String f : new String[] {"_stairs", "_slab", "_wall"}) metti("br" + f, c, BuiltInRegistries.BLOCK.getValue(id(c + "_brick" + f)));
-			metti("terracotta", c, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta")));
-			metti("agr", c, BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo_" + c)));
-			metti("fio", c, BuiltInRegistries.BLOCK.getValue(id("fioriera_" + c)));
-		}
-		base(Blocks.MUD_BRICKS, "mud"); base(Blocks.MUD_BRICK_STAIRS, "mud_stairs"); base(Blocks.MUD_BRICK_SLAB, "mud_slab"); base(Blocks.MUD_BRICK_WALL, "mud_wall");
-		base(BuiltInRegistries.BLOCK.getValue(id("terracotta_bricks")), "tb");
-		for (String f : new String[] {"_stairs", "_slab", "_wall"}) base(BuiltInRegistries.BLOCK.getValue(id("terracotta_brick" + f)), "tb" + f);
-		base(Blocks.TERRACOTTA, "terracotta");
-		base(Blocks.BRICKS, "br"); base(Blocks.BRICK_STAIRS, "br_stairs"); base(Blocks.BRICK_SLAB, "br_slab"); base(Blocks.BRICK_WALL, "br_wall");
-		base(BuiltInRegistries.BLOCK.getValue(id("vaso_agricolo")), "agr");
-		base(BuiltInRegistries.BLOCK.getValue(id("fioriera")), "fio");
-
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			var st = player.getItemInHand(hand);
 			String colore = colorePennello(st.getItem());
 			if (colore == null) return InteractionResult.PASS;
 			var pos = hit.getBlockPos();
 			BlockState s = level.getBlockState(pos);
+			if (TABELLA.isEmpty()) costruisciTabella();
 			String fam = FAMIGLIA.get(s.getBlock());
 			if (fam == null) return InteractionResult.PASS;
 			Block nuovo = TABELLA.getOrDefault(fam, Map.of()).get(colore);
@@ -152,6 +130,59 @@ public final class Fango {
 	static final Map<Block, String> FAMIGLIA = new HashMap<>();
 	static final Map<String, Map<String, Block>> TABELLA = new HashMap<>();
 
+	static final String[] COLORI;
+
+	static {
+		// prima i nomi lunghi, così "light_blue" non viene letto come "blue"
+		java.util.List<String> l = new java.util.ArrayList<>();
+		for (DyeColor dc : DyeColor.values()) l.add(dc.getSerializedName());
+		l.sort((a, b) -> b.length() - a.length());
+		COLORI = l.toArray(new String[0]);
+	}
+
+	/** Tutti i blocchi che esistono nei 16 colori (vanilla e nostri): lana, tappeti, candele, vetro, cemento, terracotta, pannelli, mattoni, vasi...
+	 *  Il colore sta all'inizio (red_wool) o alla fine (fioriera_red); il blocco "base" senza colore, se c'è, si colora anche lui. */
+	static void costruisciTabella() {
+		Map<String, Map<String, Block>> fam = new HashMap<>();
+		for (Block b : BuiltInRegistries.BLOCK) {
+			Identifier k = BuiltInRegistries.BLOCK.getKey(b);
+			String n = k.getPath();
+			for (String c : COLORI) {
+				String resto = null;
+				if (n.startsWith(c + "_")) resto = n.substring(c.length() + 1);
+				else if (n.endsWith("_" + c)) resto = n.substring(0, n.length() - c.length() - 1) + "#";
+				if (resto != null) {
+					fam.computeIfAbsent(resto, x -> new HashMap<>()).putIfAbsent(c, b);
+					break;
+				}
+			}
+		}
+		for (var e : fam.entrySet()) {
+			if (e.getValue().size() < 12) continue; // niente sabbia rossa, tulipani e simili
+			String resto = e.getKey();
+			boolean adatto = true;
+			for (Block b : e.getValue().values())
+				if (b instanceof net.minecraft.world.level.block.BedBlock || b instanceof net.minecraft.world.level.block.ShulkerBoxBlock
+					|| b instanceof net.minecraft.world.level.block.AbstractBannerBlock
+					|| (b instanceof net.minecraft.world.level.block.EntityBlock && !(b instanceof Vasi2.Vaso))) adatto = false;
+			if (!adatto) continue;
+			for (var c : e.getValue().entrySet()) metti(resto, c.getKey(), c.getValue());
+			// il blocco base senza colore (terracotta, mattoni, mattoni di fango, candela, vaso_agricolo...)
+			String nomeBase = resto.endsWith("#") ? resto.substring(0, resto.length() - 1) : resto;
+			for (String ns : new String[] {"minecraft", "riccos"}) {
+				Block b = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ns, nomeBase));
+				if (b != null && b != Blocks.AIR && !FAMIGLIA.containsKey(b)) FAMIGLIA.put(b, resto);
+			}
+		}
+		// mattoni di fango e mattoni: la base vanilla ha un nome diverso dalla forma colorata
+		base(Blocks.MUD_BRICK_STAIRS, "mud_brick_stairs");
+		base(Blocks.MUD_BRICK_SLAB, "mud_brick_slab");
+		base(Blocks.MUD_BRICK_WALL, "mud_brick_wall");
+		base(Blocks.BRICK_STAIRS, "brick_stairs");
+		base(Blocks.BRICK_SLAB, "brick_slab");
+		base(Blocks.BRICK_WALL, "brick_wall");
+	}
+
 	static void metti(String fam, String colore, Block b) {
 		if (b == null || b == Blocks.AIR) return;
 		TABELLA.computeIfAbsent(fam, k -> new HashMap<>()).put(colore, b);
@@ -159,7 +190,7 @@ public final class Fango {
 	}
 
 	static void base(Block b, String fam) {
-		if (b != null && b != Blocks.AIR) FAMIGLIA.put(b, fam);
+		if (b != null && b != Blocks.AIR && TABELLA.containsKey(fam)) FAMIGLIA.put(b, fam);
 	}
 
 	/** Il colore di un pennello: nostro (riccos:pennello_rosso...) o di Nekoma (nekomasfixed:red_dyed_brush). */

@@ -106,8 +106,8 @@ public final class Pietre {
 			Fango.blocco(n + "_pillar", cap ? Pilastro::new : RotatedPillarBlock::new, v(BASI_PILASTRI[i]));
 		}
 		// funghi a mensola sui tronchi
-		Fango.blocco("fungo_mensola_betulla", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
-		Fango.blocco("fungo_mensola", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
+		Fango.blocco("fungo_mensola_betulla", p -> new FungoMensola(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
+		Fango.blocco("fungo_mensola", p -> new FungoMensola(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
 		// fango rosso
 		Fango.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);
 		set("ferruginous_mud_brick", "ferruginous_mud_bricks", Blocks.MUD_BRICKS);

@@ -21,6 +21,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 		public final BlockModelRenderState[] modelli = {new BlockModelRenderState(), new BlockModelRenderState()};
 		public int n;
 		public boolean agricolo, lungoX;
+		public final boolean[] tappeto = new boolean[2];
 	}
 
 	private final BlockModelResolver resolver;
@@ -44,6 +45,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 		for (int i = 0; i < Math.min(2, be.piante.size()); i++) {
 			BlockState st = be.stato(i);
 			if (st == null) continue;
+			s.tappeto[s.n] = st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.FLOWER_AMOUNT);
 			resolver.update(s.modelli[s.n++], st, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 		}
 	}
@@ -58,7 +60,8 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 			} else {
 				float o = (i == 0 ? -4F : 4F) / 16F;
 				pose.translate(0.5F + (s.lungoX ? o : 0), 5F / 16F, 0.5F + (s.lungoX ? 0 : o));
-				pose.scale(0.6F, 0.6F, 0.6F);
+				float k = s.tappeto[i] ? 0.45F : 0.6F;
+				pose.scale(k, s.tappeto[i] ? 1F : k, k);
 			}
 			pose.translate(-0.5F, 0, -0.5F);
 			s.modelli[i].submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);

@@ -127,7 +127,7 @@ public final class Vasi2 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (be.piante.size() >= 2 || !(st.getItem() instanceof BlockItem fb) || !fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (be.piante.size() >= 2 || !(st.getItem() instanceof BlockItem fb) || !(fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || fb.getBlock() instanceof net.minecraft.world.level.block.FlowerBedBlock)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!level.isClientSide()) {
 				be.piante.add(st.copyWithCount(1));
 				if (!player.isCreative()) st.shrink(1);
@@ -178,7 +178,10 @@ public final class Vasi2 {
 		public BlockState stato(int i) {
 			if (i >= piante.size() || !(piante.get(i).getItem() instanceof BlockItem bi)) return null;
 			if (bi.getBlock() instanceof CropBlock c) return c.getStateForAge(Math.min(eta, c.getMaxAge()));
-			return bi.getBlock().defaultBlockState();
+			BlockState d = bi.getBlock().defaultBlockState();
+			// fiori a tappeto: pieni (4 fiori) dentro la fioriera
+			if (d.hasProperty(BlockStateProperties.FLOWER_AMOUNT)) d = d.setValue(BlockStateProperties.FLOWER_AMOUNT, 4);
+			return d;
 		}
 
 		BlockState stato() {

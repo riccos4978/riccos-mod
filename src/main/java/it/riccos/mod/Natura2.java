@@ -362,7 +362,7 @@ public final class Natura2 {
 	/** Funghi a mensola sui fianchi dei tronchi: chiari sulle betulle, scuri sulle querce scure. */
 	private static boolean funghi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		// come i funghi vanilla sui tronchi caduti: si attaccano al legno dopo che gli alberi sono già stati generati.
-		// Ogni tronco in piedi del chunk ha 1 possibilità su 4 di avere un gruppetto di 1-3 funghi sullo stesso lato.
+		// Il 60% dei tronchi in piedi ha un gruppetto di 2-4 funghi, a volte su due lati.
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 		boolean fatto = false;
 		for (int dx = 0; dx < 16; dx++)
@@ -378,10 +378,11 @@ public final class Natura2 {
 				BlockPos base = p;
 				while (l.getBlockState(base.below()).is(s.getBlock())) base = base.below();
 				int altezza = p.getY() - base.getY() + 1;
-				if (altezza < 3 || r.nextInt(4) != 0) continue;
+				if (altezza < 3 || r.nextInt(5) >= 3) continue;
 				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 				int y = 1 + r.nextInt(Math.max(1, Math.min(4, altezza - 1)));
-				for (int k = 1 + r.nextInt(3); k > 0 && y < altezza; k--, y += 1 + r.nextInt(2)) {
+				for (int k = 2 + r.nextInt(3); k > 0 && y < altezza; k--, y += 1 + r.nextInt(2)) {
+					if (k == 2 && r.nextBoolean()) d = d.getClockWise();
 					BlockPos q = base.above(y).relative(d);
 					if (!l.getBlockState(q).isAir() || !l.getBlockState(q.relative(d.getOpposite())).is(s.getBlock())) continue;
 					l.setBlock(q, fungo.defaultBlockState().setValue(FungoMensola.FACING, d).setValue(FungoMensola.MENSOLE, 1 + r.nextInt(3)), 2);

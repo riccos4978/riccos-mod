@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "riccos:block/natura/light_blue_coral_block"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "feature": "riccos:muschio_pietre",
+  "placement": [
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

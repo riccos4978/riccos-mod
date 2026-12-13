@@ -1,6 +1,7 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_leaves"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_leaves",
+    "riccos:snowy_spruce_leaves"
+  ]
 }

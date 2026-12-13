@@ -1,0 +1,42 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "t": "riccos:block/natura/foglie_secche_gialle",
+    "particle": "riccos:block/natura/foglie_secche_gialle"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0.25,
+        8
+      ],
+      "to": [
+        16,
+        0.25,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            8,
+            16,
+            16,
+            8
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

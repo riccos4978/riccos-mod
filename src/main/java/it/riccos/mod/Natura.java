@@ -115,7 +115,7 @@ public final class Natura {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "rampicanti"), Rampicanti.CODEC);
 
 		if (Config.camomillaNelMondo)
-			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST),
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST),
 				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_camomilla"));
 		if (Config.saleNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),

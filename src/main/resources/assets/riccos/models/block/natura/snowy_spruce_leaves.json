@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "top": "riccos:block/natura/snowy_spruce_leaves_top",
+    "side": "riccos:block/natura/snowy_spruce_leaves_side",
+    "bottom": "riccos:block/natura/snowy_spruce_leaves_bottom"
+  }
+}

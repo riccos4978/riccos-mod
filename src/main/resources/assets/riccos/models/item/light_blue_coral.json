@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "riccos:block/natura/light_blue_coral"
+  }
+}

@@ -192,12 +192,12 @@ public final class Fiori {
 			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
 		}
 
-		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
-		genera("patch_stella_alpina", Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.CHERRY_GROVE);
+		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		genera("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
 		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
-		genera("patch_fiori_azzurri", Biomes.RIVER, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.SWAMP);
-		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
-		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		genera("patch_fiori_azzurri", Biomes.SNOWY_PLAINS);
+		genera("patch_fiori_magenta", Biomes.MEADOW);
+		genera("patch_fiori_rossi", Biomes.FOREST);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),
 			GenerationStep.Decoration.UNDERGROUND_ORES, pf("argilla_extra"));

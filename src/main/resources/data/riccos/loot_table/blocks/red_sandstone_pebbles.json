@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riccos:red_sandstone_pebbles",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:red_sandstone_pebbles",
+                  "properties": {
+                    "sassi": "2"
+                  }
+                }
+              ],
+              "count": 2
+            },
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:red_sandstone_pebbles",
+                  "properties": {
+                    "sassi": "3"
+                  }
+                }
+              ],
+              "count": 3
+            },
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:red_sandstone_pebbles",
+                  "properties": {
+                    "sassi": "4"
+                  }
+                }
+              ],
+              "count": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

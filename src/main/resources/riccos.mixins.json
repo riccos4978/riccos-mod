@@ -14,7 +14,8 @@
   "BiomeMixin",
   "BeehiveBlockMixin",
   "CampfireBlockMixin",
-  "StonecutterMenuMixin"
+  "StonecutterMenuMixin",
+  "ServerLevelNeveMixin"
  ],
  "injectors": {
   "defaultRequire": 1

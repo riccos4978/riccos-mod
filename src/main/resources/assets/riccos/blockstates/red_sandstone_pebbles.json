@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,sassi=1": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_1"
+    },
+    "facing=north,sassi=2": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_2"
+    },
+    "facing=north,sassi=3": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_3"
+    },
+    "facing=north,sassi=4": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_4"
+    },
+    "facing=east,sassi=1": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_1",
+      "y": 90
+    },
+    "facing=east,sassi=2": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_2",
+      "y": 90
+    },
+    "facing=east,sassi=3": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_3",
+      "y": 90
+    },
+    "facing=east,sassi=4": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_4",
+      "y": 90
+    },
+    "facing=south,sassi=1": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_1",
+      "y": 180
+    },
+    "facing=south,sassi=2": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_2",
+      "y": 180
+    },
+    "facing=south,sassi=3": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_3",
+      "y": 180
+    },
+    "facing=south,sassi=4": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_4",
+      "y": 180
+    },
+    "facing=west,sassi=1": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_1",
+      "y": 270
+    },
+    "facing=west,sassi=2": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_2",
+      "y": 270
+    },
+    "facing=west,sassi=3": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_3",
+      "y": 270
+    },
+    "facing=west,sassi=4": {
+      "model": "riccos:block/natura/red_sandstone_pebbles_4",
+      "y": 270
+    }
+  }
+}

@@ -1,14 +1,21 @@
 {
- "replace": false,
- "values": [
-  "riccos:thatch",
-  "riccos:thatch_stairs",
-  "riccos:thatch_slab",
-  "riccos:thatch_wall",
-  "riccos:clovers",
-  "riccos:salt_sack",
-  "riccos:sacco_riso",
-  "riccos:straw_bale",
-  "riccos:rice_bale"
- ]
+  "replace": false,
+  "values": [
+    "riccos:thatch",
+    "riccos:thatch_stairs",
+    "riccos:thatch_slab",
+    "riccos:thatch_wall",
+    "riccos:clovers",
+    "riccos:salt_sack",
+    "riccos:sacco_riso",
+    "riccos:straw_bale",
+    "riccos:rice_bale",
+    "riccos:red_moss_block",
+    "riccos:orange_moss_block",
+    "riccos:yellow_moss_block",
+    "riccos:red_moss_carpet",
+    "riccos:orange_moss_carpet",
+    "riccos:yellow_moss_carpet",
+    "riccos:snowy_spruce_leaves"
+  ]
 }

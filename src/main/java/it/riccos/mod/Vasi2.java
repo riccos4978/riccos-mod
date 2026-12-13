@@ -60,7 +60,7 @@ public final class Vasi2 {
 		return Identifier.fromNamespaceAndPath("riccos", n);
 	}
 
-	/** Un vaso che contiene piante: agricolo (1 coltura) o fioriera (2 fiori). */
+	/** Un vaso che contiene piante: agricolo (1 coltura) o fioriera (3 fiori). */
 	public static class Vaso extends BaseEntityBlock {
 		public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 		/** vaso da agricoltura: 0 vuoto, 1 terra, 2 terra arata (zappa) */
@@ -155,7 +155,7 @@ public final class Vasi2 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (be.piante.size() >= 2 || !(st.getItem() instanceof BlockItem fb) || !(fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || fb.getBlock() instanceof net.minecraft.world.level.block.FlowerBedBlock)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (be.piante.size() >= 3 || !(st.getItem() instanceof BlockItem fb) || !(fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || fb.getBlock() instanceof net.minecraft.world.level.block.FlowerBedBlock)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!level.isClientSide()) {
 				be.piante.add(st.copyWithCount(1));
 				if (!player.isCreative()) st.shrink(1);
@@ -235,7 +235,7 @@ public final class Vasi2 {
 		protected void loadAdditional(ValueInput in) {
 			super.loadAdditional(in);
 			piante.clear();
-			for (int i = 0; i < 2; i++) in.read("p" + i, ItemStack.OPTIONAL_CODEC).filter(st -> !st.isEmpty()).ifPresent(piante::add);
+			for (int i = 0; i < 3; i++) in.read("p" + i, ItemStack.OPTIONAL_CODEC).filter(st -> !st.isEmpty()).ifPresent(piante::add);
 			eta = in.getIntOr("eta", 0);
 		}
 

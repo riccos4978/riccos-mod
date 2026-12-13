@@ -18,11 +18,11 @@ import net.minecraft.world.phys.Vec3;
 /** Disegna le piante dentro al vaso da agricoltura e alla fioriera. */
 public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Renderer.Stato> {
 	public static class Stato extends BlockEntityRenderState {
-		public final BlockModelRenderState[] modelli = {new BlockModelRenderState(), new BlockModelRenderState()};
+		public final BlockModelRenderState[] modelli = {new BlockModelRenderState(), new BlockModelRenderState(), new BlockModelRenderState()};
 		public int n;
 		public boolean agricolo, lungoX;
 		public float mx, mz;
-		public final boolean[] tappeto = new boolean[2];
+		public final boolean[] tappeto = new boolean[3];
 	}
 
 	private final BlockModelResolver resolver;
@@ -48,7 +48,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 			s.mz = -d.getStepZ() * 5F / 16F;
 		}
 		s.n = 0;
-		for (int i = 0; i < Math.min(2, be.piante.size()); i++) {
+		for (int i = 0; i < Math.min(3, be.piante.size()); i++) {
 			BlockState st = be.stato(i);
 			if (st == null) continue;
 			s.tappeto[s.n] = st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.FLOWER_AMOUNT);
@@ -64,9 +64,10 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 				pose.translate(0.5F, 7F / 16F, 0.5F);
 				pose.scale(0.85F, 0.85F, 0.85F);
 			} else {
-				float o = (i == 0 ? -4F : 4F) / 16F;
+				// con tre fiori stanno più stretti e un po' più piccoli
+				float o = (s.n == 3 ? (i - 1) * 5F : (i == 0 ? -4F : 4F)) / 16F;
 				pose.translate(0.5F + s.mx + (s.lungoX ? o : 0), 5F / 16F, 0.5F + s.mz + (s.lungoX ? 0 : o));
-				float k = s.tappeto[i] ? 0.45F : 0.6F;
+				float k = s.n == 3 ? (s.tappeto[i] ? 0.36F : 0.5F) : (s.tappeto[i] ? 0.45F : 0.6F);
 				pose.scale(k, s.tappeto[i] ? 1F : k, k);
 			}
 			pose.translate(-0.5F, 0, -0.5F);

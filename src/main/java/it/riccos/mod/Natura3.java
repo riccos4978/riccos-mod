@@ -217,7 +217,7 @@ public final class Natura3 {
 			if (n > 0 && r.nextInt(90) == 0) {
 				List<Chicken> galline = l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(2.0), c -> !c.isBaby());
 				if (!galline.isEmpty()) {
-					Chicken pulcino = EntityType.CHICKEN.create(l, EntitySpawnReason.BREEDING);
+					Chicken pulcino = (Chicken) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("chicken")).create(l, EntitySpawnReason.BREEDING);
 					if (pulcino != null) {
 						pulcino.setAge(-24000);
 						pulcino.snapTo(p.getX() + 0.5, p.getY() + 0.2, p.getZ() + 0.5, r.nextFloat() * 360F, 0);
@@ -236,7 +236,7 @@ public final class Natura3 {
 	public static boolean accettaNeve(BlockState s) {
 		Block b = s.getBlock();
 		if (b instanceof DoublePlantBlock || b instanceof CropBlock || b instanceof StemBlock) return false;
-		if (b instanceof VegetationBlock && !(b instanceof WaterlilyBlock)) return !s.hasProperty(BlockStateProperties.WATERLOGGED) || !s.getValue(BlockStateProperties.WATERLOGGED);
+		if (b instanceof VegetationBlock && !(b instanceof LilyPadBlock)) return !s.hasProperty(BlockStateProperties.WATERLOGGED) || !s.getValue(BlockStateProperties.WATERLOGGED);
 		if (b instanceof FenceBlock || b instanceof FenceGateBlock || b instanceof IronBarsBlock) return !s.hasProperty(BlockStateProperties.WATERLOGGED) || !s.getValue(BlockStateProperties.WATERLOGGED);
 		return false;
 	}
@@ -392,7 +392,7 @@ public final class Natura3 {
 					if (!l.isClientSide()) {
 						l.setBlockAndUpdate(p, s.setValue(Neve.LAYERS, n + 1));
 						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, p, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
+						l.playSound(null, p, Blocks.SNOW.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -401,7 +401,7 @@ public final class Natura3 {
 				if (!l.isClientSide()) {
 					if (innevaBlocco(l, q, 1)) {
 						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, q, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
+						l.playSound(null, q, Blocks.SNOW.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
 					}
 				}
 				return InteractionResult.SUCCESS;

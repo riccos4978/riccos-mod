@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:block/firewood/warped_1"
+  "model": "riccos:item/warped_firewood"
  }
 }

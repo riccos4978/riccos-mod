@@ -108,7 +108,7 @@ public final class Legna {
 
 	/** Ceppo spezzato: mezzo tronco, da sgabello vicino al falò. */
 	public static class Ceppo extends Block {
-		private static final VoxelShape FORMA = Block.box(0, 0, 0, 16, 8, 16);
+		private static final VoxelShape FORMA = Block.box(2, 0, 2, 14, 8, 14);
 
 		public Ceppo(Properties p) {
 			super(p);

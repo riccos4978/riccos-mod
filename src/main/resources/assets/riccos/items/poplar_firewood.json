@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:block/firewood/poplar_1"
+  "model": "riccos:item/poplar_firewood"
  }
 }

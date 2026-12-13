@@ -12,5 +12,6 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          unzip -p "$J" data/minecraft/loot_table/blocks/tube_coral_block.json; echo
-          unzip -p "$J" data/minecraft/loot_table/blocks/spruce_leaves.json | head -c 1500; echo
+          unzip -l "$J" | grep -iE "worldgen/(feature|placed_feature)/.*(coral|warm_ocean|fallen)" | awk '{print $4}'
+          unzip -p "$J" data/minecraft/worldgen/feature/coral_tree.json | head -c 1500; echo
+          unzip -p "$J" data/minecraft/worldgen/feature/warm_ocean_vegetation.json | head -c 800; echo

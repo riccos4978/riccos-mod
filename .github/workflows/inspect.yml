@@ -12,5 +12,5 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          unzip -l "$J" | grep -E "data/minecraft/(villager_trade/mason|tags/villager_trade/mason)" | awk '{print $4}' | head -40
-          for f in $(unzip -l "$J" | grep -E "data/minecraft/villager_trade/mason/" | awk '{print $4}' | head -3) data/minecraft/tags/villager_trade/mason/level_1.json data/minecraft/tags/villager_trade/mason/level_3.json; do echo "== $f"; unzip -p "$J" $f | head -c 1200; echo; done
+          unzip -p "$J" data/minecraft/loot_table/blocks/tube_coral_block.json; echo
+          unzip -p "$J" data/minecraft/loot_table/blocks/spruce_leaves.json | head -c 1500; echo

@@ -143,8 +143,8 @@ public final class Natura2 {
 		feature("coralli_nuovi", Natura2::coralli);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
-		aggiungi("funghi_tronchi", GenerationStep.Decoration.VEGETAL_DECORATION,
-			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.PALE_GARDEN));
+		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
 			Biomes.DESERT, Biomes.BEACH, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
@@ -361,27 +361,33 @@ public final class Natura2 {
 
 	/** Funghi a mensola sui fianchi dei tronchi: chiari sulle betulle, scuri sulle querce scure. */
 	private static boolean funghi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		// come i funghi vanilla sui tronchi caduti: si attaccano al legno dopo che gli alberi sono già stati generati.
+		// Ogni tronco in piedi del chunk ha 1 possibilità su 4 di avere un gruppetto di 1-3 funghi sullo stesso lato.
+		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 		boolean fatto = false;
-		for (int i = 0; i < 24; i++) {
-			// parto dalla cima del tronco e scendo: l'heightmap senza foglie si ferma sopra il legno
-			BlockPos cima = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
-			for (int h = 1; h < 24; h++) {
-				BlockPos p = cima.below(h);
+		for (int dx = 0; dx < 16; dx++)
+			for (int dz = 0; dz < 16; dz++) {
+				BlockPos cima = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x0 + dx, 0, z0 + dz));
+				// scendo fino al primo legno e poi lungo il tronco fino a terra
+				BlockPos p = cima.below();
+				int giri = 0;
+				while (giri++ < 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).is(BlockTags.LEAVES))) p = p.below();
 				BlockState s = l.getBlockState(p);
 				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : s.is(Blocks.DARK_OAK_LOG) ? blocco("fungo_mensola") : null;
-				if (fungo == null) {
-					if (!s.isAir() && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS)) break;
-					continue;
-				}
-				if (r.nextInt(3) != 0) continue;
+				if (fungo == null || s.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y) continue;
+				BlockPos base = p;
+				while (l.getBlockState(base.below()).is(s.getBlock())) base = base.below();
+				int altezza = p.getY() - base.getY() + 1;
+				if (altezza < 3 || r.nextInt(4) != 0) continue;
 				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-				BlockPos q = p.relative(d);
-				if (!l.getBlockState(q).isAir()) continue;
-				l.setBlock(q, fungo.defaultBlockState().setValue(FungoMensola.FACING, d).setValue(FungoMensola.MENSOLE, 1 + r.nextInt(3)), 2);
-				fatto = true;
-				break;
+				int y = 1 + r.nextInt(Math.max(1, Math.min(4, altezza - 1)));
+				for (int k = 1 + r.nextInt(3); k > 0 && y < altezza; k--, y += 1 + r.nextInt(2)) {
+					BlockPos q = base.above(y).relative(d);
+					if (!l.getBlockState(q).isAir() || !l.getBlockState(q.relative(d.getOpposite())).is(s.getBlock())) continue;
+					l.setBlock(q, fungo.defaultBlockState().setValue(FungoMensola.FACING, d).setValue(FungoMensola.MENSOLE, 1 + r.nextInt(3)), 2);
+					fatto = true;
+				}
 			}
-		}
 		return fatto;
 	}
 

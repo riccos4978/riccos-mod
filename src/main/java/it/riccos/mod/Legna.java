@@ -126,6 +126,11 @@ public final class Legna {
 			}
 			return InteractionResult.SUCCESS;
 		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return FORMA;
+		}
 	}
 
 	/** Sedile invisibile sul ceppo: sparisce quando ti alzi o il ceppo non c'è più. */
@@ -148,10 +153,6 @@ public final class Legna {
 			if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof Ceppo))) discard();
 		}
 
-		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-			return FORMA;
-		}
 	}
 
 	/** Menu della segheria: è il menu del tagliapietre, ma resta aperto sulla segheria. */

@@ -392,7 +392,7 @@ public final class Natura3 {
 					if (!l.isClientSide()) {
 						l.setBlockAndUpdate(p, s.setValue(Neve.LAYERS, n + 1));
 						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, p, Blocks.SNOW.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
+						l.playSound(null, p, net.minecraft.world.level.block.SoundType.SNOW.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -401,7 +401,7 @@ public final class Natura3 {
 				if (!l.isClientSide()) {
 					if (innevaBlocco(l, q, 1)) {
 						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, q, Blocks.SNOW.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
+						l.playSound(null, q, net.minecraft.world.level.block.SoundType.SNOW.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.8F);
 					}
 				}
 				return InteractionResult.SUCCESS;

@@ -1748,5 +1748,9 @@
   "block.riccos.carved_willow": "Carved Willow",
   "item.riccos.carved_willow": "Carved Willow",
   "block.riccos.carved_charcoal": "Carved Charcoal",
-  "item.riccos.carved_charcoal": "Carved Charcoal"
+  "item.riccos.carved_charcoal": "Carved Charcoal",
+  "block.riccos.fungo_mensola_betulla": "Birch Shelf Fungus",
+  "block.riccos.fungo_mensola": "Shelf Fungus",
+  "item.riccos.fungo_mensola_betulla": "Birch Shelf Fungus",
+  "item.riccos.fungo_mensola": "Shelf Fungus"
 }

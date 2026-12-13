@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riccos:fungo_mensola",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:fungo_mensola",
+                  "properties": {
+                    "mensole": "2"
+                  }
+                }
+              ],
+              "count": 2
+            },
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:fungo_mensola",
+                  "properties": {
+                    "mensole": "3"
+                  }
+                }
+              ],
+              "count": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

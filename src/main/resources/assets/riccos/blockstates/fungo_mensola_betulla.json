@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mensole=1": {
+      "model": "riccos:block/fungo_mensola_betulla_1"
+    },
+    "facing=north,mensole=2": {
+      "model": "riccos:block/fungo_mensola_betulla_2"
+    },
+    "facing=north,mensole=3": {
+      "model": "riccos:block/fungo_mensola_betulla_3"
+    },
+    "facing=east,mensole=1": {
+      "model": "riccos:block/fungo_mensola_betulla_1",
+      "y": 90
+    },
+    "facing=east,mensole=2": {
+      "model": "riccos:block/fungo_mensola_betulla_2",
+      "y": 90
+    },
+    "facing=east,mensole=3": {
+      "model": "riccos:block/fungo_mensola_betulla_3",
+      "y": 90
+    },
+    "facing=south,mensole=1": {
+      "model": "riccos:block/fungo_mensola_betulla_1",
+      "y": 180
+    },
+    "facing=south,mensole=2": {
+      "model": "riccos:block/fungo_mensola_betulla_2",
+      "y": 180
+    },
+    "facing=south,mensole=3": {
+      "model": "riccos:block/fungo_mensola_betulla_3",
+      "y": 180
+    },
+    "facing=west,mensole=1": {
+      "model": "riccos:block/fungo_mensola_betulla_1",
+      "y": 270
+    },
+    "facing=west,mensole=2": {
+      "model": "riccos:block/fungo_mensola_betulla_2",
+      "y": 270
+    },
+    "facing=west,mensole=3": {
+      "model": "riccos:block/fungo_mensola_betulla_3",
+      "y": 270
+    }
+  }
+}

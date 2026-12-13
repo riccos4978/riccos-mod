@@ -105,6 +105,9 @@ public final class Pietre {
 			boolean cap = n.equals("sandstone") || n.equals("blackstone");
 			Fango.blocco(n + "_pillar", cap ? Pilastro::new : RotatedPillarBlock::new, v(BASI_PILASTRI[i]));
 		}
+		// funghi a mensola sui tronchi
+		Fango.blocco("fungo_mensola_betulla", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
+		Fango.blocco("fungo_mensola", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
 		// fango rosso
 		fangoRosso = Fango.blocco("ferruginous_mud", MudBlock::new, Blocks.MUD);
 		Fango.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);

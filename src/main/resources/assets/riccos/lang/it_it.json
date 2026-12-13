@@ -1733,5 +1733,9 @@
   "block.riccos.carved_willow": "Intaglio di salice",
   "item.riccos.carved_willow": "Intaglio di salice",
   "block.riccos.carved_charcoal": "Intaglio di legno carbonizzato",
-  "item.riccos.carved_charcoal": "Intaglio di legno carbonizzato"
+  "item.riccos.carved_charcoal": "Intaglio di legno carbonizzato",
+  "block.riccos.fungo_mensola_betulla": "Funghi a mensola di betulla",
+  "block.riccos.fungo_mensola": "Funghi a mensola",
+  "item.riccos.fungo_mensola_betulla": "Funghi a mensola di betulla",
+  "item.riccos.fungo_mensola": "Funghi a mensola"
 }

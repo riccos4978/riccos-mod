@@ -17,7 +17,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -128,11 +127,11 @@ public final class Vasi2 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (be.piante.size() >= 2 || !st.is(ItemTags.SMALL_FLOWERS) || !(st.getItem() instanceof BlockItem)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (be.piante.size() >= 2 || !(st.getItem() instanceof BlockItem fb) || !fb.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.SMALL_FLOWERS)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!level.isClientSide()) {
 				be.piante.add(st.copyWithCount(1));
 				if (!player.isCreative()) st.shrink(1);
-				level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
 				be.aggiorna();
 			}
 			return InteractionResult.SUCCESS;
@@ -145,7 +144,7 @@ public final class Vasi2 {
 				if (agricolo) {
 					if (!be.maturo()) return InteractionResult.PASS;
 					// raccolto: quello che darebbe la coltura matura, poi ricresce dall'inizio
-					for (ItemStack d : Block.getDrops(be.stato(), (ServerLevel) level, pos, null)) Block.popResource(level, pos.above(), d);
+					for (ItemStack d : Block.getDrops(be.stato(), (ServerLevel) level, pos, null, player, ItemStack.EMPTY)) Block.popResource(level, pos.above(), d);
 					be.eta = 0;
 					level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
 				} else {

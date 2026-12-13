@@ -112,7 +112,7 @@ public final class Natura3 {
 	// ======================= nido di gallina =======================
 
 	public enum TipoUovo implements StringRepresentable {
-		BIANCO, MARRONE, BLU;
+		NESSUNO, BIANCO, MARRONE, BLU;
 
 		@Override
 		public String getSerializedName() {
@@ -135,20 +135,47 @@ public final class Natura3 {
 		}
 	}
 
-	/** Nido di paglia: le galline ci depongono (le uova vicine finiscono dentro) e, con una gallina accanto, le uova si schiudono. */
+	/**
+	 * Nido di paglia: 4 posti per le uova (anche di tipi diversi insieme) e 3 per le piume.
+	 * Le galline ci depongono (le uova vicine finiscono dentro), ogni tanto ci perdono una piuma e, con una gallina accanto, le uova si schiudono.
+	 */
 	public static class Nido extends Block {
-		public static final IntegerProperty UOVA = IntegerProperty.create("uova", 0, 4);
-		public static final EnumProperty<TipoUovo> TIPO = EnumProperty.create("tipo", TipoUovo.class);
+		@SuppressWarnings("unchecked")
+		public static final EnumProperty<TipoUovo>[] UOVO = new EnumProperty[] {
+			EnumProperty.create("uovo_1", TipoUovo.class), EnumProperty.create("uovo_2", TipoUovo.class),
+			EnumProperty.create("uovo_3", TipoUovo.class), EnumProperty.create("uovo_4", TipoUovo.class)};
+		public static final IntegerProperty PIUME = IntegerProperty.create("piume", 0, 3);
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 4, 15);
 
 		public Nido(Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(UOVA, 0).setValue(TIPO, TipoUovo.BIANCO));
+			BlockState d = stateDefinition.any().setValue(PIUME, 0);
+			for (EnumProperty<TipoUovo> u : UOVO) d = d.setValue(u, TipoUovo.NESSUNO);
+			registerDefaultState(d);
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(UOVA, TIPO);
+			b.add(UOVO);
+			b.add(PIUME);
+		}
+
+		static int uova(BlockState s) {
+			int n = 0;
+			for (EnumProperty<TipoUovo> u : UOVO) if (s.getValue(u) != TipoUovo.NESSUNO) n++;
+			return n;
+		}
+
+		/** Mette un uovo nel primo posto libero (null se è pieno). */
+		static BlockState aggiungi(BlockState s, TipoUovo t) {
+			for (EnumProperty<TipoUovo> u : UOVO) if (s.getValue(u) == TipoUovo.NESSUNO) return s.setValue(u, t);
+			return null;
+		}
+
+		/** L'ultimo uovo messo. */
+		static EnumProperty<TipoUovo> ultimo(BlockState s) {
+			for (int i = UOVO.length - 1; i >= 0; i--) if (s.getValue(UOVO[i]) != TipoUovo.NESSUNO) return UOVO[i];
+			return null;
 		}
 
 		@Override
@@ -175,24 +202,42 @@ public final class Natura3 {
 		@Override
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
 			TipoUovo t = TipoUovo.di(st);
+			if (t == null && st.is(Items.FEATHER)) {
+				if (s.getValue(PIUME) >= 3) return InteractionResult.FAIL;
+				if (!l.isClientSide()) {
+					l.setBlockAndUpdate(p, s.setValue(PIUME, s.getValue(PIUME) + 1));
+					if (!pl.isCreative()) st.shrink(1);
+					l.playSound(null, p, SoundEvents.CHICKEN_STEP, SoundSource.BLOCKS, 0.6F, 1.2F);
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (t == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
-			int n = s.getValue(UOVA);
-			if (n >= 4 || (n > 0 && s.getValue(TIPO) != t)) return InteractionResult.FAIL;
+			BlockState nuovo = aggiungi(s, t);
+			if (nuovo == null) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
-				l.setBlockAndUpdate(p, s.setValue(UOVA, n + 1).setValue(TIPO, t));
+				l.setBlockAndUpdate(p, nuovo);
 				if (!pl.isCreative()) st.shrink(1);
 				l.playSound(null, p, SoundEvents.CHICKEN_EGG, SoundSource.BLOCKS, 0.7F, 1.0F);
 			}
 			return InteractionResult.SUCCESS;
 		}
 
+		/** A mano vuota prendi l'ultimo uovo; accovacciato (o se non ci sono uova) prendi una piuma. */
 		@Override
 		protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
-			int n = s.getValue(UOVA);
-			if (n == 0) return InteractionResult.PASS;
+			EnumProperty<TipoUovo> u = ultimo(s);
+			boolean piuma = s.getValue(PIUME) > 0 && (u == null || pl.isShiftKeyDown());
+			if (u == null && !piuma) return InteractionResult.PASS;
 			if (!l.isClientSide()) {
-				l.setBlockAndUpdate(p, s.setValue(UOVA, n - 1));
-				if (!pl.getInventory().add(new ItemStack(s.getValue(TIPO).item()))) Block.popResource(l, p, new ItemStack(s.getValue(TIPO).item()));
+				ItemStack preso;
+				if (piuma) {
+					l.setBlockAndUpdate(p, s.setValue(PIUME, s.getValue(PIUME) - 1));
+					preso = new ItemStack(Items.FEATHER);
+				} else {
+					preso = new ItemStack(s.getValue(u).item());
+					l.setBlockAndUpdate(p, s.setValue(u, TipoUovo.NESSUNO));
+				}
+				if (!pl.getInventory().add(preso)) Block.popResource(l, p, preso);
 				l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
 			}
 			return InteractionResult.SUCCESS;
@@ -201,32 +246,38 @@ public final class Natura3 {
 		@Override
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
 			l.scheduleTick(p, this, 40);
-			int n = s.getValue(UOVA);
-			// raccoglie le uova deposte lì vicino
+			BlockState prima = s;
+			// raccoglie uova e piume cadute lì vicino
 			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(1.5, 0.5, 1.5))) {
-				TipoUovo t = TipoUovo.di(it.getItem());
-				if (t == null || n >= 4 || (n > 0 && s.getValue(TIPO) != t)) continue;
-				int quante = Math.min(4 - n, it.getItem().getCount());
-				it.getItem().shrink(quante);
-				if (it.getItem().isEmpty()) it.discard();
-				n += quante;
-				s = s.setValue(UOVA, n).setValue(TIPO, t);
-				l.setBlockAndUpdate(p, s);
+				ItemStack st = it.getItem();
+				TipoUovo t = TipoUovo.di(st);
+				while (!st.isEmpty()) {
+					BlockState dopo = t != null ? aggiungi(s, t) : st.is(Items.FEATHER) && s.getValue(PIUME) < 3 ? s.setValue(PIUME, s.getValue(PIUME) + 1) : null;
+					if (dopo == null) break;
+					s = dopo;
+					st.shrink(1);
+				}
+				if (st.isEmpty()) it.discard();
+			}
+			List<Chicken> galline = l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(2.0), c -> !c.isBaby());
+			// una gallina vicina ogni tanto perde una piuma nel nido (circa una ogni 5 minuti)
+			if (!galline.isEmpty() && s.getValue(PIUME) < 3 && r.nextInt(150) == 0) {
+				s = s.setValue(PIUME, s.getValue(PIUME) + 1);
+				l.playSound(null, p, SoundEvents.CHICKEN_HURT, SoundSource.NEUTRAL, 0.3F, 1.6F);
 			}
 			// cova: con una gallina adulta accanto, ogni tanto un uovo si schiude
-			if (n > 0 && r.nextInt(90) == 0) {
-				List<Chicken> galline = l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(2.0), c -> !c.isBaby());
-				if (!galline.isEmpty()) {
-					Chicken pulcino = (Chicken) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("chicken")).create(l, EntitySpawnReason.BREEDING);
-					if (pulcino != null) {
-						pulcino.setAge(-24000);
-						pulcino.snapTo(p.getX() + 0.5, p.getY() + 0.2, p.getZ() + 0.5, r.nextFloat() * 360F, 0);
-						l.addFreshEntity(pulcino);
-						l.playSound(null, p, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 1.4F);
-						l.setBlockAndUpdate(p, s.setValue(UOVA, n - 1));
-					}
+			EnumProperty<TipoUovo> u = ultimo(s);
+			if (u != null && !galline.isEmpty() && r.nextInt(90) == 0) {
+				Chicken pulcino = (Chicken) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("chicken")).create(l, EntitySpawnReason.BREEDING);
+				if (pulcino != null) {
+					pulcino.setAge(-24000);
+					pulcino.snapTo(p.getX() + 0.5, p.getY() + 0.2, p.getZ() + 0.5, r.nextFloat() * 360F, 0);
+					l.addFreshEntity(pulcino);
+					l.playSound(null, p, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 1.4F);
+					s = s.setValue(u, TipoUovo.NESSUNO);
 				}
 			}
+			if (s != prima) l.setBlockAndUpdate(p, s);
 		}
 	}
 

@@ -63,8 +63,8 @@ public final class Vasi2 {
 	/** Un vaso che contiene piante: agricolo (1 coltura) o fioriera (3 fiori). */
 	public static class Vaso extends BaseEntityBlock {
 		public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-		/** vaso da agricoltura: 0 vuoto, 1 terra, 2 terra arata (zappa) */
-		public static final net.minecraft.world.level.block.state.properties.IntegerProperty TERRA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("terra", 0, 2);
+		/** vaso da agricoltura: 0 vuoto, 1 terra, 2 terra arata (zappa), 3 acqua (ninfea) */
+		public static final net.minecraft.world.level.block.state.properties.IntegerProperty TERRA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("terra", 0, 3);
 		final boolean agricolo;
 		private static final VoxelShape AGR = box(1, 0, 1, 15, 8, 15);
 		private static final VoxelShape FIO_N = box(0, 0, 10, 16, 6, 16), FIO_S = box(0, 0, 0, 16, 6, 6), FIO_E = box(0, 0, 0, 6, 6, 16), FIO_O = box(10, 0, 0, 16, 6, 16);
@@ -118,6 +118,36 @@ public final class Vasi2 {
 			if (!(level.getBlockEntity(pos) instanceof BE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (agricolo) {
 				int terra = s.getValue(TERRA);
+				// acqua col secchio: ci va una ninfea
+				if (terra == 0 && st.is(Items.WATER_BUCKET)) {
+					if (!level.isClientSide()) {
+						level.setBlockAndUpdate(pos, s.setValue(TERRA, 3));
+						if (!player.isCreative()) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+						level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (terra == 3) {
+					if (st.is(Items.BUCKET) && be.piante.isEmpty()) {
+						if (!level.isClientSide()) {
+							level.setBlockAndUpdate(pos, s.setValue(TERRA, 0));
+							if (!player.isCreative()) {
+								st.shrink(1);
+								if (!player.getInventory().add(new ItemStack(Items.WATER_BUCKET))) Block.popResource(level, pos, new ItemStack(Items.WATER_BUCKET));
+							}
+							level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+						}
+						return InteractionResult.SUCCESS;
+					}
+					if (!be.piante.isEmpty() || !(st.getItem() instanceof BlockItem nb) || !(nb.getBlock() instanceof net.minecraft.world.level.block.LilyPadBlock)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+					if (!level.isClientSide()) {
+						be.piante.add(st.copyWithCount(1));
+						if (!player.isCreative()) st.shrink(1);
+						level.playSound(null, pos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+						be.aggiorna();
+					}
+					return InteractionResult.SUCCESS;
+				}
 				// riempi di terra, poi zappa
 				if (terra == 0 && st.is(Items.DIRT)) {
 					if (!level.isClientSide()) {
@@ -207,15 +237,9 @@ public final class Vasi2 {
 	static boolean piantina(Block b) {
 		BlockState d = b.defaultBlockState();
 		if (b instanceof CropBlock || b instanceof net.minecraft.world.level.block.DoublePlantBlock || b instanceof net.minecraft.world.level.block.StemBlock) return false;
-		return d.is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || d.is(net.minecraft.tags.BlockTags.SAPLINGS) || b instanceof net.minecraft.world.level.block.FlowerBedBlock
+		return d.is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || d.is(net.minecraft.tags.BlockTags.SAPLINGS)
 			|| b instanceof net.minecraft.world.level.block.TallGrassBlock || b instanceof net.minecraft.world.level.block.BushBlock || b instanceof net.minecraft.world.level.block.MushroomBlock
 			|| b instanceof net.minecraft.world.level.block.DryVegetationBlock;
-	}
-
-	/** Al posto del fiore a tappeto si disegna il suo mazzetto. */
-	static BlockState mazzetto(Block b) {
-		Block m = BuiltInRegistries.BLOCK.getValue(id("mazzetto_" + BuiltInRegistries.BLOCK.getKey(b).getPath()));
-		return m != null && m != net.minecraft.world.level.block.Blocks.AIR ? m.defaultBlockState() : null;
 	}
 
 	public static class BE extends BlockEntity {
@@ -240,13 +264,14 @@ public final class Vasi2 {
 			if (i >= piante.size() || !(piante.get(i).getItem() instanceof BlockItem bi)) return null;
 			if (bi.getBlock() instanceof CropBlock c) return c.getStateForAge(Math.min(eta, c.getMaxAge()));
 			BlockState d = bi.getBlock().defaultBlockState();
-			// fiori a tappeto: si disegna il loro mazzetto, fatto apposta per i vasi
-			if (d.hasProperty(BlockStateProperties.FLOWER_AMOUNT)) {
-				BlockState m = mazzetto(bi.getBlock());
-				return m != null ? m : d.setValue(BlockStateProperties.FLOWER_AMOUNT, 4);
-			}
+			// fiori a tappeto: pieni (4 fiori) dentro la fioriera
+			if (d.hasProperty(BlockStateProperties.FLOWER_AMOUNT)) d = d.setValue(BlockStateProperties.FLOWER_AMOUNT, 4);
 			if (d.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) d = d.setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
 			return d;
+		}
+
+		public boolean ninfea() {
+			return !piante.isEmpty() && piante.get(0).getItem() instanceof BlockItem bi && bi.getBlock() instanceof net.minecraft.world.level.block.LilyPadBlock;
 		}
 
 		public boolean alta() {

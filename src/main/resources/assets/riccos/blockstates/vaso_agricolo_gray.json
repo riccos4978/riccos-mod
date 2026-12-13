@@ -44,6 +44,21 @@
   "facing=west,terra=2": {
    "model": "riccos:block/vasi2/vaso_agricolo_gray",
    "y": 270
+  },
+  "facing=north,terra=3": {
+   "model": "riccos:block/vasi2/vaso_agricolo_gray_acqua"
+  },
+  "facing=east,terra=3": {
+   "model": "riccos:block/vasi2/vaso_agricolo_gray_acqua",
+   "y": 90
+  },
+  "facing=south,terra=3": {
+   "model": "riccos:block/vasi2/vaso_agricolo_gray_acqua",
+   "y": 180
+  },
+  "facing=west,terra=3": {
+   "model": "riccos:block/vasi2/vaso_agricolo_gray_acqua",
+   "y": 270
   }
  }
 }

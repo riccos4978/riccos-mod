@@ -20,7 +20,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 	public static class Stato extends BlockEntityRenderState {
 		public final BlockModelRenderState[] modelli = {new BlockModelRenderState(), new BlockModelRenderState(), new BlockModelRenderState(), new BlockModelRenderState()};
 		public int n;
-		public boolean agricolo, lungoX, alta, piantine;
+		public boolean agricolo, lungoX, alta, piantine, ninfea;
 		public final BlockModelRenderState sopra = new BlockModelRenderState();
 		public float mx, mz;
 		public final boolean[] tappeto = new boolean[4];
@@ -50,7 +50,8 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 		}
 		s.n = 0;
 		s.alta = s.agricolo && be.alta();
-		s.piantine = s.agricolo && be.coltura() == null;
+		s.ninfea = s.agricolo && be.ninfea();
+		s.piantine = s.agricolo && be.coltura() == null && !s.ninfea;
 		if (s.alta) resolver.update(s.sopra, be.stato(0).setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 		for (int i = 0; i < Math.min(4, be.piante.size()); i++) {
 			BlockState st = be.stato(i);
@@ -64,7 +65,11 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 	public void submit(Stato s, PoseStack pose, SubmitNodeCollector out, CameraRenderState cam) {
 		for (int i = 0; i < s.n; i++) {
 			pose.pushPose();
-			if (s.alta) {
+			if (s.ninfea) {
+				// ninfea a galla sull'acqua del vaso
+				pose.translate(0.5F, 6F / 16F, 0.5F);
+				pose.scale(0.75F, 1F, 0.75F);
+			} else if (s.alta) {
 				pose.translate(0.5F, 7F / 16F, 0.5F);
 				pose.scale(0.8F, 0.8F, 0.8F);
 				pose.translate(-0.5F, 0, -0.5F);

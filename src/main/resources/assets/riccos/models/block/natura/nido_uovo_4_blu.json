@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "u": "riccos:block/natura/uovo_blu",
+  "particle": "riccos:block/natura/uovo_blu"
+ },
+ "elements": [
+  {
+   "from": [
+    10,
+    1,
+    10
+   ],
+   "to": [
+    12.5,
+    4,
+    12.5
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      10,
+      10,
+      12.5,
+      12.5
+     ],
+     "texture": "#u"
+    },
+    "down": {
+     "uv": [
+      10,
+      10,
+      12.5,
+      12.5
+     ],
+     "texture": "#u"
+    },
+    "north": {
+     "uv": [
+      10,
+      12,
+      12.5,
+      15
+     ],
+     "texture": "#u"
+    },
+    "south": {
+     "uv": [
+      10,
+      12,
+      12.5,
+      15
+     ],
+     "texture": "#u"
+    },
+    "east": {
+     "uv": [
+      10,
+      12,
+      12.5,
+      15
+     ],
+     "texture": "#u"
+    },
+    "west": {
+     "uv": [
+      10,
+      12,
+      12.5,
+      15
+     ],
+     "texture": "#u"
+    }
+   }
+  }
+ ]
+}

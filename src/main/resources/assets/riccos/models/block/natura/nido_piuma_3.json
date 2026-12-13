@@ -1,0 +1,50 @@
+{
+ "textures": {
+  "p": "riccos:block/natura/piuma",
+  "particle": "riccos:block/natura/piuma"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    3.6,
+    8
+   ],
+   "to": [
+    14,
+    3.6,
+    15
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     10.5,
+     3,
+     11.5
+    ]
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

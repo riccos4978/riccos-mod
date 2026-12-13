@@ -1,49 +1,129 @@
 {
-  "variants": {
-    "tipo=bianco,uova=0": {
-      "model": "riccos:block/natura/nido_gallina_0"
-    },
-    "tipo=bianco,uova=1": {
-      "model": "riccos:block/natura/nido_gallina_1_bianco"
-    },
-    "tipo=bianco,uova=2": {
-      "model": "riccos:block/natura/nido_gallina_2_bianco"
-    },
-    "tipo=bianco,uova=3": {
-      "model": "riccos:block/natura/nido_gallina_3_bianco"
-    },
-    "tipo=bianco,uova=4": {
-      "model": "riccos:block/natura/nido_gallina_4_bianco"
-    },
-    "tipo=marrone,uova=0": {
-      "model": "riccos:block/natura/nido_gallina_0"
-    },
-    "tipo=marrone,uova=1": {
-      "model": "riccos:block/natura/nido_gallina_1_marrone"
-    },
-    "tipo=marrone,uova=2": {
-      "model": "riccos:block/natura/nido_gallina_2_marrone"
-    },
-    "tipo=marrone,uova=3": {
-      "model": "riccos:block/natura/nido_gallina_3_marrone"
-    },
-    "tipo=marrone,uova=4": {
-      "model": "riccos:block/natura/nido_gallina_4_marrone"
-    },
-    "tipo=blu,uova=0": {
-      "model": "riccos:block/natura/nido_gallina_0"
-    },
-    "tipo=blu,uova=1": {
-      "model": "riccos:block/natura/nido_gallina_1_blu"
-    },
-    "tipo=blu,uova=2": {
-      "model": "riccos:block/natura/nido_gallina_2_blu"
-    },
-    "tipo=blu,uova=3": {
-      "model": "riccos:block/natura/nido_gallina_3_blu"
-    },
-    "tipo=blu,uova=4": {
-      "model": "riccos:block/natura/nido_gallina_4_blu"
-    }
+ "multipart": [
+  {
+   "apply": {
+    "model": "riccos:block/natura/nido_base"
+   }
+  },
+  {
+   "when": {
+    "uovo_1": "bianco"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_1_bianco"
+   }
+  },
+  {
+   "when": {
+    "uovo_1": "marrone"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_1_marrone"
+   }
+  },
+  {
+   "when": {
+    "uovo_1": "blu"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_1_blu"
+   }
+  },
+  {
+   "when": {
+    "uovo_2": "bianco"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_2_bianco"
+   }
+  },
+  {
+   "when": {
+    "uovo_2": "marrone"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_2_marrone"
+   }
+  },
+  {
+   "when": {
+    "uovo_2": "blu"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_2_blu"
+   }
+  },
+  {
+   "when": {
+    "uovo_3": "bianco"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_3_bianco"
+   }
+  },
+  {
+   "when": {
+    "uovo_3": "marrone"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_3_marrone"
+   }
+  },
+  {
+   "when": {
+    "uovo_3": "blu"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_3_blu"
+   }
+  },
+  {
+   "when": {
+    "uovo_4": "bianco"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_4_bianco"
+   }
+  },
+  {
+   "when": {
+    "uovo_4": "marrone"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_4_marrone"
+   }
+  },
+  {
+   "when": {
+    "uovo_4": "blu"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_uovo_4_blu"
+   }
+  },
+  {
+   "when": {
+    "piume": "1|2|3"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_piuma_1"
+   }
+  },
+  {
+   "when": {
+    "piume": "2|3"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_piuma_2"
+   }
+  },
+  {
+   "when": {
+    "piume": "3"
+   },
+   "apply": {
+    "model": "riccos:block/natura/nido_piuma_3"
+   }
   }
+ ]
 }

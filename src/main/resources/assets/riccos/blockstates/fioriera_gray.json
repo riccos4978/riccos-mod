@@ -44,6 +44,21 @@
   "facing=west,terra=2": {
    "model": "riccos:block/vasi2/fioriera_gray",
    "y": 270
+  },
+  "facing=north,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_gray"
+  },
+  "facing=east,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_gray",
+   "y": 90
+  },
+  "facing=south,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_gray",
+   "y": 180
+  },
+  "facing=west,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_gray",
+   "y": 270
   }
  }
 }

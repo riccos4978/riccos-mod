@@ -12,14 +12,16 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           JAR=$(find ~/.gradle -name "minecraft-merged-deobf-*.jar" | grep -v sources | head -1); echo "JAR $JAR"
-          unzip -l "$JAR" | grep -E "levelgen/feature/[A-Za-z]*\.class" | awk '{print $4}' | head -80
-          unzip -l "$JAR" | grep -iE "FeaturePlaceContext|NoneFeatureConfiguration|PlaceContext" | awk '{print $4}'
-          javap -cp "$JAR" net.minecraft.world.level.levelgen.feature.Feature | head -60
-          javap -cp "$JAR" net.minecraft.core.registries.BuiltInRegistries | grep -i feature
-          javap -cp "$JAR" net.minecraft.core.registries.Registries | grep -i feature
-          for c in $(unzip -l "$JAR" | grep -iE "FeaturePlaceContext.class|NoneFeatureConfiguration.class" | awk '{print $4}' | sed 's/\.class//; s#/#.#g'); do javap -cp "$JAR" $c; done
-          javap -cp "$JAR" net.minecraft.world.level.block.LeafLitterBlock | head -5
-          javap -cp "$JAR" net.minecraft.world.level.block.BushBlock | head -5
-          javap -cp "$JAR" net.minecraft.world.level.block.TintedParticleLeavesBlock | head -5
-          javap -cp "$JAR" net.minecraft.world.level.biome.Biome | grep -i snow
-          javap -p -cp "$JAR" net.minecraft.server.level.ServerLevel | grep -i precip
+          javap -p -cp "$JAR" net.minecraft.client.renderer.blockentity.DecoratedPotRenderer | head -40
+          javap -p -cp "$JAR" net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState
+          javap -p -cp "$JAR" net.minecraft.world.level.block.entity.DecoratedPotBlockEntity | grep -E "save|load|Update|Tag|Item|set|get" | head -30
+          javap -p -cp "$JAR" net.minecraft.client.renderer.block.BlockModelResolver | head -20
+          javap -cp "$JAR" net.minecraft.world.item.Items | grep -i egg
+          javap -cp "$JAR" net.minecraft.world.entity.EntityType | grep -E " create\(|CHICKEN"
+          javap -p -cp "$JAR" net.minecraft.world.entity.animal.chicken.Chicken 2>/dev/null | head -30 || true
+          unzip -l "$JAR" | grep -i "chicken/Chicken.class\|animal/Chicken.class"
+          javap -cp "$JAR" net.minecraft.world.level.block.SnowLayerBlock | head -30
+          javap -cp "$JAR" net.minecraft.world.level.block.MossBlock | head -20
+          javap -cp "$JAR" net.minecraft.world.level.block.BonemealableBlock
+          javap -cp "$JAR" net.minecraft.world.level.block.DoublePlantBlock | head -20
+          javap -cp "$JAR" net.minecraft.tags.BlockTags | grep -i moss

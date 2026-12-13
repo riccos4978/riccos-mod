@@ -116,7 +116,7 @@ public final class Vasi2 {
 					if (!level.isClientSide()) {
 						level.setBlockAndUpdate(pos, s.setValue(TERRA, 1));
 						if (!player.isCreative()) st.shrink(1);
-						level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+						level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
 					}
 					return InteractionResult.SUCCESS;
 				}

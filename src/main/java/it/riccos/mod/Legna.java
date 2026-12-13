@@ -160,9 +160,12 @@ public final class Legna {
 		}
 		SEGHERIA = Registry.register(BuiltInRegistries.BLOCK, id("segheria"), new Segheria(bp("segheria", Blocks.OAK_PLANKS).noOcclusion().strength(2.0F)));
 		Registry.register(BuiltInRegistries.ITEM, id("segheria"), new BlockItem(SEGHERIA, ip("segheria").useBlockDescriptionPrefix()));
-		// i tronchetti bruciano come mezzo carbone (4 oggetti), il carbonizzato come un carbone intero
-		net.fabricmc.fabric.api.registry.FuelRegistryEvents.BUILD.register((b, ctx) -> {
-			for (Item i : TRONCHETTI) b.add(i, BuiltInRegistries.ITEM.getKey(i).getPath().startsWith("charcoal") ? 1600 : 800);
+		// i tronchetti bruciano nella fornace e nell'affumicatore come un carbone
+		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
+			for (Item i : TRONCHETTI)
+				ctx.modify(i, b -> b.set(net.minecraft.core.component.DataComponents.COOKING_FUEL, new net.minecraft.world.item.component.CookingFuel(
+					net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COOKING_TIME_COAL,
+					net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
 		});
 	}
 }

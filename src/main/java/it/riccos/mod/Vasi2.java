@@ -143,7 +143,7 @@ public final class Vasi2 {
 					if (!level.isClientSide()) {
 						be.piante.add(st.copyWithCount(1));
 						if (!player.isCreative()) st.shrink(1);
-						level.playSound(null, pos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+						level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
 						be.aggiorna();
 					}
 					return InteractionResult.SUCCESS;

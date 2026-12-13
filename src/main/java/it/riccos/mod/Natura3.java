@@ -207,7 +207,7 @@ public final class Natura3 {
 				if (!l.isClientSide()) {
 					l.setBlockAndUpdate(p, s.setValue(PIUME, s.getValue(PIUME) + 1));
 					if (!pl.isCreative()) st.shrink(1);
-					l.playSound(null, p, SoundEvents.CHICKEN_STEP, SoundSource.BLOCKS, 0.6F, 1.2F);
+					l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.4F);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -263,7 +263,6 @@ public final class Natura3 {
 			// una gallina vicina ogni tanto perde una piuma nel nido (circa una ogni 5 minuti)
 			if (!galline.isEmpty() && s.getValue(PIUME) < 3 && r.nextInt(150) == 0) {
 				s = s.setValue(PIUME, s.getValue(PIUME) + 1);
-				l.playSound(null, p, SoundEvents.CHICKEN_HURT, SoundSource.NEUTRAL, 0.3F, 1.6F);
 			}
 			// cova: con una gallina adulta accanto, ogni tanto un uovo si schiude
 			EnumProperty<TipoUovo> u = ultimo(s);

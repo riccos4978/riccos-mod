@@ -12,11 +12,14 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           JAR=$(find ~/.gradle -name "minecraft-merged-deobf-*.jar" | grep -v sources | head -1); echo "JAR $JAR"
-          unzip -l "$JAR" | grep -E "SoundType|/HorizontalDirectionalBlock.class|/CandleBlock.class|/BlockSetType|/sounds/" | head -20
-          javap -cp "$JAR" net.minecraft.world.level.block.HorizontalDirectionalBlock
-          javap -cp "$JAR" net.minecraft.world.level.block.Block | grep -i -E "codec|simple|box|UPDATE" | head
-          javap -p -cp "$JAR" net.minecraft.world.level.block.state.BlockBehaviour | grep -E "codec|useItemOn|useWithoutItem|getShape|animateTick|createBlockState|getStateForPlacement" | head -20
-          javap -cp "$JAR" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | head -60
-          javap -cp "$JAR" net.minecraft.world.level.block.CandleBlock | head -40
-          javap -cp "$JAR" net.minecraft.world.InteractionResult | head -30
-          JF=$(find ~/.gradle -name "fabric-creative-tab-api-v1-*.jar" | grep -v sources | head -1); javap -cp "$JF" net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents
+          unzip -l "$JAR" | grep -E "levelgen/feature/[A-Za-z]*\.class" | awk '{print $4}' | head -80
+          unzip -l "$JAR" | grep -iE "FeaturePlaceContext|NoneFeatureConfiguration|PlaceContext" | awk '{print $4}'
+          javap -cp "$JAR" net.minecraft.world.level.levelgen.feature.Feature | head -60
+          javap -cp "$JAR" net.minecraft.core.registries.BuiltInRegistries | grep -i feature
+          javap -cp "$JAR" net.minecraft.core.registries.Registries | grep -i feature
+          for c in $(unzip -l "$JAR" | grep -iE "FeaturePlaceContext.class|NoneFeatureConfiguration.class" | awk '{print $4}' | sed 's/\.class//; s#/#.#g'); do javap -cp "$JAR" $c; done
+          javap -cp "$JAR" net.minecraft.world.level.block.LeafLitterBlock | head -5
+          javap -cp "$JAR" net.minecraft.world.level.block.BushBlock | head -5
+          javap -cp "$JAR" net.minecraft.world.level.block.TintedParticleLeavesBlock | head -5
+          javap -cp "$JAR" net.minecraft.world.level.biome.Biome | grep -i snow
+          javap -p -cp "$JAR" net.minecraft.server.level.ServerLevel | grep -i precip

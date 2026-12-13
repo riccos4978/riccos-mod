@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:fd_salmon_roll"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:salmon_slice"
+     }
+    ]
+   }
+  },
+  "has_item_2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:riso_cotto"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0",
+   "has_item_2"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:fd_salmon_roll"
+  ]
+ }
+}

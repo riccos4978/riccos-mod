@@ -1,8 +1,7 @@
 {
  "parent": "minecraft:block/flower_pot",
  "textures": {
-  "particle": "riccos:block/vaso_fiori_crudo",
   "flowerpot": "riccos:block/vaso_fiori_crudo",
-  "dirt": "riccos:block/vaso_fiori_crudo"
+  "particle": "riccos:block/vaso_fiori_crudo"
  }
 }

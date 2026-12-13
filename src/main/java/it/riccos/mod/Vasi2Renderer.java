@@ -21,6 +21,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 		public final BlockModelRenderState[] modelli = {new BlockModelRenderState(), new BlockModelRenderState()};
 		public int n;
 		public boolean agricolo, lungoX;
+		public float mx, mz;
 		public final boolean[] tappeto = new boolean[2];
 	}
 
@@ -41,6 +42,11 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 		BlockState b = be.getBlockState();
 		s.agricolo = b.getBlock() instanceof Vasi2.Vaso v && v.agricolo;
 		s.lungoX = b.hasProperty(Vasi2.Vaso.FACING) && b.getValue(Vasi2.Vaso.FACING).getAxis() == Direction.Axis.Z;
+		if (b.hasProperty(Vasi2.Vaso.FACING)) {
+			Direction d = b.getValue(Vasi2.Vaso.FACING);
+			s.mx = -d.getStepX() * 5F / 16F;
+			s.mz = -d.getStepZ() * 5F / 16F;
+		}
 		s.n = 0;
 		for (int i = 0; i < Math.min(2, be.piante.size()); i++) {
 			BlockState st = be.stato(i);
@@ -59,7 +65,7 @@ public class Vasi2Renderer implements BlockEntityRenderer<Vasi2.BE, Vasi2Rendere
 				pose.scale(0.85F, 0.85F, 0.85F);
 			} else {
 				float o = (i == 0 ? -4F : 4F) / 16F;
-				pose.translate(0.5F + (s.lungoX ? o : 0), 5F / 16F, 0.5F + (s.lungoX ? 0 : o));
+				pose.translate(0.5F + s.mx + (s.lungoX ? o : 0), 5F / 16F, 0.5F + s.mz + (s.lungoX ? 0 : o));
 				float k = s.tappeto[i] ? 0.45F : 0.6F;
 				pose.scale(k, s.tappeto[i] ? 1F : k, k);
 			}

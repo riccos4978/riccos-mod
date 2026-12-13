@@ -67,7 +67,7 @@ public final class Vasi2 {
 		public static final net.minecraft.world.level.block.state.properties.IntegerProperty TERRA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("terra", 0, 2);
 		final boolean agricolo;
 		private static final VoxelShape AGR = box(1, 0, 1, 15, 8, 15);
-		private static final VoxelShape FIO_NS = box(0, 0, 5, 16, 6, 11), FIO_EO = box(5, 0, 0, 11, 6, 16);
+		private static final VoxelShape FIO_N = box(0, 0, 10, 16, 6, 16), FIO_S = box(0, 0, 0, 16, 6, 6), FIO_E = box(0, 0, 0, 6, 6, 16), FIO_O = box(10, 0, 0, 16, 6, 16);
 
 		public Vaso(Properties p, boolean agricolo) {
 			super(p);
@@ -82,13 +82,20 @@ public final class Vasi2 {
 
 		@Override
 		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			// la fioriera si attacca al lato del blocco cliccato, come una mensola
+			if (!agricolo && c.getClickedFace().getAxis().isHorizontal()) return defaultBlockState().setValue(FACING, c.getClickedFace());
 			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
 		}
 
 		@Override
 		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
 			if (agricolo) return AGR;
-			return s.getValue(FACING).getAxis() == Direction.Axis.Z ? FIO_NS : FIO_EO;
+			return switch (s.getValue(FACING)) {
+				case SOUTH -> FIO_S;
+				case EAST -> FIO_E;
+				case WEST -> FIO_O;
+				default -> FIO_N;
+			};
 		}
 
 		@Override

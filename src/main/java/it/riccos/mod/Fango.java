@@ -100,7 +100,20 @@ public final class Fango {
 			if (colore == null) return InteractionResult.PASS;
 			var pos = hit.getBlockPos();
 			BlockState s = level.getBlockState(pos);
+			// vasi da fiori (vanilla, anche con la pianta): il colore è una proprietà
+			if (s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock && s.hasProperty(VasiFiori.COLORE)) {
+				int v = DyeColor.byName(colore, DyeColor.WHITE).getId() + 1;
+				if (s.getValue(VasiFiori.COLORE) == v) return InteractionResult.PASS;
+				if (!level.isClientSide()) {
+					level.setBlockAndUpdate(pos, s.setValue(VasiFiori.COLORE, v));
+					level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
+					if (!player.isCreative()) st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (TABELLA.isEmpty()) costruisciTabella();
+			// i vasi decorati sono contenitori: si colorano solo da accovacciati
+			if (s.getBlock() instanceof net.minecraft.world.level.block.DecoratedPotBlock && !player.isShiftKeyDown()) return InteractionResult.PASS;
 			String fam = FAMIGLIA.get(s.getBlock());
 			if (fam == null) return InteractionResult.PASS;
 			Block nuovo = TABELLA.getOrDefault(fam, Map.of()).get(colore);
@@ -114,7 +127,35 @@ public final class Fango {
 					eta = be.eta;
 					be.piante.clear();
 				}
+				// cartelli: tengono testo e cera; vasi decorati: cocci e contenuto
+				net.minecraft.world.level.block.entity.SignText fronte = null, retro = null;
+				boolean cera = false;
+				net.minecraft.world.level.block.entity.PotDecorations cocci = null;
+				net.minecraft.world.item.ItemStack dentro = net.minecraft.world.item.ItemStack.EMPTY;
+				var vecchio = level.getBlockEntity(pos);
+				if (vecchio instanceof net.minecraft.world.level.block.entity.SignBlockEntity sb) {
+					fronte = sb.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+					retro = sb.getText(net.minecraft.world.level.block.entity.SignTextSlot.BACK);
+					cera = sb.isWaxed();
+				}
+				if (vecchio instanceof net.minecraft.world.level.block.entity.DecoratedPotBlockEntity pb) {
+					cocci = pb.getDecorations();
+					dentro = pb.getTheItem().copy();
+					pb.setTheItem(net.minecraft.world.item.ItemStack.EMPTY);
+				}
 				level.setBlockAndUpdate(pos, copia(s, nuovo));
+				var nuovoBe = level.getBlockEntity(pos);
+				if (fronte != null && nuovoBe instanceof net.minecraft.world.level.block.entity.SignBlockEntity sb2) {
+					sb2.setText(fronte, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+					sb2.setText(retro, net.minecraft.world.level.block.entity.SignTextSlot.BACK);
+					sb2.setWaxed(cera);
+				}
+				if (cocci != null && nuovoBe instanceof net.minecraft.world.level.block.entity.DecoratedPotBlockEntity pb2) {
+					pb2.applyComponentsFromItemStack(net.minecraft.world.level.block.entity.DecoratedPotBlockEntity.createDecoratedPotInstance(cocci));
+					pb2.setTheItem(dentro);
+					pb2.setChanged();
+					level.sendBlockUpdated(pos, nuovoBe.getBlockState(), nuovoBe.getBlockState(), 3);
+				}
 				if (piante != null && level.getBlockEntity(pos) instanceof Vasi2.BE be2) {
 					be2.piante.addAll(piante);
 					be2.eta = eta;
@@ -164,7 +205,8 @@ public final class Fango {
 			for (Block b : e.getValue().values())
 				if (b instanceof net.minecraft.world.level.block.BedBlock || b instanceof net.minecraft.world.level.block.ShulkerBoxBlock
 					|| b instanceof net.minecraft.world.level.block.AbstractBannerBlock
-					|| (b instanceof net.minecraft.world.level.block.EntityBlock && !(b instanceof Vasi2.Vaso))) adatto = false;
+					|| (b instanceof net.minecraft.world.level.block.EntityBlock && !(b instanceof Vasi2.Vaso) && !(b instanceof net.minecraft.world.level.block.SignBlock)
+						&& !(b instanceof net.minecraft.world.level.block.DecoratedPotBlock))) adatto = false;
 			if (!adatto) continue;
 			for (var c : e.getValue().entrySet()) metti(resto, c.getKey(), c.getValue());
 			// il blocco base senza colore (terracotta, mattoni, mattoni di fango, candela, vaso_agricolo...)
@@ -181,6 +223,7 @@ public final class Fango {
 		base(Blocks.BRICK_STAIRS, "brick_stairs");
 		base(Blocks.BRICK_SLAB, "brick_slab");
 		base(Blocks.BRICK_WALL, "brick_wall");
+		base(Blocks.DECORATED_POT, "vaso#");
 	}
 
 	static void metti(String fam, String colore, Block b) {

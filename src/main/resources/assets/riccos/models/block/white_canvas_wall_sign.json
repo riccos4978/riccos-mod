@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_wall_sign",
+ "textures": {
+  "all": "riccos:block/canvas_white_sign",
+  "particle": "riccos:block/canvas_white_sign"
+ }
+}

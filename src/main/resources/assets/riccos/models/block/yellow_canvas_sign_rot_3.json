@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_sign_rot_3",
+ "textures": {
+  "all": "riccos:block/canvas_yellow_sign",
+  "particle": "riccos:block/canvas_yellow_sign"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "riccos:block/magenta_canvas_wall_sign",
+   "y": 270
+  },
+  "facing=north": {
+   "model": "riccos:block/magenta_canvas_wall_sign",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "riccos:block/magenta_canvas_wall_sign"
+  },
+  "facing=west": {
+   "model": "riccos:block/magenta_canvas_wall_sign",
+   "y": 90
+  }
+ }
+}

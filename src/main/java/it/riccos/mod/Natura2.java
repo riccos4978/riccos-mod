@@ -140,7 +140,7 @@ public final class Natura2 {
 		feature("sassi_sparsi", Natura2::sassi);
 		feature("abete_innevato", Natura2::abeti);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
-		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
+		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.VEGETAL_DECORATION,
 			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.PALE_GARDEN));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
@@ -184,41 +184,90 @@ public final class Natura2 {
 		return s.is(BlockTags.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL);
 	}
 
-	/** Sotto i pioppi: foglie secche, muschio e cespugli dello stesso colore delle foglie sopra. Sotto i ciliegi: foglie rosa. */
+	static final String[] COLORI_PIOPPO = {"red", "orange", "yellow"};
+
+	private static String coloreFoglie(WorldGenLevel l, BlockPos p) {
+		for (int h = 2; h < 26; h++) {
+			String k = BuiltInRegistries.BLOCK.getKey(l.getBlockState(p.above(h)).getBlock()).getPath();
+			if (k.equals("red_poplar_leaves")) return "red";
+			if (k.equals("orange_poplar_leaves")) return "orange";
+			if (k.equals("yellow_poplar_leaves")) return "yellow";
+			if (k.equals("cherry_leaves")) return "pink";
+		}
+		return null;
+	}
+
+	private static String foglieDi(String colore) {
+		return switch (colore) {
+			case "red" -> "rosse";
+			case "orange" -> "arancioni";
+			case "yellow" -> "gialle";
+			default -> "rosa";
+		};
+	}
+
+	/** rumore a celle: ogni zona 5x5 ha la sua "densità", così le foglie vengono a chiazze */
+	private static float chiazza(int x, int z, long seme) {
+		long h = (Math.floorDiv(x, 5) * 73856093L) ^ (Math.floorDiv(z, 5) * 19349663L) ^ seme;
+		h = (h ^ (h >>> 13)) * 0x5bd1e995L;
+		return ((h >>> 8) & 0xFFFF) / 65535F;
+	}
+
+	private static BlockState lettiera(String colore, RandomSource r, BlockState vecchia) {
+		BlockState s = blocco("foglie_secche_" + foglieDi(colore)).defaultBlockState();
+		Direction f = vecchia != null && vecchia.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? vecchia.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.Plane.HORIZONTAL.getRandomDirection(r);
+		int n = vecchia != null && vecchia.hasProperty(BlockStateProperties.SEGMENT_AMOUNT) ? vecchia.getValue(BlockStateProperties.SEGMENT_AMOUNT) : 1 + r.nextInt(4);
+		return s.setValue(BlockStateProperties.HORIZONTAL_FACING, f).setValue(BlockStateProperties.SEGMENT_AMOUNT, n);
+	}
+
+	/**
+	 * Sottobosco dei pioppi (e dei ciliegi): le foglie secche vanilla diventano del colore degli alberi sopra,
+	 * il terreno si riempie di foglie colorate a chiazze e ogni tanto c'è una grande macchia di muschio con i cespugli dello stesso colore.
+	 */
 	private static boolean sottobosco(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
+		long seme = l.getSeed();
 		boolean fatto = false;
-		for (int i = 0; i < 24; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
-			if (!l.getBlockState(p).isAir() || !erboso(l.getBlockState(p.below()))) continue;
-			String colore = null;
-			for (int h = 2; h < 24 && colore == null; h++) {
-				String k = BuiltInRegistries.BLOCK.getKey(l.getBlockState(p.above(h)).getBlock()).getPath();
-				if (k.equals("red_poplar_leaves")) colore = "red";
-				else if (k.equals("orange_poplar_leaves")) colore = "orange";
-				else if (k.equals("yellow_poplar_leaves")) colore = "yellow";
-				else if (k.equals("cherry_leaves")) colore = "pink";
+		boolean ciliegi = l.getBiome(new BlockPos(x0 + 8, o.getY() + 64, z0 + 8)).is(Biomes.CHERRY_GROVE);
+		for (int dx = 0; dx < 16; dx++)
+			for (int dz = 0; dz < 16; dz++) {
+				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				BlockState qui = l.getBlockState(p);
+				if (!erboso(l.getBlockState(p.below()))) continue;
+				String c = coloreFoglie(l, p);
+				if (ciliegi && !"pink".equals(c)) continue;
+				if (c == null) c = COLORI_PIOPPO[(int) (chiazza(p.getX() + 17, p.getZ() + 17, seme * 31) * 2.999F)];
+				if (qui.is(Blocks.LEAF_LITTER)) {
+					l.setBlock(p, lettiera(c, r, qui), 2);
+					fatto = true;
+				} else if (qui.isAir() && r.nextFloat() < 0.15F + 0.6F * chiazza(p.getX(), p.getZ(), seme)) {
+					l.setBlock(p, lettiera(c, r, null), 2);
+					fatto = true;
+				}
 			}
-			if (colore == null) continue;
-			String foglie = switch (colore) {
-				case "red" -> "rosse";
-				case "orange" -> "arancioni";
-				case "yellow" -> "gialle";
-				default -> "rosa";
-			};
-			int scelta = colore.equals("pink") ? 0 : r.nextInt(10);
-			BlockState s;
-			if (scelta < 6) {
-				s = blocco("foglie_secche_" + foglie).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
-					.setValue(BlockStateProperties.SEGMENT_AMOUNT, 1 + r.nextInt(4));
-			} else if (scelta < 8) {
-				s = blocco(colore + "_moss_carpet").defaultBlockState();
-				if (r.nextBoolean()) l.setBlock(p.below(), blocco(colore + "_moss_block").defaultBlockState(), 2);
-			} else {
-				Block cesp = colore.equals("red") ? vanilla("red_shrub") : blocco(colore + "_shrub");
-				if (cesp == null || cesp == Blocks.AIR) continue;
-				s = cesp.defaultBlockState();
-			}
-			l.setBlock(p, s, 2);
+		// grande macchia di muschio colorato, circa in un chunk su due
+		if (!ciliegi && r.nextInt(2) == 0) {
+			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
+			String c = coloreFoglie(l, centro);
+			if (c == null || c.equals("pink")) c = COLORI_PIOPPO[r.nextInt(3)];
+			Block muschio = blocco(c + "_moss_block"), tappeto = blocco(c + "_moss_carpet");
+			Block cesp = c.equals("red") ? vanilla("red_shrub") : blocco(c + "_shrub");
+			double rx = 4 + r.nextInt(4), rz = 4 + r.nextInt(4);
+			for (int dx = -8; dx <= 8; dx++)
+				for (int dz = -8; dz <= 8; dz++) {
+					double d = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
+					if (d > 1 + r.nextFloat() * 0.35) continue; // bordo frastagliato
+					BlockPos p = terreno(l, centro.offset(dx, 0, dz));
+					BlockState sotto = l.getBlockState(p.below());
+					if (!erboso(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
+					BlockState qui = l.getBlockState(p);
+					if (!qui.isAir() && !qui.is(BlockTags.REPLACEABLE) && !qui.is(Blocks.LEAF_LITTER) && !BuiltInRegistries.BLOCK.getKey(qui.getBlock()).getPath().startsWith("foglie_secche")) continue;
+					l.setBlock(p.below(), muschio.defaultBlockState(), 2);
+					float t = r.nextFloat();
+					if (t < 0.30F) l.setBlock(p, tappeto.defaultBlockState(), 2);
+					else if (t < 0.42F && cesp != null && cesp != Blocks.AIR) l.setBlock(p, cesp.defaultBlockState(), 2);
+					else l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+				}
 			fatto = true;
 		}
 		return fatto;

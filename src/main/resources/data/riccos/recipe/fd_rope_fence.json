@@ -1,20 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "/": {
-      "item": "minecraft:stick"
-    },
-    "r": {
-      "item": "riccos:rope"
-    }
-  },
-  "pattern": [
-    "r/r",
-    "r/r"
-  ],
-  "result": {
-    "count": 3,
-    "id": "riccos:rope_fence"
-  }
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "/": "minecraft:stick",
+  "r": "riccos:rope"
+ },
+ "pattern": [
+  "r/r",
+  "r/r"
+ ],
+ "result": {
+  "count": 3,
+  "id": "riccos:rope_fence"
+ }
 }

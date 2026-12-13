@@ -1,17 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "group": "fd_hanging_canvas_sign",
-  "ingredients": [
-    {
-      "tag": "riccos:hanging_canvas_signs"
-    },
-    {
-      "tag": "c:dyes/black"
-    }
-  ],
-  "result": {
-    "count": 1,
-    "id": "riccos:black_hanging_canvas_sign"
-  }
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "fd_hanging_canvas_sign",
+ "ingredients": [
+  "#riccos:hanging_canvas_signs",
+  "#c:dyes/black"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:black_hanging_canvas_sign"
+ }
 }

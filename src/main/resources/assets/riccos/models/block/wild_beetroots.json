@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "farmersdelight:block/wild_beetroots"
+    "cross": "riccos:block/wild_beetroots"
   }
 }

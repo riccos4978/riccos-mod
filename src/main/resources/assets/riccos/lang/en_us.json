@@ -531,7 +531,7 @@
   "itemGroup.riccos.costruzione": "riccos: building",
   "itemGroup.riccos.cucina": "riccos: kitchen",
   "itemGroup.riccos.ceramica": "riccos: pottery",
-  "itemGroup.riccos.natura": "riccos: woods and nature",
+  "itemGroup.riccos.natura": "riccos: nature",
   "block.riccos.cutting_board": "Cutting Board",
   "block.riccos.cabbage_crate": "Cabbage Crate",
   "block.riccos.cabbages": "Cabbage",
@@ -842,5 +842,7 @@
   "block.riccos.rope_fence_gate": "Rope Fence Gate",
   "item.riccos.rope_fence_gate": "Rope Fence Gate",
   "block.riccos.tomatoes_on_rope": "Tomato Vine",
-  "container.riccos.basket": "Basket"
+  "container.riccos.basket": "Basket",
+  "itemGroup.riccos.legna": "riccos: wood",
+  "itemGroup.riccos.decorazioni": "riccos: decorations"
 }

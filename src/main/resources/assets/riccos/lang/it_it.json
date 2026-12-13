@@ -531,7 +531,7 @@
   "itemGroup.riccos.costruzione": "riccos: costruzione",
   "itemGroup.riccos.cucina": "riccos: cucina",
   "itemGroup.riccos.ceramica": "riccos: ceramica",
-  "itemGroup.riccos.natura": "riccos: legni e natura",
+  "itemGroup.riccos.natura": "riccos: natura",
   "block.riccos.cutting_board": "Tagliere",
   "block.riccos.cabbage_crate": "Cassa di cavoli",
   "block.riccos.cabbages": "Cavoli",
@@ -827,5 +827,7 @@
   "block.riccos.rope_fence_gate": "Cancello di corda",
   "item.riccos.rope_fence_gate": "Cancello di corda",
   "block.riccos.tomatoes_on_rope": "Pomodori sulla corda",
-  "container.riccos.basket": "Cesto"
+  "container.riccos.basket": "Cesto",
+  "itemGroup.riccos.legna": "riccos: legna",
+  "itemGroup.riccos.decorazioni": "riccos: decorazioni"
 }

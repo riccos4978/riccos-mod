@@ -146,7 +146,7 @@ public final class Cucina {
 
 		static boolean fuocoSotto(net.minecraft.world.level.BlockGetter l, BlockPos pos) {
 			BlockState sotto = l.getBlockState(pos.below());
-			return sotto.getBlock() instanceof CampfireBlock || sotto.getBlock() instanceof Cucina3.Fornello;
+			return sotto.getBlock() instanceof CampfireBlock;
 		}
 
 		@Override

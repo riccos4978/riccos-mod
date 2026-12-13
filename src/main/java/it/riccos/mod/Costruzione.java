@@ -114,45 +114,52 @@ public final class Costruzione {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
-	/** Quattro schede: costruzione, natura (legni e piante), cucina, ceramica. */
+	/** Sei schede: costruzione, legna, natura, cucina, ceramica, decorazioni. */
+	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_.*";
+
 	static String categoria(String n) {
-		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|corona).*")) return "ceramica";
-		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet")) return "cucina";
-		if (n.matches("rope|safety_net|straw_bale|canvas|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "costruzione";
-		if (n.matches("rich_soil.*|organic_compost|.*_mushroom_colony")) return "natura";
+		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
+		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
+			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
+		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo).*")) return "ceramica";
+		if (n.matches(".*(willow|charcoal|hollow).*")) return "legna";
+		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
+		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet|rice_bale|canvas")) return "cucina";
 		if (FD.IDS.contains(n)) return "cucina";
-		if (n.matches(".*(willow|charcoal|hollow|camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*") && !n.contains("shutter")) return "natura";
-		if (n.matches(".*(marmellata|barattolo|barile|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
+		if (n.matches(".*(marmellata|barattolo|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
-			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|cappello_cuoco|grembiule|"
+			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
 			+ "^sale$|mirtilli|cupcake|biscott).*")) return "cucina";
 		return "costruzione";
 	}
 
-	/** Gruppi di ogni scheda, nell'ordine in cui compaiono. */
+	/** Gruppi di ogni scheda, nell'ordine in cui compaiono: in costruzione prima i blocchi colorati, poi quelli nuovi. */
 	static final String[] GRUPPI_COSTRUZIONE = {
-		"terracotta_panels|.*_terracotta_panels",
-		"terracotta_(stairs|slab|wall)|.*_terracotta_(stairs|slab|wall)",
-		".*_concrete_wall",
+		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
+		COLORATI.replace(".*", "terracotta_(stairs|slab|wall)") + "|terracotta_(stairs|slab|wall)",
+		COLORATI,
 		".*_(stairs|slab|wall)",
-		"sabuulum_slate|thatch.*|straw_bale",
-		".*_shutter",
-		"rope|safety_net|canvas|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		"candelabro.*|lampadario.*|teschio_candela|cornice_.*|manichino|cappello_paglia"};
-	static final String[] GRUPPI_NATURA = {
+		"sabuulum_slate|thatch.*|straw_bale"};
+	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",
 		"charcoal_.*",
-		"(stripped_)?hollow_.*",
-		"camomilla|lavanda|stella_alpina|tifa|ninfea_fiorita|baccello_glicine",
+		"(stripped_)?hollow_.*"};
+	static final String[] GRUPPI_NATURA = {
+		"camomilla|lavanda|stella_alpina|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",
+		"wild_.*",
 		"rich_soil.*|organic_compost|.*_mushroom_colony|ferruginous_dirt|salgemma"};
+	static final String[] GRUPPI_DECORAZIONI = {
+		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello.*|grembiule", "modello_corona|corona_.*",
+		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
+		".*basket", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"pentola|fornello|skillet|tagliere|cutting_board|.*_knife|credenza_.*|ricettario|cappello_cuoco|grembiule",
 		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|cabbage_leaf|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
-		"cassa_.*|.*crate.*|barile_.*|sacco_riso|.*_bag",
+		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",
 		"salsa_pomodoro|succo_.*|sidro_mele|cioccolata_calda|te_.*",
 		"zuppa.*|.*_soup|.*_stew|bone_broth|noodle_soup|risotto.*|riso_.*|.*rice.*|ratatouille|.*pasta.*|vegetable_noodles|dumplings|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*",
@@ -162,8 +169,7 @@ public final class Costruzione {
 		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",
 		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
 	static final String[] GRUPPI_CERAMICA = {
-		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori).*", "vaso_fiori_.*",
-		"modello_corona", "corona_rame", "corona_ferro", "corona_oro", "corona_diamante", "corona_netherite"};
+		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori).*", "vaso_fiori_.*"};
 	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
@@ -196,8 +202,8 @@ public final class Costruzione {
 	}
 
 	public static void schedaCreativo() {
-		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni");
-		String[][] schede = {{"costruzione", "terracotta_panels"}, {"natura", "willow_sapling"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}};
+		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
+		String[][] schede = {{"costruzione", "terracotta_panels"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "candelabro"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),
 				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
@@ -208,10 +214,17 @@ public final class Costruzione {
 						for (Item i : BuiltInRegistries.ITEM) {
 							Identifier k = BuiltInRegistries.ITEM.getKey(i);
 							String n = k.getPath();
-							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
+							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("popsicle") || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
 							if (categoria(n).equals(sc[0])) lista.add(i);
 						}
-						String[] g = sc[0].equals("cucina") ? GRUPPI_CUCINA : sc[0].equals("natura") ? GRUPPI_NATURA : sc[0].equals("costruzione") ? GRUPPI_COSTRUZIONE : GRUPPI_CERAMICA;
+						String[] g = switch (sc[0]) {
+							case "cucina" -> GRUPPI_CUCINA;
+							case "natura" -> GRUPPI_NATURA;
+							case "legna" -> GRUPPI_LEGNA;
+							case "decorazioni" -> GRUPPI_DECORAZIONI;
+							case "costruzione" -> GRUPPI_COSTRUZIONE;
+							default -> GRUPPI_CERAMICA;
+						};
 						boolean forme = !sc[0].equals("cucina");
 						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
 							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));
@@ -250,6 +263,10 @@ public final class Costruzione {
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "flowering_vines")), 15, 100);
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "clovers")), 60, 100);
 		compostabili();
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> {
+			out.getDisplayStacks().removeIf(st -> st.is(net.minecraft.world.item.Items.HONEY_BOTTLE));
+			out.getSearchTabStacks().removeIf(st -> st.is(net.minecraft.world.item.Items.HONEY_BOTTLE));
+		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> TAB.forEach(out::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> NAT.forEach(out::accept));
 	}

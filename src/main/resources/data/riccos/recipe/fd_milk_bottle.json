@@ -3,10 +3,10 @@
  "category": "misc",
  "ingredients": [
   "minecraft:milk_bucket",
-  "minecraft:glass_bottle",
-  "minecraft:glass_bottle",
-  "minecraft:glass_bottle",
-  "minecraft:glass_bottle"
+  "riccos:bottiglia_allungata",
+  "riccos:bottiglia_allungata",
+  "riccos:bottiglia_allungata",
+  "riccos:bottiglia_allungata"
  ],
  "result": {
   "count": 4,

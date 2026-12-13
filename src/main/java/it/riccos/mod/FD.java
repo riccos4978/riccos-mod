@@ -499,7 +499,7 @@ public final class FD {
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			if (o.has("resto")) resti.put("riccos:" + n, o.get("resto").getAsString());
 			switch (k) {
-				case "item" -> reg(n, new Item(proprieta(n, o)));
+				case "item" -> reg(n, n.equals("milk_bottle") ? new Bottiglie.Bottiglia(proprieta(n, o)) : new Item(proprieta(n, o)));
 				case "knife" -> {
 					ToolMaterial m = n.startsWith("flint") ? ToolMaterial.STONE : n.startsWith("golden") ? ToolMaterial.GOLD
 						: n.startsWith("diamond") ? ToolMaterial.DIAMOND : n.startsWith("netherite") ? ToolMaterial.NETHERITE : ToolMaterial.IRON;
@@ -600,7 +600,7 @@ public final class FD {
 			}
 			p = p.food(fb.build(), cb.build());
 		} else if (o.has("milk")) {
-			p = p.stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE).component(net.minecraft.core.component.DataComponents.CONSUMABLE,
+			p = p.stacksTo(16).usingConvertsTo(item("riccos:bottiglia_allungata")).craftRemainder(item("riccos:bottiglia_allungata")).component(net.minecraft.core.component.DataComponents.CONSUMABLE,
 				Consumable.builder().consumeSeconds(1.6F).animation(net.minecraft.world.item.ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK)
 					.hasConsumeParticles(false).onConsume(ClearAllStatusEffectsConsumeEffect.INSTANCE).build());
 		}

@@ -29,6 +29,9 @@
   },
   "tipo=9": {
    "model": "riccos:block/bottiglia/succo_carota"
+  },
+  "tipo=10": {
+   "model": "riccos:block/bottiglia/milk_bottle"
   }
  }
 }

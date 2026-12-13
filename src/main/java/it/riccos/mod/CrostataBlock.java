@@ -27,10 +27,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CrostataBlock extends Block {
 	public static final IntegerProperty PEZZI = IntegerProperty.create("pezzi", 1, 4);
 
-	private static final VoxelShape NO = Block.box(1, 0, 1, 8, 4, 8);
-	private static final VoxelShape NE = Block.box(8, 0, 1, 15, 4, 8);
-	private static final VoxelShape SE = Block.box(8, 0, 8, 15, 4, 15);
-	private static final VoxelShape SO = Block.box(1, 0, 8, 8, 4, 15);
+	private static final VoxelShape NO = Block.box(2, 0, 2, 8, 4, 8);
+	private static final VoxelShape NE = Block.box(8, 0, 2, 14, 4, 8);
+	private static final VoxelShape SE = Block.box(8, 0, 8, 14, 4, 14);
+	private static final VoxelShape SO = Block.box(2, 0, 8, 8, 4, 14);
 	private static final VoxelShape[] SHAPES = {
 		NO,
 		Shapes.or(NO, NE),

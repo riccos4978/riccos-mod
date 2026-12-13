@@ -32,8 +32,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -157,16 +157,25 @@ public final class Natura2 {
 	}
 
 	interface Piazza {
-		boolean fai(FeaturePlaceContext<NoneFeatureConfiguration> c);
+		boolean fai(WorldGenLevel l, RandomSource r, BlockPos o);
 	}
 
+	@SuppressWarnings("unchecked")
 	private static void feature(String n, Piazza p) {
-		Registry.register(BuiltInRegistries.FEATURE, id(n), new Feature<>(NoneFeatureConfiguration.CODEC) {
+		final MapCodec<Feature>[] codec = new MapCodec[1];
+		Feature f = new Feature() {
 			@Override
-			public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-				return p.fai(c);
+			public MapCodec<? extends Feature> codec() {
+				return codec[0];
 			}
-		});
+
+			@Override
+			public boolean place(WorldGenLevel l, ChunkGenerator g, RandomSource r, BlockPos o) {
+				return p.fai(l, r, o);
+			}
+		};
+		codec[0] = MapCodec.unit(f);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, id(n), codec[0]);
 	}
 
 	private static void aggiungi(String n, GenerationStep.Decoration step, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
@@ -184,12 +193,10 @@ public final class Natura2 {
 	}
 
 	/** Sotto i pioppi: foglie secche, muschio e cespugli dello stesso colore delle foglie sopra. Sotto i ciliegi: foglie rosa. */
-	private static boolean sottobosco(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
+	private static boolean sottobosco(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 24; i++) {
-			BlockPos p = terreno(l, c.origin().offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
+			BlockPos p = terreno(l, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
 			if (!l.getBlockState(p).isAir() || !erboso(l.getBlockState(p.below()))) continue;
 			String colore = null;
 			for (int h = 2; h < 24 && colore == null; h++) {
@@ -226,12 +233,10 @@ public final class Natura2 {
 	}
 
 	/** Funghi a mensola sui fianchi dei tronchi: chiari sulle betulle, scuri sulle querce scure. */
-	private static boolean funghi(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
+	private static boolean funghi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 6; i++) {
-			BlockPos base = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.origin().offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
+			BlockPos base = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
 			for (int h = 1; h < 8; h++) {
 				BlockPos p = base.above(h);
 				BlockState s = l.getBlockState(p);
@@ -250,16 +255,14 @@ public final class Natura2 {
 	}
 
 	/** Pozza: poca acqua bassa in una conca piana del prato. */
-	private static boolean pozza(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
-		BlockPos o = l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, c.origin()).below();
-		if (!l.getBlockState(o).is(Blocks.GRASS_BLOCK)) return false;
+	private static boolean pozza(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos b0 = l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, o).below();
+		if (!l.getBlockState(b0).is(Blocks.GRASS_BLOCK)) return false;
 		double rx = 1.5 + r.nextDouble() * 1.5, rz = 1.5 + r.nextDouble() * 1.5;
 		List<BlockPos> acqua = new java.util.ArrayList<>();
 		for (int dx = -4; dx <= 4; dx++)
 			for (int dz = -4; dz <= 4; dz++)
-				if (dx * dx / (rx * rx) + dz * dz / (rz * rz) <= 1) acqua.add(o.offset(dx, 0, dz));
+				if (dx * dx / (rx * rx) + dz * dz / (rz * rz) <= 1) acqua.add(b0.offset(dx, 0, dz));
 		for (BlockPos p : acqua) {
 			if (!l.getBlockState(p).is(Blocks.GRASS_BLOCK) && !l.getBlockState(p).is(Blocks.DIRT)) return false;
 			if (!l.getBlockState(p.below()).isSolid()) return false;
@@ -278,12 +281,10 @@ public final class Natura2 {
 	}
 
 	/** Sassi sparsi: pietra e ciottolo nei prati, arenaria nel deserto e sulle spiagge, arenaria rossa nelle badlands. */
-	private static boolean sassi(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
+	private static boolean sassi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 4; i++) {
-			BlockPos p = terreno(l, c.origin().offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
+			BlockPos p = terreno(l, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
 			BlockState sotto = l.getBlockState(p.below());
 			String tipo;
 			if (sotto.is(Blocks.SAND)) tipo = "sandstone";
@@ -299,10 +300,8 @@ public final class Natura2 {
 	}
 
 	/** Tana: piccola buca nel fianco di una collina, con dentro foglie secche, muschio o un cespuglio. */
-	private static boolean tana(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
-		BlockPos p = terreno(l, c.origin());
+	private static boolean tana(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos p = terreno(l, o);
 		for (Direction d : Direction.Plane.HORIZONTAL) {
 			BlockPos a = p.relative(d), b = a.relative(d);
 			// collina: davanti a noi c'è terra piena per 2 blocchi e anche sopra
@@ -327,12 +326,10 @@ public final class Natura2 {
 	}
 
 	/** Chiazze di muschio sopra le pietre sparse (massi di pietra e ciottolo), non in montagna. */
-	private static boolean muschioPietre(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		RandomSource r = c.random();
+	private static boolean muschioPietre(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 16; i++) {
-			BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.origin().offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
+			BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
 			BlockState sotto = l.getBlockState(p.below());
 			if (!(sotto.is(Blocks.COBBLESTONE) || sotto.is(Blocks.MOSSY_COBBLESTONE) || sotto.is(Blocks.STONE) || sotto.is(Blocks.ANDESITE)
 				|| sotto.is(Blocks.GRANITE) || sotto.is(Blocks.DIORITE))) continue;
@@ -344,9 +341,7 @@ public final class Natura2 {
 	}
 
 	/** Negli abeti dei biomi freddi le foglie in cima diventano innevate. */
-	private static boolean abeti(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-		WorldGenLevel l = c.level();
-		BlockPos o = c.origin();
+	private static boolean abeti(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int x = 0; x < 16; x++)
 			for (int z = 0; z < 16; z++) {

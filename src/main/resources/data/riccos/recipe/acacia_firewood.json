@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "firewood",
+ "ingredients": [
+  "#minecraft:acacia_logs",
+  "#minecraft:acacia_logs",
+  "#minecraft:acacia_logs"
+ ],
+ "result": {
+  "id": "riccos:acacia_firewood",
+  "count": 12
+ }
+}

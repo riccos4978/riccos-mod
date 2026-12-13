@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:charcoal_log",
+ "result": {
+  "id": "riccos:charcoal_firewood",
+  "count": 4
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "firewood",
+ "ingredients": [
+  "#minecraft:mangrove_logs",
+  "#minecraft:mangrove_logs",
+  "#minecraft:mangrove_logs"
+ ],
+ "result": {
+  "id": "riccos:mangrove_firewood",
+  "count": 12
+ }
+}

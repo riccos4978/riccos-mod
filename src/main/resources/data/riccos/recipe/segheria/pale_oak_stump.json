@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#minecraft:pale_oak_logs",
+ "result": {
+  "id": "riccos:pale_oak_stump",
+  "count": 1
+ }
+}

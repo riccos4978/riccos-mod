@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "firewood",
+ "ingredients": [
+  "#minecraft:warped_stems",
+  "#minecraft:warped_stems",
+  "#minecraft:warped_stems"
+ ],
+ "result": {
+  "id": "riccos:warped_firewood",
+  "count": 12
+ }
+}

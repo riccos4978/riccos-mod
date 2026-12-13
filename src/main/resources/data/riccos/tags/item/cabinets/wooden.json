@@ -44,6 +44,8 @@
   {
    "id": "riccos:credenza_warped",
    "required": false
-  }
+  },
+  "riccos:credenza_pale_oak",
+  "riccos:credenza_poplar"
  ]
 }

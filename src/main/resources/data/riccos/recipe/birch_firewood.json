@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "firewood",
+ "ingredients": [
+  "#minecraft:birch_logs",
+  "#minecraft:birch_logs",
+  "#minecraft:birch_logs"
+ ],
+ "result": {
+  "id": "riccos:birch_firewood",
+  "count": 12
+ }
+}

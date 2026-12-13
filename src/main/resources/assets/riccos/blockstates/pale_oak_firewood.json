@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,pezzi=1": {
+   "model": "riccos:block/firewood/pale_oak_1"
+  },
+  "facing=north,pezzi=2": {
+   "model": "riccos:block/firewood/pale_oak_2"
+  },
+  "facing=north,pezzi=3": {
+   "model": "riccos:block/firewood/pale_oak_3"
+  },
+  "facing=north,pezzi=4": {
+   "model": "riccos:block/firewood/pale_oak_4"
+  },
+  "facing=east,pezzi=1": {
+   "model": "riccos:block/firewood/pale_oak_1",
+   "y": 90
+  },
+  "facing=east,pezzi=2": {
+   "model": "riccos:block/firewood/pale_oak_2",
+   "y": 90
+  },
+  "facing=east,pezzi=3": {
+   "model": "riccos:block/firewood/pale_oak_3",
+   "y": 90
+  },
+  "facing=east,pezzi=4": {
+   "model": "riccos:block/firewood/pale_oak_4",
+   "y": 90
+  },
+  "facing=south,pezzi=1": {
+   "model": "riccos:block/firewood/pale_oak_1",
+   "y": 180
+  },
+  "facing=south,pezzi=2": {
+   "model": "riccos:block/firewood/pale_oak_2",
+   "y": 180
+  },
+  "facing=south,pezzi=3": {
+   "model": "riccos:block/firewood/pale_oak_3",
+   "y": 180
+  },
+  "facing=south,pezzi=4": {
+   "model": "riccos:block/firewood/pale_oak_4",
+   "y": 180
+  },
+  "facing=west,pezzi=1": {
+   "model": "riccos:block/firewood/pale_oak_1",
+   "y": 270
+  },
+  "facing=west,pezzi=2": {
+   "model": "riccos:block/firewood/pale_oak_2",
+   "y": 270
+  },
+  "facing=west,pezzi=3": {
+   "model": "riccos:block/firewood/pale_oak_3",
+   "y": 270
+  },
+  "facing=west,pezzi=4": {
+   "model": "riccos:block/firewood/pale_oak_4",
+   "y": 270
+  }
+ }
+}

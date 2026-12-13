@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:willow_planks",
+ "result": {
+  "id": "riccos:willow_sign",
+  "count": 1
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#minecraft:mangrove_logs",
+ "result": {
+  "id": "riccos:mangrove_firewood",
+  "count": 4
+ }
+}

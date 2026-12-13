@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#minecraft:cherry_logs",
+ "result": {
+  "id": "riccos:cherry_stump",
+  "count": 1
+ }
+}

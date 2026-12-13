@@ -272,7 +272,7 @@ public final class Persiane {
 		return b;
 	}
 
-	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal"};
+	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "charcoal"};
 
 	public static void registra() {
 		for (String l : LEGNI) {

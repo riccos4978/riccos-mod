@@ -28,5 +28,13 @@
   "recipes": [
    "riccos:cd_pumpkin_slice_crate"
   ]
- }
+ },
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:all_mods_loaded",
+   "values": [
+    "farmersdelight"
+   ]
+  }
+ ]
 }

@@ -1,12 +1,17 @@
 {
- "type": "minecraft:crafting_shapeless",
- "category": "building",
- "ingredients": [
-  "minecraft:dirt",
-  "minecraft:red_sand"
- ],
- "result": {
-  "id": "riccos:ferruginous_dirt",
-  "count": 2
- }
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#N#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:dirt",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "riccos:ferruginous_dirt",
+    "count": 8
+  }
 }

@@ -24,7 +24,6 @@ public final class Pietre {
 	static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
 		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "crimson", "warped"};
-	static Block fangoRosso;
 
 	static final String[] PILASTRI = {"stone", "granite", "diorite", "andesite", "deepslate", "tuff", "dripstone", "blackstone", "sandstone", "red_sandstone",
 		"end_stone", "prismarine", "cinnabar", "sulfur", "mud", "ferruginous_mud"};
@@ -109,27 +108,8 @@ public final class Pietre {
 		Fango.blocco("fungo_mensola_betulla", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
 		Fango.blocco("fungo_mensola", p -> new FungoMensola(p.noCollision().noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM);
 		// fango rosso
-		fangoRosso = Fango.blocco("ferruginous_mud", MudBlock::new, Blocks.MUD);
 		Fango.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);
 		set("ferruginous_mud_brick", "ferruginous_mud_bricks", Blocks.MUD_BRICKS);
 
-		// bottiglia d'acqua sulla terra ferruginosa → fango rosso
-		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-			ItemStack st = player.getItemInHand(hand);
-			if (!st.is(Items.POTION)) return InteractionResult.PASS;
-			PotionContents pc = st.get(DataComponents.POTION_CONTENTS);
-			if (pc == null || !pc.is(Potions.WATER)) return InteractionResult.PASS;
-			BlockPos pos = hit.getBlockPos();
-			if (!level.getBlockState(pos).is(Costruzione.FERRUGINOSA)) return InteractionResult.PASS;
-			if (!level.isClientSide()) {
-				level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
-				player.setItemInHand(hand, ItemUtils.createFilledResult(st, player, new ItemStack(Items.GLASS_BOTTLE)));
-				level.setBlockAndUpdate(pos, fangoRosso.defaultBlockState());
-				if (level instanceof ServerLevel sl)
-					for (int i = 0; i < 5; i++)
-						sl.sendParticles(ParticleTypes.SPLASH, pos.getX() + sl.getRandom().nextDouble(), pos.getY() + 1, pos.getZ() + sl.getRandom().nextDouble(), 1, 0, 0, 0, 1);
-			}
-			return InteractionResult.SUCCESS;
-		});
 	}
 }

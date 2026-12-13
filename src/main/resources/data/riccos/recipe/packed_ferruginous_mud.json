@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "riccos:ferruginous_mud",
+    "riccos:ferruginous_dirt",
     "minecraft:wheat"
   ],
   "result": {

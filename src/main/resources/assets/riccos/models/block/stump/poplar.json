@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "minecraft:block/poplar_log",
-  "top": "minecraft:block/poplar_log_top",
+  "top": "riccos:block/stump/poplar_top",
   "side": "minecraft:block/poplar_log"
  },
  "elements": [

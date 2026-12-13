@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "riccos:block/willow_log",
-  "top": "riccos:block/willow_log_top",
+  "top": "riccos:block/stump/willow_top",
   "side": "riccos:block/willow_log"
  },
  "elements": [

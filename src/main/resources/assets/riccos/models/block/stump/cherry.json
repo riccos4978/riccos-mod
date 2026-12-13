@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "minecraft:block/cherry_log",
-  "top": "minecraft:block/cherry_log_top",
+  "top": "riccos:block/stump/cherry_top",
   "side": "minecraft:block/cherry_log"
  },
  "elements": [

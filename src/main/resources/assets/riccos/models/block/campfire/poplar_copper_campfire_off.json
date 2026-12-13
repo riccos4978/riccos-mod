@@ -1,0 +1,8 @@
+{
+ "parent": "riccos:block/campfire/template_campfire_off",
+ "textures": {
+  "campfire_ash": "riccos:block/campfire/campfire_ash",
+  "log_1": "riccos:block/campfire/poplar_campfire_log_1",
+  "particle": "riccos:block/campfire/poplar_campfire_log_1"
+ }
+}

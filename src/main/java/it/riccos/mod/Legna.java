@@ -36,7 +36,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Tronchetti di legna (cataste fino a 4), ceppi spezzati e segheria per il legno. */
 public final class Legna {
 	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "crimson", "warped", "willow", "charcoal"};
-	public static final List<Item> TRONCHETTI = new ArrayList<>();
 	public static Block SEGHERIA;
 	public static net.minecraft.world.inventory.MenuType<SegheriaMenu> SEGHERIA_MENU;
 	public static net.minecraft.world.entity.EntityType<Sedile> SEDILE;
@@ -60,50 +59,6 @@ public final class Legna {
 
 	static Item.Properties ip(String n) {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
-	}
-
-	/** Catasta di tronchetti: si piazza a terra, fino a 4 nello stesso blocco. */
-	public static class Catasta extends HorizontalDirectionalBlock {
-		public static final IntegerProperty PEZZI = IntegerProperty.create("pezzi", 1, 4);
-		private static final VoxelShape[] FORME = {
-			Block.box(0, 0, 0, 8, 8, 16),
-			Block.box(0, 0, 0, 16, 8, 16),
-			Shapes.or(Block.box(0, 0, 0, 16, 8, 16), Block.box(0, 8, 0, 8, 16, 16)),
-			Block.box(0, 0, 0, 16, 16, 16)};
-
-		public Catasta(Properties p) {
-			super(p);
-			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(PEZZI, 1));
-		}
-
-		@Override
-		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(FACING, PEZZI);
-		}
-
-		@Override
-		public BlockState getStateForPlacement(BlockPlaceContext c) {
-			BlockState s = c.getLevel().getBlockState(c.getClickedPos());
-			if (s.is(this)) return s.setValue(PEZZI, Math.min(4, s.getValue(PEZZI) + 1));
-			return defaultBlockState().setValue(FACING, c.getHorizontalDirection());
-		}
-
-		@Override
-		protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
-			return !c.isSecondaryUseActive() && c.getItemInHand().is(asItem()) && s.getValue(PEZZI) < 4 || super.canBeReplaced(s, c);
-		}
-
-		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-			VoxelShape v = FORME[s.getValue(PEZZI) - 1];
-			Direction d = s.getValue(FACING);
-			if (d == Direction.EAST || d == Direction.WEST) {
-				final VoxelShape[] out = {Shapes.empty()};
-				v.forAllBoxes((x1, y1, z1, x2, y2, z2) -> out[0] = Shapes.or(out[0], Shapes.box(z1, y1, x1, z2, y2, x2)));
-				return out[0];
-			}
-			return v;
-		}
 	}
 
 	/** Ceppo spezzato: mezzo tronco, da sgabello vicino al falò. */
@@ -212,13 +167,19 @@ public final class Legna {
 	public static void registra() {
 		for (String l : LEGNI) {
 			Block base = l.equals("crimson") || l.equals("warped") ? Blocks.CRIMSON_PLANKS : Blocks.OAK_PLANKS;
-			String n = l + "_firewood";
-			Block c = Registry.register(BuiltInRegistries.BLOCK, id(n), new Catasta(bp(n, base).noOcclusion().strength(1.0F)));
-			TRONCHETTI.add(Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(c, ip(n).useBlockDescriptionPrefix())));
 			String cp = l + "_stump";
 			Block ce = Registry.register(BuiltInRegistries.BLOCK, id(cp), new Ceppo(bp(cp, base).strength(2.0F)));
 			Registry.register(BuiltInRegistries.ITEM, id(cp), new BlockItem(ce, ip(cp).useBlockDescriptionPrefix()));
 		}
+		// falò di salice e pioppo (Nemo's Campfires, MIT): normale, delle anime, di rame
+		for (String l : new String[] {"willow", "poplar"})
+			for (String v : new String[] {"", "soul_", "copper_"}) {
+				String n = l + "_" + v + "campfire";
+				Block f = Registry.register(BuiltInRegistries.BLOCK, id(n), new net.minecraft.world.level.block.CampfireBlock(!v.equals("soul_"), v.equals("soul_") ? 2 : 1,
+					bp(n, v.equals("soul_") ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE)));
+				Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(f, ip(n).useBlockDescriptionPrefix()));
+				((net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType) net.minecraft.world.level.block.entity.BlockEntityTypes.CAMPFIRE).addValidBlock(f);
+			}
 		SEGHERIA = Registry.register(BuiltInRegistries.BLOCK, id("segheria"), new Segheria(bp("segheria", Blocks.OAK_PLANKS).noOcclusion().strength(2.0F)));
 		Registry.register(BuiltInRegistries.ITEM, id("segheria"), new BlockItem(SEGHERIA, ip("segheria").useBlockDescriptionPrefix()));
 		SEGHERIA_MENU = Registry.register(BuiltInRegistries.MENU, id("segheria"), new net.minecraft.world.inventory.MenuType<>(SegheriaMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));

@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "riccos:block/charcoal_log",
-  "top": "riccos:block/charcoal_log_top",
+  "top": "riccos:block/stump/charcoal_top",
   "side": "riccos:block/charcoal_log"
  },
  "elements": [

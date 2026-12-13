@@ -1,8 +1,0 @@
-{
- "type": "minecraft:stonecutting",
- "ingredient": "#riccos:willow_logs",
- "result": {
-  "id": "riccos:willow_firewood",
-  "count": 4
- }
-}

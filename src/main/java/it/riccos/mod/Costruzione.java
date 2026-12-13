@@ -122,7 +122,8 @@ public final class Costruzione {
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo).*")) return "ceramica";
-		if (n.matches(".*(willow|charcoal|hollow|firewood|stump|segheria).*")) return "legna";
+		if (n.matches(".*campfire")) return "decorazioni";
+		if (n.matches(".*(willow|charcoal|hollow|stump|segheria).*")) return "legna";
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
 		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet|rice_bale|canvas")) return "cucina";
 		if (FD.IDS.contains(n)) return "cucina";
@@ -145,7 +146,7 @@ public final class Costruzione {
 		"willow_(leaves|sapling|fronds)",
 		"charcoal_.*",
 		"(stripped_)?hollow_.*",
-		"segheria", ".*_firewood", ".*_stump"};
+		"segheria", ".*_stump"};
 	static final String[] GRUPPI_NATURA = {
 		"camomilla|lavanda|stella_alpina|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",
@@ -154,7 +155,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello.*|grembiule", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		".*basket", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign"};
+		".*basket", ".*campfire", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"pentola|fornello|skillet|tagliere|cutting_board|.*_knife|credenza_.*|ricettario|cappello_cuoco|grembiule",

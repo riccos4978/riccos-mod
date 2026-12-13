@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "particle": "minecraft:block/oak_log",
-  "top": "minecraft:block/oak_log_top",
+  "top": "riccos:block/stump/oak_top",
   "side": "minecraft:block/oak_log"
  },
  "elements": [

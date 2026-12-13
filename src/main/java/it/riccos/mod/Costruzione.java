@@ -148,7 +148,7 @@ public final class Costruzione {
 		"(stripped_)?hollow_.*",
 		"segheria", ".*_stump"};
 	static final String[] GRUPPI_NATURA = {
-		"camomilla|lavanda|stella_alpina|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
+		"camomilla|lavanda|lavanda_alta|stella_alpina|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",
 		"wild_.*",
 		"rich_soil.*|organic_compost|.*_mushroom_colony|ferruginous_dirt|salgemma"};

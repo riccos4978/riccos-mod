@@ -172,6 +172,9 @@ public final class Fiori {
 	public static void registra() {
 		Block lav = blocco("lavanda", new FioreBonemeal(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
 		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
+		// lavanda alta: fiore di due blocchi, col farina d'ossa ne fa cadere un'altra (come i fiori alti vanilla)
+		Block lavAlta = blocco("lavanda_alta", new net.minecraft.world.level.block.TallFlowerBlock(pr("lavanda_alta", Blocks.LILAC)));
+		oggetto("lavanda_alta", new DoubleHighBlockItem(lavAlta, ip("lavanda_alta").useBlockDescriptionPrefix()));
 		Block ste = blocco("stella_alpina", new FioreBonemeal(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
 		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
 		Block tifa = blocco("tifa", new Tifa(pr("tifa", Blocks.PEONY)));

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:disk",
+ "half_height": 1,
+ "radius": {
+  "type": "minecraft:uniform",
+  "min_inclusive": 2,
+  "max_inclusive": 5
+ },
+ "state_provider": {
+  "id": "minecraft:clay"
+ },
+ "target": {
+  "type": "minecraft:matching_blocks",
+  "blocks": [
+   "minecraft:dirt",
+   "minecraft:clay",
+   "minecraft:sand",
+   "minecraft:gravel",
+   "minecraft:mud",
+   "minecraft:coarse_dirt"
+  ]
+ }
+}

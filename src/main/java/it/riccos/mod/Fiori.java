@@ -198,6 +198,9 @@ public final class Fiori {
 		genera("patch_fiori_azzurri", Biomes.RIVER, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.SWAMP);
 		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
+		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),
+			GenerationStep.Decoration.UNDERGROUND_ORES, pf("argilla_extra"));
 		// Colture selvatiche di Farmer's Delight (MIT): barbabietola, carota, patata, cipolla, pomodoro (cavolo tolto).
 		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes", "wild_cabbages"}) {
 			Block b = blocco(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));

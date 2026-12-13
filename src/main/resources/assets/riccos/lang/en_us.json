@@ -724,5 +724,9 @@
   "block.riccos.wild_onions": "Wild Onions",
   "item.riccos.wild_onions": "Wild Onions",
   "block.riccos.wild_tomatoes": "Wild Tomatoes",
-  "item.riccos.wild_tomatoes": "Wild Tomatoes"
+  "item.riccos.wild_tomatoes": "Wild Tomatoes",
+  "block.riccos.wild_cabbages": "Wild Lettuce",
+  "item.riccos.wild_cabbages": "Wild Lettuce",
+  "block.riccos.wild_rice": "Wild Rice",
+  "item.riccos.wild_rice": "Wild Rice"
 }

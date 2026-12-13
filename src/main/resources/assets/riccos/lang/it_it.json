@@ -709,5 +709,9 @@
   "block.riccos.wild_onions": "Cipolle selvatiche",
   "item.riccos.wild_onions": "Cipolle selvatiche",
   "block.riccos.wild_tomatoes": "Pomodori selvatici",
-  "item.riccos.wild_tomatoes": "Pomodori selvatici"
+  "item.riccos.wild_tomatoes": "Pomodori selvatici",
+  "block.riccos.wild_cabbages": "Lattuga selvatica",
+  "item.riccos.wild_cabbages": "Lattuga selvatica",
+  "block.riccos.wild_rice": "Riso selvatico",
+  "item.riccos.wild_rice": "Riso selvatico"
 }

@@ -196,7 +196,7 @@ public final class Fiori {
 		genera("patch_fiori_magenta", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
 		// Colture selvatiche di Farmer's Delight (MIT): barbabietola, carota, patata, cipolla, pomodoro (cavolo tolto).
-		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes"}) {
+		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes", "wild_cabbages"}) {
 			Block b = blocco(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));
 			oggetto(c, new BlockItem(b, ip(c).useBlockDescriptionPrefix()));
 		}
@@ -205,5 +205,10 @@ public final class Fiori {
 		genera("patch_wild_potatoes", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST);
 		genera("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
 		genera("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+		genera("patch_wild_cabbages", Biomes.TAIGA, Biomes.MEADOW, Biomes.FOREST);
+		// Riso selvatico di Farmer's Delight: come la tifa, cresce in acqua.
+		Block riso = blocco("wild_rice", new Tifa(pr("wild_rice", Blocks.PEONY)));
+		oggetto("wild_rice", new DoubleHighBlockItem(riso, ip("wild_rice").useBlockDescriptionPrefix()));
+		genera("patch_wild_rice", Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
 	}
 }

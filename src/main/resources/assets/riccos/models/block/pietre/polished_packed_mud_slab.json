@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "riccos:block/pietre/polished_packed_mud",
+    "side": "riccos:block/pietre/polished_packed_mud",
+    "top": "riccos:block/pietre/polished_packed_mud"
+  }
+}

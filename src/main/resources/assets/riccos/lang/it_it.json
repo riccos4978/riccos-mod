@@ -1685,5 +1685,13 @@
   "item.riccos.carved_crimson": "Intaglio di legno cremisi",
   "block.riccos.carved_warped": "Intaglio di legno distorto",
   "item.riccos.carved_warped": "Intaglio di legno distorto",
-  "itemGroup.riccos.colorati": "riccos: blocchi colorati"
+  "itemGroup.riccos.colorati": "riccos: blocchi colorati",
+  "block.riccos.polished_packed_mud": "Fango compatto levigato",
+  "block.riccos.polished_packed_mud_stairs": "Scale di fango compatto levigato",
+  "block.riccos.polished_packed_mud_slab": "Lastra di fango compatto levigato",
+  "block.riccos.polished_packed_mud_wall": "Muretto di fango compatto levigato",
+  "item.riccos.polished_packed_mud": "Fango compatto levigato",
+  "item.riccos.polished_packed_mud_stairs": "Scale di fango compatto levigato",
+  "item.riccos.polished_packed_mud_slab": "Lastra di fango compatto levigato",
+  "item.riccos.polished_packed_mud_wall": "Muretto di fango compatto levigato"
 }

@@ -1,13 +1,13 @@
 {
- "variants": {
-  "type=bottom": {
-   "model": "riccos:block/red_terracotta_slab"
-  },
-  "type=double": {
-   "model": "minecraft:block/red_terracotta"
-  },
-  "type=top": {
-   "model": "riccos:block/red_terracotta_slab_top"
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/red_terracotta_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/red_terracotta_slab_double"
+    },
+    "type=top": {
+      "model": "riccos:block/red_terracotta_slab_top"
+    }
   }
- }
 }

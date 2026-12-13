@@ -1700,5 +1700,13 @@
   "item.riccos.carved_crimson": "Carved Crimson",
   "block.riccos.carved_warped": "Carved Warped",
   "item.riccos.carved_warped": "Carved Warped",
-  "itemGroup.riccos.colorati": "riccos: colored blocks"
+  "itemGroup.riccos.colorati": "riccos: colored blocks",
+  "block.riccos.polished_packed_mud": "Polished Packed Mud",
+  "block.riccos.polished_packed_mud_stairs": "Polished Packed Mud Stairs",
+  "block.riccos.polished_packed_mud_slab": "Polished Packed Mud Slab",
+  "block.riccos.polished_packed_mud_wall": "Polished Packed Mud Wall",
+  "item.riccos.polished_packed_mud": "Polished Packed Mud",
+  "item.riccos.polished_packed_mud_stairs": "Polished Packed Mud Stairs",
+  "item.riccos.polished_packed_mud_slab": "Polished Packed Mud Slab",
+  "item.riccos.polished_packed_mud_wall": "Polished Packed Mud Wall"
 }

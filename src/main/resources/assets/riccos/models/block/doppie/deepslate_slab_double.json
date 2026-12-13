@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/doppie/deepslate_slab_side",
+    "top": "minecraft:block/deepslate_top",
+    "bottom": "minecraft:block/deepslate_top"
+  }
+}

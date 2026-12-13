@@ -52,6 +52,7 @@ public final class Pietre {
 		set("polished_dark_prismarine", "polished_dark_prismarine", Blocks.DARK_PRISMARINE);
 		set("smooth_dark_prismarine", "smooth_dark_prismarine", Blocks.DARK_PRISMARINE);
 		set("polished_dripstone", "polished_dripstone", Blocks.DRIPSTONE_BLOCK);
+		set("polished_packed_mud", "polished_packed_mud", Blocks.PACKED_MUD);
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
 		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", v(c + "_terracotta"));
 		for (String w : LEGNI) Fango.blocco("carved_" + w, Block::new, v(w + "_planks"));

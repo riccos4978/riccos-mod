@@ -7,7 +7,7 @@
       "model": "riccos:block/pietre/polished_dark_prismarine_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/pietre/polished_dark_prismarine"
+      "model": "riccos:block/doppie/polished_dark_prismarine_slab_double"
     }
   }
 }

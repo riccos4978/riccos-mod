@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:polished_packed_mud",
+  "result": {
+    "id": "riccos:polished_packed_mud_slab",
+    "count": 2
+  }
+}

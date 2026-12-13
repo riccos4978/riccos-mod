@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/doppie/packed_mud_slab_side",
+    "top": "minecraft:block/packed_mud",
+    "bottom": "minecraft:block/packed_mud"
+  }
+}

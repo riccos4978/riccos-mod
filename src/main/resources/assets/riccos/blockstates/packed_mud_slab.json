@@ -1,13 +1,13 @@
 {
- "variants": {
-  "type=bottom": {
-   "model": "riccos:block/packed_mud_slab"
-  },
-  "type=double": {
-   "model": "minecraft:block/packed_mud"
-  },
-  "type=top": {
-   "model": "riccos:block/packed_mud_slab_top"
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/packed_mud_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/packed_mud_slab_double"
+    },
+    "type=top": {
+      "model": "riccos:block/packed_mud_slab_top"
+    }
   }
- }
 }

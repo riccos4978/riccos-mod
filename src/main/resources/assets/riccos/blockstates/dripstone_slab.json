@@ -7,7 +7,7 @@
       "model": "riccos:block/pietre/dripstone_slab_top"
     },
     "type=double": {
-      "model": "minecraft:block/dripstone_block"
+      "model": "riccos:block/doppie/dripstone_slab_double"
     }
   }
 }

@@ -1813,5 +1813,7 @@
   "block.riccos.nido_gallina": "Nido di gallina",
   "item.riccos.nido_gallina": "Nido di gallina",
   "block.riccos.neve_dentro": "Neve",
-  "item.riccos.neve_dentro": "Neve"
+  "item.riccos.neve_dentro": "Neve",
+  "block.riccos.chiseled_mud_bricks": "Mattoni di fango cesellati",
+  "item.riccos.chiseled_mud_bricks": "Mattoni di fango cesellati"
 }

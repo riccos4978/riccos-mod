@@ -11,7 +11,12 @@ jobs:
         with: { gradle-version: '9.8.2' }
       - run: gradle compileJava || true
       - run: |
-          JAR=$(find ~/.gradle -name "minecraft-merged-deobf-*.jar" | grep -v sources | head -1); echo "JAR $JAR"
-          CJ=$(find ~/.gradle -name "minecraft-*.jar" | grep -iE "client|common|server" | head -5); echo "$CJ"
-          for J in $(find ~/.gradle -name "*.jar" -path "*minecraft*" | head -20); do unzip -l "$J" 2>/dev/null | grep -q "version.json" && { echo "== $J"; unzip -p "$J" version.json | head -20; }; done
-          for J in $(find ~/.gradle -name "*.jar" -path "*minecraft*" | head -20); do unzip -l "$J" 2>/dev/null | grep -q "data/minecraft/worldgen/structure/igloo.json" && { echo "== DATA $J"; unzip -p "$J" data/minecraft/worldgen/structure/trail_ruins.json; echo; unzip -p "$J" data/minecraft/worldgen/structure_set/trail_ruins.json; echo; unzip -p "$J" data/minecraft/worldgen/template_pool/trail_ruins/tower.json | head -c 900; echo; unzip -l "$J" | grep "structure/trail_ruins/tower" | head -3; break; }; done
+          J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
+          unzip -l "$J" | grep -E "worldgen/(structure|structure_set)/(trail_ruins|igloo|villages|pillager_outpost)" | head
+          unzip -p "$J" data/minecraft/worldgen/structure/trail_ruins.json; echo
+          unzip -p "$J" data/minecraft/worldgen/structure/igloo.json; echo
+          unzip -p "$J" data/minecraft/worldgen/structure_set/trail_ruins.json; echo
+          unzip -l "$J" | grep "template_pool/trail_ruins" | head -3
+          unzip -p "$J" data/minecraft/worldgen/template_pool/trail_ruins/tower.json | head -c 700; echo
+          unzip -l "$J" | grep "structure/trail_ruins/tower/tower_1" | head -3
+          unzip -p "$J" data/minecraft/structure/trail_ruins/tower/tower_1.nbt > /tmp/t.nbt; python3 -c "import gzip;d=gzip.open('/tmp/t.nbt').read();print(len(d));print(d[:400])"

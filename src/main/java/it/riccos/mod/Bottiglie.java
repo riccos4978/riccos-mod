@@ -147,7 +147,7 @@ public final class Bottiglie {
 		}
 
 		boolean aggiungi(ItemStack mano, Player pl) {
-			if (bottiglie.size() >= 6) return false;
+			if (bottiglie.size() >= 4) return false;
 			if (level != null && !level.isClientSide()) {
 				bottiglie.add(mano.copyWithCount(1));
 				if (!pl.isCreative()) mano.shrink(1);

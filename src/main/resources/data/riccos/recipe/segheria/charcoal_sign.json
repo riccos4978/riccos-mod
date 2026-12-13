@@ -1,8 +1,0 @@
-{
- "type": "minecraft:stonecutting",
- "ingredient": "riccos:charcoal_planks",
- "result": {
-  "id": "riccos:charcoal_sign",
-  "count": 1
- }
-}

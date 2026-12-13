@@ -66,10 +66,10 @@ public final class Legna {
 	public static class Catasta extends HorizontalDirectionalBlock {
 		public static final IntegerProperty PEZZI = IntegerProperty.create("pezzi", 1, 4);
 		private static final VoxelShape[] FORME = {
-			Block.box(0.5, 0, 1, 5.5, 5, 15),
-			Shapes.or(Block.box(0.5, 0, 1, 5.5, 5, 15), Block.box(5.5, 0, 1, 10.5, 5, 15)),
-			Block.box(0.5, 0, 1, 15.5, 5, 15),
-			Shapes.or(Block.box(0.5, 0, 1, 15.5, 5, 15), Block.box(3, 5, 1, 13, 10, 15))};
+			Block.box(0, 0, 0, 8, 8, 16),
+			Block.box(0, 0, 0, 16, 8, 16),
+			Shapes.or(Block.box(0, 0, 0, 16, 8, 16), Block.box(0, 8, 0, 8, 16, 16)),
+			Block.box(0, 0, 0, 16, 16, 16)};
 
 		public Catasta(Properties p) {
 			super(p);
@@ -120,7 +120,7 @@ public final class Legna {
 			if (!level.isClientSide()) {
 				if (!level.getEntitiesOfClass(Sedile.class, new net.minecraft.world.phys.AABB(pos)).isEmpty()) return InteractionResult.FAIL;
 				Sedile sed = new Sedile(SEDILE, level);
-				sed.setPos(pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
+				sed.setPos(pos.getX() + 0.5, pos.getY() + 0.45, pos.getZ() + 0.5);
 				level.addFreshEntity(sed);
 				player.startRiding(sed);
 			}
@@ -133,13 +133,15 @@ public final class Legna {
 		}
 	}
 
-	/** Sedile invisibile sul ceppo: sparisce quando ti alzi o il ceppo non c'è più. */
-	public static class Sedile extends net.minecraft.world.entity.decoration.ArmorStand {
-		public Sedile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.ArmorStand> t, Level l) {
+	/** Sedile invisibile sul ceppo (come un cuscino): niente vita, sparisce quando ti alzi o il ceppo non c'è più. */
+	public static class Sedile extends net.minecraft.world.entity.Entity {
+		public Sedile(net.minecraft.world.entity.EntityType<?> t, Level l) {
 			super(t, l);
-			setInvisible(true);
-			setNoGravity(true);
-			setSilent(true);
+			noPhysics = true;
+		}
+
+		@Override
+		protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) {
 		}
 
 		@Override
@@ -148,11 +150,18 @@ public final class Legna {
 		}
 
 		@Override
+		protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+		}
+
+		@Override
+		protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+		}
+
+		@Override
 		public void tick() {
 			super.tick();
 			if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof Ceppo))) discard();
 		}
-
 	}
 
 	/** Menu della segheria: è il menu del tagliapietre, ma resta aperto sulla segheria. */
@@ -215,7 +224,6 @@ public final class Legna {
 		SEGHERIA_MENU = Registry.register(BuiltInRegistries.MENU, id("segheria"), new net.minecraft.world.inventory.MenuType<>(SegheriaMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 		net.minecraft.resources.ResourceKey<net.minecraft.world.entity.EntityType<?>> ks = ResourceKey.create(Registries.ENTITY_TYPE, id("sedile"));
 		SEDILE = Registry.register(BuiltInRegistries.ENTITY_TYPE, ks, net.minecraft.world.entity.EntityType.Builder.<Sedile>of(Sedile::new, net.minecraft.world.entity.MobCategory.MISC)
-			.sized(0.4F, 0.2F).noLootTable().clientTrackingRange(10).build(ks));
-		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEDILE, net.minecraft.world.entity.decoration.ArmorStand.createAttributes());
+			.sized(0.01F, 0.01F).noLootTable().clientTrackingRange(10).build(ks));
 	}
 }

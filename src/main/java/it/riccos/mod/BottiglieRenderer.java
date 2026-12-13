@@ -25,7 +25,7 @@ public class BottiglieRenderer implements BlockEntityRenderer<Bottiglie.BE, Bott
 		}
 	}
 
-	private static final float[][] POS = {{-5, -3.5F}, {0, -3.5F}, {5, -3.5F}, {-5, 3.5F}, {0, 3.5F}, {5, 3.5F}};
+	private static final float[][] POS = {{-4, -4}, {4, -4}, {-4, 4}, {4, 4}};
 	private final BlockModelResolver resolver;
 
 	public BottiglieRenderer(BlockEntityRendererProvider.Context ctx) {
@@ -40,7 +40,7 @@ public class BottiglieRenderer implements BlockEntityRenderer<Bottiglie.BE, Bott
 	@Override
 	public void extractRenderState(Bottiglie.BE be, Stato s, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay crumb) {
 		BlockEntityRenderState.extractBase(be, s, crumb);
-		s.n = Math.min(6, be.bottiglie.size());
+		s.n = Math.min(4, be.bottiglie.size());
 		for (int i = 0; i < s.n; i++)
 			resolver.update(s.modelli[i], Bottiglie.MODELLO.defaultBlockState().setValue(Bottiglie.Modello.TIPO, Bottiglie.tipo(be.bottiglie.get(i))),
 				DisplayRenderer.BLOCK_DISPLAY_CONTEXT);

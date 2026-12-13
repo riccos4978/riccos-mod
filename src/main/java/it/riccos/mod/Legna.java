@@ -38,6 +38,14 @@ public final class Legna {
 	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "crimson", "warped", "willow", "charcoal"};
 	public static final List<Item> TRONCHETTI = new ArrayList<>();
 	public static Block SEGHERIA;
+	public static net.minecraft.world.inventory.MenuType<SegheriaMenu> SEGHERIA_MENU;
+	public static net.minecraft.world.entity.EntityType<Sedile> SEDILE;
+
+	/** Legno: tronchi e assi, gli unici oggetti che la segheria accetta (e che il tagliapietre rifiuta). */
+	public static boolean legno(net.minecraft.world.item.ItemStack st) {
+		return st.is(net.minecraft.tags.ItemTags.LOGS) || st.is(net.minecraft.tags.ItemTags.PLANKS)
+			|| BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().startsWith("charcoal_log");
+	}
 
 	private Legna() {
 	}
@@ -107,6 +115,40 @@ public final class Legna {
 		}
 
 		@Override
+		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+			if (player.isShiftKeyDown() || player.isPassenger()) return InteractionResult.PASS;
+			if (!level.isClientSide()) {
+				if (!level.getEntitiesOfClass(Sedile.class, new net.minecraft.world.phys.AABB(pos)).isEmpty()) return InteractionResult.FAIL;
+				Sedile sed = new Sedile(SEDILE, level);
+				sed.setPos(pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
+				level.addFreshEntity(sed);
+				player.startRiding(sed);
+			}
+			return InteractionResult.SUCCESS;
+		}
+	}
+
+	/** Sedile invisibile sul ceppo: sparisce quando ti alzi o il ceppo non c'è più. */
+	public static class Sedile extends net.minecraft.world.entity.decoration.ArmorStand {
+		public Sedile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.ArmorStand> t, Level l) {
+			super(t, l);
+			setInvisible(true);
+			setNoGravity(true);
+			setSilent(true);
+		}
+
+		@Override
+		public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource src, float d) {
+			return false;
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof Ceppo))) discard();
+		}
+
+		@Override
 		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
 			return FORMA;
 		}
@@ -116,9 +158,18 @@ public final class Legna {
 	public static class SegheriaMenu extends StonecutterMenu {
 		private final ContainerLevelAccess accesso;
 
+		public SegheriaMenu(int id, Inventory inv) {
+			this(id, inv, ContainerLevelAccess.NULL);
+		}
+
 		public SegheriaMenu(int id, Inventory inv, ContainerLevelAccess a) {
 			super(id, inv, a);
 			accesso = a;
+		}
+
+		@Override
+		public net.minecraft.world.inventory.MenuType<?> getType() {
+			return SEGHERIA_MENU;
 		}
 
 		@Override
@@ -160,12 +211,10 @@ public final class Legna {
 		}
 		SEGHERIA = Registry.register(BuiltInRegistries.BLOCK, id("segheria"), new Segheria(bp("segheria", Blocks.OAK_PLANKS).noOcclusion().strength(2.0F)));
 		Registry.register(BuiltInRegistries.ITEM, id("segheria"), new BlockItem(SEGHERIA, ip("segheria").useBlockDescriptionPrefix()));
-		// i tronchetti bruciano nella fornace e nell'affumicatore come un carbone
-		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
-			for (Item i : TRONCHETTI)
-				ctx.modify(i, b -> b.set(net.minecraft.core.component.DataComponents.COOKING_FUEL, new net.minecraft.world.item.component.CookingFuel(
-					net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COOKING_TIME_COAL,
-					net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
-		});
+		SEGHERIA_MENU = Registry.register(BuiltInRegistries.MENU, id("segheria"), new net.minecraft.world.inventory.MenuType<>(SegheriaMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+		net.minecraft.resources.ResourceKey<net.minecraft.world.entity.EntityType<?>> ks = ResourceKey.create(Registries.ENTITY_TYPE, id("sedile"));
+		SEDILE = Registry.register(BuiltInRegistries.ENTITY_TYPE, ks, net.minecraft.world.entity.EntityType.Builder.<Sedile>of(Sedile::new, net.minecraft.world.entity.MobCategory.MISC)
+			.sized(0.4F, 0.2F).noLootTable().clientTrackingRange(10).build(ks));
+		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEDILE, net.minecraft.world.entity.decoration.ArmorStand.createAttributes());
 	}
 }

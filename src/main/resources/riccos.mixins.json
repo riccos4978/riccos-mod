@@ -13,7 +13,8 @@
   "ItemRemainderMixin",
   "BiomeMixin",
   "BeehiveBlockMixin",
-  "CampfireBlockMixin"
+  "CampfireBlockMixin",
+  "StonecutterMenuMixin"
  ],
  "injectors": {
   "defaultRequire": 1

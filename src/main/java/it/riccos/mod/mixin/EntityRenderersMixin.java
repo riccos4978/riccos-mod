@@ -32,5 +32,7 @@ public abstract class EntityRenderersMixin {
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_chest_boat"), barcaBaule);
 		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.ManichinoRenderer::new;
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "manichino"), manichino);
+		EntityRendererProvider<it.riccos.mod.Legna.Sedile> sedile = net.minecraft.client.renderer.entity.NoopRenderer::new;
+		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "sedile"), sedile);
 	}
 }

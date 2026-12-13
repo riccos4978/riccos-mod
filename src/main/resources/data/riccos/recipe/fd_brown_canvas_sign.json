@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "fd_canvas_sign",
+  "ingredients": [
+    {
+      "tag": "riccos:canvas_signs"
+    },
+    {
+      "tag": "c:dyes/brown"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "riccos:brown_canvas_sign"
+  }
+}

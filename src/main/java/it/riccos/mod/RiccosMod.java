@@ -335,6 +335,7 @@ public class RiccosMod implements ModInitializer {
 
 		Salice.registra();
 		Carbonizzato.registra();
+		Tela.registra();
 		Varianti.registra();
 		TroncoCavo.registra();
 		Barche.registra();

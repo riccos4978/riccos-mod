@@ -144,6 +144,8 @@
     "riccos:carved_bamboo",
     "riccos:carved_poplar",
     "riccos:carved_willow",
-    "riccos:carved_charcoal"
+    "riccos:carved_charcoal",
+    "riccos:hollow_poplar_log",
+    "riccos:stripped_hollow_poplar_log"
   ]
 }

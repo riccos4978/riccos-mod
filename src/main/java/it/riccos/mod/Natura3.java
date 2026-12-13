@@ -137,7 +137,7 @@ public final class Natura3 {
 
 	/** Nido di paglia: le galline ci depongono (le uova vicine finiscono dentro) e, con una gallina accanto, le uova si schiudono. */
 	public static class Nido extends Block {
-		public static final IntegerProperty UOVA = IntegerProperty.create("uova", 0, 3);
+		public static final IntegerProperty UOVA = IntegerProperty.create("uova", 0, 4);
 		public static final EnumProperty<TipoUovo> TIPO = EnumProperty.create("tipo", TipoUovo.class);
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 4, 15);
 
@@ -177,7 +177,7 @@ public final class Natura3 {
 			TipoUovo t = TipoUovo.di(st);
 			if (t == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			int n = s.getValue(UOVA);
-			if (n >= 3 || (n > 0 && s.getValue(TIPO) != t)) return InteractionResult.FAIL;
+			if (n >= 4 || (n > 0 && s.getValue(TIPO) != t)) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
 				l.setBlockAndUpdate(p, s.setValue(UOVA, n + 1).setValue(TIPO, t));
 				if (!pl.isCreative()) st.shrink(1);
@@ -205,8 +205,8 @@ public final class Natura3 {
 			// raccoglie le uova deposte lì vicino
 			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(1.5, 0.5, 1.5))) {
 				TipoUovo t = TipoUovo.di(it.getItem());
-				if (t == null || n >= 3 || (n > 0 && s.getValue(TIPO) != t)) continue;
-				int quante = Math.min(3 - n, it.getItem().getCount());
+				if (t == null || n >= 4 || (n > 0 && s.getValue(TIPO) != t)) continue;
+				int quante = Math.min(4 - n, it.getItem().getCount());
 				it.getItem().shrink(quante);
 				if (it.getItem().isEmpty()) it.discard();
 				n += quante;

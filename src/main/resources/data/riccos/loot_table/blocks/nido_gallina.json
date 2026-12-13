@@ -95,6 +95,31 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "minecraft:egg",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "riccos:nido_gallina",
+          "properties": {
+            "tipo": "bianco",
+            "uova": "4"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "minecraft:brown_egg",
           "functions": [
             {
@@ -170,6 +195,31 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "minecraft:brown_egg",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "riccos:nido_gallina",
+          "properties": {
+            "tipo": "marrone",
+            "uova": "4"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "minecraft:blue_egg",
           "functions": [
             {
@@ -236,6 +286,31 @@
           "properties": {
             "tipo": "blu",
             "uova": "3"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_egg",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "riccos:nido_gallina",
+          "properties": {
+            "tipo": "blu",
+            "uova": "4"
           }
         }
       ]

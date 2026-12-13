@@ -1830,5 +1830,7 @@
   "block.riccos.neve_dentro": "Snow",
   "item.riccos.neve_dentro": "Snow",
   "block.riccos.chiseled_mud_bricks": "Chiseled Mud Bricks",
-  "item.riccos.chiseled_mud_bricks": "Chiseled Mud Bricks"
+  "item.riccos.chiseled_mud_bricks": "Chiseled Mud Bricks",
+  "block.riccos.hollow_poplar_log": "Hollow Poplar Log",
+  "block.riccos.stripped_hollow_poplar_log": "Stripped Hollow Poplar Log"
 }

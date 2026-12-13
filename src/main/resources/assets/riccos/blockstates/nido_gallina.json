@@ -12,6 +12,9 @@
     "tipo=bianco,uova=3": {
       "model": "riccos:block/natura/nido_gallina_3_bianco"
     },
+    "tipo=bianco,uova=4": {
+      "model": "riccos:block/natura/nido_gallina_4_bianco"
+    },
     "tipo=marrone,uova=0": {
       "model": "riccos:block/natura/nido_gallina_0"
     },
@@ -24,6 +27,9 @@
     "tipo=marrone,uova=3": {
       "model": "riccos:block/natura/nido_gallina_3_marrone"
     },
+    "tipo=marrone,uova=4": {
+      "model": "riccos:block/natura/nido_gallina_4_marrone"
+    },
     "tipo=blu,uova=0": {
       "model": "riccos:block/natura/nido_gallina_0"
     },
@@ -35,6 +41,9 @@
     },
     "tipo=blu,uova=3": {
       "model": "riccos:block/natura/nido_gallina_3_blu"
+    },
+    "tipo=blu,uova=4": {
+      "model": "riccos:block/natura/nido_gallina_4_blu"
     }
   }
 }

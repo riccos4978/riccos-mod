@@ -139,6 +139,8 @@ public final class Natura2 {
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
 		feature("abete_innevato", Natura2::abeti);
+		feature("tronchi_cavi", Natura2::tronchiCavi);
+		feature("coralli_nuovi", Natura2::coralli);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -146,6 +148,8 @@ public final class Natura2 {
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
 			Biomes.DESERT, Biomes.BEACH, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 	}
 
 	interface Piazza {
@@ -245,8 +249,19 @@ public final class Natura2 {
 					fatto = true;
 				}
 			}
+		// chiazze di terra brulla (1-2 per chunk)
+		if (!ciliegi) for (int k = 1 + r.nextInt(2); k > 0; k--) {
+			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
+			double rx = 1.5 + r.nextDouble() * 2, rz = 1.5 + r.nextDouble() * 2;
+			for (int dx = -4; dx <= 4; dx++)
+				for (int dz = -4; dz <= 4; dz++) {
+					if (dx * dx / (rx * rx) + dz * dz / (rz * rz) > 1 + r.nextFloat() * 0.3) continue;
+					BlockPos q = terreno(l, centro.offset(dx, 0, dz)).below();
+					if (l.getBlockState(q).is(Blocks.GRASS_BLOCK)) l.setBlock(q, (r.nextInt(5) == 0 ? Blocks.DIRT : Blocks.COARSE_DIRT).defaultBlockState(), 2);
+				}
+		}
 		// grande macchia di muschio colorato, circa in un chunk su due
-		if (!ciliegi && r.nextInt(2) == 0) {
+		if (!ciliegi && r.nextInt(4) == 0) {
 			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
 			String c = coloreFoglie(l, centro);
 			if (c == null || c.equals("pink")) c = COLORI_PIOPPO[r.nextInt(3)];
@@ -264,10 +279,81 @@ public final class Natura2 {
 					if (!qui.isAir() && !qui.is(BlockTags.REPLACEABLE) && !qui.is(Blocks.LEAF_LITTER) && !BuiltInRegistries.BLOCK.getKey(qui.getBlock()).getPath().startsWith("foglie_secche")) continue;
 					l.setBlock(p.below(), muschio.defaultBlockState(), 2);
 					float t = r.nextFloat();
-					if (t < 0.30F) l.setBlock(p, tappeto.defaultBlockState(), 2);
-					else if (t < 0.42F && cesp != null && cesp != Blocks.AIR) l.setBlock(p, cesp.defaultBlockState(), 2);
+					if (t < 0.28F) l.setBlock(p, tappeto.defaultBlockState(), 2);
+					else if (t < 0.32F && cesp != null && cesp != Blocks.AIR) l.setBlock(p, cesp.defaultBlockState(), 2);
 					else l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
 				}
+			fatto = true;
+		}
+		return fatto;
+	}
+
+	/** Il 70% dei tronchi caduti diventa tronco cavo (stessa specie, stesso verso). */
+	private static boolean tronchiCavi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
+		java.util.Set<BlockPos> visti = new java.util.HashSet<>();
+		boolean fatto = false;
+		for (int dx = 0; dx < 16; dx++)
+			for (int dz = 0; dz < 16; dz++) {
+				BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x0 + dx, 0, z0 + dz)).below();
+				for (int k = 0; k < 2; k++, p = p.below()) {
+					BlockState s = l.getBlockState(p);
+					if (visti.contains(p) || !s.is(BlockTags.LOGS) || !s.hasProperty(BlockStateProperties.AXIS)) continue;
+					Direction.Axis ax = s.getValue(BlockStateProperties.AXIS);
+					if (ax == Direction.Axis.Y) break;
+					Block cavo = BuiltInRegistries.BLOCK.getValue(id("hollow_" + BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath()));
+					if (cavo == null || cavo == Blocks.AIR) break;
+					// tutto il tronco caduto, lungo il suo asse
+					Direction avanti = Direction.fromAxisAndDirection(ax, Direction.AxisDirection.POSITIVE);
+					BlockPos inizio = p;
+					while (l.getBlockState(inizio.relative(avanti.getOpposite())).is(s.getBlock())) inizio = inizio.relative(avanti.getOpposite());
+					java.util.List<BlockPos> tronco = new java.util.ArrayList<>();
+					for (BlockPos q = inizio; l.getBlockState(q).is(s.getBlock()) && tronco.size() < 16; q = q.relative(avanti)) tronco.add(q);
+					visti.addAll(tronco);
+					long h = (inizio.asLong() * 0x9E3779B97F4A7C15L) ^ l.getSeed();
+					if (Math.floorMod(h >>> 17, 100) >= 70) break;
+					for (BlockPos q : tronco) {
+						BlockState v = l.getBlockState(q);
+						l.setBlock(q, cavo.defaultBlockState().setValue(BlockStateProperties.AXIS, v.getValue(BlockStateProperties.AXIS)), 2);
+					}
+					fatto = true;
+					break;
+				}
+			}
+		return fatto;
+	}
+
+	/** Barriere dei coralli nuovi nell'oceano caldo: piccoli blocchi di corallo con sopra coralli e ventagli, e ventagli sui fianchi. */
+	private static boolean coralli(WorldGenLevel l, RandomSource r, BlockPos o) {
+		boolean fatto = false;
+		for (int i = 0; i < 3; i++) {
+			String c = CORALLI[r.nextInt(CORALLI.length)][0];
+			Block blocco = blocco(c + "_coral_block"), pianta = blocco(c + "_coral"), ventaglio = blocco(c + "_coral_fan"), muro = blocco(c + "_coral_wall_fan");
+			BlockPos fondo = l.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
+			if (!l.getBlockState(fondo).is(Blocks.WATER) || !l.getBlockState(fondo.above(3)).is(Blocks.WATER)) continue;
+			java.util.List<BlockPos> blocchi = new java.util.ArrayList<>();
+			int alto = 1 + r.nextInt(3);
+			for (int y = 0; y < alto; y++) blocchi.add(fondo.above(y));
+			for (int b = r.nextInt(4); b > 0; b--) {
+				BlockPos q = fondo.above(r.nextInt(alto)).relative(Direction.Plane.HORIZONTAL.getRandomDirection(r));
+				if (l.getBlockState(q).is(Blocks.WATER) && l.getBlockState(q.below()).isSolid() || blocchi.contains(q.below())) blocchi.add(q);
+			}
+			for (BlockPos q : blocchi) if (l.getBlockState(q).is(Blocks.WATER)) l.setBlock(q, blocco.defaultBlockState(), 2);
+			for (BlockPos q : blocchi) {
+				BlockPos su = q.above();
+				if (l.getBlockState(su).is(Blocks.WATER) && r.nextInt(3) != 0) l.setBlock(su, (r.nextBoolean() ? pianta : ventaglio).defaultBlockState(), 2);
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					BlockPos lato = q.relative(d);
+					if (r.nextInt(4) == 0 && l.getBlockState(lato).is(Blocks.WATER))
+						l.setBlock(lato, muro.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, d), 2);
+				}
+			}
+			// qualche corallo sparso intorno
+			for (int k = 0; k < 6; k++) {
+				BlockPos q = l.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, fondo.offset(r.nextInt(7) - 3, 0, r.nextInt(7) - 3));
+				if (l.getBlockState(q).is(Blocks.WATER) && l.getBlockState(q.above()).is(Blocks.WATER) && l.getBlockState(q.below()).isSolid())
+					l.setBlock(q, (r.nextBoolean() ? pianta : ventaglio).defaultBlockState(), 2);
+			}
 			fatto = true;
 		}
 		return fatto;

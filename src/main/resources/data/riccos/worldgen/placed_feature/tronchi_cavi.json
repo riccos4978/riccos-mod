@@ -1,0 +1,8 @@
+{
+  "feature": "riccos:tronchi_cavi",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

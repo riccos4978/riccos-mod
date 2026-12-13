@@ -22,6 +22,8 @@ public abstract class BlockEntityRenderersMixin {
 			(BlockEntityRendererProvider<it.riccos.mod.TroncoCavoBlockEntity, TroncoCavoRenderer.Stato>) TroncoCavoRenderer::new);
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "cutting_board")),
 			(BlockEntityRendererProvider<it.riccos.mod.FD.TagliereBE, it.riccos.mod.FDRenderer.Stato>) it.riccos.mod.FDRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "vaso_piante")),
+			(BlockEntityRendererProvider<it.riccos.mod.Vasi2.BE, it.riccos.mod.Vasi2Renderer.Stato>) it.riccos.mod.Vasi2Renderer::new);
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "bottiglie")),
 			(BlockEntityRendererProvider<it.riccos.mod.Bottiglie.BE, it.riccos.mod.BottiglieRenderer.Stato>) it.riccos.mod.BottiglieRenderer::new);
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Identifier.fromNamespaceAndPath("riccos", "fornello")),

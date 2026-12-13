@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:vaso_agricolo_crudo",
+ "result": {
+  "id": "riccos:vaso_agricolo"
+ },
+ "experience": 0.3,
+ "cookingtime": 100
+}

@@ -121,7 +121,7 @@ public final class Costruzione {
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
-		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo).*")) return "ceramica";
+		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
 		if (n.matches(".*campfire")) return "decorazioni";
 		if (n.matches(".*(willow|charcoal|hollow|stump|segheria).*")) return "legna";
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
@@ -171,7 +171,7 @@ public final class Costruzione {
 		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",
 		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
 	static final String[] GRUPPI_CERAMICA = {
-		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori).*", "vaso_fiori_.*"};
+		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori|agricolo).*", "vaso_fiori_.*", "vaso_agricolo.*", "fioriera.*"};
 	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};

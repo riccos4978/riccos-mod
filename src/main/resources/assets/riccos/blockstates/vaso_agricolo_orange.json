@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "riccos:block/vasi2/vaso_agricolo_orange"
+  },
+  "facing=east": {
+   "model": "riccos:block/vasi2/vaso_agricolo_orange",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "riccos:block/vasi2/vaso_agricolo_orange",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/vasi2/vaso_agricolo_orange",
+   "y": 270
+  }
+ }
+}

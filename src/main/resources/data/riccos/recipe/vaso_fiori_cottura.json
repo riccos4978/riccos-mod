@@ -1,0 +1,10 @@
+{
+ "type": "riccos:cottura",
+ "category": "misc",
+ "ingredient": "riccos:vaso_fiori_crudo",
+ "result": {
+  "id": "minecraft:flower_pot"
+ },
+ "experience": 0.2,
+ "cookingtime": 100
+}

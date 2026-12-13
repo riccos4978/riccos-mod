@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": "riccos:fioriera_crudo",
+ "result": {
+  "id": "riccos:fioriera"
+ },
+ "experience": 0.3,
+ "cookingtime": 200
+}

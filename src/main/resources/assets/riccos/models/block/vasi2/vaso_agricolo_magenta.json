@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/vasi2/template_agricolo",
+ "textures": {
+  "t": "minecraft:block/magenta_terracotta"
+ }
+}

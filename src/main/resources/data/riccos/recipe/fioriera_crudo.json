@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "M": "riccos:mattone_crudo"
+ },
+ "pattern": [
+  "M M",
+  "MMM"
+ ],
+ "result": {
+  "id": "riccos:fioriera_crudo"
+ }
+}

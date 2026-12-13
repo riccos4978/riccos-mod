@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "riccos:block/vasi2/fioriera_lime"
+  },
+  "facing=east": {
+   "model": "riccos:block/vasi2/fioriera_lime",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "riccos:block/vasi2/fioriera_lime",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riccos:block/vasi2/fioriera_lime",
+   "y": 270
+  }
+ }
+}

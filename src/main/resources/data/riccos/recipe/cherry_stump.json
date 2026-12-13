@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#minecraft:cherry_logs",
+  "#minecraft:cherry_logs",
+  "#minecraft:cherry_logs"
+ ],
+ "result": {
+  "id": "riccos:cherry_stump",
+  "count": 4
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#minecraft:jungle_logs",
+  "#minecraft:jungle_logs",
+  "#minecraft:jungle_logs"
+ ],
+ "result": {
+  "id": "riccos:jungle_stump",
+  "count": 4
+ }
+}

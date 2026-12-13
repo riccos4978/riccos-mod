@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#minecraft:warped_stems",
+  "#minecraft:warped_stems",
+  "#minecraft:warped_stems"
+ ],
+ "result": {
+  "id": "riccos:warped_stump",
+  "count": 4
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#minecraft:acacia_logs",
+  "#minecraft:acacia_logs",
+  "#minecraft:acacia_logs"
+ ],
+ "result": {
+  "id": "riccos:acacia_stump",
+  "count": 4
+ }
+}

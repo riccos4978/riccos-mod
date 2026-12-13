@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#minecraft:mangrove_logs",
+  "#minecraft:mangrove_logs",
+  "#minecraft:mangrove_logs"
+ ],
+ "result": {
+  "id": "riccos:mangrove_stump",
+  "count": 4
+ }
+}

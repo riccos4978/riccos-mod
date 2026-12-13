@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft:block/sulfur_slab"
+    },
+    "type=top": {
+      "model": "minecraft:block/sulfur_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/sulfur_slab_double"
+    }
+  }
+}

@@ -137,22 +137,17 @@ public final class Natura2 {
 		// ---- generazione ----
 		feature("sottobosco_pioppo", Natura2::sottobosco);
 		feature("funghi_tronchi", Natura2::funghi);
-		feature("pozza", Natura2::pozza);
 		feature("sassi_sparsi", Natura2::sassi);
 		feature("tana", Natura2::tana);
-		feature("muschio_pietre", Natura2::muschioPietre);
 		feature("abete_innevato", Natura2::abeti);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.VEGETAL_DECORATION,
 			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.PALE_GARDEN));
-		aggiungi("pozza", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
 			Biomes.DESERT, Biomes.BEACH, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
 		aggiungi("tana", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
 			Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.PLAINS, Biomes.MEADOW, Biomes.WINDSWEPT_FOREST, dappled));
-		aggiungi("muschio_pietre", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
-			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_MOUNTAIN).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 	}
 

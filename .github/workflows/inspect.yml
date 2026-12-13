@@ -12,11 +12,5 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          unzip -l "$J" | grep -E "worldgen/(structure|structure_set)/(trail_ruins|igloo|villages|pillager_outpost)" | head
-          unzip -p "$J" data/minecraft/worldgen/structure/trail_ruins.json; echo
-          unzip -p "$J" data/minecraft/worldgen/structure/igloo.json; echo
-          unzip -p "$J" data/minecraft/worldgen/structure_set/trail_ruins.json; echo
-          unzip -l "$J" | grep "template_pool/trail_ruins" | head -3
-          unzip -p "$J" data/minecraft/worldgen/template_pool/trail_ruins/tower.json | head -c 700; echo
-          unzip -l "$J" | grep "structure/trail_ruins/tower/tower_1" | head -3
-          unzip -p "$J" data/minecraft/structure/trail_ruins/tower/tower_1.nbt > /tmp/t.nbt; python3 -c "import gzip;d=gzip.open('/tmp/t.nbt').read();print(len(d));print(d[:400])"
+          unzip -l "$J" | grep -iE "trade" | head -20
+          for f in $(unzip -l "$J" | grep -iE "data/minecraft/(villager_trade|trade_set|trades)/.*mason" | awk '{print $4}' | head -3); do echo "== $f"; unzip -p "$J" $f | head -c 1500; echo; done

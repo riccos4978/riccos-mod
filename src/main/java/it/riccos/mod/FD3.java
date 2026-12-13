@@ -118,11 +118,6 @@ public final class FD3 {
 		}
 
 		@Override
-		protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-			return simpleCodec(CestoBlock::new);
-		}
-
-		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 			b.add(FACING);
 		}

@@ -71,7 +71,7 @@ public final class Pietre {
 				level.setBlockAndUpdate(pos, fangoRosso.defaultBlockState());
 				if (level instanceof ServerLevel sl)
 					for (int i = 0; i < 5; i++)
-						sl.sendParticles(ParticleTypes.SPLASH, pos.getX() + level.random.nextDouble(), pos.getY() + 1, pos.getZ() + level.random.nextDouble(), 1, 0, 0, 0, 1);
+						sl.sendParticles(ParticleTypes.SPLASH, pos.getX() + sl.getRandom().nextDouble(), pos.getY() + 1, pos.getZ() + sl.getRandom().nextDouble(), 1, 0, 0, 0, 1);
 			}
 			return InteractionResult.SUCCESS;
 		});

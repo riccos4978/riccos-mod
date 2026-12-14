@@ -1,0 +1,82 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_corpo",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "collegato_inizio": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_inizio",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "collegato_fine": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_fine",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_corpo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "collegato_inizio": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_inizio",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "collegato_fine": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_fine",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "pieno": "true"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_acqua",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "pieno": "true"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_acqua",
+    "y": 90
+   }
+  }
+ ]
+}

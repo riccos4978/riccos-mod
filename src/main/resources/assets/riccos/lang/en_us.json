@@ -1832,5 +1832,14 @@
   "block.riccos.chiseled_mud_bricks": "Chiseled Mud Bricks",
   "item.riccos.chiseled_mud_bricks": "Chiseled Mud Bricks",
   "block.riccos.hollow_poplar_log": "Hollow Poplar Log",
-  "block.riccos.stripped_hollow_poplar_log": "Stripped Hollow Poplar Log"
+  "block.riccos.stripped_hollow_poplar_log": "Stripped Hollow Poplar Log",
+  "item.riccos.falce_rame": "Copper Scythe",
+  "item.riccos.falce_ferro": "Iron Scythe",
+  "item.riccos.falce_oro": "Golden Scythe",
+  "item.riccos.falce_diamante": "Diamond Scythe",
+  "item.riccos.falce_netherite": "Netherite Scythe",
+  "block.riccos.abbeveratoio": "Water Trough",
+  "block.riccos.mangiatoia": "Feeding Trough",
+  "block.riccos.paglia_sciolta": "Loose Straw",
+  "block.riccos.cancello_largo_oak": "Wide Oak Gate"
 }

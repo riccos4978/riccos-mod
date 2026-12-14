@@ -1817,5 +1817,14 @@
   "block.riccos.chiseled_mud_bricks": "Mattoni di fango cesellati",
   "item.riccos.chiseled_mud_bricks": "Mattoni di fango cesellati",
   "block.riccos.hollow_poplar_log": "Tronco cavo di pioppo",
-  "block.riccos.stripped_hollow_poplar_log": "Tronco cavo di pioppo scortecciato"
+  "block.riccos.stripped_hollow_poplar_log": "Tronco cavo di pioppo scortecciato",
+  "item.riccos.falce_rame": "Falce di rame",
+  "item.riccos.falce_ferro": "Falce di ferro",
+  "item.riccos.falce_oro": "Falce d'oro",
+  "item.riccos.falce_diamante": "Falce di diamante",
+  "item.riccos.falce_netherite": "Falce di netherite",
+  "block.riccos.abbeveratoio": "Abbeveratoio",
+  "block.riccos.mangiatoia": "Mangiatoia",
+  "block.riccos.paglia_sciolta": "Paglia sciolta",
+  "block.riccos.cancello_largo_oak": "Cancello largo di quercia"
 }

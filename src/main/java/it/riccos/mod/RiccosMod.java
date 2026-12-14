@@ -342,6 +342,7 @@ public class RiccosMod implements ModInitializer {
 		Pietre.registra();
 		Natura2.registra();
 		Natura3.registra();
+		Fattoria.registra();
 		Varianti.registra();
 		TroncoCavo.registra();
 		Barche.registra();

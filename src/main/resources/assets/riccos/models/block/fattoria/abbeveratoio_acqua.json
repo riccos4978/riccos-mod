@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "a": "riccos:block/vasi2_acqua",
+  "particle": "riccos:block/vasi2_acqua"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    4
+   ],
+   "to": [
+    16,
+    8,
+    12
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      4,
+      16,
+      12
+     ],
+     "texture": "#a"
+    }
+   }
+  }
+ ]
+}

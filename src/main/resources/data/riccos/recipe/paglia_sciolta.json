@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:hay_block"
+ ],
+ "result": {
+  "id": "riccos:paglia_sciolta",
+  "count": 8
+ }
+}

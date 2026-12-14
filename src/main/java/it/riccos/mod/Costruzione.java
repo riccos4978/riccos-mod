@@ -125,7 +125,8 @@ public final class Costruzione {
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
-		if (n.matches(".*campfire|pennello_.*")) return "decorazioni";
+		if (n.matches(".*campfire|pennello_.*|abbeveratoio|mangiatoia|paglia_sciolta|cancello_largo_.*")) return "decorazioni";
+		if (n.matches("falce_.*")) return "natura";
 		if (n.matches(".*(willow|charcoal|hollow|stump|segheria).*|carved_.*")) return "legna";
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|fungo_mensola|foglie_secche|nido_gallina|_moss_block|_moss_carpet|_shrub|_coral|snowy_spruce_leaves|_pebbles|lavanda|stella_alpina|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
 		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet|rice_bale|canvas")) return "cucina";
@@ -171,11 +172,11 @@ public final class Costruzione {
 		"rich_soil.*|organic_compost|.*_mushroom_colony|ferruginous_dirt|salgemma",
 		"fungo_mensola.*",
 		"nido_gallina", "foglie_secche_.*", ".*_moss_(block|carpet)|.*_shrub", "snowy_spruce_leaves", ".*_pebbles",
-		".*_coral.*"};
+		".*_coral.*", "falce_.*"};
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello.*|grembiule", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		".*basket", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign"};
+		".*basket", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio|mangiatoia|paglia_sciolta|cancello_largo_.*"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"pentola|fornello|skillet|tagliere|cutting_board|.*_knife|credenza_.*|ricettario|cappello_cuoco|grembiule",

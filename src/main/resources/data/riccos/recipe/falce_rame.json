@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "II ",
+  " IS",
+  "  S"
+ ],
+ "key": {
+  "I": "minecraft:copper_ingot",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:falce_rame",
+  "count": 1
+ }
+}

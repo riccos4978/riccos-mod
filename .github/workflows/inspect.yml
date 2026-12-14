@@ -14,7 +14,7 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out && unzip -q -o "$C" 'assets/minecraft/textures/block/*glass*' 'assets/minecraft/models/block/*glass*' 'assets/minecraft/blockstates/white_stained_glass_pane.json' 'assets/minecraft/blockstates/glass_pane.json' 'assets/minecraft/textures/item/bread.png' 'assets/minecraft/textures/item/cooked_beef.png' 'assets/minecraft/textures/item/egg.png' || true; cd ..
+          mkdir -p out && J=$(find ~/.gradle -path "*26.4*" -name "minecraft-extracted_server.jar" | head -1); [ -z "$J" ] && J=$(find ~/.gradle -path "*26.4*" -name "*server*.jar" | head -1); cd out && unzip -q -o "$J" 'data/minecraft/trade_set/*' 'data/minecraft/tags/villager_trade/*' 'data/minecraft/villager_trade/librarian/*' 'data/minecraft/villager_trade/wandering_trader/*' 'data/minecraft/villager_trade/mason/*' || true; cd ..
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

@@ -1,0 +1,64 @@
+{
+ "gives": {
+  "id": "riccos:marmellata_bacche"
+ },
+ "given_item_modifier": [
+  {
+   "type": "minecraft:set_item",
+   "item": "riccos:marmellata_mirtilli",
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "type": "minecraft:set_item",
+   "item": "riccos:marmellata_bacche_luminose",
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.3333333333333333
+    }
+   ]
+  },
+  {
+   "type": "minecraft:set_item",
+   "item": "riccos:marmellata_mele",
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.25
+    }
+   ]
+  },
+  {
+   "type": "minecraft:set_item",
+   "item": "riccos:marmellata_zucca",
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.2
+    }
+   ]
+  },
+  {
+   "type": "minecraft:set_item",
+   "item": "riccos:marmellata_chorus",
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.16666666666666666
+    }
+   ]
+  }
+ ],
+ "max_uses": 12,
+ "reputation_discount": 0.05,
+ "wants": {
+  "id": "minecraft:emerald",
+  "count": 2
+ },
+ "xp": 10
+}

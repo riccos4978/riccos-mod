@@ -4,6 +4,12 @@
   "riccos:mercante/camomilla",
   "riccos:mercante/sale",
   "riccos:mercante/mirtilli",
-  "riccos:mercante/lucciole"
+  "riccos:mercante/lucciole",
+  "riccos:wandering_trader/emerald_fiore_secco_camomilla",
+  "riccos:wandering_trader/emerald_fiore_secco_margherita",
+  "riccos:wandering_trader/emerald_fiore_secco_fiordaliso",
+  "riccos:wandering_trader/emerald_fiore_secco_papavero",
+  "riccos:wandering_trader/emerald_fiore_secco_allium",
+  "riccos:wandering_trader/emerald_fiore_secco_dente_di_leone"
  ]
 }

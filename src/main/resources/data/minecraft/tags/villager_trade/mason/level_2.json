@@ -1,8 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "riccos:mason/2/emerald_bricks",
-    "riccos:mason/2/emerald_mud_bricks",
-    "riccos:mason/2/emerald_chiseled_mud_bricks"
-  ]
+ "replace": false,
+ "values": [
+  "riccos:mason/2/emerald_bricks",
+  "riccos:mason/2/emerald_fango"
+ ]
 }

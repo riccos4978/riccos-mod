@@ -562,6 +562,14 @@
     "riccos:amber_brick_wall",
     "riccos:amber_lantern",
     "riccos:sulfur_lantern",
-    "riccos:gold_chain"
+    "riccos:gold_chain",
+    "riccos:cut_copper_wall",
+    "riccos:waxed_cut_copper_wall",
+    "riccos:exposed_cut_copper_wall",
+    "riccos:waxed_exposed_cut_copper_wall",
+    "riccos:weathered_cut_copper_wall",
+    "riccos:waxed_weathered_cut_copper_wall",
+    "riccos:oxidized_cut_copper_wall",
+    "riccos:waxed_oxidized_cut_copper_wall"
   ]
 }

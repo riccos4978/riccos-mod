@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:waxed_oxidized_copper",
+ "result": {
+  "id": "riccos:waxed_oxidized_cut_copper_wall",
+  "count": 4
+ }
+}

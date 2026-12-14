@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:oxidized_cut_copper_wall",
+  "minecraft:honeycomb"
+ ],
+ "result": {
+  "id": "riccos:waxed_oxidized_cut_copper_wall"
+ }
+}

@@ -1917,5 +1917,13 @@
   "block.riccos.cancello_largo_warped": "Cancello largo di distorto",
   "block.riccos.cancello_largo_poplar": "Cancello largo di pioppo",
   "block.riccos.cancello_largo_willow": "Cancello largo di salice",
-  "block.riccos.cancello_largo_charcoal": "Cancello largo di legno carbonizzato"
+  "block.riccos.cancello_largo_charcoal": "Cancello largo di legno carbonizzato",
+  "block.riccos.cut_copper_wall": "Muretto di rame tagliato",
+  "block.riccos.waxed_cut_copper_wall": "Muretto di rame tagliato cerato",
+  "block.riccos.exposed_cut_copper_wall": "Muretto di rame tagliato esposto",
+  "block.riccos.waxed_exposed_cut_copper_wall": "Muretto di rame tagliato esposto cerato",
+  "block.riccos.weathered_cut_copper_wall": "Muretto di rame tagliato corroso",
+  "block.riccos.waxed_weathered_cut_copper_wall": "Muretto di rame tagliato corroso cerato",
+  "block.riccos.oxidized_cut_copper_wall": "Muretto di rame tagliato ossidato",
+  "block.riccos.waxed_oxidized_cut_copper_wall": "Muretto di rame tagliato ossidato cerato"
 }

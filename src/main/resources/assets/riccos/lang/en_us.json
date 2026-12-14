@@ -1917,5 +1917,13 @@
   "block.riccos.cancello_largo_warped": "Wide Warped Gate",
   "block.riccos.cancello_largo_poplar": "Wide Poplar Gate",
   "block.riccos.cancello_largo_willow": "Wide Willow Gate",
-  "block.riccos.cancello_largo_charcoal": "Wide Charcoal Gate"
+  "block.riccos.cancello_largo_charcoal": "Wide Charcoal Gate",
+  "block.riccos.cut_copper_wall": "Cut Copper Wall",
+  "block.riccos.waxed_cut_copper_wall": "Waxed Cut Copper Wall",
+  "block.riccos.exposed_cut_copper_wall": "Exposed Cut Copper Wall",
+  "block.riccos.waxed_exposed_cut_copper_wall": "Waxed Exposed Cut Copper Wall",
+  "block.riccos.weathered_cut_copper_wall": "Weathered Cut Copper Wall",
+  "block.riccos.waxed_weathered_cut_copper_wall": "Waxed Weathered Cut Copper Wall",
+  "block.riccos.oxidized_cut_copper_wall": "Oxidized Cut Copper Wall",
+  "block.riccos.waxed_oxidized_cut_copper_wall": "Waxed Oxidized Cut Copper Wall"
 }

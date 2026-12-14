@@ -296,7 +296,58 @@ public final class Persiane {
 			OSSIDA.put(norm[k], norm[k + 1]);
 			RASCHIA.put(norm[k + 1], norm[k]);
 		}
+		// muretti di rame tagliato: 4 stati di ossidazione e 4 cerati, come le scale di rame vanilla
+		Block[] mn = new Block[4], mc = new Block[4];
+		Block[] basi = {Blocks.CUT_COPPER, Blocks.EXPOSED_CUT_COPPER, Blocks.WEATHERED_CUT_COPPER, Blocks.OXIDIZED_CUT_COPPER};
+		for (int k = 0; k < 4; k++) {
+			mn[k] = Fango.blocco(st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
+			mc[k] = Fango.blocco("waxed_" + st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
+			CERA.put(mn[k], mc[k]);
+			TOGLI_CERA.put(mc[k], mn[k]);
+		}
+		for (int k = 0; k < 3; k++) {
+			OSSIDA.put(mn[k], mn[k + 1]);
+			RASCHIA.put(mn[k + 1], mn[k]);
+		}
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS)
 			.register(out -> TAB.forEach(out::accept));
+	}
+
+	/** Muretto di rame: si ossida col tempo, la cera d'api lo blocca, l'ascia raschia ossido e cera. */
+	public static class MurettoRame extends net.minecraft.world.level.block.WallBlock {
+		public MurettoRame(Properties p) {
+			super(p);
+		}
+
+		@Override
+		protected boolean isRandomlyTicking(BlockState s) {
+			return OSSIDA.containsKey(this);
+		}
+
+		@Override
+		protected void randomTick(BlockState s, ServerLevel level, BlockPos pos, RandomSource r) {
+			if (r.nextFloat() < 0.0569F && OSSIDA.containsKey(this)) level.setBlockAndUpdate(pos, OSSIDA.get(this).withPropertiesOf(s));
+		}
+
+		@Override
+		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+			Block nuovo = null;
+			SoundEvent snd = null;
+			if (st.is(Items.HONEYCOMB) && CERA.containsKey(this)) {
+				nuovo = CERA.get(this);
+				snd = SoundEvents.HONEYCOMB_WAX_ON.value();
+				if (!player.isCreative()) st.shrink(1);
+			} else if (st.is(ItemTags.AXES) && (TOGLI_CERA.containsKey(this) || RASCHIA.containsKey(this))) {
+				nuovo = TOGLI_CERA.containsKey(this) ? TOGLI_CERA.get(this) : RASCHIA.get(this);
+				snd = TOGLI_CERA.containsKey(this) ? SoundEvents.AXE_WAX_OFF.value() : SoundEvents.AXE_SCRAPE.value();
+				st.hurtAndBreak(1, player, hand);
+			}
+			if (nuovo == null) return super.useItemOn(st, s, level, pos, player, hand, hit);
+			if (!level.isClientSide()) {
+				level.setBlock(pos, nuovo.withPropertiesOf(s), 11);
+				level.playSound(null, pos, snd, SoundSource.BLOCKS, 1.0F, 1.0F);
+			}
+			return InteractionResult.SUCCESS;
+		}
 	}
 }

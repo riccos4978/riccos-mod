@@ -61,7 +61,7 @@
   {
    "when": {
     "axis": "x",
-    "pieno": "true"
+    "contenuto": "acqua"
    },
    "apply": {
     "model": "riccos:block/fattoria/abbeveratoio_acqua",
@@ -71,10 +71,274 @@
   {
    "when": {
     "axis": "z",
-    "pieno": "true"
+    "contenuto": "acqua"
    },
    "apply": {
     "model": "riccos:block/fattoria/abbeveratoio_acqua",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "grano",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "grano",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "grano",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "grano",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "grano",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "grano",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "grano",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "grano",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_grano_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "semi",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "semi",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "semi",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "semi",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "semi",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "semi",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "semi",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "semi",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_semi_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "ortaggi",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "ortaggi",
+    "quantita": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "ortaggi",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "ortaggi",
+    "quantita": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "ortaggi",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "ortaggi",
+    "quantita": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "contenuto": "ortaggi",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "contenuto": "ortaggi",
+    "quantita": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/abbeveratoio_ortaggi_4",
     "y": 90
    }
   }

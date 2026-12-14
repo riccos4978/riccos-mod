@@ -1,0 +1,1 @@
+{"parent": "minecraft:recipes/root", "criteria": {"has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": "riccos:gold_chain"}}, "has_item_0": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:gold_ingot"}]}}}, "requirements": [["has_the_recipe", "has_item_0"]], "rewards": {"recipes": ["riccos:gold_chain"]}}

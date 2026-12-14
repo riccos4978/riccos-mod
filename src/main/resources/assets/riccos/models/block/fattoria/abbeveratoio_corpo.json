@@ -1,6 +1,7 @@
 {
  "textures": {
-  "t": "minecraft:block/stone",
+  "lato": "riccos:block/abbeveratoio_lato",
+  "pietra": "minecraft:block/stone",
   "particle": "minecraft:block/stone"
  },
  "elements": [
@@ -23,7 +24,7 @@
       16,
       16
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "south": {
      "uv": [
@@ -32,7 +33,7 @@
       16,
       16
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "east": {
      "uv": [
@@ -41,7 +42,7 @@
       14,
       16
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "west": {
      "uv": [
@@ -50,7 +51,7 @@
       14,
       16
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "up": {
      "uv": [
@@ -59,7 +60,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "down": {
      "uv": [
@@ -68,7 +69,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     }
    }
   },
@@ -91,7 +92,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "south": {
      "uv": [
@@ -100,16 +101,16 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "east": {
      "uv": [
-      2,
+      12,
       6,
-      4,
+      14,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "west": {
      "uv": [
@@ -118,7 +119,7 @@
       4,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "up": {
      "uv": [
@@ -127,7 +128,7 @@
       16,
       4
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "down": {
      "uv": [
@@ -136,7 +137,7 @@
       16,
       4
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     }
    }
   },
@@ -159,7 +160,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "south": {
      "uv": [
@@ -168,16 +169,16 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "east": {
      "uv": [
-      12,
+      2,
       6,
-      14,
+      4,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "west": {
      "uv": [
@@ -186,7 +187,7 @@
       14,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "up": {
      "uv": [
@@ -195,7 +196,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "down": {
      "uv": [
@@ -204,7 +205,7 @@
       16,
       14
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     }
    }
   }

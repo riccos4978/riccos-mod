@@ -1,6 +1,6 @@
 {
  "textures": {
-  "a": "riccos:block/vasi2_acqua",
+  "c": "riccos:block/vasi2_acqua",
   "particle": "riccos:block/vasi2_acqua"
  },
  "elements": [
@@ -23,7 +23,7 @@
       16,
       12
      ],
-     "texture": "#a"
+     "texture": "#c"
     }
    }
   }

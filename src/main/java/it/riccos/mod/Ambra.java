@@ -136,6 +136,8 @@ public class Ambra {
 		torcia("sulfur", FIAMMA_ZOLFO);
 		Fango.blocco("amber_lantern", LanternBlock::new, Blocks.LANTERN);
 		Fango.blocco("sulfur_lantern", LanternBlock::new, Blocks.LANTERN);
+		// catena d'oro, da abbinare alla lanterna allo zolfo
+		Fango.blocco("gold_chain", net.minecraft.world.level.block.ChainBlock::new, Blocks.IRON_CHAIN);
 
 		// falò d'ambra e allo zolfo, in tutti i legni dei falò della mod
 		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow"})

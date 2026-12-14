@@ -17,6 +17,22 @@ jobs:
         with:
           gradle-version: '9.8.2'
       - run: gradle build --stacktrace
+      - name: Prova di caricamento (server headless, controlla ricette, loot, worldgen)
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nmax-tick-time=-1\n' > run/server.properties
+          (timeout 600 gradle runServer > /tmp/server.log 2>&1 &)
+          for i in $(seq 1 120); do
+            sleep 5
+            if grep -qE "Done \(|Registry loading errors|Failed to load|Exception in server tick loop|Crash report|Failed to parse" /tmp/server.log; then break; fi
+          done
+          pkill -f runServer || true; pkill -f "net.fabricmc" || true
+          if grep -qE "Registry loading errors|Failed to load datapacks|Failed to parse|Couldn't parse|Couldn't load|Crash report" /tmp/server.log; then
+            grep -nE -A3 "ERROR|Failed|Couldn't" /tmp/server.log | head -150
+            echo "::error::Il server non carica la mod: errori nei dati"; exit 1
+          fi
+          if ! grep -q "Done (" /tmp/server.log; then tail -80 /tmp/server.log; echo "::error::Il server non è partito"; exit 1; fi
+          grep -nE "WARN.*riccos|ERROR" /tmp/server.log | grep -v segment_amount | head -60 || true
       - uses: actions/upload-artifact@v4
         with:
           name: riccos-mod

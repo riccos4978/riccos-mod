@@ -171,66 +171,89 @@ public class Fattoria {
 		}
 	}
 
-	/** Abbeveratoio di pietra: si riempie e si svuota col secchio. */
-	public static class Abbeveratoio extends Vasca {
-		public static final BooleanProperty PIENO = BooleanProperty.create("pieno");
-
-		public Abbeveratoio(Properties p) {
-			super(p);
-			registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(INIZIO, false).setValue(FINE, false).setValue(PIENO, false));
-		}
+	public enum Contenuto implements StringRepresentable {
+		VUOTO, ACQUA, GRANO, SEMI, ORTAGGI;
 
 		@Override
-		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			super.createBlockStateDefinition(b);
-			b.add(PIENO);
+		public String getSerializedName() {
+			return name().toLowerCase();
 		}
 
-		@Override
-		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
-			boolean pieno = s.getValue(PIENO);
-			if (!pieno && st.is(Items.WATER_BUCKET)) {
-				if (!l.isClientSide()) {
-					l.setBlockAndUpdate(p, s.setValue(PIENO, true));
-					if (!pl.isCreative()) pl.setItemInHand(h, new ItemStack(Items.BUCKET));
-					l.playSound(null, p, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
-				}
-				return InteractionResult.SUCCESS;
-			}
-			if (pieno && st.is(Items.BUCKET)) {
-				if (!l.isClientSide()) {
-					l.setBlockAndUpdate(p, s.setValue(PIENO, false));
-					if (!pl.isCreative()) {
-						st.shrink(1);
-						if (!pl.getInventory().add(new ItemStack(Items.WATER_BUCKET))) Block.popResource(l, p, new ItemStack(Items.WATER_BUCKET));
-					}
-					l.playSound(null, p, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1F, 1F);
-				}
-				return InteractionResult.SUCCESS;
-			}
-			return InteractionResult.TRY_WITH_EMPTY_HAND;
+		Cibo cibo() {
+			return switch (this) {
+				case GRANO -> Cibo.GRANO;
+				case SEMI -> Cibo.SEMI;
+				case ORTAGGI -> Cibo.ORTAGGI;
+				default -> null;
+			};
+		}
+
+		static Contenuto di(Cibo c) {
+			return switch (c) {
+				case GRANO -> GRANO;
+				case SEMI -> SEMI;
+				default -> ORTAGGI;
+			};
 		}
 	}
 
 	/**
-	 * Mangiatoia di legno: si riempie di grano, semi o ortaggi (fino a 4).
-	 * Con il cibo giusto, le galline vicine fanno uova più spesso, gli animali adulti ogni tanto vanno in amore
-	 * e i piccoli crescono prima. Accoppiamenti e piccoli consumano il cibo.
+	 * Abbeveratoio di pietra con rinforzi di ferro: col secchio d'acqua fa da abbeveratoio,
+	 * con grano, semi o ortaggi (fino a 4) fa da mangiatoia. I pezzi messi in fila sono una vasca sola:
+	 * acqua e cibo si vedono e si consumano in tutta la fila.
+	 * Con il cibo giusto, le galline vicine fanno uova più spesso, gli adulti ogni tanto vanno in amore e i piccoli crescono prima.
 	 */
-	public static class Mangiatoia extends Vasca {
-		public static final EnumProperty<Cibo> CIBO = EnumProperty.create("cibo", Cibo.class);
-		public static final IntegerProperty QUANTITA = IntegerProperty.create("quantita", 0, 4);
+	public static class Abbeveratoio extends Vasca {
+		public static final EnumProperty<Contenuto> CONTENUTO = EnumProperty.create("contenuto", Contenuto.class);
+		public static final IntegerProperty QUANTITA = IntegerProperty.create("quantita", 1, 4);
 
-		public Mangiatoia(Properties p) {
+		public Abbeveratoio(Properties p) {
 			super(p);
 			registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(INIZIO, false).setValue(FINE, false)
-				.setValue(CIBO, Cibo.GRANO).setValue(QUANTITA, 0));
+				.setValue(CONTENUTO, Contenuto.VUOTO).setValue(QUANTITA, 1));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 			super.createBlockStateDefinition(b);
-			b.add(CIBO, QUANTITA);
+			b.add(CONTENUTO, QUANTITA);
+		}
+
+		/** Tutti i pezzi della stessa vasca (in fila e collegati). */
+		List<BlockPos> fila(Level l, BlockPos p, BlockState s) {
+			List<BlockPos> tutti = new java.util.ArrayList<>();
+			tutti.add(p);
+			Direction.Axis a = s.getValue(AXIS);
+			for (Direction d : new Direction[] {Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE), Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE)}) {
+				BlockPos q = p.relative(d);
+				for (int i = 0; i < 64; i++, q = q.relative(d)) {
+					BlockState n = l.getBlockState(q);
+					if (!n.is(this) || n.getValue(AXIS) != a) break;
+					tutti.add(q);
+				}
+			}
+			return tutti;
+		}
+
+		/** Mette lo stesso contenuto in tutta la vasca. */
+		void riempi(Level l, BlockPos p, BlockState s, Contenuto c, int q) {
+			for (BlockPos x : fila(l, p, s)) {
+				BlockState n = l.getBlockState(x);
+				l.setBlock(x, n.setValue(CONTENUTO, c).setValue(QUANTITA, Math.max(1, Math.min(4, q))), Block.UPDATE_ALL);
+			}
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			BlockState s = super.getStateForPlacement(c);
+			if (s == null) return null;
+			// un pezzo nuovo prende il contenuto della vasca a cui si attacca
+			Direction.Axis a = s.getValue(AXIS);
+			for (Direction d : new Direction[] {Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE), Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE)}) {
+				BlockState n = c.getLevel().getBlockState(c.getClickedPos().relative(d));
+				if (n.is(this) && n.getValue(AXIS) == a) return s.setValue(CONTENUTO, n.getValue(CONTENUTO)).setValue(QUANTITA, n.getValue(QUANTITA));
+			}
+			return s;
 		}
 
 		@Override
@@ -240,12 +263,33 @@ public class Fattoria {
 
 		@Override
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
+			Contenuto ora = s.getValue(CONTENUTO);
+			if (ora == Contenuto.VUOTO && st.is(Items.WATER_BUCKET)) {
+				if (!l.isClientSide()) {
+					riempi(l, p, s, Contenuto.ACQUA, 4);
+					if (!pl.isCreative()) pl.setItemInHand(h, new ItemStack(Items.BUCKET));
+					l.playSound(null, p, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (ora == Contenuto.ACQUA && st.is(Items.BUCKET)) {
+				if (!l.isClientSide()) {
+					riempi(l, p, s, Contenuto.VUOTO, 1);
+					if (!pl.isCreative()) {
+						st.shrink(1);
+						if (!pl.getInventory().add(new ItemStack(Items.WATER_BUCKET))) Block.popResource(l, p, new ItemStack(Items.WATER_BUCKET));
+					}
+					l.playSound(null, p, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1F, 1F);
+				}
+				return InteractionResult.SUCCESS;
+			}
 			Cibo c = Cibo.di(st);
 			if (c == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			int q = s.getValue(QUANTITA);
-			if (q >= 4 || (q > 0 && s.getValue(CIBO) != c)) return InteractionResult.FAIL;
+			boolean vuota = ora == Contenuto.VUOTO;
+			if (!vuota && (ora.cibo() != c || q >= 4)) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
-				l.setBlockAndUpdate(p, s.setValue(CIBO, c).setValue(QUANTITA, q + 1));
+				riempi(l, p, s, Contenuto.di(c), vuota ? 1 : q + 1);
 				if (!pl.isCreative()) st.shrink(1);
 				l.playSound(null, p, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.8F, 1F);
 			}
@@ -255,9 +299,9 @@ public class Fattoria {
 		@Override
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
 			l.scheduleTick(p, this, 100);
-			int q = s.getValue(QUANTITA);
-			if (q == 0) return;
-			ItemStack cibo = s.getValue(CIBO).esempio();
+			Cibo c = s.getValue(CONTENUTO).cibo();
+			if (c == null) return;
+			ItemStack cibo = c.esempio();
 			List<Animal> vicini = l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(5, 2, 5), a -> a.isFood(cibo));
 			if (vicini.isEmpty()) return;
 			int consumo = 0;
@@ -283,8 +327,8 @@ public class Fattoria {
 				}
 			}
 			if (consumo > 0) {
-				q = Math.max(0, q - consumo);
-				l.setBlockAndUpdate(p, s.setValue(QUANTITA, q));
+				int q = s.getValue(QUANTITA) - consumo;
+				riempi(l, p, s, q <= 0 ? Contenuto.VUOTO : s.getValue(CONTENUTO), Math.max(1, q));
 				l.playSound(null, p, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.5F, 1F);
 			}
 		}
@@ -294,15 +338,6 @@ public class Fattoria {
 		/** Quanto fa crescere un pasto, come quando lo dai in mano (10% del tempo che manca). */
 		static int secondi(Animal a) {
 			return Math.max(1, (int) (-a.getAge() / 20 * 0.1F));
-		}
-	}
-
-	// ======================= paglia sciolta =======================
-
-	/** Paglia sciolta: lettiera da stalla, sottile come un tappeto. */
-	public static class Paglia extends CarpetBlock {
-		public Paglia(Properties p) {
-			super(p);
 		}
 	}
 
@@ -425,8 +460,6 @@ public class Fattoria {
 			Registry.register(BuiltInRegistries.ITEM, id(nomi[i]), new Falce(p));
 		}
 		blocco("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE);
-		blocco("mangiatoia", p -> new Mangiatoia(p.noOcclusion()), Blocks.OAK_PLANKS);
-		blocco("paglia_sciolta", p -> new Paglia(p), Blocks.HAY_BLOCK);
 		blocco("cancello_largo_oak", p -> new CancelloLargo(p.noOcclusion()), Blocks.OAK_FENCE_GATE);
 	}
 }

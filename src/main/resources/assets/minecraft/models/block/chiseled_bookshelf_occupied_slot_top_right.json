@@ -1,0 +1,59 @@
+{
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "#texture",
+  "texture": "minecraft:block/chiseled_bookshelf_occupied",
+  "colore": "riccos:block/libreria_libri_colorati"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8,
+    0
+   ],
+   "to": [
+    5,
+    16,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11,
+      0,
+      16,
+      8
+     ],
+     "texture": "#texture",
+     "cullface": "north"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    8,
+    -0.02
+   ],
+   "to": [
+    5,
+    16,
+    -0.02
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11,
+      0,
+      16,
+      8
+     ],
+     "texture": "#colore",
+     "tintindex": 2,
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 {
  "textures": {
-  "t": "minecraft:block/stone",
+  "lato": "riccos:block/abbeveratoio_lato",
+  "pietra": "minecraft:block/stone",
   "particle": "minecraft:block/stone"
  },
  "elements": [
@@ -18,12 +19,12 @@
    "faces": {
     "north": {
      "uv": [
-      0,
+      14,
       6,
-      2,
+      16,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "south": {
      "uv": [
@@ -32,7 +33,7 @@
       2,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "east": {
      "uv": [
@@ -41,7 +42,7 @@
       12,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "west": {
      "uv": [
@@ -50,7 +51,7 @@
       12,
       14
      ],
-     "texture": "#t"
+     "texture": "#lato"
     },
     "up": {
      "uv": [
@@ -59,7 +60,7 @@
       2,
       12
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     },
     "down": {
      "uv": [
@@ -68,7 +69,7 @@
       2,
       12
      ],
-     "texture": "#t"
+     "texture": "#pietra"
     }
    }
   }

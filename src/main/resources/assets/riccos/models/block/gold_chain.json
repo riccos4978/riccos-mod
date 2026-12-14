@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/template_chain", "textures": {"texture": "riccos:block/gold_chain", "particle": "riccos:block/gold_chain"}, "render_type": "minecraft:cutout"}

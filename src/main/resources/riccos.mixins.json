@@ -15,7 +15,8 @@
   "BeehiveBlockMixin",
   "CampfireBlockMixin",
   "StonecutterMenuMixin",
-  "ServerLevelNeveMixin"
+  "ServerLevelNeveMixin",
+  "ChiseledBookShelfBlockEntityMixin"
  ],
  "injectors": {
   "defaultRequire": 1

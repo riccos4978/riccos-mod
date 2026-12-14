@@ -122,7 +122,7 @@ public final class Costruzione {
 
 	static String categoria(String n) {
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
-		if (n.matches("cappello_cuoco|grembiule")) return "cucina";
+		if (n.matches("cappello_cuoco|grembiule|credenza_.*")) return "cucina";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";

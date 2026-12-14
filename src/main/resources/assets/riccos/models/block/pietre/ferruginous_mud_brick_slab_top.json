@@ -2,7 +2,7 @@
  "parent": "riccos:block/template_mattoni_lastra_alta",
  "textures": {
   "side": "riccos:block/pietre/ferruginous_mud_bricks",
-  "top": "riccos:block/pietre/ferruginous_mud_bricks_top",
-  "bottom": "riccos:block/pietre/ferruginous_mud_bricks_top"
+  "top": "riccos:block/pietre/ferruginous_mud_bricks",
+  "bottom": "riccos:block/pietre/ferruginous_mud_bricks"
  }
 }

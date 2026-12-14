@@ -29,9 +29,9 @@
     "up": {
      "uv": [
       0,
-      0,
       16,
-      16
+      16,
+      0
      ],
      "texture": "#top",
      "cullface": "up"

@@ -184,7 +184,7 @@ public final class Costruzione {
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
-		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|cabbage_leaf|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
+		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
 		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",

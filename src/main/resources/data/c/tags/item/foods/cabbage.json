@@ -4,10 +4,6 @@
   {
    "id": "riccos:lattuga",
    "required": false
-  },
-  {
-   "id": "riccos:cabbage_leaf",
-   "required": false
   }
  ]
 }

@@ -1131,18 +1131,6 @@
   "sound": "minecraft:item.axe.strip"
  },
  {
-  "in": "riccos:lattuga",
-  "tool": "#c:tools/knife",
-  "out": [
-   {
-    "id": "riccos:cabbage_leaf",
-    "n": 2,
-    "p": 1.0
-   }
-  ],
-  "sound": null
- },
- {
   "in": "minecraft:cod",
   "tool": "#c:tools/knife",
   "out": [

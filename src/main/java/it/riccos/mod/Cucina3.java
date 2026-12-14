@@ -376,7 +376,7 @@ public final class Cucina3 {
 		// panini al tagliere: 2 pani + fetta di formaggio + carne cotta -> 2
 		var T = Cucina.TAGLIERE;
 		Object[][] panini = {{"panino_manzo", Items.COOKED_BEEF, 4F}, {"panino_maiale", Items.COOKED_PORKCHOP, 4F},
-			{"panino_montone", Items.COOKED_MUTTON, 3.5F}, {"panino_salmone", Items.COOKED_SALMON, 3.5F}, {"panino_pollo", Items.COOKED_CHICKEN, 3F}};
+			{"panino_montone", Items.COOKED_MUTTON, 3.5F}, {"panino_pollo", Items.COOKED_CHICKEN, 3F}};
 		for (Object[] p : panini) {
 			float c = (Float) p[2];
 			Item pan = piatto((String) p[0], c, c * 2, null, 16);

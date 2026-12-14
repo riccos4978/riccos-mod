@@ -4,8 +4,8 @@
   {
    "rolls": {
     "type": "minecraft:uniform",
-    "min": 3,
-    "max": 6
+    "min": 2,
+    "max": 4
    },
    "entries": [
     {
@@ -55,83 +55,8 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_crudo",
-     "weight": 5,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 1
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_crudo",
-     "weight": 4,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 1
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_crudo",
-     "weight": 5,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:fioriera_crudo",
-     "weight": 4,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 1
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:flower_pot",
-     "weight": 3,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
      "name": "minecraft:bread",
-     "weight": 4,
+     "weight": 5,
      "functions": [
       {
        "function": "minecraft:set_count",
@@ -146,7 +71,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:emerald",
-     "weight": 2,
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
@@ -163,43 +88,508 @@
   {
    "rolls": {
     "type": "minecraft:uniform",
-    "min": 0,
-    "max": 2
+    "min": 1,
+    "max": 3
    },
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:smeraldo_coccio_crudo",
-     "weight": 3,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 1
-       }
-      }
-     ]
+     "name": "riccos:vaso_crudo",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_crudo",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_crudo",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_crudo",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:decorated_pot",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:flower_pot",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_white",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_white",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_white",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_white",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_orange",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_orange",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_orange",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_orange",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_magenta",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_magenta",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_magenta",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_magenta",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_light_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_light_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_light_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_light_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_yellow",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_yellow",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_yellow",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_yellow",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_lime",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_lime",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_lime",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_lime",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_pink",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_pink",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_pink",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_pink",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_light_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_light_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_light_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_light_gray",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_cyan",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_cyan",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_cyan",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_cyan",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_purple",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_purple",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_purple",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_purple",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_blue",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_brown",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_brown",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_brown",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_brown",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_green",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_green",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_green",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_green",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_red",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_red",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_red",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_red",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_black",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_agricolo_black",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:vaso_fiori_black",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fioriera_black",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:acacia_pottery_sherd",
+     "weight": 2
     },
     {
      "type": "minecraft:item",
      "name": "riccos:allium_pottery_sherd",
-     "weight": 2,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 1
-       }
-      }
-     ]
+     "weight": 2
     },
     {
-     "type": "minecraft:empty",
-     "weight": 3
+     "type": "minecraft:item",
+     "name": "riccos:ancora_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:campana_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:chiave_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:corona_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fiore_di_spora_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:girasole_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:lilla_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:smeraldo_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:sole_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:stella_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:zucca_pottery_sherd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:acacia_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:allium_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:ancora_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:campana_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:chiave_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:corona_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:fiore_di_spora_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:girasole_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:lilla_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:smeraldo_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:sole_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:stella_coccio_crudo",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:zucca_coccio_crudo",
+     "weight": 2
     }
    ]
   }

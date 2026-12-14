@@ -20,24 +20,28 @@ jobs:
       - run: gradle build -x test
       - name: server e villaggi
         run: |
-          mkdir -p run && echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\n' > run/server.properties
-          mkfifo /tmp/in
-          (tail -f /tmp/in | timeout 900 gradle runServer > /tmp/server.log 2>&1 &)
-          exec 3>/tmp/in
-          for i in $(seq 1 120); do sleep 5; grep -q "Done (" /tmp/server.log && break; done
-          for p in "0 0" "1000 0" "0 1000" "1000 1000" "2000 0" "0 2000" "2000 2000" "3000 0"; do
-            set -- $p
-            echo "forceload add $(($1-96)) $(($2-96)) $(($1+96)) $(($2+96))" >&3; sleep 20
-            echo "place structure minecraft:village_plains $1 70 $2" >&3; sleep 15
-            echo "forceload remove all" >&3; sleep 2
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          N=0; : > $D/data/t/function/avvio.mcfunction
+          for p in "0 0" "1000 0" "0 1000" "1000 1000" "2000 0" "0 2000"; do
+            set -- $p; N=$((N+1))
+            echo "forceload add $(($1-96)) $(($2-96)) $(($1+96)) $(($2+96))" >> $D/data/t/function/avvio.mcfunction
+            echo "place structure minecraft:village_plains $1 70 $2" > $D/data/t/function/p$N.mcfunction
+            echo "schedule function t:p$N $((N*200+400))t" >> $D/data/t/function/avvio.mcfunction
           done
-          echo "save-all flush" >&3; sleep 15; echo "stop" >&3; sleep 30
-          grep -nE "Generated|place|Could not|not loaded|Failed|ERROR|riccos" /tmp/server.log | grep -v "Loading\|mixin" | tail -60
+          printf 'save-all flush\nstop\n' > $D/data/t/function/fine.mcfunction
+          echo "schedule function t:fine $((N*200+800))t" >> $D/data/t/function/avvio.mcfunction
+          cat $D/data/t/function/avvio.mcfunction
+          timeout 1200 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -nE "Generated|place|Could not|not loaded|Failed|ERROR|pack|Unknown|t:" /tmp/server.log | grep -v "Loading\|mixin\|Unreachable" | tail -40
+          find run/world -name "*.mca" | head -3
           python3 - <<'PY'
           import glob,zlib,struct
           tot={}
-          for f in glob.glob('run/world/region/*.mca'):
+          for f in glob.glob('run/world/**/*.mca',recursive=True):
               data=open(f,'rb').read()
               for i in range(1024):
                   off=struct.unpack('>I',b'\0'+data[i*4:i*4+3])[0]

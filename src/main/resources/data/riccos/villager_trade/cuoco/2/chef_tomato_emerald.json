@@ -1,12 +1,13 @@
 {
  "gives": {
-  "id": "minecraft:emerald"
+  "id": "minecraft:emerald",
+  "count": 1
  },
  "max_uses": 12,
  "reputation_discount": 0.05,
  "wants": {
-  "count": 9,
-  "id": "riccos:pomodoro"
+  "id": "minecraft:red_mushroom",
+  "count": 8
  },
  "xp": 10
 }

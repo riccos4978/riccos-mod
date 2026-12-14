@@ -1,12 +1,13 @@
 {
  "gives": {
-  "id": "minecraft:emerald"
+  "id": "minecraft:emerald",
+  "count": 1
  },
  "max_uses": 12,
  "reputation_discount": 0.05,
  "wants": {
-  "count": 9,
-  "id": "riccos:lattuga"
+  "id": "minecraft:cocoa_beans",
+  "count": 12
  },
  "xp": 10
 }

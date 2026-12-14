@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "sulfur_campfires",
+ "ingredients": [
+  "riccos:birch_campfire",
+  "riccos:sulfur_torch"
+ ],
+ "result": {
+  "id": "riccos:birch_sulfur_campfire"
+ }
+}

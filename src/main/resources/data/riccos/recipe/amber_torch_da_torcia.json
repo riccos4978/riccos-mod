@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "TTT",
+  "TRT",
+  "TTT"
+ ],
+ "key": {
+  "T": "minecraft:torch",
+  "R": "minecraft:resin_clump"
+ },
+ "result": {
+  "id": "riccos:amber_torch",
+  "count": 8
+ }
+}

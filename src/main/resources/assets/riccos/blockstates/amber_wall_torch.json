@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "riccos:block/amber_wall_torch"
+  },
+  "facing=north": {
+   "model": "riccos:block/amber_wall_torch",
+   "y": 270
+  },
+  "facing=south": {
+   "model": "riccos:block/amber_wall_torch",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "riccos:block/amber_wall_torch",
+   "y": 180
+  }
+ }
+}

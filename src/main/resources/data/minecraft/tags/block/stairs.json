@@ -108,6 +108,8 @@
     "riccos:green_terracotta_shingle_stairs",
     "riccos:red_terracotta_shingle_stairs",
     "riccos:black_terracotta_shingle_stairs",
-    "riccos:polished_packed_mud_stairs"
+    "riccos:polished_packed_mud_stairs",
+    "riccos:amber_stairs",
+    "riccos:amber_brick_stairs"
   ]
 }

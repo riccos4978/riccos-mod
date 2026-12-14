@@ -551,6 +551,16 @@
     "riccos:sandstone_pebbles",
     "riccos:red_sandstone_pebbles",
     "riccos:chiseled_mud_bricks",
-    "riccos:abbeveratoio"
+    "riccos:abbeveratoio",
+    "riccos:amber_block",
+    "riccos:amber_bricks",
+    "riccos:amber_stairs",
+    "riccos:amber_slab",
+    "riccos:amber_wall",
+    "riccos:amber_brick_stairs",
+    "riccos:amber_brick_slab",
+    "riccos:amber_brick_wall",
+    "riccos:amber_lantern",
+    "riccos:sulfur_lantern"
   ]
 }

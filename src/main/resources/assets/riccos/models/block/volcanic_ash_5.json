@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/snow_height10",
+ "textures": {
+  "particle": "riccos:block/ambra/volcanic_ash",
+  "texture": "riccos:block/ambra/volcanic_ash"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "GGG",
+  "GRG",
+  "GGG"
+ ],
+ "key": {
+  "G": "minecraft:glass_pane",
+  "R": [
+   "minecraft:resin_clump",
+   "riccos:amber_block"
+  ]
+ },
+ "result": {
+  "id": "riccos:amber_glass_pane",
+  "count": 8
+ }
+}

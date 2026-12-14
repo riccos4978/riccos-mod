@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "amber_campfires",
+ "ingredients": [
+  "riccos:pale_oak_campfire",
+  "minecraft:resin_clump"
+ ],
+ "result": {
+  "id": "riccos:pale_oak_amber_campfire"
+ }
+}

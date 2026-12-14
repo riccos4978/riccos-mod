@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/amber_slab"
+  },
+  "type=top": {
+   "model": "riccos:block/amber_slab_top"
+  },
+  "type=double": {
+   "model": "riccos:block/amber_block"
+  }
+ }
+}

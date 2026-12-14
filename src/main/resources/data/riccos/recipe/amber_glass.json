@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "GRG",
+  "GGG"
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "R": [
+   "minecraft:resin_clump",
+   "riccos:amber_block"
+  ]
+ },
+ "result": {
+  "id": "riccos:amber_glass",
+  "count": 8
+ }
+}

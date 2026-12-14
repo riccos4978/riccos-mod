@@ -162,7 +162,7 @@ public final class Natura2 {
 	}
 
 	@SuppressWarnings("unchecked")
-	private static void feature(String n, Piazza p) {
+	static void feature(String n, Piazza p) {
 		final MapCodec<Feature>[] codec = new MapCodec[1];
 		Feature f = new Feature() {
 			@Override

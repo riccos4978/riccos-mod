@@ -1,0 +1,8 @@
+{
+ "feature": "riccos:cenere_vulcanica",
+ "placement": [
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

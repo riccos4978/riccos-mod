@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "TTT",
+  "TRT",
+  "TTT"
+ ],
+ "key": {
+  "T": "minecraft:torch",
+  "R": "minecraft:sulfur_spike"
+ },
+ "result": {
+  "id": "riccos:sulfur_torch",
+  "count": 8
+ }
+}

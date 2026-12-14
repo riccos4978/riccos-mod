@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "muro=false,hanging=false": {
+   "model": "riccos:block/sulfur_lantern"
+  },
+  "muro=false,hanging=true": {
+   "model": "riccos:block/sulfur_lantern_hanging"
+  },
+  "muro=true,facing=north": {
+   "model": "riccos:block/lanterna_muro_sulfur_lantern"
+  },
+  "muro=true,facing=east": {
+   "model": "riccos:block/lanterna_muro_sulfur_lantern",
+   "y": 90
+  },
+  "muro=true,facing=south": {
+   "model": "riccos:block/lanterna_muro_sulfur_lantern",
+   "y": 180
+  },
+  "muro=true,facing=west": {
+   "model": "riccos:block/lanterna_muro_sulfur_lantern",
+   "y": 270
+  }
+ }
+}

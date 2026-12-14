@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 public class RiccosModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
+		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			int[] c = null;
 			if (level != null && pos != null && level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be) c = be.colori();

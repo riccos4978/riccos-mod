@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "R",
+  "S"
+ ],
+ "key": {
+  "R": "minecraft:sulfur_spike",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:sulfur_torch",
+  "count": 4
+ }
+}

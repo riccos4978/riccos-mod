@@ -135,6 +135,8 @@
     "riccos:green_terracotta_shingle_wall",
     "riccos:red_terracotta_shingle_wall",
     "riccos:black_terracotta_shingle_wall",
-    "riccos:polished_packed_mud_wall"
+    "riccos:polished_packed_mud_wall",
+    "riccos:amber_wall",
+    "riccos:amber_brick_wall"
   ]
 }

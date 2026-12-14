@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "AAA"
+ ],
+ "key": {
+  "A": "riccos:amber_block"
+ },
+ "result": {
+  "id": "riccos:amber_slab",
+  "count": 6
+ }
+}

@@ -1,6 +1,8 @@
 {
- "parent": "minecraft:block/template_wall_post",
+ "parent": "riccos:block/template_muretto_rame_post",
  "textures": {
-  "wall": "minecraft:block/oxidized_cut_copper"
+  "wall": "riccos:block/muretti_rame/oxidized_cut_copper_wall_post",
+  "top": "riccos:block/muretti_rame/oxidized_cut_copper_wall_top",
+  "side": "riccos:block/muretti_rame/oxidized_cut_copper_wall_side"
  }
 }

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:cod",
+  "minecraft:cod",
+  "minecraft:cod"
+ ],
+ "result": {
+  "id": "riccos:barile_merluzzo",
+  "count": 1
+ }
+}

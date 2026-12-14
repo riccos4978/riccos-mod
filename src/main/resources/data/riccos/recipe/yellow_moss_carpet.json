@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "moss_carpet",
+ "key": {
+  "#": "riccos:yellow_moss_block"
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "id": "riccos:yellow_moss_carpet",
+  "count": 3
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "mattoni_fango_colorati",
+ "key": {
+  "#": "minecraft:mud_bricks",
+  "C": "minecraft:red_dye"
+ },
+ "pattern": [
+  "###",
+  "#C#",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:red_mud_bricks",
+  "count": 8
+ }
+}

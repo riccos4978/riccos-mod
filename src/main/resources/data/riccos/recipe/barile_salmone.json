@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:barrel",
+  "minecraft:salmon",
+  "minecraft:salmon",
+  "minecraft:salmon"
+ ],
+ "result": {
+  "id": "riccos:barile_salmone",
+  "count": 1
+ }
+}

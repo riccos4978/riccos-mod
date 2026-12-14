@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /**
@@ -22,13 +21,12 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * ma diventa crudo, cotto o cotto colorato a caso. I vasi salvati crudi (fuori, dove li stanno facendo)
  * restano crudi più spesso; quelli salvati cotti (dentro, vicino al forno) restano cotti più spesso.
  */
-public class VasiCasuali extends StructureProcessor {
+public class VasiCasuali implements StructureProcessor {
 	public static final MapCodec<VasiCasuali> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Codec.FLOAT.optionalFieldOf("crudi_restano_crudi", 0.75F).forGetter(p -> p.crudiCrudi),
 			Codec.FLOAT.optionalFieldOf("cotti_restano_cotti", 0.85F).forGetter(p -> p.cottiCotti),
 			Codec.FLOAT.optionalFieldOf("colorati", 0.65F).forGetter(p -> p.colorati)
 	).apply(i, VasiCasuali::new));
-	public static StructureProcessorType<VasiCasuali> TIPO;
 
 	static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
 			"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
@@ -42,7 +40,7 @@ public class VasiCasuali extends StructureProcessor {
 	}
 
 	public static void registra() {
-		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, Identifier.fromNamespaceAndPath("riccos", "vasi_casuali"), () -> CODEC);
+		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, Identifier.fromNamespaceAndPath("riccos", "vasi_casuali"), CODEC);
 	}
 
 	static Block b(String ns, String path) {
@@ -68,7 +66,7 @@ public class VasiCasuali extends StructureProcessor {
 	}
 
 	@Override
-	public StructureBlockInfo processBlock(LevelReader level, BlockPos origine, BlockPos centro, StructureBlockInfo originale, StructureBlockInfo info, StructurePlaceSettings settings) {
+	public StructureBlockInfo processBlock(LevelReader level, BlockPos origine, BlockPos centro, BlockPos posOriginale, StructureBlockInfo info, StructurePlaceSettings settings) {
 		Block blocco = info.state().getBlock();
 		int fam = famiglia(blocco);
 		if (fam < 0) return info;
@@ -98,7 +96,7 @@ public class VasiCasuali extends StructureProcessor {
 	}
 
 	@Override
-	protected StructureProcessorType<?> getType() {
-		return TIPO;
+	public MapCodec<VasiCasuali> codec() {
+		return CODEC;
 	}
 }

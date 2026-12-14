@@ -7,7 +7,7 @@
     "processors": "minecraft:zombie_plains",
     "projection": "rigid"
    },
-   "weight": 60
+   "weight": 15
   },
   {
    "element": {

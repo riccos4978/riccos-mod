@@ -14,7 +14,7 @@ jobs:
       - run: gradle compileJava || true
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
-          mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out && unzip -q -o "$C" 'assets/minecraft/models/block/*chiseled_bookshelf*' 'assets/minecraft/blockstates/chiseled_bookshelf.json' 'assets/minecraft/textures/block/chiseled_bookshelf*' || true; cd ..
+          mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); javap -cp "$C" net.minecraft.world.level.block.ChainBlock > out/chain.txt 2>&1; unzip -l "$C" | awk '{print $4}' | grep -i chain >> out/chain.txt; cd out && unzip -q -o "$C" 'assets/minecraft/models/block/*chain*' 'assets/minecraft/blockstates/*chain*' 'assets/minecraft/textures/block/*chain*' 'assets/minecraft/textures/item/*chain*' 'assets/minecraft/models/item/*chain*' 'assets/minecraft/items/*chain*' || true; cd ..
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

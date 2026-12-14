@@ -4,7 +4,7 @@
   "has_the_recipe": {
    "trigger": "minecraft:recipe_unlocked",
    "conditions": {
-    "recipes": "riccos:tagliere"
+    "recipes": "riccos:banco_spiedino_pesce"
    }
   },
   "has_item_0": {
@@ -12,17 +12,7 @@
    "conditions": {
     "items": [
      {
-      "items": "#minecraft:wooden_slabs"
-     }
-    ]
-   }
-  },
-  "has_item_1": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": "minecraft:iron_ingot"
+      "items": "riccos:pomodoro"
      }
     ]
    }
@@ -31,13 +21,12 @@
  "requirements": [
   [
    "has_the_recipe",
-   "has_item_0",
-   "has_item_1"
+   "has_item_0"
   ]
  ],
  "rewards": {
   "recipes": [
-   "riccos:tagliere"
+   "riccos:banco_spiedino_pesce"
   ]
  }
 }

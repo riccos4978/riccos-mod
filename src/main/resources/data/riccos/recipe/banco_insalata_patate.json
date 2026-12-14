@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:bowl",
+  "minecraft:baked_potato",
+  "minecraft:baked_potato",
+  "riccos:cipolla",
+  "riccos:lattuga",
+  "riccos:sale"
+ ],
+ "result": {
+  "id": "riccos:insalata_patate",
+  "count": 1
+ }
+}

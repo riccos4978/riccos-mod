@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "riccos:impasto",
+  "riccos:sale"
+ ],
+ "result": {
+  "id": "riccos:impasto_salato",
+  "count": 1
+ }
+}

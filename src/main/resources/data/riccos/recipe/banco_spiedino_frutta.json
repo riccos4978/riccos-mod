@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "minecraft:melon_slice",
+  "minecraft:melon_slice",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "riccos:spiedino_frutta",
+  "count": 2
+ }
+}

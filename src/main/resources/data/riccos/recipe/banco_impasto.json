@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "riccos:farina",
+  "riccos:farina",
+  "minecraft:water_bucket"
+ ],
+ "result": {
+  "id": "riccos:impasto",
+  "count": 3
+ }
+}

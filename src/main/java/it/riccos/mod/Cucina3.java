@@ -284,8 +284,6 @@ public final class Cucina3 {
 				.append("- Bottiglia di vetro\n- 2 fiori secchi diversi\n- Secchio d'acqua\n\nDà entrambi gli effetti, a metà durata.")));
 			mistoFatto = true;
 		} else pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), r.contenitore())));
-		pp.add(Filterable.passThrough(Component.literal("\n\n\n      TAGLIERE").withStyle(ChatFormatting.BOLD)));
-		for (Cucina.RicettaTagliere r : Cucina.TAGLIERE) pp.add(Filterable.passThrough(pagina(r.risultato(), r.quanti(), r.ingr(), null)));
 		if (pp.size() > 100) pp = pp.subList(0, 100);
 		return new WrittenBookContent(Filterable.passThrough("Ricettario"), "Cuoco", 0, pp, true);
 	}

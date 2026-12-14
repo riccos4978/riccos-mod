@@ -605,11 +605,7 @@ public final class Cucina {
 		tab.add(Registry.register(BuiltInRegistries.ITEM, pi, new BlockItem(PENTOLA_BLOCCO, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, pi)).useBlockDescriptionPrefix())));
 		PENTOLA_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, pi, new BlockEntityType<>(PentolaBE::new, java.util.Set.of(PENTOLA_BLOCCO)));
 		PENTOLA_MENU = Registry.register(BuiltInRegistries.MENU, pi, new MenuType<>(PentolaMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
-		Identifier ti = id("tagliere");
-		TAGLIERE_BLOCCO = Registry.register(BuiltInRegistries.BLOCK, ti, new TagliereBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-			.strength(1.0F).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ti))));
-		tab.add(Registry.register(BuiltInRegistries.ITEM, ti, new BlockItem(TAGLIERE_BLOCCO, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ti)).useBlockDescriptionPrefix())));
-		TAGLIERE_MENU = Registry.register(BuiltInRegistries.MENU, ti, new MenuType<>(TagliereMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+		// il nostro tagliere a 6 posti non c'è più: le sue ricette sono nel banco da lavoro (data/riccos/recipe/banco_*.json)
 
 		Identifier fi = id("forma_formaggio");
 		Block forma = Registry.register(BuiltInRegistries.BLOCK, fi, new Formaggio(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)

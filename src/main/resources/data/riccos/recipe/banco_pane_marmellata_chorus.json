@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:bread",
+  [
+   "riccos:marmellata_chorus",
+   "riccos:marmellata_chorus_3",
+   "riccos:marmellata_chorus_2",
+   "riccos:marmellata_chorus_1"
+  ]
+ ],
+ "result": {
+  "id": "riccos:pane_marmellata_chorus",
+  "count": 1
+ }
+}

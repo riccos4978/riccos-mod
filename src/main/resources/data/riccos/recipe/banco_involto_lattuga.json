@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "riccos:lattuga",
+  "riccos:lattuga",
+  [
+   "minecraft:cooked_beef",
+   "minecraft:cooked_porkchop"
+  ],
+  "riccos:pomodoro"
+ ],
+ "result": {
+  "id": "riccos:involto_lattuga",
+  "count": 2
+ }
+}

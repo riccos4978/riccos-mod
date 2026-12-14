@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:bread",
+  "minecraft:bread",
+  "riccos:fetta_formaggio",
+  "minecraft:cooked_mutton"
+ ],
+ "result": {
+  "id": "riccos:panino_montone",
+  "count": 2
+ }
+}

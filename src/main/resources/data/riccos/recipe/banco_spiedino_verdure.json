@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "riccos:pomodoro",
+  "riccos:cipolla",
+  [
+   "minecraft:red_mushroom",
+   "minecraft:brown_mushroom"
+  ]
+ ],
+ "result": {
+  "id": "riccos:spiedino_verdure",
+  "count": 2
+ }
+}

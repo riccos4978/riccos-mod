@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:bread",
+  "minecraft:bread",
+  "riccos:fetta_formaggio",
+  "riccos:fetta_formaggio",
+  "riccos:lattuga",
+  "riccos:pomodoro"
+ ],
+ "result": {
+  "id": "riccos:panino_vegetariano",
+  "count": 2
+ }
+}

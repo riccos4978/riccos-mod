@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:baked_potato",
+  "minecraft:baked_potato",
+  "minecraft:baked_potato",
+  "minecraft:baked_potato",
+  "riccos:fetta_formaggio",
+  "minecraft:cooked_beef"
+ ],
+ "result": {
+  "id": "riccos:patata_ripiena",
+  "count": 4
+ }
+}

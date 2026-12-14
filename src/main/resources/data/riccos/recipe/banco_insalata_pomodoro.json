@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:bowl",
+  "riccos:pomodoro",
+  "riccos:pomodoro",
+  "riccos:cipolla",
+  "riccos:sale"
+ ],
+ "result": {
+  "id": "riccos:insalata_pomodoro",
+  "count": 1
+ }
+}

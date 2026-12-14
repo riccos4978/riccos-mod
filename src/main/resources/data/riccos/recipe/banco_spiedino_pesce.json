@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "riccos_tagliere",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  [
+   "minecraft:cooked_salmon",
+   "minecraft:cooked_cod"
+  ],
+  "riccos:pomodoro"
+ ],
+ "result": {
+  "id": "riccos:spiedino_pesce",
+  "count": 2
+ }
+}

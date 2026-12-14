@@ -1905,5 +1905,19 @@
   "block.riccos.red_stained_gridded_glass": "Red Stained Gridded Glass",
   "block.riccos.red_stained_gridded_glass_pane": "Red Stained Gridded Glass Pane",
   "block.riccos.black_stained_gridded_glass": "Black Stained Gridded Glass",
-  "block.riccos.black_stained_gridded_glass_pane": "Black Stained Gridded Glass Pane"
+  "block.riccos.black_stained_gridded_glass_pane": "Black Stained Gridded Glass Pane",
+  "block.riccos.cancello_largo_spruce": "Wide Spruce Gate",
+  "block.riccos.cancello_largo_birch": "Wide Birch Gate",
+  "block.riccos.cancello_largo_jungle": "Wide Jungle Gate",
+  "block.riccos.cancello_largo_acacia": "Wide Acacia Gate",
+  "block.riccos.cancello_largo_dark_oak": "Wide Dark Oak Gate",
+  "block.riccos.cancello_largo_mangrove": "Wide Mangrove Gate",
+  "block.riccos.cancello_largo_cherry": "Wide Cherry Gate",
+  "block.riccos.cancello_largo_pale_oak": "Wide Pale Oak Gate",
+  "block.riccos.cancello_largo_bamboo": "Wide Bamboo Gate",
+  "block.riccos.cancello_largo_crimson": "Wide Crimson Gate",
+  "block.riccos.cancello_largo_warped": "Wide Warped Gate",
+  "block.riccos.cancello_largo_poplar": "Wide Poplar Gate",
+  "block.riccos.cancello_largo_willow": "Wide Willow Gate",
+  "block.riccos.cancello_largo_charcoal": "Wide Charcoal Gate"
 }

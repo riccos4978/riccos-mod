@@ -169,6 +169,20 @@
     "riccos:poplar_amber_campfire",
     "riccos:poplar_sulfur_campfire",
     "riccos:willow_amber_campfire",
-    "riccos:willow_sulfur_campfire"
+    "riccos:willow_sulfur_campfire",
+    "riccos:cancello_largo_spruce",
+    "riccos:cancello_largo_birch",
+    "riccos:cancello_largo_jungle",
+    "riccos:cancello_largo_acacia",
+    "riccos:cancello_largo_dark_oak",
+    "riccos:cancello_largo_mangrove",
+    "riccos:cancello_largo_cherry",
+    "riccos:cancello_largo_pale_oak",
+    "riccos:cancello_largo_bamboo",
+    "riccos:cancello_largo_crimson",
+    "riccos:cancello_largo_warped",
+    "riccos:cancello_largo_poplar",
+    "riccos:cancello_largo_willow",
+    "riccos:cancello_largo_charcoal"
   ]
 }

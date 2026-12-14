@@ -460,6 +460,12 @@ public class Fattoria {
 			Registry.register(BuiltInRegistries.ITEM, id(nomi[i]), new Falce(p));
 		}
 		blocco("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE);
-		blocco("cancello_largo_oak", p -> new CancelloLargo(p.noOcclusion()), Blocks.OAK_FENCE_GATE);
+		// cancelli larghi in tutti i legni
+		for (String w : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "charcoal"}) {
+			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_fence_gate"));
+			if (base == null || base == Blocks.AIR) base = BuiltInRegistries.BLOCK.getValue(id(w + "_fence_gate"));
+			if (base == null || base == Blocks.AIR) base = Blocks.OAK_FENCE_GATE;
+			blocco("cancello_largo_" + w, p -> new CancelloLargo(p.noOcclusion()), base);
+		}
 	}
 }

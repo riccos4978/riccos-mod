@@ -1905,5 +1905,19 @@
   "block.riccos.red_stained_gridded_glass": "Vetro rosso a quadretti",
   "block.riccos.red_stained_gridded_glass_pane": "Vetrata rossa a quadretti",
   "block.riccos.black_stained_gridded_glass": "Vetro nero a quadretti",
-  "block.riccos.black_stained_gridded_glass_pane": "Vetrata nera a quadretti"
+  "block.riccos.black_stained_gridded_glass_pane": "Vetrata nera a quadretti",
+  "block.riccos.cancello_largo_spruce": "Cancello largo di abete",
+  "block.riccos.cancello_largo_birch": "Cancello largo di betulla",
+  "block.riccos.cancello_largo_jungle": "Cancello largo di giungla",
+  "block.riccos.cancello_largo_acacia": "Cancello largo di acacia",
+  "block.riccos.cancello_largo_dark_oak": "Cancello largo di quercia scura",
+  "block.riccos.cancello_largo_mangrove": "Cancello largo di mangrovia",
+  "block.riccos.cancello_largo_cherry": "Cancello largo di ciliegio",
+  "block.riccos.cancello_largo_pale_oak": "Cancello largo di quercia pallida",
+  "block.riccos.cancello_largo_bamboo": "Cancello largo di bambù",
+  "block.riccos.cancello_largo_crimson": "Cancello largo di cremisi",
+  "block.riccos.cancello_largo_warped": "Cancello largo di distorto",
+  "block.riccos.cancello_largo_poplar": "Cancello largo di pioppo",
+  "block.riccos.cancello_largo_willow": "Cancello largo di salice",
+  "block.riccos.cancello_largo_charcoal": "Cancello largo di legno carbonizzato"
 }

@@ -1,0 +1,164 @@
+{
+ "variants": {
+  "avanti=true,facing=south,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_avanti",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_dietro",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_avanti",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_dietro",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_avanti",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_dietro",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_avanti",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_dietro",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_avanti",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_dietro",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_avanti",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_dietro",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_avanti",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=sinistra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_chiuso",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=sinistra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_sinistra_dietro",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_avanti",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=destra,open=false": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_chiuso",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=destra,open=true": {
+   "model": "riccos:block/fattoria/cancello_largo_birch_destra_dietro",
+   "y": 270,
+   "uvlock": true
+  }
+ }
+}

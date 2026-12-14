@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "minecraft:bamboo_fence_gate"
+ },
+ "result": {
+  "id": "riccos:cancello_largo_bamboo",
+  "count": 1
+ }
+}

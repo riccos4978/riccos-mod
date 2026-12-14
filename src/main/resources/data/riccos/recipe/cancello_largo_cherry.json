@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "minecraft:cherry_fence_gate"
+ },
+ "result": {
+  "id": "riccos:cancello_largo_cherry",
+  "count": 1
+ }
+}

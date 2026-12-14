@@ -122,6 +122,7 @@ public final class Costruzione {
 
 	static String categoria(String n) {
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
+		if (n.matches("cappello_cuoco|grembiule")) return "cucina";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
@@ -177,12 +178,12 @@ public final class Costruzione {
 		"nido_gallina", "foglie_secche_.*", ".*_moss_(block|carpet)|.*_shrub", "snowy_spruce_leaves", ".*_pebbles",
 		".*_coral.*", "volcanic_ash", "falce_.*"};
 	static final String[] GRUPPI_DECORAZIONI = {
-		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello.*|grembiule", "modello_corona|corona_.*",
+		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello_paglia", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
 		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio|cancello_largo_.*"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
-		"pentola|fornello|skillet|tagliere|cutting_board|.*_knife|credenza_.*|ricettario|cappello_cuoco|grembiule",
+		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
 		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|cabbage_leaf|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
 		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
@@ -201,6 +202,28 @@ public final class Costruzione {
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
 	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
 		"pressure_plate", "button", "sign", "hanging_sign", "shelf", "boat", "chest_boat", "leaves", "sapling", "fronds"};
+
+	/** Posizione dentro il gruppo: l'ordine delle voci scritte nel gruppo (coltelli dal più povero al più ricco, ecc.). */
+	static int posto(String[] g, String n) {
+		int k = gruppo(g, n);
+		if (k >= g.length) return 0;
+		// divide solo sulle | fuori dalle parentesi, così ogni voce resta un'espressione valida
+		java.util.List<String> voci = new java.util.ArrayList<>();
+		int liv = 0, da = 0;
+		String r = g[k];
+		for (int i = 0; i < r.length(); i++) {
+			char c = r.charAt(i);
+			if (c == '(') liv++;
+			else if (c == ')') liv--;
+			else if (c == '|' && liv == 0) {
+				voci.add(r.substring(da, i));
+				da = i + 1;
+			}
+		}
+		voci.add(r.substring(da));
+		for (int i = 0; i < voci.size(); i++) if (n.matches(voci.get(i))) return i;
+		return voci.size();
+	}
 
 	static int gruppo(String[] g, String n) {
 		for (int i = 0; i < g.length; i++) if (n.matches(g[i])) return i;
@@ -254,6 +277,7 @@ public final class Costruzione {
 						};
 						boolean forme = !sc[0].equals("cucina");
 						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
+							.thenComparingInt(i -> forme ? 0 : posto(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
 							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));
 						lista.forEach(out::accept);
 					}).build());

@@ -145,13 +145,19 @@ public final class Costruzione {
 
 	/** Gruppi di ogni scheda, nell'ordine in cui compaiono: in costruzione prima i blocchi colorati, poi quelli nuovi. */
 	static final String[] GRUPPI_COSTRUZIONE = {
-		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)|polished_dripstone.*",
-		"polished_packed_mud.*|chiseled_mud_bricks",
-		"amber_(block|stairs|slab|wall|bricks|brick_.*)", "amber_glass.*", "gridded_glass.*",
-		".*_pillar",
+		// pietre nell'ordine di vanilla (granito, diorite, andesite), poi le pietre di grotta e del deserto
+		"granite_brick.*|diorite_brick.*|andesite_brick.*",
+		"dripstone_(stairs|slab|wall)|polished_dripstone.*|dripstone_brick.*",
+		"sandstone_brick.*|red_sandstone_brick.*",
+		"basalt_brick.*",
 		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
+		// fango e argilla
+		"polished_packed_mud.*|chiseled_mud_bricks",
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
 		"clay_brick.*",
+		// ambra e vetri
+		"amber_(block|stairs|slab|wall)|amber_brick.*", "amber_glass.*", "gridded_glass.*",
+		".*_pillar",
 		".*_(stairs|slab|wall)",
 		"sabuulum_slate|thatch.*|straw_bale"};
 	/** Scheda dei colorati: pannelli, tegole, terracotta, mattoni di terracotta, mattoni, mattoni di fango, cemento. */
@@ -199,7 +205,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_CERAMICA = {
 		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori|agricolo).*", "vaso_fiori_.*", "vaso_agricolo.*", "fioriera.*"};
 	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
-	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "willow", "charcoal",
+	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
 	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
 		"pressure_plate", "button", "sign", "hanging_sign", "shelf", "boat", "chest_boat", "leaves", "sapling", "fronds"};
@@ -277,8 +283,9 @@ public final class Costruzione {
 							default -> GRUPPI_CERAMICA;
 						};
 						boolean forme = !sc[0].equals("cucina");
+						// ordine: gruppo, poi l'ordine delle voci scritte nel gruppo, poi materiale/forma/colore (mai alfabetico puro)
 						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
-							.thenComparingInt(i -> forme ? 0 : posto(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
+							.thenComparingInt(i -> posto(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
 							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));
 						lista.forEach(out::accept);
 					}).build());

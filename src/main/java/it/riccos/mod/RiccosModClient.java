@@ -21,13 +21,17 @@ public class RiccosModClient implements ClientModInitializer {
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity be = level != null && pos != null
 				&& level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity b ? b : null;
+			boolean[] col = new boolean[6];
 			for (int i = 0; i < 6; i++) {
 				net.minecraft.world.item.ItemStack s = be != null ? be.getItem(i) : net.minecraft.world.item.ItemStack.EMPTY;
 				boolean colorato = !s.isEmpty() && s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA) != null
 					&& PilaLibri.COLORI.containsKey(s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().isEmpty() ? "" : s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().get(0));
 				// alfa 0: lo strato colorato sparisce e si vede il libro vanilla
 				out.add(colorato ? 0xFF000000 | PilaLibri.colore(s) : 0x00FFFFFF);
+				col[i] = colorato;
 			}
+			// dettagli dorati e fessure: senza tinta, visibili solo sui libri colorati
+			for (int i = 0; i < 6; i++) out.add(col[i] ? 0xFFFFFFFF : 0x00FFFFFF);
 		}, net.minecraft.world.level.block.Blocks.CHISELED_BOOKSHELF);
 	}
 }

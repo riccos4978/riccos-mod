@@ -3,7 +3,8 @@
  "textures": {
   "particle": "#texture",
   "texture": "minecraft:block/chiseled_bookshelf_occupied",
-  "colore": "riccos:block/libreria_libri_colorati"
+  "colore": "riccos:block/libreria_libri_colorati",
+  "dettagli": "riccos:block/libreria_libri_dettagli"
  },
  "elements": [
   {
@@ -51,6 +52,31 @@
      ],
      "texture": "#colore",
      "tintindex": 2,
+     "cullface": "north"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    8,
+    -0.04
+   ],
+   "to": [
+    5,
+    16,
+    -0.04
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11,
+      0,
+      16,
+      8
+     ],
+     "texture": "#dettagli",
+     "tintindex": 8,
      "cullface": "north"
     }
    }

@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/stairs_outer",
+  "parent": "minecraft:block/outer_stairs",
   "textures": {
     "bottom": "riccos:block/pietre/smooth_dark_prismarine",
     "side": "riccos:block/pietre/smooth_dark_prismarine",

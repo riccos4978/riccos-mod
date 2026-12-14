@@ -129,8 +129,8 @@ public class Ambra {
 		Fango.blocco("amber_brick_stairs", p -> new StairBlock(mattoni.defaultBlockState(), p) {}, Blocks.RESIN_BRICKS);
 		Fango.blocco("amber_brick_slab", SlabBlock::new, Blocks.RESIN_BRICKS);
 		Fango.blocco("amber_brick_wall", WallBlock::new, Blocks.RESIN_BRICKS);
-		Fango.blocco("amber_glass", p -> new TransparentBlock(p) {}, Blocks.ORANGE_STAINED_GLASS);
-		Fango.blocco("amber_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.ORANGE_STAINED_GLASS_PANE);
+		Fango.blocco("amber_glass", p -> new TransparentBlock(p) {}, Blocks.GLASS);
+		Fango.blocco("amber_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 
 		torcia("amber", ParticleTypes.FLAME);
 		torcia("sulfur", FIAMMA_ZOLFO);
@@ -147,7 +147,7 @@ public class Ambra {
 			}
 
 		// cenere vulcanica
-		Block cen = solo("volcanic_ash", new Cenere(bp("volcanic_ash", Blocks.SNOW).sound(net.minecraft.world.level.block.SoundType.SAND).randomTicks()));
+		Block cen = solo("volcanic_ash", new Cenere(bp("volcanic_ash", Blocks.SNOW).randomTicks()));
 		Registry.register(BuiltInRegistries.ITEM, id("volcanic_ash"), new CenereItem(cen, ip("volcanic_ash").useBlockDescriptionPrefix()));
 		Natura2.feature("cenere_vulcanica", Ambra::cenere);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.BASALT_DELTAS),

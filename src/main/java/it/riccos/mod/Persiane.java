@@ -298,7 +298,8 @@ public final class Persiane {
 		}
 		// muretti di rame tagliato: 4 stati di ossidazione e 4 cerati, come le scale di rame vanilla
 		Block[] mn = new Block[4], mc = new Block[4];
-		Block[] basi = {Blocks.CUT_COPPER, Blocks.EXPOSED_CUT_COPPER, Blocks.WEATHERED_CUT_COPPER, Blocks.OXIDIZED_CUT_COPPER};
+		Block[] basi = new Block[4];
+		for (int k = 0; k < 4; k++) basi[k] = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(st[k].replace("copper", "cut_copper")));
 		for (int k = 0; k < 4; k++) {
 			mn[k] = Fango.blocco(st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
 			mc[k] = Fango.blocco("waxed_" + st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);

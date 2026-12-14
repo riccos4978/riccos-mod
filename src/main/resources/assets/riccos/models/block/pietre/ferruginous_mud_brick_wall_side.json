@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/template_wall_side",
-  "textures": {
-    "wall": "riccos:block/pietre/ferruginous_mud_bricks"
-  }
+ "parent": "riccos:block/template_muretto_rame_side",
+ "textures": {
+  "wall": "riccos:block/pietre/ferruginous_mud_bricks",
+  "side": "riccos:block/pietre/ferruginous_mud_brick_wall_top"
+ }
 }

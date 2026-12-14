@@ -4,7 +4,7 @@
    "element": {
     "element_type": "minecraft:single_pool_element",
     "location": "riccos:village/plains/houses/casa_vasaio1",
-    "processors": "minecraft:zombie_plains",
+    "processors": "riccos:vasaio_zombie_plains",
     "projection": "rigid"
    },
    "weight": 15

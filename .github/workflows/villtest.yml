@@ -49,7 +49,7 @@ jobs:
                   o=off*4096; ln=struct.unpack('>I',data[o:o+4])[0]
                   try: raw=zlib.decompress(data[o+5:o+4+ln])
                   except Exception: continue
-                  for k in (b'riccos:tornio',b'riccos:forno_vasaio',b'minecraft:bell',b'minecraft:dirt_path',b'casa_vasaio1',b'minecraft:jigsaw'):
+                  for k in (b'riccos:tornio',b'riccos:forno_vasaio',b'minecraft:bell',b'minecraft:dirt_path',b'casa_vasaio1',b'minecraft:jigsaw',b'riccos:vaso_crudo',b'riccos:fioriera_crudo',b'riccos:vaso_agricolo_crudo',b'minecraft:decorated_pot',b'riccos:vaso_red',b'riccos:vaso_blue',b'riccos:fioriera_',b'riccos:vaso_agricolo_',b'colore'):
                       if k in raw: tot[k]=tot.get(k,0)+1
           print(tot)
           PY

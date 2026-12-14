@@ -4,7 +4,7 @@
    "element": {
     "element_type": "minecraft:single_pool_element",
     "location": "riccos:village/plains/houses/casa_vasaio1",
-    "processors": "minecraft:mossify_10_percent",
+    "processors": "riccos:vasaio_plains",
     "projection": "rigid"
    },
    "weight": 15

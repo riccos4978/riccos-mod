@@ -1,8 +1,8 @@
 {
- "parent": "minecraft:block/slab",
+ "parent": "riccos:block/template_mattoni_lastra",
  "textures": {
-  "bottom": "riccos:block/pietre/ferruginous_mud_bricks_top",
   "side": "riccos:block/pietre/ferruginous_mud_bricks",
-  "top": "riccos:block/pietre/ferruginous_mud_bricks_top"
+  "top": "riccos:block/pietre/ferruginous_mud_bricks_bottom",
+  "bottom": "riccos:block/pietre/ferruginous_mud_bricks_bottom"
  }
 }

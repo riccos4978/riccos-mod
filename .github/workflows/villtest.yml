@@ -1,0 +1,51 @@
+name: villtest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - name: solo la casa nel pool
+        run: |
+          python3 - <<'PY'
+          import json
+          for f in ('houses.json','zombie/houses.json'):
+              p='src/main/resources/data/minecraft/worldgen/template_pool/village/plains/'+f
+              d=json.load(open(p)); d['elements']=[e for e in d['elements'] if 'riccos' in str(e)]; json.dump(d,open(p,'w'))
+          PY
+      - run: gradle build -x test
+      - name: server e villaggi
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\n' > run/server.properties
+          mkfifo /tmp/in
+          (tail -f /tmp/in | timeout 900 gradle runServer > /tmp/server.log 2>&1 &)
+          exec 3>/tmp/in
+          for i in $(seq 1 120); do sleep 5; grep -q "Done (" /tmp/server.log && break; done
+          for p in "0 0" "1000 0" "0 1000" "1000 1000" "2000 0" "0 2000" "2000 2000" "3000 0"; do
+            set -- $p
+            echo "forceload add $(($1-96)) $(($2-96)) $(($1+96)) $(($2+96))" >&3; sleep 20
+            echo "place structure minecraft:village_plains $1 70 $2" >&3; sleep 15
+            echo "forceload remove all" >&3; sleep 2
+          done
+          echo "save-all flush" >&3; sleep 15; echo "stop" >&3; sleep 30
+          grep -nE "Generated|place|Could not|not loaded|Failed|ERROR|riccos" /tmp/server.log | grep -v "Loading\|mixin" | tail -60
+          python3 - <<'PY'
+          import glob,zlib,struct
+          tot={}
+          for f in glob.glob('run/world/region/*.mca'):
+              data=open(f,'rb').read()
+              for i in range(1024):
+                  off=struct.unpack('>I',b'\0'+data[i*4:i*4+3])[0]
+                  if not off: continue
+                  o=off*4096; ln=struct.unpack('>I',data[o:o+4])[0]
+                  try: raw=zlib.decompress(data[o+5:o+4+ln])
+                  except Exception: continue
+                  for k in (b'riccos:tornio',b'riccos:forno_vasaio',b'minecraft:bell',b'minecraft:dirt_path',b'casa_vasaio1',b'minecraft:jigsaw'):
+                      if k in raw: tot[k]=tot.get(k,0)+1
+          print(tot)
+          PY

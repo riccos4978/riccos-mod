@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "riccos:gray_stained_gridded_glass"}], "conditions": [{"condition": "minecraft:tool/can_silk_touch"}]}]}

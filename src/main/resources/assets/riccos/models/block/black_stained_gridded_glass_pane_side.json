@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/template_glass_pane_side", "textures": {"pane": {"force_translucent": true, "sprite": "riccos:block/vetro_quadretti/black_stained_gridded_glass"}, "edge": {"force_translucent": true, "sprite": "minecraft:block/black_stained_glass_pane_top"}}}

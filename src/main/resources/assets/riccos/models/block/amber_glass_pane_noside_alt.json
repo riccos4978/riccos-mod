@@ -1,8 +1,1 @@
-{
- "parent": "minecraft:block/template_glass_pane_noside_alt",
- "render_type": "minecraft:translucent",
- "textures": {
-  "pane": "riccos:block/ambra/amber_glass",
-  "edge": "riccos:block/ambra/amber_glass_pane_top"
- }
-}
+{"parent": "minecraft:block/template_glass_pane_noside_alt", "textures": {"pane": {"force_translucent": true, "sprite": "riccos:block/ambra/amber_glass"}, "edge": {"force_translucent": true, "sprite": "riccos:block/ambra/amber_glass_pane_top"}}}

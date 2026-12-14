@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GGG", "GGG"], "key": {"G": "riccos:gridded_glass"}, "result": {"id": "riccos:gridded_glass_pane", "count": 16}}

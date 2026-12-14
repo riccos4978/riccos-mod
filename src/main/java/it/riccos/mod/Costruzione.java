@@ -147,7 +147,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_COSTRUZIONE = {
 		"(granite|diorite|andesite|dripstone|sandstone|red_sandstone|basalt)_brick.*|dripstone_(stairs|slab|wall)|polished_dripstone.*",
 		"polished_packed_mud.*|chiseled_mud_bricks",
-		"amber_(block|stairs|slab|wall|bricks|brick_.*)", "amber_glass.*",
+		"amber_(block|stairs|slab|wall|bricks|brick_.*)", "amber_glass.*", "gridded_glass.*",
 		".*_pillar",
 		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
@@ -162,7 +162,8 @@ public final class Costruzione {
 		"terracotta_brick.*|" + COLORATI.replace(".*", "terracotta_brick.*"),
 		COLORATI.replace(".*", "brick.*"),
 		COLORATI.replace(".*", "mud_brick.*"),
-		COLORATI.replace(".*", "concrete.*")};
+		COLORATI.replace(".*", "concrete.*"),
+		COLORATI.replace(".*", "stained_gridded_glass.*")};
 	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",

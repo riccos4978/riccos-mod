@@ -769,16 +769,6 @@
   }
  },
  {
-  "id": "omelette",
-  "kind": "item",
-  "food": {
-   "n": 6,
-   "s": 0.5,
-   "always": false,
-   "eff": []
-  }
- },
- {
   "id": "cooked_rice_with_chicken_cuts",
   "kind": "item",
   "food": {

@@ -131,6 +131,13 @@ public class Ambra {
 		Fango.blocco("amber_brick_wall", WallBlock::new, Blocks.RESIN_BRICKS);
 		Fango.blocco("amber_glass", p -> new TransparentBlock(p) {}, Blocks.GLASS);
 		Fango.blocco("amber_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		// vetri a quadretti: vetro normale e i 16 colori, blocco e lastra
+		java.util.List<String> vetri = new java.util.ArrayList<>(java.util.List.of("gridded_glass"));
+		for (String c : Costruzione.COLORI) vetri.add(c + "_stained_gridded_glass");
+		for (String v : vetri) {
+			Fango.blocco(v, p -> new TransparentBlock(p) {}, Blocks.GLASS);
+			Fango.blocco(v + "_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		}
 
 		torcia("amber", ParticleTypes.FLAME);
 		torcia("sulfur", FIAMMA_ZOLFO);

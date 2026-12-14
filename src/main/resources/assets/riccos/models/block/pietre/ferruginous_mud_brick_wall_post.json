@@ -1,7 +1,7 @@
 {
  "parent": "riccos:block/template_muretto_rame_post",
  "textures": {
-  "wall": "riccos:block/pietre/ferruginous_mud_brick_wall_post",
-  "top": "riccos:block/pietre/ferruginous_mud_brick_wall_top"
+  "wall": "riccos:block/pietre/ferruginous_mud_bricks",
+  "top": "riccos:block/pietre/ferruginous_mud_bricks_top"
  }
 }

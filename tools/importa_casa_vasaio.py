@@ -58,9 +58,17 @@ for b in f['blocks']:
         x, y, z = p
         fr = 'west' if x == 0 else 'east' if x == size[0] - 1 else 'north' if z == 0 else 'south' if z == size[2] - 1 else None
         if fr is None: raise SystemExit(f'jigsaw in {p} non è sul bordo della struttura')
+        # il jigsaw delle strade sta nello strato SOPRA il vialetto: se l'hai messo nel terreno (y=0),
+        # lo sposto su di uno e al suo posto metto il vialetto, così la casa non viene un blocco più alta
+        fin = 'minecraft:air'
+        if y == 0:
+            sopra = next((c for c in f['blocks'] if tuple(map(int, c['pos'])) == (x, 1, z)), None)
+            if sopra is None or nm(pal[int(sopra['state'])]) != 'minecraft:air': raise SystemExit('sopra il jigsaw deve esserci aria')
+            nbt_j = b['nbt']; b['state'] = stato('minecraft:dirt_path', {}); b.pop('nbt', None)
+            b = sopra; b['nbt'] = nbt_j
         b['state'] = stato('minecraft:jigsaw', {'orientation': fr + '_up'})
         b['nbt'].update({'joint': String('aligned'), 'name': String('minecraft:building_entrance'), 'target': String('minecraft:building_entrance'),
-                         'pool': String(f'minecraft:village/{bioma}/streets'), 'final_state': String('minecraft:dirt_path')})
+                         'pool': String(f'minecraft:village/{bioma}/streets'), 'final_state': String(fin)})
     elif n in ('minecraft:chest', 'minecraft:barrel'):
         b['nbt'].pop('Items', None); b['nbt']['LootTable'] = String('riccos:chests/village/village_potter')
     elif n in COTTO or n in CRUDO or (n == 'minecraft:flower_pot'):

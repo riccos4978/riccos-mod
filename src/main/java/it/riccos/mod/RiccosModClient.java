@@ -33,5 +33,9 @@ public class RiccosModClient implements ClientModInitializer {
 			// dettagli dorati e fessure: senza tinta, visibili solo sui libri colorati
 			for (int i = 0; i < 6; i++) out.add(col[i] ? 0xFFFFFFFF : 0x00FFFFFF);
 		}, net.minecraft.world.level.block.Blocks.CHISELED_BOOKSHELF);
+		// pezzi dei gruppetti: gli steli di wildflowers (e degli altri fiori a tappeto) prendono il colore dell'erba
+		BlockColorRegistry.register((state, level, pos, out) -> out.add(0xFF000000 | (level != null && pos != null
+			? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
+			: net.minecraft.world.level.GrassColor.getDefaultColor())), Gruppetti.SPICCHIO);
 	}
 }

@@ -110,7 +110,7 @@ public final class Gruppetti {
 	/** Cose a spicchi (fiori a tappeto, foglie, trifogli, sassi, rametti): ogni pezzo sta già in un angolo, girato col FACING. */
 	static boolean spicchi(BlockState s) {
 		Block b = s.getBlock();
-		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof Natura2.Sassi || b instanceof Rametti.Blocco;
+		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock;
 	}
 
 	static net.minecraft.world.level.block.state.properties.Property<Integer> quantita(BlockState s) {

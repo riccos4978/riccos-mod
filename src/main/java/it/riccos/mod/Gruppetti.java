@@ -223,11 +223,15 @@ public final class Gruppetti {
 			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
 		}
 
+		/** Rompendolo: particelle e suoni dei pezzi veri, non dei petali. */
 		@Override
-		protected void spawnDestroyParticles(Level l, Player pl, BlockPos p, BlockState s) {
-			if (!(l.getBlockEntity(p) instanceof BE be)) return;
-			if (!be.pavimento.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.pavimento));
-			for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(o));
+		public BlockState playerWillDestroy(Level l, BlockPos p, BlockState s, Player pl) {
+			if (l.getBlockEntity(p) instanceof BE be) {
+				if (!be.pavimento.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.pavimento));
+				for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(o));
+			}
+			l.gameEvent(net.minecraft.world.level.gameevent.GameEvent.BLOCK_DESTROY, p, net.minecraft.world.level.gameevent.GameEvent.Context.of(pl, s));
+			return s;
 		}
 
 		@Override

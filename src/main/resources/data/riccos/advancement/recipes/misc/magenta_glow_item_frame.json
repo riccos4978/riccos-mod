@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:magenta_glow_item_frame"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:glow_item_frame"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:magenta_glow_item_frame"
+  ]
+ }
+}

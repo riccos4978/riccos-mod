@@ -16,7 +16,8 @@
   "CampfireBlockMixin",
   "StonecutterMenuMixin",
   "ServerLevelNeveMixin",
-  "ChiseledBookShelfBlockEntityMixin"
+  "ChiseledBookShelfBlockEntityMixin",
+  "ItemFrameDropMixin"
  ],
  "injectors": {
   "defaultRequire": 1

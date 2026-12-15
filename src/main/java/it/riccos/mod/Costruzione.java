@@ -126,7 +126,7 @@ public final class Costruzione {
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
-		if (n.matches("(amber|sulfur)_(torch|lantern)|gold_chain")) return "decorazioni";
+		if (n.matches("(amber|sulfur)_(torch|lantern)|gold_chain|.*_item_frame")) return "decorazioni";
 		if (n.matches("volcanic_ash")) return "natura";
 		if (n.matches(".*campfire|pennello_.*|abbeveratoio|cancello_largo_.*")) return "decorazioni";
 		if (n.matches("falce_.*")) return "natura";

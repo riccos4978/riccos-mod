@@ -1,0 +1,21 @@
+{
+ "values": [
+  "minecraft:item_frame",
+  "riccos:white_item_frame",
+  "riccos:orange_item_frame",
+  "riccos:magenta_item_frame",
+  "riccos:light_blue_item_frame",
+  "riccos:yellow_item_frame",
+  "riccos:lime_item_frame",
+  "riccos:pink_item_frame",
+  "riccos:gray_item_frame",
+  "riccos:light_gray_item_frame",
+  "riccos:cyan_item_frame",
+  "riccos:purple_item_frame",
+  "riccos:blue_item_frame",
+  "riccos:brown_item_frame",
+  "riccos:green_item_frame",
+  "riccos:red_item_frame",
+  "riccos:black_item_frame"
+ ]
+}

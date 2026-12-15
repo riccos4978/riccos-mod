@@ -13,7 +13,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.decoration.ItemFrame;
-import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,6 +31,52 @@ public final class CorniciColorate {
 		.syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
 		.buildAndRegister(Fango.id("colore_cornice"));
 	public static Block MODELLO;
+	/** [colore 1..16][0 normale, 1 luminosa] */
+	public static final Item[][] ITEM = new Item[17][2];
+
+	/** Colore (1..16) di un colorante, 0 se non lo è. */
+	static int colore(Item it) {
+		String p = BuiltInRegistries.ITEM.getKey(it).getPath();
+		if (!p.endsWith("_dye")) return 0;
+		for (DyeColor d : DyeColor.values()) if (p.equals(d.getSerializedName() + "_dye")) return d.getId() + 1;
+		return 0;
+	}
+
+	public static ItemStack oggetto(int colore, boolean luminosa) {
+		return new ItemStack(ITEM[colore][luminosa ? 1 : 0]);
+	}
+
+	/** Cornice colorata in mano: si piazza come quella vanilla, già colorata. */
+	public static class Oggetto extends Item {
+		final int colore;
+		final boolean luminosa;
+
+		public Oggetto(Item.Properties p, int colore, boolean luminosa) {
+			super(p);
+			this.colore = colore;
+			this.luminosa = luminosa;
+		}
+
+		@Override
+		public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+			var dir = ctx.getClickedFace();
+			var at = ctx.getClickedPos().relative(dir);
+			var pl = ctx.getPlayer();
+			var stack = ctx.getItemInHand();
+			if (pl != null && !pl.mayUseItemAt(at, dir, stack)) return InteractionResult.FAIL;
+			var level = ctx.getLevel();
+			ItemFrame f = luminosa ? new net.minecraft.world.entity.decoration.GlowItemFrame(level, at, dir) : new ItemFrame(level, at, dir);
+			if (!f.canBePlaced()) return InteractionResult.CONSUME;
+			if (!level.isClientSide()) {
+				f.setAttached(COLORE, colore);
+				f.playPlacementSound();
+				level.gameEvent(pl, net.minecraft.world.level.gameevent.GameEvent.ENTITY_PLACE, f.position());
+				level.addFreshEntity(f);
+			}
+			stack.shrink(1);
+			return InteractionResult.SUCCESS;
+		}
+	}
 
 	private CorniciColorate() {}
 
@@ -55,11 +103,17 @@ public final class CorniciColorate {
 	public static void registra() {
 		var id = Fango.id("modello_cornice_colorata");
 		MODELLO = Registry.register(BuiltInRegistries.BLOCK, id, new Modello(BlockBehaviour.Properties.of().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id))));
+		for (DyeColor d : DyeColor.values())
+			for (int g = 0; g < 2; g++) {
+				var iid = Fango.id(d.getSerializedName() + (g == 1 ? "_glow_item_frame" : "_item_frame"));
+				ITEM[d.getId() + 1][g] = Registry.register(BuiltInRegistries.ITEM, iid,
+					new Oggetto(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, iid)), d.getId() + 1, g == 1));
+			}
 		UseEntityCallback.EVENT.register((pl, l, h, e, hit) -> {
 			if (!(e instanceof ItemFrame f) || e instanceof CorniceSpettrale || !pl.isShiftKeyDown()) return InteractionResult.PASS;
 			var st = pl.getItemInHand(h);
-			if (!(st.getItem() instanceof DyeItem dye)) return InteractionResult.PASS;
-			int c = dye.getDyeColor().getId() + 1;
+			int c = colore(st.getItem());
+			if (c == 0) return InteractionResult.PASS;
 			if (Integer.valueOf(c).equals(f.getAttached(COLORE))) return InteractionResult.PASS;
 			if (!l.isClientSide()) {
 				f.setAttached(COLORE, c);

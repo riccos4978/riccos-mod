@@ -90,7 +90,7 @@ public final class Rametti {
 			}
 			if (!l.isClientSide()) {
 				l.setBlockAndUpdate(p, nuovo);
-				l.playSound(null, p, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
+				l.playSound(null, p, nuovo.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.2F);
 				if (!pl.isCreative()) st.shrink(1);
 			}
 			return InteractionResult.SUCCESS;

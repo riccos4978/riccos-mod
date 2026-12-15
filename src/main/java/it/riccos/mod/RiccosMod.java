@@ -76,7 +76,8 @@ public class RiccosMod implements ModInitializer {
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
 		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
-		"campana", "ancora", "stella", "chiave", "smeraldo"};
+		"campana", "ancora", "stella", "chiave", "smeraldo",
+		"rana", "conchiglia", "anfora", "bussola", "lanterna", "vette", "libro", "scudo", "occhio", "chorus"};
 	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca", "chorus"};
 
 	private static ResourceKey<Block> bk(Identifier i) {

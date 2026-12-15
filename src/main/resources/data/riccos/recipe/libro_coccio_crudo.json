@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:libro_pottery_sherd",
+  "minecraft:clay_ball"
+ ],
+ "result": {
+  "id": "riccos:libro_coccio_crudo",
+  "count": 1
+ }
+}

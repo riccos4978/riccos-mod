@@ -1960,5 +1960,15 @@
   "item.riccos.red_glow_item_frame": "Red Glow Item Frame",
   "item.riccos.black_item_frame": "Black Item Frame",
   "item.riccos.black_glow_item_frame": "Black Glow Item Frame",
-  "block.riccos.gruppetto": "Gruppetto"
+  "block.riccos.gruppetto": "Gruppetto",
+  "item.riccos.rana_pottery_sherd": "Coccio della rana",
+  "item.riccos.conchiglia_pottery_sherd": "Coccio della conchiglia",
+  "item.riccos.anfora_pottery_sherd": "Coccio dell'anfora",
+  "item.riccos.bussola_pottery_sherd": "Coccio della bussola",
+  "item.riccos.lanterna_pottery_sherd": "Coccio della lanterna",
+  "item.riccos.vette_pottery_sherd": "Coccio delle vette",
+  "item.riccos.libro_pottery_sherd": "Coccio del libro",
+  "item.riccos.scudo_pottery_sherd": "Coccio dello scudo",
+  "item.riccos.occhio_pottery_sherd": "Coccio dell'occhio",
+  "item.riccos.chorus_pottery_sherd": "Coccio del chorus"
 }

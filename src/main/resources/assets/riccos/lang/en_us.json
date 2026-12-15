@@ -1960,5 +1960,15 @@
   "item.riccos.red_glow_item_frame": "Red Glow Item Frame",
   "item.riccos.black_item_frame": "Black Item Frame",
   "item.riccos.black_glow_item_frame": "Black Glow Item Frame",
-  "block.riccos.gruppetto": "Cluster"
+  "block.riccos.gruppetto": "Cluster",
+  "item.riccos.rana_pottery_sherd": "Frog Pottery Sherd",
+  "item.riccos.conchiglia_pottery_sherd": "Shell Pottery Sherd",
+  "item.riccos.anfora_pottery_sherd": "Amphora Pottery Sherd",
+  "item.riccos.bussola_pottery_sherd": "Compass Pottery Sherd",
+  "item.riccos.lanterna_pottery_sherd": "Lantern Pottery Sherd",
+  "item.riccos.vette_pottery_sherd": "Peaks Pottery Sherd",
+  "item.riccos.libro_pottery_sherd": "Book Pottery Sherd",
+  "item.riccos.scudo_pottery_sherd": "Shield Pottery Sherd",
+  "item.riccos.occhio_pottery_sherd": "Eye Pottery Sherd",
+  "item.riccos.chorus_pottery_sherd": "Chorus Pottery Sherd"
 }

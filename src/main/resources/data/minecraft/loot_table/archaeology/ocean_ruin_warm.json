@@ -51,6 +51,10 @@
     {
      "type": "minecraft:item",
      "name": "riccos:ancora_pottery_sherd"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "riccos:conchiglia_pottery_sherd"
     }
    ],
    "rolls": 1

@@ -130,6 +130,106 @@
      }
     ]
    }
+  },
+  "rana": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:rana_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "conchiglia": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:conchiglia_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "anfora": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:anfora_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "bussola": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:bussola_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "lanterna": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:lanterna_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "vette": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:vette_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "libro": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:libro_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "scudo": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:scudo_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "occhio": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:occhio_pottery_sherd"
+     }
+    ]
+   }
+  },
+  "chorus": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:chorus_pottery_sherd"
+     }
+    ]
+   }
   }
  },
  "display": {
@@ -183,6 +283,36 @@
   ],
   [
    "smeraldo"
+  ],
+  [
+   "rana"
+  ],
+  [
+   "conchiglia"
+  ],
+  [
+   "anfora"
+  ],
+  [
+   "bussola"
+  ],
+  [
+   "lanterna"
+  ],
+  [
+   "vette"
+  ],
+  [
+   "libro"
+  ],
+  [
+   "scudo"
+  ],
+  [
+   "occhio"
+  ],
+  [
+   "chorus"
   ]
  ],
  "rewards": {

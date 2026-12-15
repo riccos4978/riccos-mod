@@ -443,6 +443,126 @@
    "model": "riccos:block/sabuulum_slate_smeraldo",
    "x": 90,
    "y": 90
+  },
+  "axis=y,sherd=rana": {
+   "model": "riccos:block/sabuulum_slate_rana"
+  },
+  "axis=z,sherd=rana": {
+   "model": "riccos:block/sabuulum_slate_rana",
+   "x": 90
+  },
+  "axis=x,sherd=rana": {
+   "model": "riccos:block/sabuulum_slate_rana",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=conchiglia": {
+   "model": "riccos:block/sabuulum_slate_conchiglia"
+  },
+  "axis=z,sherd=conchiglia": {
+   "model": "riccos:block/sabuulum_slate_conchiglia",
+   "x": 90
+  },
+  "axis=x,sherd=conchiglia": {
+   "model": "riccos:block/sabuulum_slate_conchiglia",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=anfora": {
+   "model": "riccos:block/sabuulum_slate_anfora"
+  },
+  "axis=z,sherd=anfora": {
+   "model": "riccos:block/sabuulum_slate_anfora",
+   "x": 90
+  },
+  "axis=x,sherd=anfora": {
+   "model": "riccos:block/sabuulum_slate_anfora",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=bussola": {
+   "model": "riccos:block/sabuulum_slate_bussola"
+  },
+  "axis=z,sherd=bussola": {
+   "model": "riccos:block/sabuulum_slate_bussola",
+   "x": 90
+  },
+  "axis=x,sherd=bussola": {
+   "model": "riccos:block/sabuulum_slate_bussola",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=lanterna": {
+   "model": "riccos:block/sabuulum_slate_lanterna"
+  },
+  "axis=z,sherd=lanterna": {
+   "model": "riccos:block/sabuulum_slate_lanterna",
+   "x": 90
+  },
+  "axis=x,sherd=lanterna": {
+   "model": "riccos:block/sabuulum_slate_lanterna",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=vette": {
+   "model": "riccos:block/sabuulum_slate_vette"
+  },
+  "axis=z,sherd=vette": {
+   "model": "riccos:block/sabuulum_slate_vette",
+   "x": 90
+  },
+  "axis=x,sherd=vette": {
+   "model": "riccos:block/sabuulum_slate_vette",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=libro": {
+   "model": "riccos:block/sabuulum_slate_libro"
+  },
+  "axis=z,sherd=libro": {
+   "model": "riccos:block/sabuulum_slate_libro",
+   "x": 90
+  },
+  "axis=x,sherd=libro": {
+   "model": "riccos:block/sabuulum_slate_libro",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=scudo": {
+   "model": "riccos:block/sabuulum_slate_scudo"
+  },
+  "axis=z,sherd=scudo": {
+   "model": "riccos:block/sabuulum_slate_scudo",
+   "x": 90
+  },
+  "axis=x,sherd=scudo": {
+   "model": "riccos:block/sabuulum_slate_scudo",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=occhio": {
+   "model": "riccos:block/sabuulum_slate_occhio"
+  },
+  "axis=z,sherd=occhio": {
+   "model": "riccos:block/sabuulum_slate_occhio",
+   "x": 90
+  },
+  "axis=x,sherd=occhio": {
+   "model": "riccos:block/sabuulum_slate_occhio",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,sherd=chorus": {
+   "model": "riccos:block/sabuulum_slate_chorus"
+  },
+  "axis=z,sherd=chorus": {
+   "model": "riccos:block/sabuulum_slate_chorus",
+   "x": 90
+  },
+  "axis=x,sherd=chorus": {
+   "model": "riccos:block/sabuulum_slate_chorus",
+   "x": 90,
+   "y": 90
   }
  }
 }

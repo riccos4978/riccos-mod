@@ -296,6 +296,9 @@ public final class Natura2 {
 	/** Il 70% dei tronchi caduti diventa tronco cavo (stessa specie, stesso verso). */
 	private static boolean tronchiCavi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
+		// niente tronchi cavi nei chunk con villaggi o altre strutture a jigsaw: lì i tronchi orizzontali sono travi delle case
+		for (var st : l.getChunk(o).getAllReferences().entrySet())
+			if (!st.getValue().isEmpty() && st.getKey().type() == net.minecraft.world.level.levelgen.structure.StructureType.JIGSAW) return false;
 		java.util.Set<BlockPos> visti = new java.util.HashSet<>();
 		boolean fatto = false;
 		for (int dx = 0; dx < 16; dx++)

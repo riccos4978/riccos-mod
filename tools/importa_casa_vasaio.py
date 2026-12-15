@@ -64,7 +64,9 @@ for b in f['blocks']:
         if y == 0:
             sopra = next((c for c in f['blocks'] if tuple(map(int, c['pos'])) == (x, 1, z)), None)
             if sopra is None or nm(pal[int(sopra['state'])]) != 'minecraft:air': raise SystemExit('sopra il jigsaw deve esserci aria')
-            nbt_j = b['nbt']; b['state'] = stato('minecraft:dirt_path', {}); b.pop('nbt', None)
+            nbt_j = b['nbt']
+            terreno = sum(1 for q, nn in grid.items() if q[1] == 0 and nn != 'minecraft:air') > sum(1 for q, nn in grid.items() if q[1] == 0) // 2
+            b['state'] = stato('minecraft:dirt_path' if terreno else 'minecraft:air', {}); b.pop('nbt', None)
             b = sopra; b['nbt'] = nbt_j
         b['state'] = stato('minecraft:jigsaw', {'orientation': fr + '_up'})
         b['nbt'].update({'joint': String('aligned'), 'name': String('minecraft:building_entrance'), 'target': String('minecraft:building_entrance'),
@@ -88,6 +90,9 @@ if cand:
             b['state'] = stato('minecraft:jigsaw', {'orientation': 'up_north'})
             b['nbt'] = Compound({'id': String('minecraft:jigsaw'), 'joint': String('rollable'), 'final_state': String(fin), 'name': String('minecraft:bottom'),
                                  'pool': String(f'minecraft:village/{bioma}/villagers'), 'target': String('minecraft:bottom'), 'placement_priority': Int(0), 'selection_priority': Int(0)})
+# strato del terreno (y=0): l'aria lì non va salvata, altrimenti scava buchi nel terreno attorno alla casa
+# (case senza erba sotto, tipo deserto e neve: così resta il terreno del posto, sabbia, neve...)
+f['blocks'] = List[Compound]([b for b in f['blocks'] if not (int(b['pos'][1]) == 0 and nm(pal[int(b['state'])]) == 'minecraft:air')])
 # taglia l'aria sopra
 top = max(int(b['pos'][1]) for b in f['blocks'] if nm(pal[int(b['state'])]) != 'minecraft:air')
 f['blocks'] = List[Compound]([b for b in f['blocks'] if int(b['pos'][1]) <= top]); f['size'][1] = Int(top + 1)

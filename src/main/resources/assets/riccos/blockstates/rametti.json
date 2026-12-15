@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=north,rametti=1": {
+   "model": "riccos:block/natura/rametti_1"
+  },
+  "facing=north,rametti=2": {
+   "model": "riccos:block/natura/rametti_2"
+  },
+  "facing=north,rametti=3": {
+   "model": "riccos:block/natura/rametti_3"
+  },
+  "facing=east,rametti=1": {
+   "model": "riccos:block/natura/rametti_1",
+   "y": 90
+  },
+  "facing=east,rametti=2": {
+   "model": "riccos:block/natura/rametti_2",
+   "y": 90
+  },
+  "facing=east,rametti=3": {
+   "model": "riccos:block/natura/rametti_3",
+   "y": 90
+  },
+  "facing=south,rametti=1": {
+   "model": "riccos:block/natura/rametti_1",
+   "y": 180
+  },
+  "facing=south,rametti=2": {
+   "model": "riccos:block/natura/rametti_2",
+   "y": 180
+  },
+  "facing=south,rametti=3": {
+   "model": "riccos:block/natura/rametti_3",
+   "y": 180
+  },
+  "facing=west,rametti=1": {
+   "model": "riccos:block/natura/rametti_1",
+   "y": 270
+  },
+  "facing=west,rametti=2": {
+   "model": "riccos:block/natura/rametti_2",
+   "y": 270
+  },
+  "facing=west,rametti=3": {
+   "model": "riccos:block/natura/rametti_3",
+   "y": 270
+  }
+ }
+}

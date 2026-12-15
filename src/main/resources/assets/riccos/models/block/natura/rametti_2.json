@@ -1,0 +1,84 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "stick": "minecraft:item/stick",
+  "particle": "minecraft:item/stick"
+ },
+ "elements": [
+  {
+   "from": [
+    -1,
+    0.1,
+    1
+   ],
+   "to": [
+    15,
+    0.1,
+    17
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#stick"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0.3,
+    -1
+   ],
+   "to": [
+    17,
+    0.3,
+    15
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#stick"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#stick"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0.3,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  }
+ ]
+}

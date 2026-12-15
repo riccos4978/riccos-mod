@@ -305,7 +305,19 @@ public final class Gruppetti {
 
 		@Override
 		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
-			if (d == Direction.DOWN && !s.canSurvive(l, p)) return Blocks.AIR.defaultBlockState();
+			if (d == Direction.DOWN && !s.canSurvive(l, p)) {
+				// tolto il blocco sotto: cadono i pezzi veri, con le loro particelle
+				if (l instanceof net.minecraft.server.level.ServerLevel sl && l.getBlockEntity(p) instanceof BE be) {
+					java.util.List<BlockState> pezzi = new java.util.ArrayList<>();
+					if (!be.pavimento.isAir()) pezzi.add(be.pavimento);
+					for (BlockState o : be.oggetti) if (!o.isAir()) pezzi.add(daRompere(o));
+					for (BlockState o : pezzi) {
+						Block.dropResources(o, sl, p, null);
+						sl.levelEvent(2001, p, Block.getId(o));
+					}
+				}
+				return Blocks.AIR.defaultBlockState();
+			}
 			return super.updateShape(s, l, t, p, d, np, n, r);
 		}
 	}
@@ -395,6 +407,11 @@ public final class Gruppetti {
 
 			BlockState nuovo = daPiazzare(st, pl);
 			if (nuovo == null) return InteractionResult.PASS;
+			// sotto si appende (lanterne alle catene), sopra le catene si impilano: lascia fare al gioco
+			if (hit.getDirection() == Direction.DOWN) return InteractionResult.PASS;
+			if (hit.getDirection() == Direction.UP && (nuovo.getBlock() instanceof ChainBlock || s.getBlock() instanceof ChainBlock
+				|| (s.is(GRUPPETTO) && l.getBlockEntity(p) instanceof BE g0 && java.util.Arrays.stream(g0.oggetti).anyMatch(o -> o.getBlock() instanceof ChainBlock))))
+				return InteractionResult.PASS;
 			if (st.is(Items.STICK) && !pl.isSecondaryUseActive()) return InteractionResult.PASS;
 			boolean giaGruppetto = s.is(GRUPPETTO);
 			if (!giaGruppetto) {

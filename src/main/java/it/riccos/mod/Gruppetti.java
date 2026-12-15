@@ -171,8 +171,6 @@ public final class Gruppetti {
 	static boolean oggetto(BlockState s) {
 		Block b = s.getBlock();
 		if (spicchi(s)) return true;
-		if (b instanceof LanternBlock) return !s.getValue(BlockStateProperties.HANGING);
-		if (b instanceof ChainBlock) return s.getValue(BlockStateProperties.AXIS) == net.minecraft.core.Direction.Axis.Y;
 		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
 	}
 

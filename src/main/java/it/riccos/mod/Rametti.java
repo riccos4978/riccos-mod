@@ -28,7 +28,6 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.mojang.serialization.MapCodec;
 
 /** Rametti per terra nei boschi: sono i bastoni vanilla appoggiati al suolo (shift + clic col bastone per posarli). */
 public final class Rametti {
@@ -37,18 +36,12 @@ public final class Rametti {
 	private Rametti() {}
 
 	public static class Blocco extends HorizontalDirectionalBlock {
-		public static final MapCodec<Blocco> CODEC = simpleCodec(Blocco::new);
 		public static final IntegerProperty N = IntegerProperty.create("rametti", 1, 3);
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 1.5, 15);
 
 		public Blocco(BlockBehaviour.Properties p) {
 			super(p);
 			registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(N, 1));
-		}
-
-		@Override
-		protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-			return CODEC;
 		}
 
 		@Override
@@ -92,7 +85,7 @@ public final class Rametti {
 				if (hit.getDirection() != Direction.UP) return InteractionResult.PASS;
 				p = p.above();
 				if (!l.getBlockState(p).canBeReplaced()) return InteractionResult.PASS;
-				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, pl.getDirection().getOpposite());
+				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.fromYRot(pl.getYRot()).getOpposite());
 				if (!nuovo.canSurvive(l, p)) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {

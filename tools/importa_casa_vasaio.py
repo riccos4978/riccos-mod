@@ -11,7 +11,7 @@ Uso: python3 tools/importa_casa_vasaio.py <file.nbt> <nome> <bioma>   (bioma: pl
 import sys, json, os, nbtlib
 from nbtlib import String, Int, Compound, List
 src, nome, bioma = sys.argv[1], sys.argv[2], sys.argv[3]
-peso = int(sys.argv[4]) if len(sys.argv) > 4 else 15
+peso = int(sys.argv[4]) if len(sys.argv) > 4 else 40
 R = 'src/main/resources/'
 f = nbtlib.load(src); pal = f['palette']
 nm = lambda s: str(s.get('id', s.get('Name')))

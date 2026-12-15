@@ -7,7 +7,7 @@
     "processors": "riccos:vasaio_zombie_plains",
     "projection": "rigid"
    },
-   "weight": 15
+   "weight": 40
   },
   {
    "element": {

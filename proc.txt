@@ -1,0 +1,174 @@
+Compiled from "ItemFrameRenderer.java"
+public class net.minecraft.client.renderer.entity.ItemFrameRenderer<T extends net.minecraft.world.entity.decoration.ItemFrame> extends net.minecraft.client.renderer.entity.EntityRenderer<T, net.minecraft.client.renderer.entity.state.ItemFrameRenderState> {
+  public static final net.minecraft.client.renderer.block.model.BlockDisplayContext BLOCK_DISPLAY_CONTEXT;
+  public static final int GLOW_FRAME_BRIGHTNESS;
+  public static final int BRIGHT_MAP_LIGHT_ADJUSTMENT;
+  private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+  public net.minecraft.client.renderer.entity.ItemFrameRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  protected int getBlockLightLevel(T, net.minecraft.core.BlockPos);
+  public void submit(net.minecraft.client.renderer.entity.state.ItemFrameRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+  private int getLightCoords(boolean, int, int);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(net.minecraft.client.renderer.entity.state.ItemFrameRenderState);
+  protected boolean shouldShowName(T, double);
+  protected net.minecraft.network.chat.Component getNameTag(T);
+  public net.minecraft.client.renderer.entity.state.ItemFrameRenderState createRenderState();
+  public void extractRenderState(T, net.minecraft.client.renderer.entity.state.ItemFrameRenderState, float);
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+  protected net.minecraft.network.chat.Component getNameTag(net.minecraft.world.entity.Entity);
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(net.minecraft.client.renderer.entity.state.EntityRenderState);
+  protected int getBlockLightLevel(net.minecraft.world.entity.Entity, net.minecraft.core.BlockPos);
+  static {};
+}
+Compiled from "ItemFrameRenderState.java"
+public class net.minecraft.client.renderer.entity.state.ItemFrameRenderState extends net.minecraft.client.renderer.entity.state.EntityRenderState {
+  public net.minecraft.core.Direction direction;
+  public final net.minecraft.client.renderer.block.BlockModelRenderState frameModel;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState item;
+  public int rotation;
+  public boolean isGlowFrame;
+  public net.minecraft.world.level.saveddata.maps.MapId mapId;
+  public final net.minecraft.client.renderer.state.MapRenderState mapRenderState;
+  public net.minecraft.client.renderer.entity.state.ItemFrameRenderState();
+}
+F /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-attachment-api-v1/2.2.51+69b04459a2/3f3f7a8f5dad170c1a490ee75d467cdaef80c0d9/fabric-data-attachment-api-v1-2.2.51+69b04459a2.jar
+     2317  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentRegistry$Builder.class
+     4592  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentRegistry.class
+     2030  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentSyncPredicate.class
+      606  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentTarget$OnAttachedSet.class
+     5405  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentTarget.class
+     1211  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/AttachmentType.class
+      215  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/GlobalAttachments.class
+      554  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/GlobalAttachmentsProvider.class
+      223  1980-02-01 00:00   net/fabricmc/fabric/api/attachment/v1/package-info.class
+     3685  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentEntrypoint.class
+     6520  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentRegistryImpl$BuilderImpl.class
+     3856  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentRegistryImpl.class
+     7486  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentSavedData.class
+     8681  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentSerializingImpl.class
+     5634  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentTargetImpl.class
+     4593  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/AttachmentTypeImpl.class
+     4965  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/DataAccessorHandler.class
+     4798  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/GlobalAttachmentsImpl.class
+      445  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/package-info.class
+     9986  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentChange.class
+     2992  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentSync$AttachmentSyncTask.class
+    15525  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentSync.class
+      747  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentSyncException.class
+     5316  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$BlockEntityTarget.class
+     5993  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$ChunkTarget.class
+     5116  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$EntityTarget.class
+     3040  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$GlobalTarget.class
+     2854  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$LevelTarget.class
+     4869  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo$Type.class
+     3131  1980-02-01 00:00   net/fabricmc/fabric/impl/attachment/sync/AttachmentTargetInfo.class
+Compiled from "AttachmentRegistry.java"
+public final class net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry {
+  public static <A> net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> create(net.minecraft.resources.Identifier, java.util.function.Consumer<net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A>>);
+  public static <A> net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> create(net.minecraft.resources.Identifier);
+  public static <A> net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> createDefaulted(net.minecraft.resources.Identifier, java.util.function.Supplier<A>);
+  public static <A> net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> createPersistent(net.minecraft.resources.Identifier, com.mojang.serialization.Codec<A>);
+  public static <A> net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> builder();
+}
+Compiled from "AttachmentRegistry.java"
+public interface net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> {
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> persistent(com.mojang.serialization.Codec<A>);
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> copyOnDeath();
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> initializer(java.util.function.Supplier<A>);
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> syncWith(net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, A>, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate);
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry$Builder<A> syncWith(net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, A>, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate, int);
+  public abstract net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> buildAndRegister(net.minecraft.resources.Identifier);
+}
+Compiled from "AttachmentSyncPredicate.java"
+public interface net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate extends java.util.function.BiPredicate<net.fabricmc.fabric.api.attachment.v1.AttachmentTarget, net.minecraft.server.level.ServerPlayer> {
+  public static net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate all();
+  public static net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate targetOnly();
+  public static net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate allButTarget();
+}
+Compiled from "AttachmentTarget.java"
+public interface net.fabricmc.fabric.api.attachment.v1.AttachmentTarget {
+  public static final java.lang.String NBT_ATTACHMENT_KEY;
+  public default <A> A getAttached(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>);
+  public default <A> A getAttachedOrThrow(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>);
+  public default <A> A getAttachedOrSet(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, A);
+  public default <A> A getAttachedOrCreate(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, java.util.function.Supplier<A>);
+  public default <A> A getAttachedOrCreate(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>);
+  public default <A> A getAttachedOrElse(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, A);
+  public default <A> A getAttachedOrGet(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, java.util.function.Supplier<A>);
+  public default <A> A setAttached(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, A);
+  public default boolean hasAttached(net.fabricmc.fabric.api.attachment.v1.AttachmentType<?>);
+  public default <A> A removeAttached(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>);
+  public default <A> net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.attachment.v1.AttachmentTarget$OnAttachedSet<A>> onAttachedSet(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>);
+  public default <A> A modifyAttached(net.fabricmc.fabric.api.attachment.v1.AttachmentType<A>, java.util.function.UnaryOperator<A>);
+}
+{
+    "parent": "minecraft:block/template_item_frame",
+    "textures": {
+        "particle": "block/birch_planks",
+        "wood": "block/birch_planks",
+        "back": "block/glow_item_frame"
+    }
+}
+{
+    "parent": "minecraft:block/template_item_frame",
+    "textures": {
+        "particle": "block/birch_planks",
+        "wood": "block/birch_planks",
+        "back": "block/item_frame"
+    }
+}
+{
+    "elements": [
+        {   "from": [ 3, 3, 15.5 ],
+            "to": [ 13, 13, 16 ],
+            "faces": {
+                "north": { "uv": [ 3, 3, 13, 13 ], "texture": "#back" },
+                "south": { "uv": [ 3, 3, 13, 13 ], "texture": "#back" }
+            }
+        },
+        {   "from": [ 2, 2, 15 ],
+            "to": [ 14, 3, 16 ],
+            "faces": {
+                "down":  { "uv": [  2,  0, 14,  1 ], "texture": "#wood" },
+                "up":    { "uv": [  2, 15, 14, 16 ], "texture": "#wood" },
+                "north": { "uv": [  2, 13, 14, 14 ], "texture": "#wood" },
+                "south": { "uv": [  2, 13, 14, 14 ], "texture": "#wood" },
+                "west":  { "uv": [ 15, 13, 16, 14 ], "texture": "#wood" },
+                "east":  { "uv": [  0, 13,  1, 14 ], "texture": "#wood" }
+            }
+        },
+        {   "from": [ 2, 13, 15 ],
+            "to": [ 14, 14, 16 ],
+            "faces": {
+                "down":  { "uv": [  2,  0, 14,  1 ], "texture": "#wood" },
+                "up":    { "uv": [  2, 15, 14, 16 ], "texture": "#wood" },
+                "north": { "uv": [  2,  2, 14,  3 ], "texture": "#wood" },
+                "south": { "uv": [  2,  2, 14,  3 ], "texture": "#wood" },
+                "west":  { "uv": [ 15,  2, 16,  3 ], "texture": "#wood" },
+                "east":  { "uv": [  0,  2,  1,  3 ], "texture": "#wood" }
+            }
+        },
+        {   "from": [ 2, 3, 15 ],
+            "to": [ 3, 13, 16 ],
+            "faces": {
+                "north": { "uv": [ 13,  3, 14, 13 ], "texture": "#wood" },
+                "south": { "uv": [  2,  3,  3, 13 ], "texture": "#wood" },
+                "west":  { "uv": [ 15,  3, 16, 13 ], "texture": "#wood" },
+                "east":  { "uv": [  0,  3,  1, 13 ], "texture": "#wood" }
+            }
+        },
+        {   "from": [ 13, 3, 15 ],
+            "to": [ 14, 13, 16 ],
+            "faces": {
+                "north": { "uv": [  2,  3,  3, 13 ], "texture": "#wood" },
+                "south": { "uv": [ 13,  3, 14, 13 ], "texture": "#wood" },
+                "west":  { "uv": [ 15,  3, 16, 13 ], "texture": "#wood" },
+                "east":  { "uv": [  0,  3,  1, 13 ], "texture": "#wood" }
+            }
+        }
+    ]
+}

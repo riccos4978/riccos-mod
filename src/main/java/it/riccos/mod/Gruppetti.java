@@ -62,22 +62,64 @@ public final class Gruppetti {
 	}
 
 	static boolean pavimento(BlockState s) {
+		return s.getBlock() instanceof CarpetBlock;
+	}
+
+	/** Cose a spicchi (fiori a tappeto, foglie, trifogli, sassi, rametti): ogni pezzo sta già in un angolo, girato col FACING. */
+	static boolean spicchi(BlockState s) {
 		Block b = s.getBlock();
-		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof CarpetBlock || b instanceof Rametti.Blocco;
+		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof Natura2.Sassi || b instanceof Rametti.Blocco;
+	}
+
+	static net.minecraft.world.level.block.state.properties.Property<Integer> quantita(BlockState s) {
+		Block b = s.getBlock();
+		if (b instanceof FlowerBedBlock) return BlockStateProperties.FLOWER_AMOUNT;
+		if (b instanceof LeafLitterBlock) return BlockStateProperties.SEGMENT_AMOUNT;
+		if (b instanceof Natura2.Sassi) return Natura2.Sassi.SASSI;
+		return Rametti.Blocco.N;
+	}
+
+	/** Angolo (non ruotato) del pezzo i: fiori e foglie vanno in senso antiorario, sassi e rametti a righe. */
+	static int angoloBase(BlockState s, int i) {
+		int[] o = s.getBlock() instanceof FlowerBedBlock || s.getBlock() instanceof LeafLitterBlock ? new int[] {0, 2, 3, 1} : new int[] {0, 1, 2, 3};
+		return o[i];
+	}
+
+	/** Gira un angolo di 90° in senso orario, n volte (come la rotazione y del blockstate). */
+	static int gira(int q, int n) {
+		int[] cw = {1, 3, 0, 2};
+		for (int k = 0; k < (n & 3); k++) q = cw[q];
+		return q;
+	}
+
+	static int passi(net.minecraft.core.Direction d) {
+		return switch (d) { case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0; };
+	}
+
+	/** Il pezzo singolo che sta nell'angolo q. */
+	static BlockState pezzo(BlockState s, int q) {
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+			if (gira(angoloBase(s, 0), passi(d)) == q)
+				return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
+		return s.setValue(quantita(s), 1);
 	}
 
 	static boolean oggetto(BlockState s) {
 		Block b = s.getBlock();
+		if (spicchi(s)) return true;
 		if (b instanceof LanternBlock) return !s.getValue(BlockStateProperties.HANGING);
 		if (b instanceof ChainBlock) return s.getValue(BlockStateProperties.AXIS) == net.minecraft.core.Direction.Axis.Y;
-		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof Natura2.Sassi
-			|| b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
+		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
 	}
 
-	/** Cose che si sommano già da sole nel vanilla (candele, sassi): stesso tipo = lascia fare al gioco. */
+	/** Gli oggetti normali vanno spostati nel loro angolo; quelli a spicchi ci stanno già. */
+	public static boolean daSpostare(BlockState s) {
+		return !spicchi(s);
+	}
+
+	/** Cose che si sommano già da sole nel vanilla: stesso tipo = lascia fare al gioco. */
 	static boolean siSommaDaSolo(BlockState s) {
-		Block b = s.getBlock();
-		return b instanceof CandleBlock || b instanceof Natura2.Sassi;
+		return s.getBlock() instanceof CandleBlock || spicchi(s);
 	}
 
 	public static class BE extends BlockEntity {
@@ -161,7 +203,7 @@ public final class Gruppetti {
 				BlockState o = be.oggetti[q];
 				if (o.isAir()) continue;
 				VoxelShape f = collisione ? o.getCollisionShape(l, p, c) : o.getShape(l, p, c);
-				s = Shapes.or(s, f.move(dx(q), 0, dz(q)));
+				s = Shapes.or(s, daSpostare(o) ? f.move(dx(q), 0, dz(q)) : f);
 			}
 			return s.isEmpty() && !collisione ? Block.box(0, 0, 0, 16, 1, 16) : s;
 		}
@@ -179,6 +221,13 @@ public final class Gruppetti {
 		@Override
 		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
 			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
+		}
+
+		@Override
+		protected void spawnDestroyParticles(Level l, Player pl, BlockPos p, BlockState s) {
+			if (!(l.getBlockEntity(p) instanceof BE be)) return;
+			if (!be.pavimento.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.pavimento));
+			for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(o));
 		}
 
 		@Override
@@ -277,6 +326,7 @@ public final class Gruppetti {
 				if (!pavimento(s) && !oggetto(s)) return InteractionResult.PASS;
 				if (s.is(nuovo.getBlock()) && (pavimento(s) || siSommaDaSolo(s))) return InteractionResult.PASS;
 				if (pavimento(s) && pavimento(nuovo)) return InteractionResult.PASS;
+				if (spicchi(s) && s.getValue(quantita(s)) >= 4) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {
 				BE be;
@@ -292,7 +342,15 @@ public final class Gruppetti {
 					}
 					be = b;
 					if (pavimento(vecchio)) be.pavimento = vecchio;
-					else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
+					else if (spicchi(vecchio)) {
+						// divide i pezzi negli angoli dove già stavano
+						int k = vecchio.getValue(quantita(vecchio));
+						int giri = passi(vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING));
+						for (int i = 0; i < k; i++) {
+							int a = gira(angoloBase(vecchio, i), giri);
+							be.oggetti[a] = pezzo(vecchio, a);
+						}
+					} else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
 				}
 				if (pavimento(nuovo)) {
 					if (!be.pavimento.isAir()) {
@@ -306,8 +364,11 @@ public final class Gruppetti {
 						dove = -1;
 						for (int i = 0; i < 4; i++) if (be.oggetti[i].isAir()) { dove = i; break; }
 					}
-					if (dove < 0) return InteractionResult.FAIL;
-					be.oggetti[dove] = nuovo;
+					if (dove < 0) {
+						semplifica(l, p, be);
+						return InteractionResult.FAIL;
+					}
+					be.oggetti[dove] = spicchi(nuovo) ? pezzo(nuovo, dove) : nuovo;
 				}
 				l.playSound(null, p, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 0.7F, 1.1F);
 				if (!pl.isCreative()) st.shrink(1);

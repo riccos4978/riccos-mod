@@ -18,6 +18,7 @@ public class GruppettoRenderer implements BlockEntityRenderer<Gruppetti.BE, Grup
 	public static class Stato extends BlockEntityRenderState {
 		public final BlockModelRenderState[] modelli = new BlockModelRenderState[5];
 		public final boolean[] pieno = new boolean[5];
+		public final boolean[] sposta = new boolean[5];
 
 		public Stato() {
 			for (int i = 0; i < 5; i++) modelli[i] = new BlockModelRenderState();
@@ -41,6 +42,7 @@ public class GruppettoRenderer implements BlockEntityRenderer<Gruppetti.BE, Grup
 		for (int i = 0; i < 5; i++) {
 			var st = i == 4 ? be.pavimento : be.oggetti[i];
 			s.pieno[i] = !st.isAir();
+			s.sposta[i] = Gruppetti.daSpostare(st);
 			if (s.pieno[i]) resolver.update(s.modelli[i], st, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 		}
 	}
@@ -50,7 +52,7 @@ public class GruppettoRenderer implements BlockEntityRenderer<Gruppetti.BE, Grup
 		for (int i = 0; i < 5; i++) {
 			if (!s.pieno[i]) continue;
 			pose.pushPose();
-			if (i < 4) pose.translate(Gruppetti.dx(i), 0, Gruppetti.dz(i));
+			if (i < 4 && s.sposta[i]) pose.translate(Gruppetti.dx(i), 0, Gruppetti.dz(i));
 			s.modelli[i].submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			pose.popPose();
 		}

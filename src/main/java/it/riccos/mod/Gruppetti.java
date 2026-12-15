@@ -132,11 +132,6 @@ public final class Gruppetti {
 		}
 
 		@Override
-		protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-			return simpleCodec(Blocco::new);
-		}
-
-		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 			b.add(LUCE);
 		}

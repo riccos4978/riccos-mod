@@ -318,6 +318,14 @@ public final class Natura2 {
 					java.util.List<BlockPos> tronco = new java.util.ArrayList<>();
 					for (BlockPos q = inizio; l.getBlockState(q).is(s.getBlock()) && tronco.size() < 16; q = q.relative(avanti)) tronco.add(q);
 					visti.addAll(tronco);
+					// solo tronchi caduti a terra: sotto quasi tutto il tronco ci dev'essere terreno (non aria, foglie o altri tronchi),
+					// così i rami orizzontali degli alberi (acacia, quercia scura, ciliegio...) restano normali
+					int appoggiati = 0;
+					for (BlockPos q : tronco) {
+						BlockState sotto = l.getBlockState(q.below());
+						if (!sotto.isAir() && !sotto.is(BlockTags.LOGS) && !sotto.is(BlockTags.LEAVES) && sotto.isFaceSturdy(l, q.below(), Direction.UP)) appoggiati++;
+					}
+					if (appoggiati * 4 < tronco.size() * 3) break;
 					long h = (inizio.asLong() * 0x9E3779B97F4A7C15L) ^ l.getSeed();
 					if (Math.floorMod(h >>> 17, 100) >= 70) break;
 					for (BlockPos q : tronco) {

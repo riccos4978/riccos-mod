@@ -76,7 +76,9 @@ for b in f['blocks']:
         dest = (CRUDO.get(n, n) if not dentro else COTTO.get(n, n)) if n != 'minecraft:flower_pot' else (n if dentro else 'riccos:vaso_fiori_crudo')
         if dest != n: b['state'] = stato(dest, stati_per(dest, pr)); b.pop('nbt', None)
 # villager: pavimento coperto, con 2 blocchi d'aria sopra, il più vicino al centro
-cand = [p for p, n in grid.items() if p[1] >= 1 and n.endswith('_planks') and tetto(*p) and grid.get((p[0], p[1] + 1, p[2])) == 'minecraft:air' and grid.get((p[0], p[1] + 2, p[2])) == 'minecraft:air']
+NOVIL = ('air', 'jigsaw', 'chest', 'barrel', 'bed', 'pot', 'vaso', 'fioriera', 'door', 'carpet', 'slab', 'stairs', 'trapdoor', 'fence', 'wall', 'pane', 'torch', 'lantern')
+cand = [p for p, n in grid.items() if p[1] >= 0 and not any(k in n for k in NOVIL) and grid.get((p[0], p[1] + 1, p[2])) == 'minecraft:air'
+        and grid.get((p[0], p[1] + 2, p[2])) == 'minecraft:air' and chiuso(p[0], p[1] + 1, p[2])]
 if cand:
     cx = sum(p[0] for p in cand) / len(cand); cz = sum(p[2] for p in cand) / len(cand)
     v = min(cand, key=lambda p: (p[1], (p[0] - cx) ** 2 + (p[2] - cz) ** 2))

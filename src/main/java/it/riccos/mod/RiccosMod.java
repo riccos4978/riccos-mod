@@ -346,6 +346,7 @@ public class RiccosMod implements ModInitializer {
 		VasiCasuali.registra();
 		Rametti.registra();
 		CorniciColorate.registra();
+		Gruppetti.registra();
 		Ambra.registra();
 		Varianti.registra();
 		TroncoCavo.registra();

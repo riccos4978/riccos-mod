@@ -1,0 +1,324 @@
+package it.riccos.mod;
+
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Gruppetti (idea da Olaf's Relatively Placed Blocks, CC0): più cose piccole nello stesso blocco.
+ * Un "pavimento" (fiori a tappeto, foglie secche, trifogli, sassi, rametti, tappeti) più fino a 4 oggetti
+ * (lanterne, candele, vasi da fiori), uno per quarto di blocco.
+ * Clic con un oggetto diverso su una cosa piccola: si uniscono. Shift + mano vuota: togli quello che guardi.
+ */
+public final class Gruppetti {
+	public static Block GRUPPETTO;
+	public static BlockEntityType<BE> TIPO;
+
+	private Gruppetti() {}
+
+	/** Quarti: 0 nord-ovest, 1 nord-est, 2 sud-ovest, 3 sud-est. */
+	public static double dx(int q) {
+		return (q & 1) == 0 ? -0.25 : 0.25;
+	}
+
+	public static double dz(int q) {
+		return (q & 2) == 0 ? -0.25 : 0.25;
+	}
+
+	static boolean pavimento(BlockState s) {
+		Block b = s.getBlock();
+		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof CarpetBlock
+			|| b instanceof Natura2.Sassi || b instanceof Rametti.Blocco;
+	}
+
+	static boolean oggetto(BlockState s) {
+		Block b = s.getBlock();
+		if (b instanceof LanternBlock) return !s.getValue(BlockStateProperties.HANGING);
+		return b instanceof CandleBlock || b instanceof FlowerPotBlock;
+	}
+
+	public static class BE extends BlockEntity {
+		public BlockState pavimento = Blocks.AIR.defaultBlockState();
+		public final BlockState[] oggetti = {Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState()};
+
+		public BE(BlockPos p, BlockState s) {
+			super(TIPO, p, s);
+		}
+
+		int quanti() {
+			int n = pavimento.isAir() ? 0 : 1;
+			for (BlockState o : oggetti) if (!o.isAir()) n++;
+			return n;
+		}
+
+		void aggiorna() {
+			setChanged();
+			if (level == null) return;
+			int luce = pavimento.getLightEmission();
+			for (BlockState o : oggetti) luce = Math.max(luce, o.getLightEmission());
+			BlockState s = getBlockState();
+			if (s.getValue(Blocco.LUCE) != luce) level.setBlock(getBlockPos(), s.setValue(Blocco.LUCE, luce), 3);
+			level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+		}
+
+		@Override
+		protected void loadAdditional(ValueInput in) {
+			super.loadAdditional(in);
+			pavimento = in.read("pavimento", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+			for (int i = 0; i < 4; i++) oggetti[i] = in.read("oggetto" + i, BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+			if (level != null && level.isClientSide()) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 8);
+		}
+
+		@Override
+		protected void saveAdditional(ValueOutput out) {
+			super.saveAdditional(out);
+			out.store("pavimento", BlockState.CODEC, pavimento);
+			for (int i = 0; i < 4; i++) out.store("oggetto" + i, BlockState.CODEC, oggetti[i]);
+		}
+
+		@Override
+		public Packet<ClientGamePacketListener> getUpdatePacket() {
+			return ClientboundBlockEntityDataPacket.create(this);
+		}
+
+		@Override
+		public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+			return saveWithoutMetadata(registries);
+		}
+	}
+
+	public static class Blocco extends BaseEntityBlock {
+		public static final IntegerProperty LUCE = IntegerProperty.create("luce", 0, 15);
+
+		public Blocco(BlockBehaviour.Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(LUCE, 0));
+		}
+
+		@Override
+		protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+			return simpleCodec(Blocco::new);
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(LUCE);
+		}
+
+		@Override
+		protected RenderShape getRenderShape(BlockState s) {
+			return RenderShape.INVISIBLE;
+		}
+
+		@Override
+		public BlockEntity newBlockEntity(BlockPos p, BlockState s) {
+			return new BE(p, s);
+		}
+
+		static VoxelShape forma(BlockGetter l, BlockPos p, CollisionContext c, boolean collisione) {
+			if (!(l.getBlockEntity(p) instanceof BE be)) return Block.box(0, 0, 0, 16, 1, 16);
+			VoxelShape s = Shapes.empty();
+			if (!be.pavimento.isAir()) s = collisione ? be.pavimento.getCollisionShape(l, p, c) : be.pavimento.getShape(l, p, c);
+			for (int q = 0; q < 4; q++) {
+				BlockState o = be.oggetti[q];
+				if (o.isAir()) continue;
+				VoxelShape f = collisione ? o.getCollisionShape(l, p, c) : o.getShape(l, p, c);
+				s = Shapes.or(s, f.move(dx(q), 0, dz(q)));
+			}
+			return s.isEmpty() && !collisione ? Block.box(0, 0, 0, 16, 1, 16) : s;
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return forma(l, p, c, false);
+		}
+
+		@Override
+		protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return forma(l, p, c, true);
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
+			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
+			if (d == Direction.DOWN && !s.canSurvive(l, p)) return Blocks.AIR.defaultBlockState();
+			return super.updateShape(s, l, t, p, d, np, n, r);
+		}
+	}
+
+	/** Toglie dal gruppetto un pezzo e, se ne resta uno solo, torna un blocco normale. */
+	static void semplifica(Level l, BlockPos p, BE be) {
+		if (be.quanti() > 1) {
+			be.aggiorna();
+			return;
+		}
+		BlockState resto = be.pavimento;
+		for (BlockState o : be.oggetti) if (!o.isAir()) resto = o;
+		l.setBlock(p, resto.isAir() ? Blocks.AIR.defaultBlockState() : resto, 3);
+	}
+
+	static int quarto(BlockHitResult hit, BlockPos p) {
+		double x = hit.getLocation().x - p.getX(), z = hit.getLocation().z - p.getZ();
+		return (x >= 0.5 ? 1 : 0) + (z >= 0.5 ? 2 : 0);
+	}
+
+	/** Stato del blocco che verrebbe piazzato col dato oggetto in mano, o null se non va in un gruppetto. */
+	static BlockState daPiazzare(ItemStack st, Player pl) {
+		BlockState s;
+		if (st.is(Items.STICK)) s = Rametti.RAMETTI.defaultBlockState();
+		else if (st.getItem() instanceof BlockItem bi) s = bi.getBlock().defaultBlockState();
+		else return null;
+		if (!pavimento(s) && !oggetto(s)) return null;
+		Direction verso = Direction.fromYRot(pl.getYRot()).getOpposite();
+		if (s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) s = s.setValue(BlockStateProperties.HORIZONTAL_FACING, verso);
+		return s;
+	}
+
+	public static void registra() {
+		var id = Fango.id("gruppetto");
+		GRUPPETTO = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)
+			.noOcclusion().instabreak().lightLevel(s -> s.getValue(Blocco.LUCE)).setId(ResourceKey.create(Registries.BLOCK, id))));
+		TIPO = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, new BlockEntityType<>(BE::new, java.util.Set.of(GRUPPETTO)));
+
+		UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
+			ItemStack st = pl.getItemInHand(h);
+			BlockPos p = hit.getBlockPos();
+			BlockState s = l.getBlockState(p);
+			int q = quarto(hit, p);
+
+			// shift + mano vuota su un gruppetto: togli il pezzo che guardi
+			if (s.is(GRUPPETTO) && st.isEmpty() && pl.isSecondaryUseActive()) {
+				if (!(l.getBlockEntity(p) instanceof BE be)) return InteractionResult.PASS;
+				if (!l.isClientSide()) {
+					BlockState tolto;
+					if (!be.oggetti[q].isAir()) {
+						tolto = be.oggetti[q];
+						be.oggetti[q] = Blocks.AIR.defaultBlockState();
+					} else {
+						tolto = be.pavimento;
+						be.pavimento = Blocks.AIR.defaultBlockState();
+					}
+					if (tolto.isAir()) return InteractionResult.PASS;
+					if (!pl.isCreative()) Block.dropResources(tolto, l, p, null, pl, ItemStack.EMPTY);
+					l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
+					semplifica(l, p, be);
+				}
+				return InteractionResult.SUCCESS;
+			}
+
+			// accendino / spegnere le candele nel gruppetto
+			if (s.is(GRUPPETTO) && l.getBlockEntity(p) instanceof BE be && (st.is(Items.FLINT_AND_STEEL) || st.isEmpty())) {
+				boolean accendi = st.is(Items.FLINT_AND_STEEL);
+				boolean cambiato = false;
+				for (int i = 0; i < 4; i++) {
+					BlockState o = be.oggetti[i];
+					if (o.getBlock() instanceof CandleBlock && o.getValue(BlockStateProperties.LIT) != accendi) {
+						be.oggetti[i] = o.setValue(BlockStateProperties.LIT, accendi);
+						cambiato = true;
+					}
+				}
+				if (!cambiato) return InteractionResult.PASS;
+				if (!l.isClientSide()) {
+					l.playSound(null, p, accendi ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+					if (accendi && !pl.isCreative()) st.hurtAndBreak(1, pl, h);
+					be.aggiorna();
+				}
+				return InteractionResult.SUCCESS;
+			}
+
+			BlockState nuovo = daPiazzare(st, pl);
+			if (nuovo == null) return InteractionResult.PASS;
+			if (st.is(Items.STICK) && !pl.isSecondaryUseActive()) return InteractionResult.PASS;
+			boolean giaGruppetto = s.is(GRUPPETTO);
+			if (!giaGruppetto) {
+				// solo cliccando su una cosa piccola diversa (stesse cose: ci pensa il vanilla, es. altre candele o petali)
+				if (!pavimento(s) && !oggetto(s)) return InteractionResult.PASS;
+				if (s.is(nuovo.getBlock())) return InteractionResult.PASS;
+				if (pavimento(s) && pavimento(nuovo)) return InteractionResult.PASS;
+			}
+			if (!l.isClientSide()) {
+				BE be;
+				if (giaGruppetto) {
+					if (!(l.getBlockEntity(p) instanceof BE b)) return InteractionResult.PASS;
+					be = b;
+				} else {
+					BlockState vecchio = s;
+					l.setBlock(p, GRUPPETTO.defaultBlockState(), 3);
+					if (!(l.getBlockEntity(p) instanceof BE b)) {
+						l.setBlock(p, vecchio, 3);
+						return InteractionResult.PASS;
+					}
+					be = b;
+					if (pavimento(vecchio)) be.pavimento = vecchio;
+					else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
+				}
+				if (pavimento(nuovo)) {
+					if (!be.pavimento.isAir()) {
+						semplifica(l, p, be);
+						return InteractionResult.FAIL;
+					}
+					be.pavimento = nuovo;
+				} else {
+					int dove = q;
+					if (!be.oggetti[dove].isAir()) {
+						dove = -1;
+						for (int i = 0; i < 4; i++) if (be.oggetti[i].isAir()) { dove = i; break; }
+					}
+					if (dove < 0) return InteractionResult.FAIL;
+					be.oggetti[dove] = nuovo;
+				}
+				l.playSound(null, p, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 0.7F, 1.1F);
+				if (!pl.isCreative()) st.shrink(1);
+				be.aggiorna();
+			}
+			return InteractionResult.SUCCESS;
+		});
+
+		// rompendo il gruppetto cadono tutti i pezzi
+		PlayerBlockBreakEvents.AFTER.register((l, pl, p, s, be) -> {
+			if (!(be instanceof BE g) || pl.isCreative()) return;
+			if (!g.pavimento.isAir()) Block.dropResources(g.pavimento, l, p, null, pl, pl.getMainHandItem());
+			for (BlockState o : g.oggetti) if (!o.isAir()) Block.dropResources(o, l, p, null, pl, pl.getMainHandItem());
+		});
+	}
+}

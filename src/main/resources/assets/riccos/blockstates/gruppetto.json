@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "luce=0": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=1": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=2": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=3": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=4": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=5": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=6": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=7": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=8": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=9": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=10": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=11": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=12": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=13": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=14": {
+   "model": "riccos:block/gruppetto"
+  },
+  "luce=15": {
+   "model": "riccos:block/gruppetto"
+  }
+ }
+}

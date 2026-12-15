@@ -110,15 +110,20 @@ public final class CorniciColorate {
 					new Oggetto(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, iid)), d.getId() + 1, g == 1));
 			}
 		UseEntityCallback.EVENT.register((pl, l, h, e, hit) -> {
-			if (!(e instanceof ItemFrame f) || e instanceof CorniceSpettrale || !pl.isShiftKeyDown()) return InteractionResult.PASS;
+			if (!(e instanceof ItemFrame f) || e instanceof CorniceSpettrale) return InteractionResult.PASS;
 			var st = pl.getItemInHand(h);
-			int c = colore(st.getItem());
+			String cp = Fango.colorePennello(st.getItem());
+			boolean pennello = cp != null;
+			int c = pennello ? DyeColor.byName(cp, DyeColor.WHITE).getId() + 1 : pl.isShiftKeyDown() ? colore(st.getItem()) : 0;
 			if (c == 0) return InteractionResult.PASS;
 			if (Integer.valueOf(c).equals(f.getAttached(COLORE))) return InteractionResult.PASS;
 			if (!l.isClientSide()) {
 				f.setAttached(COLORE, c);
 				l.playSound(null, f.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
-				if (!pl.isCreative()) st.shrink(1);
+				if (!pl.isCreative()) {
+					if (pennello) st.hurtAndBreak(1, pl, h);
+					else st.shrink(1);
+				}
 			}
 			return InteractionResult.SUCCESS;
 		});

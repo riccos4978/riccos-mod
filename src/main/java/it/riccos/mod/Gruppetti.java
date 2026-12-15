@@ -53,15 +53,20 @@ public final class Gruppetti {
 	public static final IntegerProperty TIPO = IntegerProperty.create("tipo", 0, SpicchiTipi.TIPI.length - 1);
 	public static final IntegerProperty PEZZO = IntegerProperty.create("spicchio", 1, 4);
 
+	/** Variante (0..4) scelta dalla posizione: sempre la stessa nello stesso punto. */
+	public static int varianteDi(BlockPos p) {
+		return Math.floorMod((int) (p.asLong() ^ (p.asLong() >>> 29)) * 31 + 7, 5);
+	}
+
 	public static class Spicchio extends Block {
 		public Spicchio(BlockBehaviour.Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(TIPO, 0).setValue(PEZZO, 1).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+			registerDefaultState(stateDefinition.any().setValue(TIPO, 0).setValue(PEZZO, 1).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(Natura2.Sassi.VARIANTE, 0));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(TIPO, PEZZO, BlockStateProperties.HORIZONTAL_FACING);
+			b.add(TIPO, PEZZO, BlockStateProperties.HORIZONTAL_FACING, Natura2.Sassi.VARIANTE);
 		}
 	}
 
@@ -77,7 +82,8 @@ public final class Gruppetti {
 		int t = tipo(s);
 		if (t < 0) return s;
 		return SPICCHIO.defaultBlockState().setValue(TIPO, t).setValue(PEZZO, s.getValue(quantita(s)))
-			.setValue(BlockStateProperties.HORIZONTAL_FACING, s.getValue(BlockStateProperties.HORIZONTAL_FACING));
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, s.getValue(BlockStateProperties.HORIZONTAL_FACING))
+			.setValue(Natura2.Sassi.VARIANTE, s.hasProperty(Natura2.Sassi.VARIANTE) ? s.getValue(Natura2.Sassi.VARIANTE) : 0);
 	}
 
 	/** Cosa cade da un pezzo: per gli spicchi un pezzo solo. */
@@ -135,6 +141,7 @@ public final class Gruppetti {
 	/** Il pezzo singolo che sta nell'angolo q (per i tipi noti uno dei 4 pezzi veri, scelto a caso ma sempre uguale in quel punto). */
 	static BlockState pezzo(BlockState s, int q, BlockPos pos, Direction verso) {
 		Direction[] dirs = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+		if (s.hasProperty(Natura2.Sassi.VARIANTE)) s = s.setValue(Natura2.Sassi.VARIANTE, Math.floorMod(varianteDi(pos) + q, 5));
 		if (tipo(s) >= 0 && verso != null)
 			for (int i = 1; i <= 4; i++)
 				if (gira(angoloBase(s, i - 1), passi(verso)) == q)

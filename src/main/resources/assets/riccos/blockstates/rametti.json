@@ -1,63 +1,303 @@
 {
  "variants": {
-  "facing=north,rametti=1": {
-   "model": "riccos:block/natura/rametti_1"
+  "facing=north,rametti=1,variante=0": {
+   "model": "riccos:block/natura/rametti_1_v0"
   },
-  "facing=north,rametti=2": {
-   "model": "riccos:block/natura/rametti_2"
-  },
-  "facing=north,rametti=3": {
-   "model": "riccos:block/natura/rametti_3"
-  },
-  "facing=north,rametti=4": {
-   "model": "riccos:block/natura/rametti_4"
-  },
-  "facing=east,rametti=1": {
-   "model": "riccos:block/natura/rametti_1",
+  "facing=east,rametti=1,variante=0": {
+   "model": "riccos:block/natura/rametti_1_v0",
    "y": 90
   },
-  "facing=east,rametti=2": {
-   "model": "riccos:block/natura/rametti_2",
-   "y": 90
-  },
-  "facing=east,rametti=3": {
-   "model": "riccos:block/natura/rametti_3",
-   "y": 90
-  },
-  "facing=east,rametti=4": {
-   "model": "riccos:block/natura/rametti_4",
-   "y": 90
-  },
-  "facing=south,rametti=1": {
-   "model": "riccos:block/natura/rametti_1",
+  "facing=south,rametti=1,variante=0": {
+   "model": "riccos:block/natura/rametti_1_v0",
    "y": 180
   },
-  "facing=south,rametti=2": {
-   "model": "riccos:block/natura/rametti_2",
-   "y": 180
-  },
-  "facing=south,rametti=3": {
-   "model": "riccos:block/natura/rametti_3",
-   "y": 180
-  },
-  "facing=south,rametti=4": {
-   "model": "riccos:block/natura/rametti_4",
-   "y": 180
-  },
-  "facing=west,rametti=1": {
-   "model": "riccos:block/natura/rametti_1",
+  "facing=west,rametti=1,variante=0": {
+   "model": "riccos:block/natura/rametti_1_v0",
    "y": 270
   },
-  "facing=west,rametti=2": {
-   "model": "riccos:block/natura/rametti_2",
+  "facing=north,rametti=2,variante=0": {
+   "model": "riccos:block/natura/rametti_2_v0"
+  },
+  "facing=east,rametti=2,variante=0": {
+   "model": "riccos:block/natura/rametti_2_v0",
+   "y": 90
+  },
+  "facing=south,rametti=2,variante=0": {
+   "model": "riccos:block/natura/rametti_2_v0",
+   "y": 180
+  },
+  "facing=west,rametti=2,variante=0": {
+   "model": "riccos:block/natura/rametti_2_v0",
    "y": 270
   },
-  "facing=west,rametti=3": {
-   "model": "riccos:block/natura/rametti_3",
+  "facing=north,rametti=3,variante=0": {
+   "model": "riccos:block/natura/rametti_3_v0"
+  },
+  "facing=east,rametti=3,variante=0": {
+   "model": "riccos:block/natura/rametti_3_v0",
+   "y": 90
+  },
+  "facing=south,rametti=3,variante=0": {
+   "model": "riccos:block/natura/rametti_3_v0",
+   "y": 180
+  },
+  "facing=west,rametti=3,variante=0": {
+   "model": "riccos:block/natura/rametti_3_v0",
    "y": 270
   },
-  "facing=west,rametti=4": {
-   "model": "riccos:block/natura/rametti_4",
+  "facing=north,rametti=4,variante=0": {
+   "model": "riccos:block/natura/rametti_4_v0"
+  },
+  "facing=east,rametti=4,variante=0": {
+   "model": "riccos:block/natura/rametti_4_v0",
+   "y": 90
+  },
+  "facing=south,rametti=4,variante=0": {
+   "model": "riccos:block/natura/rametti_4_v0",
+   "y": 180
+  },
+  "facing=west,rametti=4,variante=0": {
+   "model": "riccos:block/natura/rametti_4_v0",
+   "y": 270
+  },
+  "facing=north,rametti=1,variante=1": {
+   "model": "riccos:block/natura/rametti_1_v1"
+  },
+  "facing=east,rametti=1,variante=1": {
+   "model": "riccos:block/natura/rametti_1_v1",
+   "y": 90
+  },
+  "facing=south,rametti=1,variante=1": {
+   "model": "riccos:block/natura/rametti_1_v1",
+   "y": 180
+  },
+  "facing=west,rametti=1,variante=1": {
+   "model": "riccos:block/natura/rametti_1_v1",
+   "y": 270
+  },
+  "facing=north,rametti=2,variante=1": {
+   "model": "riccos:block/natura/rametti_2_v1"
+  },
+  "facing=east,rametti=2,variante=1": {
+   "model": "riccos:block/natura/rametti_2_v1",
+   "y": 90
+  },
+  "facing=south,rametti=2,variante=1": {
+   "model": "riccos:block/natura/rametti_2_v1",
+   "y": 180
+  },
+  "facing=west,rametti=2,variante=1": {
+   "model": "riccos:block/natura/rametti_2_v1",
+   "y": 270
+  },
+  "facing=north,rametti=3,variante=1": {
+   "model": "riccos:block/natura/rametti_3_v1"
+  },
+  "facing=east,rametti=3,variante=1": {
+   "model": "riccos:block/natura/rametti_3_v1",
+   "y": 90
+  },
+  "facing=south,rametti=3,variante=1": {
+   "model": "riccos:block/natura/rametti_3_v1",
+   "y": 180
+  },
+  "facing=west,rametti=3,variante=1": {
+   "model": "riccos:block/natura/rametti_3_v1",
+   "y": 270
+  },
+  "facing=north,rametti=4,variante=1": {
+   "model": "riccos:block/natura/rametti_4_v1"
+  },
+  "facing=east,rametti=4,variante=1": {
+   "model": "riccos:block/natura/rametti_4_v1",
+   "y": 90
+  },
+  "facing=south,rametti=4,variante=1": {
+   "model": "riccos:block/natura/rametti_4_v1",
+   "y": 180
+  },
+  "facing=west,rametti=4,variante=1": {
+   "model": "riccos:block/natura/rametti_4_v1",
+   "y": 270
+  },
+  "facing=north,rametti=1,variante=2": {
+   "model": "riccos:block/natura/rametti_1_v2"
+  },
+  "facing=east,rametti=1,variante=2": {
+   "model": "riccos:block/natura/rametti_1_v2",
+   "y": 90
+  },
+  "facing=south,rametti=1,variante=2": {
+   "model": "riccos:block/natura/rametti_1_v2",
+   "y": 180
+  },
+  "facing=west,rametti=1,variante=2": {
+   "model": "riccos:block/natura/rametti_1_v2",
+   "y": 270
+  },
+  "facing=north,rametti=2,variante=2": {
+   "model": "riccos:block/natura/rametti_2_v2"
+  },
+  "facing=east,rametti=2,variante=2": {
+   "model": "riccos:block/natura/rametti_2_v2",
+   "y": 90
+  },
+  "facing=south,rametti=2,variante=2": {
+   "model": "riccos:block/natura/rametti_2_v2",
+   "y": 180
+  },
+  "facing=west,rametti=2,variante=2": {
+   "model": "riccos:block/natura/rametti_2_v2",
+   "y": 270
+  },
+  "facing=north,rametti=3,variante=2": {
+   "model": "riccos:block/natura/rametti_3_v2"
+  },
+  "facing=east,rametti=3,variante=2": {
+   "model": "riccos:block/natura/rametti_3_v2",
+   "y": 90
+  },
+  "facing=south,rametti=3,variante=2": {
+   "model": "riccos:block/natura/rametti_3_v2",
+   "y": 180
+  },
+  "facing=west,rametti=3,variante=2": {
+   "model": "riccos:block/natura/rametti_3_v2",
+   "y": 270
+  },
+  "facing=north,rametti=4,variante=2": {
+   "model": "riccos:block/natura/rametti_4_v2"
+  },
+  "facing=east,rametti=4,variante=2": {
+   "model": "riccos:block/natura/rametti_4_v2",
+   "y": 90
+  },
+  "facing=south,rametti=4,variante=2": {
+   "model": "riccos:block/natura/rametti_4_v2",
+   "y": 180
+  },
+  "facing=west,rametti=4,variante=2": {
+   "model": "riccos:block/natura/rametti_4_v2",
+   "y": 270
+  },
+  "facing=north,rametti=1,variante=3": {
+   "model": "riccos:block/natura/rametti_1_v3"
+  },
+  "facing=east,rametti=1,variante=3": {
+   "model": "riccos:block/natura/rametti_1_v3",
+   "y": 90
+  },
+  "facing=south,rametti=1,variante=3": {
+   "model": "riccos:block/natura/rametti_1_v3",
+   "y": 180
+  },
+  "facing=west,rametti=1,variante=3": {
+   "model": "riccos:block/natura/rametti_1_v3",
+   "y": 270
+  },
+  "facing=north,rametti=2,variante=3": {
+   "model": "riccos:block/natura/rametti_2_v3"
+  },
+  "facing=east,rametti=2,variante=3": {
+   "model": "riccos:block/natura/rametti_2_v3",
+   "y": 90
+  },
+  "facing=south,rametti=2,variante=3": {
+   "model": "riccos:block/natura/rametti_2_v3",
+   "y": 180
+  },
+  "facing=west,rametti=2,variante=3": {
+   "model": "riccos:block/natura/rametti_2_v3",
+   "y": 270
+  },
+  "facing=north,rametti=3,variante=3": {
+   "model": "riccos:block/natura/rametti_3_v3"
+  },
+  "facing=east,rametti=3,variante=3": {
+   "model": "riccos:block/natura/rametti_3_v3",
+   "y": 90
+  },
+  "facing=south,rametti=3,variante=3": {
+   "model": "riccos:block/natura/rametti_3_v3",
+   "y": 180
+  },
+  "facing=west,rametti=3,variante=3": {
+   "model": "riccos:block/natura/rametti_3_v3",
+   "y": 270
+  },
+  "facing=north,rametti=4,variante=3": {
+   "model": "riccos:block/natura/rametti_4_v3"
+  },
+  "facing=east,rametti=4,variante=3": {
+   "model": "riccos:block/natura/rametti_4_v3",
+   "y": 90
+  },
+  "facing=south,rametti=4,variante=3": {
+   "model": "riccos:block/natura/rametti_4_v3",
+   "y": 180
+  },
+  "facing=west,rametti=4,variante=3": {
+   "model": "riccos:block/natura/rametti_4_v3",
+   "y": 270
+  },
+  "facing=north,rametti=1,variante=4": {
+   "model": "riccos:block/natura/rametti_1_v4"
+  },
+  "facing=east,rametti=1,variante=4": {
+   "model": "riccos:block/natura/rametti_1_v4",
+   "y": 90
+  },
+  "facing=south,rametti=1,variante=4": {
+   "model": "riccos:block/natura/rametti_1_v4",
+   "y": 180
+  },
+  "facing=west,rametti=1,variante=4": {
+   "model": "riccos:block/natura/rametti_1_v4",
+   "y": 270
+  },
+  "facing=north,rametti=2,variante=4": {
+   "model": "riccos:block/natura/rametti_2_v4"
+  },
+  "facing=east,rametti=2,variante=4": {
+   "model": "riccos:block/natura/rametti_2_v4",
+   "y": 90
+  },
+  "facing=south,rametti=2,variante=4": {
+   "model": "riccos:block/natura/rametti_2_v4",
+   "y": 180
+  },
+  "facing=west,rametti=2,variante=4": {
+   "model": "riccos:block/natura/rametti_2_v4",
+   "y": 270
+  },
+  "facing=north,rametti=3,variante=4": {
+   "model": "riccos:block/natura/rametti_3_v4"
+  },
+  "facing=east,rametti=3,variante=4": {
+   "model": "riccos:block/natura/rametti_3_v4",
+   "y": 90
+  },
+  "facing=south,rametti=3,variante=4": {
+   "model": "riccos:block/natura/rametti_3_v4",
+   "y": 180
+  },
+  "facing=west,rametti=3,variante=4": {
+   "model": "riccos:block/natura/rametti_3_v4",
+   "y": 270
+  },
+  "facing=north,rametti=4,variante=4": {
+   "model": "riccos:block/natura/rametti_4_v4"
+  },
+  "facing=east,rametti=4,variante=4": {
+   "model": "riccos:block/natura/rametti_4_v4",
+   "y": 90
+  },
+  "facing=south,rametti=4,variante=4": {
+   "model": "riccos:block/natura/rametti_4_v4",
+   "y": 180
+  },
+  "facing=west,rametti=4,variante=4": {
+   "model": "riccos:block/natura/rametti_4_v4",
    "y": 270
   }
  }

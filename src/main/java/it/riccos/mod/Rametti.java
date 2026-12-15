@@ -37,16 +37,17 @@ public final class Rametti {
 
 	public static class Blocco extends HorizontalDirectionalBlock {
 		public static final IntegerProperty N = IntegerProperty.create("rametti", 1, 4);
+		public static final IntegerProperty VARIANTE = Natura2.Sassi.VARIANTE;
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 1.5, 15);
 
 		public Blocco(BlockBehaviour.Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(N, 1));
+			registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(N, 1).setValue(VARIANTE, 0));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(FACING, N);
+			b.add(FACING, N, VARIANTE);
 		}
 
 		@Override
@@ -91,7 +92,7 @@ public final class Rametti {
 				if (hit.getDirection() != Direction.UP) return InteractionResult.PASS;
 				p = p.above();
 				if (!l.getBlockState(p).canBeReplaced()) return InteractionResult.PASS;
-				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.fromYRot(pl.getYRot()).getOpposite());
+				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.fromYRot(pl.getYRot()).getOpposite()).setValue(Blocco.VARIANTE, Gruppetti.varianteDi(p));
 				if (!nuovo.canSurvive(l, p)) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {
@@ -115,7 +116,7 @@ public final class Rametti {
 		if (!(sotto.is(net.minecraft.tags.BlockTags.DIRT) || sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL))) return false;
 		if (!l.getBlockState(p).isAir()) return false;
 		int n = r.nextFloat() < 0.6F ? 1 : r.nextFloat() < 0.7F ? 2 : 3;
-		l.setBlock(p, RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)).setValue(Blocco.N, n), 2);
+		l.setBlock(p, RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)).setValue(Blocco.N, n).setValue(Blocco.VARIANTE, r.nextInt(5)), 2);
 		return true;
 	}
 }

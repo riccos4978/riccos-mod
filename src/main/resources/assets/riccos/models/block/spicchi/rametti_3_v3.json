@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bark": "minecraft:block/oak_log",
+  "particle": "minecraft:block/oak_log"
+ },
+ "elements": [
+  {
+   "from": [
+    2.63,
+    0,
+    9.96
+   ],
+   "to": [
+    3.63,
+    1,
+    14.96
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7,
+      0,
+      8,
+      5
+     ],
+     "texture": "#bark"
+    },
+    "down": {
+     "uv": [
+      7,
+      0,
+      8,
+      5
+     ],
+     "texture": "#bark"
+    },
+    "north": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "south": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "east": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "west": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    }
+   },
+   "rotation": {
+    "origin": [
+     3.13,
+     0.5,
+     12.46
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bark": "minecraft:block/oak_log",
+  "particle": "minecraft:block/oak_log"
+ },
+ "elements": [
+  {
+   "from": [
+    1.85,
+    0,
+    3.22
+   ],
+   "to": [
+    7.85,
+    1,
+    4.22
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7,
+      0,
+      8,
+      6
+     ],
+     "texture": "#bark"
+    },
+    "down": {
+     "uv": [
+      7,
+      0,
+      8,
+      6
+     ],
+     "texture": "#bark"
+    },
+    "north": {
+     "uv": [
+      0,
+      7,
+      6,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "south": {
+     "uv": [
+      0,
+      7,
+      6,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "east": {
+     "uv": [
+      0,
+      7,
+      6,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "west": {
+     "uv": [
+      0,
+      7,
+      6,
+      8
+     ],
+     "texture": "#bark"
+    }
+   }
+  },
+  {
+   "from": [
+    9.1,
+    0,
+    3.49
+   ],
+   "to": [
+    14.1,
+    1,
+    4.49
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7,
+      0,
+      8,
+      5
+     ],
+     "texture": "#bark"
+    },
+    "down": {
+     "uv": [
+      7,
+      0,
+      8,
+      5
+     ],
+     "texture": "#bark"
+    },
+    "north": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "south": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "east": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "west": {
+     "uv": [
+      0,
+      7,
+      5,
+      8
+     ],
+     "texture": "#bark"
+    }
+   },
+   "rotation": {
+    "origin": [
+     11.6,
+     0.5,
+     3.99
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    1.46,
+    0,
+    10.74
+   ],
+   "to": [
+    8.46,
+    1,
+    11.74
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7,
+      0,
+      8,
+      7
+     ],
+     "texture": "#bark"
+    },
+    "down": {
+     "uv": [
+      7,
+      0,
+      8,
+      7
+     ],
+     "texture": "#bark"
+    },
+    "north": {
+     "uv": [
+      0,
+      7,
+      7,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "south": {
+     "uv": [
+      0,
+      7,
+      7,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "east": {
+     "uv": [
+      0,
+      7,
+      7,
+      8
+     ],
+     "texture": "#bark"
+    },
+    "west": {
+     "uv": [
+      0,
+      7,
+      7,
+      8
+     ],
+     "texture": "#bark"
+    }
+   },
+   "rotation": {
+    "origin": [
+     4.96,
+     0.5,
+     11.24
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

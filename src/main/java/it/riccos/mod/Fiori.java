@@ -131,6 +131,28 @@ public final class Fiori {
 		}
 	}
 
+	/** Tappeto di fiori nostro: la disposizione dei fiori (5 varianti) è fissata quando lo piazzi, così non cambia nei gruppetti. */
+	public static class TappetoFiori extends FlowerBedBlock {
+		public TappetoFiori(Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(Natura2.Sassi.VARIANTE, 0));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(Natura2.Sassi.VARIANTE);
+		}
+
+		@Override
+		public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c) {
+			BlockState s = super.getStateForPlacement(c);
+			BlockState prima = c.getLevel().getBlockState(c.getClickedPos());
+			if (s == null || prima.is(this)) return s;
+			return s.setValue(Natura2.Sassi.VARIANTE, Gruppetti.varianteDi(c.getClickedPos()));
+		}
+	}
+
 	/** Ninfea fiorita: con la farina d'ossa ne fa cadere un'altra. */
 	public static class NinfeaFiorita extends LilyPadBlock implements net.minecraft.world.level.block.BonemealableBlock {
 		public NinfeaFiorita(Properties p) {
@@ -225,7 +247,7 @@ public final class Fiori {
 			blocco(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
 		}
 		for (String t : TAPPETI) {
-			Block b = blocco(t, new FlowerBedBlock(pr(t, Blocks.WILDFLOWERS), 3) {});
+			Block b = blocco(t, new TappetoFiori(pr(t, Blocks.WILDFLOWERS)));
 			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
 		}
 

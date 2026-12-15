@@ -66,16 +66,18 @@ public final class Natura2 {
 	/** Sassi: da 1 a 4 sassolini sullo stesso blocco, come i petali. */
 	public static class Sassi extends HorizontalDirectionalBlock {
 		public static final IntegerProperty SASSI = IntegerProperty.create("sassi", 1, 4);
+		/** Forma dei sassi (5 serie): fissata quando li piazzi, così non cambia mai. */
+		public static final IntegerProperty VARIANTE = IntegerProperty.create("variante", 0, 4);
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 3, 15);
 
 		public Sassi(Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SASSI, 1));
+			registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SASSI, 1).setValue(VARIANTE, 0));
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(FACING, SASSI);
+			b.add(FACING, SASSI, VARIANTE);
 		}
 
 		@Override
@@ -87,7 +89,8 @@ public final class Natura2 {
 		public BlockState getStateForPlacement(BlockPlaceContext c) {
 			BlockState s = c.getLevel().getBlockState(c.getClickedPos());
 			if (s.is(this)) return s.setValue(SASSI, Math.min(4, s.getValue(SASSI) + 1));
-			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite())
+				.setValue(VARIANTE, Gruppetti.varianteDi(c.getClickedPos()));
 		}
 
 		@Override
@@ -489,7 +492,7 @@ public final class Natura2 {
 			if (sotto.is(Blocks.SNOW_BLOCK) || sotto.is(Blocks.POWDER_SNOW)) continue;
 			if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) continue;
 			l.setBlock(p, blocco(tipo + "_pebbles").defaultBlockState().setValue(Sassi.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
-				.setValue(Sassi.SASSI, 1 + r.nextInt(4)), 2);
+				.setValue(Sassi.SASSI, 1 + r.nextInt(4)).setValue(Sassi.VARIANTE, r.nextInt(5)), 2);
 			fatto = true;
 		}
 		return fatto;

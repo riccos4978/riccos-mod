@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "minecraft:block/cobblestone",
+  "particle": "minecraft:block/cobblestone"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    9
+   ],
+   "to": [
+    7,
+    2.5,
+    13
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      3,
+      9,
+      7,
+      13
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      3,
+      9,
+      7,
+      13
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      3,
+      13.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      3,
+      13.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      3,
+      13.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      3,
+      13.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -48,7 +48,43 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public final class Gruppetti {
 	public static Block GRUPPETTO;
-	public static BlockEntityType<BE> TIPO;
+	/** Blocco finto: tiene i modelli dei singoli pezzi (fiore 1, 2, 3, 4…) di ogni blocco a spicchi. */
+	public static Block SPICCHIO;
+	public static final IntegerProperty TIPO = IntegerProperty.create("tipo", 0, SpicchiTipi.TIPI.length - 1);
+	public static final IntegerProperty PEZZO = IntegerProperty.create("spicchio", 1, 4);
+
+	public static class Spicchio extends Block {
+		public Spicchio(BlockBehaviour.Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(TIPO, 0).setValue(PEZZO, 1).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(TIPO, PEZZO, BlockStateProperties.HORIZONTAL_FACING);
+		}
+	}
+
+	static int tipo(BlockState s) {
+		String id = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+		for (int i = 0; i < SpicchiTipi.TIPI.length; i++) if (SpicchiTipi.TIPI[i].equals(id)) return i;
+		return -1;
+	}
+
+	/** Come disegnare un pezzo del gruppetto: i blocchi a spicchi noti usano il modello del loro pezzo vero. */
+	public static BlockState daDisegnare(BlockState s) {
+		if (!spicchi(s)) return s;
+		int t = tipo(s);
+		if (t < 0) return s;
+		return SPICCHIO.defaultBlockState().setValue(TIPO, t).setValue(PEZZO, s.getValue(quantita(s)))
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, s.getValue(BlockStateProperties.HORIZONTAL_FACING));
+	}
+
+	/** Cosa cade da un pezzo: per gli spicchi un pezzo solo. */
+	static BlockState daRompere(BlockState s) {
+		return spicchi(s) ? s.setValue(quantita(s), 1) : s;
+	}
+	public static BlockEntityType<BE> TIPO_BE;
 
 	private Gruppetti() {}
 
@@ -96,11 +132,28 @@ public final class Gruppetti {
 		return switch (d) { case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0; };
 	}
 
-	/** Il pezzo singolo che sta nell'angolo q. */
-	static BlockState pezzo(BlockState s, int q) {
-		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+	/** Il pezzo singolo che sta nell'angolo q (per i tipi noti uno dei 4 pezzi veri, scelto a caso ma sempre uguale in quel punto). */
+	static BlockState pezzo(BlockState s, int q, BlockPos pos) {
+		Direction[] dirs = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+		if (tipo(s) >= 0) {
+			int h = Math.floorMod((int) (pos.asLong() * 31 + q * 7 + BuiltInRegistries.BLOCK.getKey(s.getBlock()).hashCode()), 4);
+			for (int k = 0; k < 4; k++) {
+				Direction d = dirs[(h + k) % 4];
+				for (int i = 1; i <= 4; i++)
+					if (gira(angoloBase(s, i - 1), passi(d)) == q)
+						return s.setValue(quantita(s), i).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
+			}
+		}
+		for (Direction d : dirs)
 			if (gira(angoloBase(s, 0), passi(d)) == q)
 				return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
+		return s.setValue(quantita(s), 1);
+	}
+
+	/** Un pezzo solo (quantità 1) girato in modo da stare nell'angolo q. */
+	static BlockState pezzoUno(BlockState s, int q) {
+		for (Direction d : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST})
+			if (gira(angoloBase(s, 0), passi(d)) == q) return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
 		return s.setValue(quantita(s), 1);
 	}
 
@@ -127,7 +180,7 @@ public final class Gruppetti {
 		public final BlockState[] oggetti = {Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState()};
 
 		public BE(BlockPos p, BlockState s) {
-			super(TIPO, p, s);
+			super(TIPO_BE, p, s);
 		}
 
 		int quanti() {
@@ -202,7 +255,8 @@ public final class Gruppetti {
 			for (int q = 0; q < 4; q++) {
 				BlockState o = be.oggetti[q];
 				if (o.isAir()) continue;
-				VoxelShape f = collisione ? o.getCollisionShape(l, p, c) : o.getShape(l, p, c);
+				VoxelShape f = spicchi(o) ? (collisione ? Shapes.empty() : Block.box((q & 1) * 8, 0, (q & 2) * 4, (q & 1) * 8 + 8, 2, (q & 2) * 4 + 8))
+					: collisione ? o.getCollisionShape(l, p, c) : o.getShape(l, p, c);
 				s = Shapes.or(s, daSpostare(o) ? f.move(dx(q), 0, dz(q)) : f);
 			}
 			return s.isEmpty() && !collisione ? Block.box(0, 0, 0, 16, 1, 16) : s;
@@ -228,7 +282,7 @@ public final class Gruppetti {
 		public BlockState playerWillDestroy(Level l, BlockPos p, BlockState s, Player pl) {
 			if (l.getBlockEntity(p) instanceof BE be) {
 				if (!be.pavimento.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.pavimento));
-				for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(o));
+				for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(daRompere(o)));
 			}
 			l.gameEvent(net.minecraft.world.level.gameevent.GameEvent.BLOCK_DESTROY, p, net.minecraft.world.level.gameevent.GameEvent.Context.of(pl, s));
 			return s;
@@ -248,7 +302,7 @@ public final class Gruppetti {
 			return;
 		}
 		BlockState resto = be.pavimento;
-		for (BlockState o : be.oggetti) if (!o.isAir()) resto = o;
+		for (int q = 0; q < 4; q++) if (!be.oggetti[q].isAir()) resto = spicchi(be.oggetti[q]) ? pezzoUno(be.oggetti[q], q) : be.oggetti[q];
 		l.setBlock(p, resto.isAir() ? Blocks.AIR.defaultBlockState() : resto, 3);
 	}
 
@@ -273,7 +327,9 @@ public final class Gruppetti {
 		var id = Fango.id("gruppetto");
 		GRUPPETTO = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)
 			.noOcclusion().instabreak().lightLevel(s -> s.getValue(Blocco.LUCE)).setId(ResourceKey.create(Registries.BLOCK, id))));
-		TIPO = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, new BlockEntityType<>(BE::new, java.util.Set.of(GRUPPETTO)));
+		var sid = Fango.id("spicchio");
+		SPICCHIO = Registry.register(BuiltInRegistries.BLOCK, sid, new Spicchio(BlockBehaviour.Properties.of().noOcclusion().noCollision().setId(ResourceKey.create(Registries.BLOCK, sid))));
+		TIPO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, new BlockEntityType<>(BE::new, java.util.Set.of(GRUPPETTO)));
 
 		UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
 			ItemStack st = pl.getItemInHand(h);
@@ -294,7 +350,7 @@ public final class Gruppetti {
 						be.pavimento = Blocks.AIR.defaultBlockState();
 					}
 					if (tolto.isAir()) return InteractionResult.PASS;
-					if (!pl.isCreative()) Block.dropResources(tolto, l, p, null, pl, ItemStack.EMPTY);
+					if (!pl.isCreative()) Block.dropResources(daRompere(tolto), l, p, null, pl, ItemStack.EMPTY);
 					l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
 					semplifica(l, p, be);
 				}
@@ -352,7 +408,7 @@ public final class Gruppetti {
 						int giri = passi(vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING));
 						for (int i = 0; i < k; i++) {
 							int a = gira(angoloBase(vecchio, i), giri);
-							be.oggetti[a] = pezzo(vecchio, a);
+							be.oggetti[a] = tipo(vecchio) >= 0 ? vecchio.setValue(quantita(vecchio), i + 1) : pezzo(vecchio, a, p);
 						}
 					} else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
 				}
@@ -372,7 +428,7 @@ public final class Gruppetti {
 						semplifica(l, p, be);
 						return InteractionResult.FAIL;
 					}
-					be.oggetti[dove] = spicchi(nuovo) ? pezzo(nuovo, dove) : nuovo;
+					be.oggetti[dove] = spicchi(nuovo) ? pezzo(nuovo, dove, p) : nuovo;
 				}
 				l.playSound(null, p, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 0.7F, 1.1F);
 				if (!pl.isCreative()) st.shrink(1);
@@ -385,7 +441,7 @@ public final class Gruppetti {
 		PlayerBlockBreakEvents.AFTER.register((l, pl, p, s, be) -> {
 			if (!(be instanceof BE g) || pl.isCreative()) return;
 			if (!g.pavimento.isAir()) Block.dropResources(g.pavimento, l, p, null, pl, pl.getMainHandItem());
-			for (BlockState o : g.oggetti) if (!o.isAir()) Block.dropResources(o, l, p, null, pl, pl.getMainHandItem());
+			for (BlockState o : g.oggetti) if (!o.isAir()) Block.dropResources(daRompere(o), l, p, null, pl, pl.getMainHandItem());
 		});
 	}
 }

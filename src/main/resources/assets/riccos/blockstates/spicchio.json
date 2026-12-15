@@ -1,0 +1,4116 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "0",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/pink_petals_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "1",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "minecraft:block/wildflowers_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_1"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_1"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_1"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_1"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_1"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_1",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_1",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_2"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_2"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_2"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_2"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_2",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_2",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_3"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_3"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_3"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_3"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_3"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_3",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_3",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_3",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_4"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_4"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_4"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_4"
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_4",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_4",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "2",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_azzurri_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_azzurri4_4",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_3",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4"
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "3",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_viola_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_viola4_4",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_1"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_1"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_1"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_1"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_1"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_1",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_1",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_2"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_2"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_2"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_2"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_2",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_2",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_3"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_3"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_3"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_3"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_3"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_3",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_3",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_3",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_4"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_4"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_4"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_4"
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_4",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_4",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "4",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_arancioni_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_arancioni4_4",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_1"
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_1"
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_1"
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_1"
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_1"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_1",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_1",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_2"
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_2"
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_2"
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_2"
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_2",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_2",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_3"
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_3"
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_3"
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_3"
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_3"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_3",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_3",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_3",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_4"
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_4"
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_4"
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_4"
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_4",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_4",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "5",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_magenta_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_magenta4_4",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_1"
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_1"
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_1"
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_1"
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_1"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_1",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_1",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_1",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_1",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_1",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_2"
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_2"
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_2"
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_2"
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_2",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_2",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_2",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_2",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_2",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_3"
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_3"
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_3"
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_3"
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_3"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_3",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_3",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_3",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_3",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_3",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_3",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_4"
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_4"
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_4"
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_4"
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_4",
+     "y": 90
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_4",
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_4",
+     "y": 180
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_4",
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "6",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "riccos:block/fiori_rossi_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi1_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi2_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi3_4",
+     "y": 270
+    },
+    {
+     "model": "riccos:block/fiori_rossi4_4",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "7",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_gialle_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "8",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "9",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_rosa_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "10",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/natura/foglie_secche_arancioni_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "11",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/stone_pebbles_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "12",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/cobblestone_pebbles_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "13",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/sandstone_pebbles_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "14",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/red_sandstone_pebbles_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_1"
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_2"
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_3"
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_4"
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tipo": "15",
+    "spicchio": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "riccos:block/spicchi/rametti_4",
+    "y": 270
+   }
+  }
+ ]
+}

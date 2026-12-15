@@ -43,7 +43,7 @@ public class GruppettoRenderer implements BlockEntityRenderer<Gruppetti.BE, Grup
 			var st = i == 4 ? be.pavimento : be.oggetti[i];
 			s.pieno[i] = !st.isAir();
 			s.sposta[i] = Gruppetti.daSpostare(st);
-			if (s.pieno[i]) resolver.update(s.modelli[i], st, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+			if (s.pieno[i]) resolver.update(s.modelli[i], Gruppetti.daDisegnare(st), DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 		}
 	}
 

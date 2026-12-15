@@ -7,7 +7,7 @@
     "processors": "riccos:vasaio_desert",
     "projection": "rigid"
    },
-   "weight": 6
+   "weight": 15
   },
   {
    "element": {

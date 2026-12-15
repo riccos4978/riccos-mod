@@ -7,7 +7,7 @@
     "processors": "riccos:vasaio_zombie_taiga",
     "projection": "rigid"
    },
-   "weight": 6
+   "weight": 15
   },
   {
    "element": {

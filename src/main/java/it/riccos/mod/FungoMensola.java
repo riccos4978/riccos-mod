@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Funghi a mensola della betulla: da 1 a 3 mensole piatte attaccate al fianco di un tronco.
  * FACING è la direzione verso cui sporgono (opposta al tronco). Cliccando con un altro fungo se ne aggiunge una.
  */
-public class FungoMensola extends HorizontalDirectionalBlock {
+public class FungoMensola extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.BonemealableBlock {
 	public static final IntegerProperty MENSOLE = IntegerProperty.create("mensole", 1, 3);
 	/** mensole verso nord (tronco a sud): x0, x1, y0, sporgenza */
 	static final int[][] M = {{1, 8, 10, 5}, {8, 15, 5, 4}, {3, 10, 1, 4}};
@@ -83,5 +83,22 @@ public class FungoMensola extends HorizontalDirectionalBlock {
 	protected BlockState updateShape(BlockState s, LevelReader level, ScheduledTickAccess t, BlockPos pos, Direction dir, BlockPos nPos, BlockState n, RandomSource r) {
 		if (dir == s.getValue(FACING).getOpposite() && !s.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
 		return super.updateShape(s, level, t, pos, dir, nPos, n, r);
+	}
+
+	@Override
+	public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+		return true;
+	}
+
+	@Override
+	public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+		return true;
+	}
+
+	/** Farina d'ossa: aggiunge una mensola; con 3 mensole ne fa cadere una da raccogliere. */
+	@Override
+	public void performBonemeal(net.minecraft.server.level.ServerLevel l, RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+		if (s.getValue(MENSOLE) < 3) l.setBlock(pos, s.setValue(MENSOLE, s.getValue(MENSOLE) + 1), 2);
+		else Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
 	}
 }

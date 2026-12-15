@@ -70,7 +70,7 @@ public final class Fiori {
 	}
 
 	/** Tifa: la parte bassa sta solo in acqua (waterloggata), radicata su terra, fango, sabbia, argilla o ghiaia. */
-	public static class Tifa extends DoublePlantBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
+	public static class Tifa extends DoublePlantBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock, net.minecraft.world.level.block.BonemealableBlock {
 		public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 
 		public Tifa(Properties p) {
@@ -113,6 +113,43 @@ public final class Fiori {
 		protected BlockState updateShape(BlockState s, LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction d, BlockPos nPos, BlockState nState, net.minecraft.util.RandomSource r) {
 			if (s.getValue(WATERLOGGED)) ticks.scheduleTick(pos, net.minecraft.world.level.material.Fluids.WATER, net.minecraft.world.level.material.Fluids.WATER.getTickDelay(level));
 			return super.updateShape(s, level, ticks, pos, d, nPos, nState, r);
+		}
+
+	@Override
+	public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+		return true;
+	}
+
+	@Override
+	public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+		return true;
+	}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
+		}
+	}
+
+	/** Ninfea fiorita: con la farina d'ossa ne fa cadere un'altra. */
+	public static class NinfeaFiorita extends LilyPadBlock implements net.minecraft.world.level.block.BonemealableBlock {
+		public NinfeaFiorita(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, BlockPos pos, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
 		}
 	}
 
@@ -179,7 +216,7 @@ public final class Fiori {
 		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
 		Block tifa = blocco("tifa", new Tifa(pr("tifa", Blocks.PEONY)));
 		oggetto("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
-		Block nin = blocco("ninfea_fiorita", new LilyPadBlock(pr("ninfea_fiorita", Blocks.LILY_PAD)) {});
+		Block nin = blocco("ninfea_fiorita", new NinfeaFiorita(pr("ninfea_fiorita", Blocks.LILY_PAD)));
 		oggetto("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
 		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
 		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));

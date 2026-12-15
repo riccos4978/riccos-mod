@@ -312,8 +312,8 @@ public final class Costruzione {
 		blocco("thatch_slab", SlabBlock::new, di(Blocks.HAY_BLOCK), TAB);
 		blocco("thatch_wall", WallBlock::new, di(Blocks.HAY_BLOCK), TAB);
 		FERRUGINOSA = blocco("ferruginous_dirt", Block::new, di(Blocks.DIRT), NAT);
-		blocco("clovers", LeafLitterBlock::new, di(Blocks.PINK_PETALS), NAT);
-		blocco("flowering_vines", VineBlock::new, di(Blocks.VINE), NAT);
+		blocco("clovers", Trifogli::new, di(Blocks.PINK_PETALS), NAT);
+		blocco("flowering_vines", RampicantiFioriti::new, di(Blocks.VINE), NAT);
 		FireBlock fuoco = (FireBlock) Blocks.FIRE;
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch")), 60, 20);
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_stairs")), 60, 20);
@@ -328,5 +328,55 @@ public final class Costruzione {
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> TAB.forEach(out::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> NAT.forEach(out::accept));
+	}
+
+	/** Trifogli: con la farina d'ossa si infittiscono (fino a 4), poi ne fanno cadere un mazzetto. */
+	public static class Trifogli extends LeafLitterBlock implements net.minecraft.world.level.block.BonemealableBlock {
+		public Trifogli(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			var a = net.minecraft.world.level.block.state.properties.BlockStateProperties.SEGMENT_AMOUNT;
+			if (s.hasProperty(a) && s.getValue(a) < 4) l.setBlock(pos, s.setValue(a, s.getValue(a) + 1), 2);
+			else Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
+		}
+	}
+
+	/** Rampicanti fioriti: con la farina d'ossa scendono di un blocco. */
+	public static class RampicantiFioriti extends VineBlock implements net.minecraft.world.level.block.BonemealableBlock {
+		public RampicantiFioriti(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		@Override
+		public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public boolean isBonemealSuccess(net.minecraft.world.level.Level l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			return true;
+		}
+
+		@Override
+		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.BonemealSource src) {
+			net.minecraft.core.BlockPos p = pos.below();
+			while (l.getBlockState(p).is(this) && p.getY() > pos.getY() - 16) p = p.below();
+			net.minecraft.world.level.block.state.BlockState giu = s.setValue(UP, false);
+			if (l.getBlockState(p).isAir() && giu.canSurvive(l, p)) l.setBlock(p, giu, 2);
+			else Block.popResource(l, pos, new net.minecraft.world.item.ItemStack(this));
+		}
 	}
 }

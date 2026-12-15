@@ -79,7 +79,7 @@ public final class Natura {
 
 	public static void registra() {
 		Identifier ci = Identifier.fromNamespaceAndPath("riccos", "camomilla");
-		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new FlowerBlock(MobEffects.REGENERATION, 5,
+		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new Fiori.FioreBonemeal(MobEffects.REGENERATION, 5,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OXEYE_DAISY).setId(ResourceKey.create(Registries.BLOCK, ci))));
 		Item camI = Registry.register(BuiltInRegistries.ITEM, ci, new BlockItem(cam, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ci)).useBlockDescriptionPrefix()));
 		Identifier si = Identifier.fromNamespaceAndPath("riccos", "salgemma");

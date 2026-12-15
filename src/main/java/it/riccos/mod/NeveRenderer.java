@@ -27,6 +27,12 @@ public class NeveRenderer implements BlockEntityRenderer<Natura3.NeveBE, NeveRen
 		this.resolver = ctx.blockModelResolver();
 	}
 
+	/** Meno lontano dei 64 blocchi vanilla: sono tanti e da lontano non si vedono. */
+	@Override
+	public int getViewDistance() {
+		return 40;
+	}
+
 	@Override
 	public Stato createRenderState() {
 		return new Stato();

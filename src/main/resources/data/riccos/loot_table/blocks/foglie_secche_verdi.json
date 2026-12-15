@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riccos:foglie_secche_verdi",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:foglie_secche_verdi",
+                  "properties": {
+                    "segment_amount": "2"
+                  }
+                }
+              ],
+              "count": 2
+            },
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:foglie_secche_verdi",
+                  "properties": {
+                    "segment_amount": "3"
+                  }
+                }
+              ],
+              "count": 3
+            },
+            {
+              "function": "minecraft:set_count",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riccos:foglie_secche_verdi",
+                  "properties": {
+                    "segment_amount": "4"
+                  }
+                }
+              ],
+              "count": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

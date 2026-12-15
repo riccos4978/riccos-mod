@@ -40,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Natura: foglie secche colorate, muschi e cespugli autunnali, coralli nuovi, abete innevato, sassi e generazione. */
 public final class Natura2 {
-	static final String[] FOGLIE = {"rosse", "gialle", "arancioni", "rosa"};
+	static final String[] FOGLIE = {"rosse", "gialle", "arancioni", "rosa", "verdi"};
 	static final String[] MUSCHI = {"red", "orange", "yellow"};
 	/** colore, corallo morto vanilla usato quando muore */
 	static final String[][] CORALLI = {{"lime", "horn"}, {"green", "tube"}, {"turquoise", "bubble"}, {"light_blue", "brain"}, {"orange", "fire"}};
@@ -142,6 +142,7 @@ public final class Natura2 {
 		feature("abete_innevato", Natura2::abeti);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
+		feature("foglie_verdi", Natura2::foglieVerdi);
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
@@ -155,6 +156,8 @@ public final class Natura2 {
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
+			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
 	}
 
 	interface Piazza {
@@ -451,6 +454,23 @@ public final class Natura2 {
 				if (r.nextInt(3) == 0 && l.getBlockState(q.below()).is(Blocks.DIRT)) l.setBlock(q.below(), terra.defaultBlockState(), 2);
 				fatto = true;
 			}
+		return fatto;
+	}
+
+	/** Foglie verdi appena cadute: qualche mucchietto sotto gli alberi dei boschi. */
+	private static boolean foglieVerdi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		boolean fatto = false;
+		Block foglie = blocco("foglie_secche_verdi");
+		for (int i = 0; i < 3; i++) {
+			BlockPos p = terreno(l, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
+			if (!erboso(l.getBlockState(p.below())) || !l.getBlockState(p).isAir()) continue;
+			boolean sottoAlbero = false;
+			for (int h = 2; h < 14 && !sottoAlbero; h++) sottoAlbero = l.getBlockState(p.above(h)).is(BlockTags.LEAVES);
+			if (!sottoAlbero) continue;
+			l.setBlock(p, foglie.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
+				.setValue(BlockStateProperties.SEGMENT_AMOUNT, 1 + r.nextInt(4)), 2);
+			fatto = true;
+		}
 		return fatto;
 	}
 

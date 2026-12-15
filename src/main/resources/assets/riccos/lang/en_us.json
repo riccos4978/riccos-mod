@@ -1971,5 +1971,7 @@
   "item.riccos.scudo_pottery_sherd": "Shield Pottery Sherd",
   "item.riccos.occhio_pottery_sherd": "Eye Pottery Sherd",
   "item.riccos.chorus_pottery_sherd": "Chorus Pottery Sherd",
-  "block.riccos.spicchio": "Piece"
+  "block.riccos.spicchio": "Piece",
+  "block.riccos.foglie_secche_verdi": "Green Leaf Litter",
+  "item.riccos.foglie_secche_verdi": "Green Leaf Litter"
 }

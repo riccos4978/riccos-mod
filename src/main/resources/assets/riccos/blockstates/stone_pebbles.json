@@ -1,64 +1,336 @@
 {
-  "variants": {
-    "facing=north,sassi=1": {
-      "model": "riccos:block/natura/stone_pebbles_1"
-    },
-    "facing=north,sassi=2": {
-      "model": "riccos:block/natura/stone_pebbles_2"
-    },
-    "facing=north,sassi=3": {
-      "model": "riccos:block/natura/stone_pebbles_3"
-    },
-    "facing=north,sassi=4": {
-      "model": "riccos:block/natura/stone_pebbles_4"
-    },
-    "facing=east,sassi=1": {
-      "model": "riccos:block/natura/stone_pebbles_1",
-      "y": 90
-    },
-    "facing=east,sassi=2": {
-      "model": "riccos:block/natura/stone_pebbles_2",
-      "y": 90
-    },
-    "facing=east,sassi=3": {
-      "model": "riccos:block/natura/stone_pebbles_3",
-      "y": 90
-    },
-    "facing=east,sassi=4": {
-      "model": "riccos:block/natura/stone_pebbles_4",
-      "y": 90
-    },
-    "facing=south,sassi=1": {
-      "model": "riccos:block/natura/stone_pebbles_1",
-      "y": 180
-    },
-    "facing=south,sassi=2": {
-      "model": "riccos:block/natura/stone_pebbles_2",
-      "y": 180
-    },
-    "facing=south,sassi=3": {
-      "model": "riccos:block/natura/stone_pebbles_3",
-      "y": 180
-    },
-    "facing=south,sassi=4": {
-      "model": "riccos:block/natura/stone_pebbles_4",
-      "y": 180
-    },
-    "facing=west,sassi=1": {
-      "model": "riccos:block/natura/stone_pebbles_1",
-      "y": 270
-    },
-    "facing=west,sassi=2": {
-      "model": "riccos:block/natura/stone_pebbles_2",
-      "y": 270
-    },
-    "facing=west,sassi=3": {
-      "model": "riccos:block/natura/stone_pebbles_3",
-      "y": 270
-    },
-    "facing=west,sassi=4": {
-      "model": "riccos:block/natura/stone_pebbles_4",
-      "y": 270
-    }
-  }
+ "variants": {
+  "facing=north,sassi=1": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v0"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v1"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v2"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v3"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v4"
+   }
+  ],
+  "facing=north,sassi=2": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v0"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v1"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v2"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v3"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v4"
+   }
+  ],
+  "facing=north,sassi=3": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v0"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v1"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v2"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v3"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v4"
+   }
+  ],
+  "facing=north,sassi=4": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v0"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v1"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v2"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v3"
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v4"
+   }
+  ],
+  "facing=east,sassi=1": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v0",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v1",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v2",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v3",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v4",
+    "y": 90
+   }
+  ],
+  "facing=east,sassi=2": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v0",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v1",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v2",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v3",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v4",
+    "y": 90
+   }
+  ],
+  "facing=east,sassi=3": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v0",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v1",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v2",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v3",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v4",
+    "y": 90
+   }
+  ],
+  "facing=east,sassi=4": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v0",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v1",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v2",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v3",
+    "y": 90
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v4",
+    "y": 90
+   }
+  ],
+  "facing=south,sassi=1": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v0",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v1",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v2",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v3",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v4",
+    "y": 180
+   }
+  ],
+  "facing=south,sassi=2": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v0",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v1",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v2",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v3",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v4",
+    "y": 180
+   }
+  ],
+  "facing=south,sassi=3": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v0",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v1",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v2",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v3",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v4",
+    "y": 180
+   }
+  ],
+  "facing=south,sassi=4": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v0",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v1",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v2",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v3",
+    "y": 180
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v4",
+    "y": 180
+   }
+  ],
+  "facing=west,sassi=1": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v0",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v1",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v2",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v3",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_1_v4",
+    "y": 270
+   }
+  ],
+  "facing=west,sassi=2": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v0",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v1",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v2",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v3",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_2_v4",
+    "y": 270
+   }
+  ],
+  "facing=west,sassi=3": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v0",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v1",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v2",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v3",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_3_v4",
+    "y": 270
+   }
+  ],
+  "facing=west,sassi=4": [
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v0",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v1",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v2",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v3",
+    "y": 270
+   },
+   {
+    "model": "riccos:block/natura/stone_pebbles_4_v4",
+    "y": 270
+   }
+  ]
+ }
 }

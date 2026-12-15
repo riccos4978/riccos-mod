@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "minecraft:block/red_sandstone",
+  "particle": "minecraft:block/red_sandstone"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    1.5,
+    7
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      9,
+      4,
+      11,
+      7
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      9,
+      4,
+      11,
+      7
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      9,
+      14.5,
+      11,
+      16
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9,
+      14.5,
+      11,
+      16
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      4,
+      14.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4,
+      14.5,
+      7,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

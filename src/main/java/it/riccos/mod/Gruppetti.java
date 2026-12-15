@@ -133,8 +133,12 @@ public final class Gruppetti {
 	}
 
 	/** Il pezzo singolo che sta nell'angolo q (per i tipi noti uno dei 4 pezzi veri, scelto a caso ma sempre uguale in quel punto). */
-	static BlockState pezzo(BlockState s, int q, BlockPos pos) {
+	static BlockState pezzo(BlockState s, int q, BlockPos pos, Direction verso) {
 		Direction[] dirs = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+		if (tipo(s) >= 0 && verso != null)
+			for (int i = 1; i <= 4; i++)
+				if (gira(angoloBase(s, i - 1), passi(verso)) == q)
+					return s.setValue(quantita(s), i).setValue(BlockStateProperties.HORIZONTAL_FACING, verso);
 		if (tipo(s) >= 0) {
 			int h = Math.floorMod((int) (pos.asLong() * 31 + q * 7 + BuiltInRegistries.BLOCK.getKey(s.getBlock()).hashCode()), 4);
 			for (int k = 0; k < 4; k++) {
@@ -178,6 +182,8 @@ public final class Gruppetti {
 	public static class BE extends BlockEntity {
 		public BlockState pavimento = Blocks.AIR.defaultBlockState();
 		public final BlockState[] oggetti = {Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState()};
+		/** Verso del primo blocco a spicchi: i pezzi aggiunti dopo continuano la sua sequenza (come se fosse un tappeto solo di più colori). */
+		public Direction verso = null;
 
 		public BE(BlockPos p, BlockState s) {
 			super(TIPO_BE, p, s);
@@ -204,6 +210,7 @@ public final class Gruppetti {
 			super.loadAdditional(in);
 			pavimento = in.read("pavimento", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
 			for (int i = 0; i < 4; i++) oggetti[i] = in.read("oggetto" + i, BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+			verso = in.getString("verso").map(Direction::byName).orElse(null);
 			if (level != null && level.isClientSide()) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 8);
 		}
 
@@ -212,6 +219,7 @@ public final class Gruppetti {
 			super.saveAdditional(out);
 			out.store("pavimento", BlockState.CODEC, pavimento);
 			for (int i = 0; i < 4; i++) out.store("oggetto" + i, BlockState.CODEC, oggetti[i]);
+			if (verso != null) out.putString("verso", verso.getSerializedName());
 		}
 
 		@Override
@@ -406,9 +414,10 @@ public final class Gruppetti {
 						// divide i pezzi negli angoli dove già stavano
 						int k = vecchio.getValue(quantita(vecchio));
 						int giri = passi(vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING));
+						be.verso = vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING);
 						for (int i = 0; i < k; i++) {
 							int a = gira(angoloBase(vecchio, i), giri);
-							be.oggetti[a] = tipo(vecchio) >= 0 ? vecchio.setValue(quantita(vecchio), i + 1) : pezzo(vecchio, a, p);
+							be.oggetti[a] = tipo(vecchio) >= 0 ? vecchio.setValue(quantita(vecchio), i + 1) : pezzo(vecchio, a, p, null);
 						}
 					} else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
 				}
@@ -428,7 +437,8 @@ public final class Gruppetti {
 						semplifica(l, p, be);
 						return InteractionResult.FAIL;
 					}
-					be.oggetti[dove] = spicchi(nuovo) ? pezzo(nuovo, dove, p) : nuovo;
+					if (spicchi(nuovo) && be.verso == null) be.verso = Direction.fromYRot(pl.getYRot()).getOpposite();
+					be.oggetti[dove] = spicchi(nuovo) ? pezzo(nuovo, dove, p, be.verso) : nuovo;
 				}
 				l.playSound(null, p, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 0.7F, 1.1F);
 				if (!pl.isCreative()) st.shrink(1);

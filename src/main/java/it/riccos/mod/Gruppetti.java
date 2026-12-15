@@ -63,14 +63,21 @@ public final class Gruppetti {
 
 	static boolean pavimento(BlockState s) {
 		Block b = s.getBlock();
-		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof CarpetBlock
-			|| b instanceof Natura2.Sassi || b instanceof Rametti.Blocco;
+		return b instanceof FlowerBedBlock || b instanceof LeafLitterBlock || b instanceof CarpetBlock || b instanceof Rametti.Blocco;
 	}
 
 	static boolean oggetto(BlockState s) {
 		Block b = s.getBlock();
 		if (b instanceof LanternBlock) return !s.getValue(BlockStateProperties.HANGING);
-		return b instanceof CandleBlock || b instanceof FlowerPotBlock;
+		if (b instanceof ChainBlock) return s.getValue(BlockStateProperties.AXIS) == net.minecraft.core.Direction.Axis.Y;
+		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof Natura2.Sassi
+			|| b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
+	}
+
+	/** Cose che si sommano già da sole nel vanilla (candele, sassi): stesso tipo = lascia fare al gioco. */
+	static boolean siSommaDaSolo(BlockState s) {
+		Block b = s.getBlock();
+		return b instanceof CandleBlock || b instanceof Natura2.Sassi;
 	}
 
 	public static class BE extends BlockEntity {
@@ -268,7 +275,7 @@ public final class Gruppetti {
 			if (!giaGruppetto) {
 				// solo cliccando su una cosa piccola diversa (stesse cose: ci pensa il vanilla, es. altre candele o petali)
 				if (!pavimento(s) && !oggetto(s)) return InteractionResult.PASS;
-				if (s.is(nuovo.getBlock())) return InteractionResult.PASS;
+				if (s.is(nuovo.getBlock()) && (pavimento(s) || siSommaDaSolo(s))) return InteractionResult.PASS;
 				if (pavimento(s) && pavimento(nuovo)) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {

@@ -36,7 +36,7 @@ public final class Rametti {
 	private Rametti() {}
 
 	public static class Blocco extends HorizontalDirectionalBlock {
-		public static final IntegerProperty N = IntegerProperty.create("rametti", 1, 3);
+		public static final IntegerProperty N = IntegerProperty.create("rametti", 1, 4);
 		private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 1.5, 15);
 
 		public Blocco(BlockBehaviour.Properties p) {
@@ -71,7 +71,7 @@ public final class Rametti {
 		RAMETTI = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.LEAF_LITTER)
 			.noCollision().noOcclusion().instabreak().setId(ResourceKey.create(Registries.BLOCK, id))));
 
-		// shift + clic col bastone sopra un blocco: lo posi per terra (fino a 3 per blocco)
+		// shift + clic col bastone sopra un blocco: lo posi per terra (fino a 4 per blocco)
 		UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
 			var st = pl.getItemInHand(h);
 			if (!st.is(Items.STICK) || !pl.isSecondaryUseActive()) return InteractionResult.PASS;
@@ -79,7 +79,7 @@ public final class Rametti {
 			BlockState s = l.getBlockState(p);
 			BlockState nuovo;
 			if (s.is(RAMETTI)) {
-				if (s.getValue(Blocco.N) >= 3) return InteractionResult.PASS;
+				if (s.getValue(Blocco.N) >= 4) return InteractionResult.PASS;
 				nuovo = s.setValue(Blocco.N, s.getValue(Blocco.N) + 1);
 			} else {
 				if (hit.getDirection() != Direction.UP) return InteractionResult.PASS;

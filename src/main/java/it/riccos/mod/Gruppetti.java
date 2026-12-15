@@ -323,6 +323,7 @@ public final class Gruppetti {
 	static BlockState daPiazzare(ItemStack st, Player pl) {
 		BlockState s;
 		if (st.is(Items.STICK)) s = Rametti.RAMETTI.defaultBlockState();
+		else if (st.getItem() instanceof VasoFioriItem vf) s = Blocks.FLOWER_POT.defaultBlockState().setValue(VasiFiori.COLORE, vf.colore());
 		else if (st.getItem() instanceof BlockItem bi) s = bi.getBlock().defaultBlockState();
 		else return null;
 		if (!pavimento(s) && !oggetto(s)) return null;

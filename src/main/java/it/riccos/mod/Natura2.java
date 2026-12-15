@@ -92,8 +92,9 @@ public final class Natura2 {
 
 		@Override
 		protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
-			if (!c.isSecondaryUseActive() && c.getItemInHand().is(asItem()) && s.getValue(SASSI) < 4) return true;
-			return super.canBeReplaced(s, c);
+			if (c.getItemInHand().is(asItem())) return !c.isSecondaryUseActive() && s.getValue(SASSI) < 4;
+			// come l'erba: un blocco piazzato sopra li sostituisce
+			return true;
 		}
 
 		@Override

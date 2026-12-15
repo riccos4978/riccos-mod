@@ -29,6 +29,7 @@
   "DecoratedPotRendererMixin",
   "DecoratedPotRenderStateMixin",
   "SpecialModelRenderersMixin",
-  "ClientRecipeBookMixin"
+  "ClientRecipeBookMixin",
+  "ItemFrameRendererMixin"
  ]
 }

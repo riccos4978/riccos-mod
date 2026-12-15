@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/template_item_frame",
+ "textures": {
+  "particle": "riccos:block/cornici/lime_legno",
+  "wood": "riccos:block/cornici/lime_legno",
+  "back": "riccos:block/cornici/lime_fondo_luminoso"
+ }
+}

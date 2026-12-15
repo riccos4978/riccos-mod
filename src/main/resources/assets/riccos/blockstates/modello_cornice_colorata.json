@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "colore=1,luminosa=false": {
+   "model": "riccos:block/cornici/white"
+  },
+  "colore=1,luminosa=true": {
+   "model": "riccos:block/cornici/white_luminosa"
+  },
+  "colore=2,luminosa=false": {
+   "model": "riccos:block/cornici/orange"
+  },
+  "colore=2,luminosa=true": {
+   "model": "riccos:block/cornici/orange_luminosa"
+  },
+  "colore=3,luminosa=false": {
+   "model": "riccos:block/cornici/magenta"
+  },
+  "colore=3,luminosa=true": {
+   "model": "riccos:block/cornici/magenta_luminosa"
+  },
+  "colore=4,luminosa=false": {
+   "model": "riccos:block/cornici/light_blue"
+  },
+  "colore=4,luminosa=true": {
+   "model": "riccos:block/cornici/light_blue_luminosa"
+  },
+  "colore=5,luminosa=false": {
+   "model": "riccos:block/cornici/yellow"
+  },
+  "colore=5,luminosa=true": {
+   "model": "riccos:block/cornici/yellow_luminosa"
+  },
+  "colore=6,luminosa=false": {
+   "model": "riccos:block/cornici/lime"
+  },
+  "colore=6,luminosa=true": {
+   "model": "riccos:block/cornici/lime_luminosa"
+  },
+  "colore=7,luminosa=false": {
+   "model": "riccos:block/cornici/pink"
+  },
+  "colore=7,luminosa=true": {
+   "model": "riccos:block/cornici/pink_luminosa"
+  },
+  "colore=8,luminosa=false": {
+   "model": "riccos:block/cornici/gray"
+  },
+  "colore=8,luminosa=true": {
+   "model": "riccos:block/cornici/gray_luminosa"
+  },
+  "colore=9,luminosa=false": {
+   "model": "riccos:block/cornici/light_gray"
+  },
+  "colore=9,luminosa=true": {
+   "model": "riccos:block/cornici/light_gray_luminosa"
+  },
+  "colore=10,luminosa=false": {
+   "model": "riccos:block/cornici/cyan"
+  },
+  "colore=10,luminosa=true": {
+   "model": "riccos:block/cornici/cyan_luminosa"
+  },
+  "colore=11,luminosa=false": {
+   "model": "riccos:block/cornici/purple"
+  },
+  "colore=11,luminosa=true": {
+   "model": "riccos:block/cornici/purple_luminosa"
+  },
+  "colore=12,luminosa=false": {
+   "model": "riccos:block/cornici/blue"
+  },
+  "colore=12,luminosa=true": {
+   "model": "riccos:block/cornici/blue_luminosa"
+  },
+  "colore=13,luminosa=false": {
+   "model": "riccos:block/cornici/brown"
+  },
+  "colore=13,luminosa=true": {
+   "model": "riccos:block/cornici/brown_luminosa"
+  },
+  "colore=14,luminosa=false": {
+   "model": "riccos:block/cornici/green"
+  },
+  "colore=14,luminosa=true": {
+   "model": "riccos:block/cornici/green_luminosa"
+  },
+  "colore=15,luminosa=false": {
+   "model": "riccos:block/cornici/red"
+  },
+  "colore=15,luminosa=true": {
+   "model": "riccos:block/cornici/red_luminosa"
+  },
+  "colore=16,luminosa=false": {
+   "model": "riccos:block/cornici/black"
+  },
+  "colore=16,luminosa=true": {
+   "model": "riccos:block/cornici/black_luminosa"
+  }
+ }
+}

@@ -134,7 +134,7 @@ public final class Fiori {
 	/** Tappeto di fiori nostro: la disposizione dei fiori (5 varianti) è fissata quando lo piazzi, così non cambia nei gruppetti. */
 	public static class TappetoFiori extends FlowerBedBlock {
 		public TappetoFiori(Properties p) {
-			super(p);
+			super(p, 3);
 			registerDefaultState(defaultBlockState().setValue(Natura2.Sassi.VARIANTE, 0));
 		}
 

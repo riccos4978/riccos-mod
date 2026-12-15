@@ -78,26 +78,6 @@
     {
      "type": "minecraft:item",
      "name": "riccos:campana_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:rana_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:lanterna_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:vette_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:occhio_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:chorus_pottery_sherd"
     }
    ],
    "rolls": 1

@@ -85,10 +85,6 @@
     {
      "type": "minecraft:item",
      "name": "riccos:chiave_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:libro_pottery_sherd"
     }
    ],
    "rolls": 1

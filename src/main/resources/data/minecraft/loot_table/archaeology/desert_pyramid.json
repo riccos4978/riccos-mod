@@ -42,14 +42,6 @@
     {
      "type": "minecraft:item",
      "name": "riccos:sole_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:anfora_pottery_sherd"
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:scudo_pottery_sherd"
     }
    ],
    "rolls": 1

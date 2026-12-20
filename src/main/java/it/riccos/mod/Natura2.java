@@ -465,11 +465,11 @@ public final class Natura2 {
 	private static boolean foglieVerdi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		Block foglie = blocco("foglie_secche_verdi");
-		for (int i = 0; i < 3; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
-			if (!erboso(l.getBlockState(p.below())) || !l.getBlockState(p).isAir()) continue;
+		for (int i = 0; i < 8; i++) {
+			BlockPos p = terreno(l, o.offset(r.nextInt(12) - 6, 0, r.nextInt(12) - 6));
+			if (!erboso(l.getBlockState(p.below())) || !(l.getBlockState(p).isAir() || l.getBlockState(p).is(Blocks.SHORT_GRASS))) continue;
 			boolean sottoAlbero = false;
-			for (int h = 2; h < 14 && !sottoAlbero; h++) sottoAlbero = l.getBlockState(p.above(h)).is(BlockTags.LEAVES);
+			for (int h = 2; h < 20 && !sottoAlbero; h++) sottoAlbero = l.getBlockState(p.above(h)).is(BlockTags.LEAVES);
 			if (!sottoAlbero) continue;
 			l.setBlock(p, foglie.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
 				.setValue(BlockStateProperties.SEGMENT_AMOUNT, 1 + r.nextInt(4)), 2);

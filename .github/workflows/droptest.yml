@@ -13,7 +13,7 @@ jobs:
       - name: server e drop
         run: |
           mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\nlevel-type=minecraft\\:flat\n' > run/server.properties
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
           D=run/world/datapacks/t
           echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
           echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json

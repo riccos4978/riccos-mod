@@ -7,6 +7,16 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 public class RiccosModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// tasto per ordinare bauli, barili e shulker
+		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
+			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !Ordina.ordinabile(cs.getMenu())) return;
+			var a = (it.riccos.mod.mixin.ContainerScreenAccessor) cs;
+			net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(schermo).add(net.minecraft.client.gui.components.Button
+				.builder(net.minecraft.network.chat.Component.literal("A-Z"), b -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new Ordina.Richiesta()))
+				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 30, a.riccos$alto() + 3, 24, 12)
+				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Sort A-Z")))
+				.build());
+		});
 		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
 		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {
@@ -34,8 +44,14 @@ public class RiccosModClient implements ClientModInitializer {
 			for (int i = 0; i < 6; i++) out.add(col[i] ? 0xFFFFFFFF : 0x00FFFFFF);
 		}, net.minecraft.world.level.block.Blocks.CHISELED_BOOKSHELF);
 		// pezzi dei gruppetti: gli steli di wildflowers (e degli altri fiori a tappeto) prendono il colore dell'erba
-		BlockColorRegistry.register((state, level, pos, out) -> out.add(0xFF000000 | (level != null && pos != null
-			? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
-			: net.minecraft.world.level.GrassColor.getDefaultColor())), Gruppetti.SPICCHIO);
+		// pezzi del gruppetto: come i blocchi veri, solo gli steli di petali e fiori di campo (tinta 1) prendono il colore dell'erba
+		BlockColorRegistry.register((state, level, pos, out) -> {
+			int tipo = state.getValue(Gruppetti.TIPO);
+			int erba = 0xFF000000 | (level != null && pos != null
+				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
+				: net.minecraft.world.level.GrassColor.getDefaultColor());
+			out.add(0xFFFFFFFF);
+			out.add(tipo <= 1 ? erba : 0xFFFFFFFF);
+		}, Gruppetti.SPICCHIO);
 	}
 }

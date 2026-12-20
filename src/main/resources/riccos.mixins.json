@@ -17,7 +17,8 @@
   "StonecutterMenuMixin",
   "ServerLevelNeveMixin",
   "ChiseledBookShelfBlockEntityMixin",
-  "ItemFrameDropMixin"
+  "ItemFrameDropMixin",
+  "FlowerBedBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1
@@ -31,6 +32,7 @@
   "DecoratedPotRenderStateMixin",
   "SpecialModelRenderersMixin",
   "ClientRecipeBookMixin",
-  "ItemFrameRendererMixin"
+  "ItemFrameRendererMixin",
+  "ContainerScreenAccessor"
  ]
 }

@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -54,12 +53,16 @@ public final class Calderoni {
 	/** Frecce intinte per ogni livello di pozione (come la Bedrock). */
 	static final int FRECCE_PER_LIVELLO = 16;
 
+	/** Colori delle tinte vanilla, nell'ordine di DyeColor. */
+	static final int[] COLORI = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52, 0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+	static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> TINGIBILI = net.minecraft.tags.TagKey.create(Registries.ITEM, net.minecraft.resources.Identifier.withDefaultNamespace("dyeable"));
+
 	/** Il colore di una tinta, o -1 se l'oggetto non è una tinta. */
 	static int coloreTinta(ItemStack st) {
 		String p = BuiltInRegistries.ITEM.getKey(st.getItem()).getPath();
 		if (!p.endsWith("_dye") || !BuiltInRegistries.ITEM.getKey(st.getItem()).getNamespace().equals("minecraft")) return -1;
 		DyeColor d = DyeColor.byName(p.substring(0, p.length() - 4), null);
-		return d == null ? -1 : d.getTextureDiffuseColor() & 0xFFFFFF;
+		return d == null ? -1 : COLORI[d.getId()];
 	}
 
 	/** Mescola due colori come la tintura delle armature di pelle vanilla (media, poi luminosità della media dei massimi). */
@@ -156,7 +159,7 @@ public final class Calderoni {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (st.is(ItemTags.DYEABLE)) {
+		if (st.is(TINGIBILI)) {
 			if (!l.isClientSide()) {
 				st.set(DataComponents.DYED_COLOR, new DyedItemColor(be.colore));
 				abbassa(s, l, p);
@@ -168,7 +171,7 @@ public final class Calderoni {
 	}
 
 	static InteractionResult usaPozione(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BE be) {
-		int liv = s.getValue(LEVEL);
+		int liv = s.getValue(LayeredCauldronBlock.LEVEL);
 		if (st.is(Items.GLASS_BOTTLE)) {
 			if (!l.isClientSide()) {
 				ItemStack piena = new ItemStack(Items.POTION);
@@ -188,7 +191,7 @@ public final class Calderoni {
 					l.playSound(null, p, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
 					if (l instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, 12, 0.25, 0.1, 0.25, 0.02);
 				} else if (liv < 3) {
-					l.setBlockAndUpdate(p, s.setValue(LEVEL, liv + 1));
+					l.setBlockAndUpdate(p, s.setValue(LayeredCauldronBlock.LEVEL, liv + 1));
 					l.playSound(null, p, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 				} else return InteractionResult.PASS;
 				pl.setItemInHand(h, ItemUtils.createFilledResult(st, pl, new ItemStack(Items.GLASS_BOTTLE)));
@@ -201,7 +204,7 @@ public final class Calderoni {
 				ItemStack frecce = new ItemStack(Items.TIPPED_ARROW, n);
 				frecce.set(DataComponents.POTION_CONTENTS, be.pozione);
 				if (!pl.isCreative()) st.shrink(n);
-				if (!pl.getInventory().add(frecce)) pl.drop(frecce, false);
+				if (!pl.getInventory().add(frecce)) Block.popResource(l, p, frecce);
 				abbassa(s, l, p);
 				l.playSound(null, p, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
 			}

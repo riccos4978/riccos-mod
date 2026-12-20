@@ -321,6 +321,9 @@ public final class Natura2 {
 
 	static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "lavender_fields"));
 
+	/** Punti intorno alla colonna per capire quanto si è vicini al bordo del bioma. */
+	private static final int[][] BORDO = {{0, 0}, {4, 0}, {-4, 0}, {0, 4}, {0, -4}, {7, 7}, {-7, 7}, {7, -7}, {-7, -7}, {10, 0}, {-10, 0}, {0, 10}, {0, -10}};
+
 	/** Campi di lavanda: quasi ogni blocco d'erba ha la sua lavanda (circa il 90%), un terzo è lavanda alta. */
 	private static boolean campoLavanda(WorldGenLevel l, RandomSource r, BlockPos o) {
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
@@ -329,11 +332,14 @@ public final class Natura2 {
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
 				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
-				if (!l.getBiome(p).is(CAMPI_LAVANDA)) continue;
 				if (!l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) continue;
 				BlockState qui = l.getBlockState(p);
 				if (!qui.isAir() && !qui.is(Blocks.SHORT_GRASS)) continue;
-				if (r.nextFloat() >= 0.9F) continue;
+				// verso il bordo del bioma la lavanda si dirada piano piano, così non sembra tagliata col coltello
+				int dentro = 0;
+				for (int[] d : BORDO) if (l.getBiome(p.offset(d[0], 0, d[1])).is(CAMPI_LAVANDA)) dentro++;
+				float f = Math.max(0F, (dentro / (float) BORDO.length - 0.15F) / 0.85F);
+				if (r.nextFloat() >= 0.9F * f * f) continue;
 				if (r.nextInt(3) == 0 && (l.getBlockState(p.above()).isAir())) {
 					l.setBlock(p, alta.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 2);
 					l.setBlock(p.above(), alta.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);

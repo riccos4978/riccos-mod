@@ -18,6 +18,9 @@
     ],
     "client": [
       "it.riccos.mod.RiccosModClient"
+    ],
+    "terrablender": [
+      "it.riccos.mod.BiomiTB"
     ]
   },
   "depends": {
@@ -25,5 +28,8 @@
     "minecraft": "~26.4-",
     "fabric-api": "*"
   },
-  "accessWidener": "riccos.accesswidener"
+  "accessWidener": "riccos.accesswidener",
+  "recommends": {
+    "terrablender": "*"
+  }
 }

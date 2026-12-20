@@ -10,6 +10,9 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// TerraBlender (LGPL-3.0): serve solo per il bioma dei campi di lavanda; senza, la mod funziona lo stesso
+	compileOnly files("libs/TerraBlender-fabric-26.4-26.3.0.0.10.jar")
+	runtimeOnly files("libs/TerraBlender-fabric-26.4-26.3.0.0.10.jar")
 }
 
 processResources {

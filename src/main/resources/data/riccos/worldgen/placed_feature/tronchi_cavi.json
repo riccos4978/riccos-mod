@@ -1,8 +1,12 @@
 {
-  "feature": "riccos:tronchi_cavi",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+ "feature": "riccos:tronchi_cavi",
+ "placement": [
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
 }

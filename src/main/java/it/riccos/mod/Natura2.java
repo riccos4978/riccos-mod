@@ -147,10 +147,11 @@ public final class Natura2 {
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
 		feature("foglie_verdi", Natura2::foglieVerdi);
+		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST));
+			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled));
 		net.minecraft.tags.TagKey<Biome> innevati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
 		net.minecraft.tags.TagKey<Biome> ghiacciati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -160,6 +161,7 @@ public final class Natura2 {
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
 	}
@@ -265,6 +267,10 @@ public final class Natura2 {
 				if (qui.is(Blocks.LEAF_LITTER)) {
 					l.setBlock(p, lettiera(c, r, qui), 2);
 					fatto = true;
+				} else if (!ciliegi && qui.isAir() && r.nextInt(70) == 0) {
+					// cespuglio sparso del colore degli alberi sopra
+					Block cesp = c.equals("red") ? vanilla("red_shrub") : c.equals("pink") ? null : blocco(c + "_shrub");
+					if (cesp != null && cesp != Blocks.AIR) { l.setBlock(p, cesp.defaultBlockState(), 2); fatto = true; }
 				} else if (qui.isAir() && r.nextFloat() < 0.15F + 0.6F * chiazza(p.getX(), p.getZ(), seme)) {
 					l.setBlock(p, lettiera(c, r, null), 2);
 					fatto = true;
@@ -408,7 +414,7 @@ public final class Natura2 {
 				int giri = 0;
 				while (giri++ < 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).is(BlockTags.LEAVES))) p = p.below();
 				BlockState s = l.getBlockState(p);
-				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : s.is(Blocks.DARK_OAK_LOG) ? blocco("fungo_mensola") : null;
+				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? blocco("fungo_mensola") : null;
 				if (fungo == null || s.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y) continue;
 				BlockPos base = p;
 				while (l.getBlockState(base.below()).is(s.getBlock())) base = base.below();
@@ -475,9 +481,13 @@ public final class Natura2 {
 
 	/** Foglie verdi appena cadute: qualche mucchietto sotto gli alberi dei boschi. */
 	private static boolean foglieVerdi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		return foglieSotto(l, r, o, blocco("foglie_secche_verdi"), 8);
+	}
+
+	/** Foglie per terra sotto gli alberi, intorno al punto. */
+	private static boolean foglieSotto(WorldGenLevel l, RandomSource r, BlockPos o, Block foglie, int tentativi) {
 		boolean fatto = false;
-		Block foglie = blocco("foglie_secche_verdi");
-		for (int i = 0; i < 8; i++) {
+		for (int i = 0; i < tentativi; i++) {
 			BlockPos p = terreno(l, o.offset(r.nextInt(12) - 6, 0, r.nextInt(12) - 6));
 			if (!erboso(l.getBlockState(p.below())) || !(l.getBlockState(p).isAir() || l.getBlockState(p).is(Blocks.SHORT_GRASS))) continue;
 			boolean sottoAlbero = false;
@@ -565,7 +575,8 @@ public final class Natura2 {
 						fatto = true;
 					}
 					// piante basse nei biomi innevati: nascono già con la neve dentro
-					if (k == 0 && Natura3.accettaNeve(s) && l.getBiome(p).value().coldEnoughToSnow(p, l.getSeaLevel())) fatto |= Natura3.innevaBlocco(l, p, 1);
+					BlockPos pianta = p.above();
+					if (k == 0 && Natura3.accettaNeve(l.getBlockState(pianta)) && l.getBiome(pianta).value().coldEnoughToSnow(pianta, l.getSeaLevel())) fatto |= Natura3.innevaBlocco(l, pianta, 1);
 				}
 			}
 		return fatto;

@@ -1,8 +1,12 @@
 {
-  "feature": "riccos:funghi_tronchi",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+ "feature": "riccos:funghi_tronchi",
+ "placement": [
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
 }

@@ -285,7 +285,7 @@ public final class Fiori {
 		genera("patch_yellow_orchid", Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
 		genera("patch_pink_orchid", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP);
 		genera("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
-		genera("patch_fiori_azzurri", Biomes.SNOWY_PLAINS);
+		genera("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
 		genera("patch_fiori_magenta", Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.FOREST);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)

@@ -1,11 +1,15 @@
 {
-  "feature": "riccos:coralli_nuovi",
-  "placement": [
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+ "feature": "riccos:coralli_nuovi",
+ "placement": [
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "OCEAN_FLOOR_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
 }

@@ -70,9 +70,15 @@ public class PortoEnd extends Structure {
 					}
 					if (terra < 6) continue;
 					// la nave tutta sul vuoto
-					int vuoto = 0;
-					for (int[] q : campioni(nave.getBoundingBox())) if (altezza(ctx, q[0], q[1]) < 20) vuoto++;
-					if (vuoto < 8) continue;
+					// (controllo una griglia fitta, un po' più larga della nave, così non taglia il bordo dell'isola)
+					var bn = nave.getBoundingBox();
+					boolean libera = true;
+					for (int i = 0; i <= 5 && libera; i++)
+						for (int j = 0; j <= 6 && libera; j++) {
+							int qx = bn.minX() - 2 + (bn.maxX() - bn.minX() + 4) * i / 5, qz = bn.minZ() - 2 + (bn.maxZ() - bn.minZ() + 4) * j / 6;
+							if (altezza(ctx, qx, qz) >= 20) libera = false;
+						}
+					if (!libera) continue;
 					// il pavimento del porto sopra il punto più alto del terreno, così niente resta sepolto
 					int dy = cima - porto.getBoundingBox().minY();
 					builder.offsetPiecesVertically(dy);

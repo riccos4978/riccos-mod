@@ -10,7 +10,7 @@
    "entries": [
     {
      "type": "minecraft:empty",
-     "weight": 40
+     "weight": 20
     },
     {
      "type": "minecraft:item",
@@ -59,8 +59,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 1,
-       "max": 4
+       "min": 2,
+       "max": 5
       }
      }
     },
@@ -80,7 +80,20 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:gold_ingot",
-     "weight": 16,
+     "weight": 18,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:emerald",
+     "weight": 14,
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -92,8 +105,8 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:emerald",
-     "weight": 12,
+     "name": "minecraft:diamond",
+     "weight": 8,
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -105,20 +118,43 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:diamond",
-     "weight": 5,
+     "name": "minecraft:book",
+     "weight": 6,
      "modifier": {
-      "type": "minecraft:set_count",
-      "count": {
-       "type": "minecraft:uniform",
-       "min": 1,
-       "max": 1
-      }
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
      }
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:book",
+     "name": "minecraft:iron_sword",
+     "weight": 6,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bow",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:crossbow",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_axe",
      "weight": 4,
      "modifier": {
       "type": "minecraft:enchant_randomly",
@@ -127,44 +163,8 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:diamond_helmet",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_chestplate",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_leggings",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_boots",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
      "name": "minecraft:diamond_sword",
-     "weight": 1,
+     "weight": 3,
      "modifier": {
       "type": "minecraft:enchant_randomly",
       "options": "#minecraft:on_random_loot"
@@ -173,25 +173,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:diamond_axe",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_pickaxe",
-     "weight": 1,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_shovel",
-     "weight": 1,
+     "weight": 3,
      "modifier": {
       "type": "minecraft:enchant_randomly",
       "options": "#minecraft:on_random_loot"
@@ -200,6 +182,60 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:diamond_spear",
+     "weight": 3,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_helmet",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_chestplate",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_leggings",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_boots",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_pickaxe",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:on_random_loot"
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_shovel",
      "weight": 1,
      "modifier": {
       "type": "minecraft:enchant_randomly",

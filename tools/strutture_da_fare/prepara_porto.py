@@ -36,6 +36,9 @@ def prepara(src,dst,taglia_y,max_z,aria,sentry,jig,quanti_shulker):
             b['state']=Int(ARIA); b.pop('nbt',None); shulk.append(shulker(x,y,z))
         elif nome in ('minecraft:chest','minecraft:barrel'):
             t=b['nbt']; t.pop('Items',None); t['LootTable']=String(LOOT_CAPITANO if (src,x,y+taglia_y,z)==CAPITANO else LOOT)
+        if nome=='minecraft:lantern':
+            pr=dict((k,str(v)) for k,v in pal[int(b['state'])].get('properties',{}).items()); pr['muro']='false'; pr['hanging']='false'
+            b['state']=Int(indice(pal,'minecraft:lantern',pr))
         if (x,y+taglia_y,z)==jig[0]:
             b['state']=Int(indice(pal,'minecraft:jigsaw',{'orientation':jig[1]})); b['nbt']=jigsaw_nbt(*jig[2:])
         nuovi.append(b)
@@ -55,7 +58,7 @@ def prepara(src,dst,taglia_y,max_z,aria,sentry,jig,quanti_shulker):
     n.save(OUT+dst); print(dst,n['size'],'blocchi',len(nuovi),'shulker',len(shulk))
 
 # porto: via i 9 strati di end stone (y 0..8) e le righe vuote dopo il molo (z>22)
-prepara('porto_end.nbt','porto.nbt',9,22,aria=set(),sentry=set(),
+prepara('porto_end.nbt','porto.nbt',9,22,aria={(x,y,z) for x in range(19) for y in range(10,13) for z in range(0,2)},sentry=set(),
         jig=((2,9,22),'south_up','minecraft:empty','riccos:porto_end/nave','riccos:porto_end/molo','minecraft:end_stone_bricks'),quanti_shulker=3)
 # nave: via gli structure block (LOAD, SAVE, DATA Chest), Sentry -> shulker, jigsaw sulla punta della prua
 prepara('nave_da_porto.nbt','nave.nbt',0,27,aria={(0,2,z) for z in range(5)},sentry={(7,3,7),(5,10,26)},

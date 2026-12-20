@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:jam_still_life",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.jam_still_life.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.jam_still_life.title"
+  },
+  "width": 1
+}

@@ -20,7 +20,8 @@
   "ItemFrameDropMixin",
   "FlowerBedBlockMixin",
   "LeafLitterBlockMixin",
-  "DecoratedPotBlockMixin"
+  "DecoratedPotBlockMixin",
+  "PaintingAccessor"
  ],
  "injectors": {
   "defaultRequire": 1

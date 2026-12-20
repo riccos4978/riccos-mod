@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:camp_stew",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.camp_stew.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.camp_stew.title"
+  },
+  "width": 2
+}

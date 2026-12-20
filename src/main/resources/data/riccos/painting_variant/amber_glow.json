@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:amber_glow",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.amber_glow.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.amber_glow.title"
+  },
+  "width": 1
+}

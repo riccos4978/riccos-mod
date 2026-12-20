@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:nesting_hen",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.nesting_hen.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.nesting_hen.title"
+  },
+  "width": 1
+}

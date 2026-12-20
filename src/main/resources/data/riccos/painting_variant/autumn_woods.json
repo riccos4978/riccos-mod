@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:autumn_woods",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.autumn_woods.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.autumn_woods.title"
+  },
+  "width": 4
+}

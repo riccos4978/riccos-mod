@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:yellow_orchid",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.yellow_orchid.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.yellow_orchid.title"
+  },
+  "width": 1
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:fresh_bread",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.fresh_bread.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.fresh_bread.title"
+  },
+  "width": 1
+}

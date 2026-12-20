@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:pantry",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.pantry.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.pantry.title"
+  },
+  "width": 2
+}

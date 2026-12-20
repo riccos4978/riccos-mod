@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:snowy_spruces",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.snowy_spruces.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.snowy_spruces.title"
+  },
+  "width": 4
+}

@@ -24,7 +24,7 @@ public class PortoEnd extends Structure {
 	}
 
 	public static void registra() {
-		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "porto_end"), () -> CODEC);
+		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "end_harbor"), () -> CODEC);
 	}
 
 	private static int altezza(GenerationContext ctx, int x, int z) {
@@ -58,7 +58,7 @@ public class PortoEnd extends Structure {
 					var builder = stub.get().getPiecesBuilder();
 					net.minecraft.world.level.levelgen.structure.StructurePiece porto = null, nave = null;
 					for (var pz : builder.build().pieces()) {
-						if (pz instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe && pe.getElement().toString().contains("riccos:porto_end/nave")) nave = pz;
+						if (pz instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe && pe.getElement().toString().contains("riccos:end_harbor/ship")) nave = pz;
 						else if (porto == null) porto = pz;
 					}
 					if (porto == null || nave == null) continue;

@@ -101,14 +101,14 @@ public class Ambra {
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
 				double chiazza = Math.sin((x0 + dx) * 0.31) + Math.cos((z0 + dz) * 0.27) + Math.sin((x0 + dx + z0 + dz) * 0.13);
-				if (chiazza < 0.6 || r.nextInt(4) == 0) continue;
+				if (chiazza < 0.0 || r.nextInt(6) == 0) continue;
 				for (int y = 120; y > 25; y--) {
 					BlockPos p = new BlockPos(x0 + dx, y, z0 + dz);
 					BlockState s = l.getBlockState(p);
 					if (!s.isAir()) continue;
 					BlockState sotto = l.getBlockState(p.below());
 					if (!sotto.is(Blocks.BASALT) && !sotto.is(Blocks.BLACKSTONE) && !sotto.is(Blocks.POLISHED_BASALT)) continue;
-					int strati = chiazza > 1.6 ? 3 : chiazza > 1.1 ? 2 : 1;
+					int strati = chiazza > 1.4 ? 3 : chiazza > 0.7 ? 2 : 1;
 					l.setBlock(p, c.defaultBlockState().setValue(SnowLayerBlock.LAYERS, strati), 2);
 					fatto = true;
 					y -= 6;

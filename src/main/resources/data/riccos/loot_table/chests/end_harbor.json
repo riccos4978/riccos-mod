@@ -145,15 +145,6 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:crossbow",
-     "weight": 5,
-     "modifier": {
-      "type": "minecraft:enchant_randomly",
-      "options": "#minecraft:on_random_loot"
-     }
-    },
-    {
-     "type": "minecraft:item",
      "name": "minecraft:iron_axe",
      "weight": 4,
      "modifier": {
@@ -243,20 +234,7 @@
      }
     }
    ]
-  },
-  {
-   "rolls": 1,
-   "condition": {
-    "type": "minecraft:random_chance",
-    "chance": 0.001
-   },
-   "entries": [
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:elytra"
-    }
-   ]
   }
  ],
- "random_sequence": "riccos:chests/porto_end_capitano"
+ "random_sequence": "riccos:chests/end_harbor"
 }

@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riccos:porto_end/porto",
+        "location": "riccos:end_harbor/ship",
         "processors": "minecraft:empty",
         "projection": "rigid"
       },

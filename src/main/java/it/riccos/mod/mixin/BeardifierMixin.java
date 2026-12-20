@@ -14,7 +14,7 @@ public class BeardifierMixin {
 		target = "Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;getProjection()Lnet/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool$Projection;"))
 	private static StructureTemplatePool.Projection riccos$naveSospesa(StructurePoolElement e) {
 		StructureTemplatePool.Projection p = e.getProjection();
-		if (p == StructureTemplatePool.Projection.RIGID && e.toString().contains("riccos:porto_end/nave")) return StructureTemplatePool.Projection.TERRAIN_MATCHING;
+		if (p == StructureTemplatePool.Projection.RIGID && e.toString().contains("riccos:end_harbor/ship")) return StructureTemplatePool.Projection.TERRAIN_MATCHING;
 		return p;
 	}
 }

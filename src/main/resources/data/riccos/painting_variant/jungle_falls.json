@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:jungle_falls",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.jungle_falls.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.jungle_falls.title"
+  },
+  "width": 2
+}

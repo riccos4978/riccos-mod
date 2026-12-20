@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:fungus_woods",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.fungus_woods.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.fungus_woods.title"
+  },
+  "width": 4
+}

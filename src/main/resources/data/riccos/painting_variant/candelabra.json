@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:candelabra",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.candelabra.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.candelabra.title"
+  },
+  "width": 1
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:hollow_log",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.hollow_log.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.hollow_log.title"
+  },
+  "width": 2
+}

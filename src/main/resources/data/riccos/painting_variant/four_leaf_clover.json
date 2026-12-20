@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:four_leaf_clover",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.four_leaf_clover.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.four_leaf_clover.title"
+  },
+  "width": 1
+}

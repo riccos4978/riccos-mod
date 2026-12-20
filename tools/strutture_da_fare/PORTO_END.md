@@ -11,7 +11,7 @@ File originali di Riccardo (salvati dal mondo "New World (2)", 16/12/2026): `por
 - **Shulker**: nella nave gli structure block DATA "Sentry" (in (7,3,7) e (5,10,26)) = shulker → sostituirli con entità shulker nell'NBT.
   Gli structure block DATA "Chest" (in (6,4,6), (8,4,6)) → casse con la loot `riccos:chests/porto_end`.
   Mettere **qualche shulker anche nel porto**.
-- **Niente elitra** (né cornice con elitra): le elitre solo nelle città dell'End.
+- **Elitre**: solo 0,1% nella cassa del capitano della nave (deciso da Riccardo 20/12).
 - **Togliere gli structure block rimasti**: nave 3 LOAD in (7,2,11) (7,2,14) (7,2,17) + SAVE in (0,3,0); porto SAVE in (0,10,0).
 - **Base di end stone**: il porto ha ~9 strati di end stone sotto (y 0..8). Toglierli e far adattare la struttura al terreno
   (terrain_adaptation / projection sul terreno) invece di piazzare l'isola extra.

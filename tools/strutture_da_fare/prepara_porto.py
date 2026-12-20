@@ -3,6 +3,8 @@ import nbtlib, sys
 from nbtlib import Compound, List, Int, Double, String, Byte
 D='/home/claude/riccos-mod/tools/strutture_da_fare/'; OUT='/home/claude/riccos-mod/src/main/resources/data/riccos/structure/porto_end/'
 LOOT='riccos:chests/porto_end'
+# la cassa del capitano nella nave (sotto il vecchio blocco DATA "Chest"): 0,1% di elitre
+LOOT_CAPITANO='riccos:chests/porto_end_capitano'; CAPITANO=('nave_da_porto.nbt',6,3,6)
 
 def stato(pal,i): return str(pal[i]['id'])
 def indice(pal,nome,props=None):
@@ -33,7 +35,7 @@ def prepara(src,dst,taglia_y,max_z,aria,sentry,jig,quanti_shulker):
         elif (x,y+taglia_y,z) in sentry:
             b['state']=Int(ARIA); b.pop('nbt',None); shulk.append(shulker(x,y,z))
         elif nome in ('minecraft:chest','minecraft:barrel'):
-            t=b['nbt']; t.pop('Items',None); t['LootTable']=String(LOOT)
+            t=b['nbt']; t.pop('Items',None); t['LootTable']=String(LOOT_CAPITANO if (src,x,y+taglia_y,z)==CAPITANO else LOOT)
         if (x,y+taglia_y,z)==jig[0]:
             b['state']=Int(indice(pal,'minecraft:jigsaw',{'orientation':jig[1]})); b['nbt']=jigsaw_nbt(*jig[2:])
         nuovi.append(b)

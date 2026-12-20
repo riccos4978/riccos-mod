@@ -19,7 +19,8 @@
   "ChiseledBookShelfBlockEntityMixin",
   "ItemFrameDropMixin",
   "FlowerBedBlockMixin",
-  "LeafLitterBlockMixin"
+  "LeafLitterBlockMixin",
+  "DecoratedPotBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1

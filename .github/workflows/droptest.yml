@@ -29,6 +29,16 @@ jobs:
             echo "kill @e[type=item]" >> $F
             echo "setblock 0 -59 0 minecraft:air" >> $F
           done
+          for b in "stone_pebbles[sassi=4]" "cobblestone_pebbles[sassi=3]" "fungo_mensola[mensole=3]" "fungo_mensola_betulla[mensole=2]" "rametti[rametti=4]" "vaso_agricolo" "vaso_crudo"; do
+            echo "setblock 0 -59 0 riccos:$b" >> $F
+            echo "loot spawn 0 -55 0 mine 0 -59 0 minecraft:air" >> $F
+            echo "execute store result score #c t run data get entity @e[type=item,limit=1] Item.count" >> $F
+            for k in 0 1 2 3 4 5; do echo "execute if score #c t matches $k run say CONTA $b $k" >> $F; done
+            echo "execute store result score #c t if entity @e[type=item]" >> $F
+            for k in 0 1 2 3 4 5; do echo "execute if score #c t matches $k run say STACK $b $k" >> $F; done
+            echo "kill @e[type=item]" >> $F
+          done
           printf 'say FINE\nstop\n' >> $F
-          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -E "NODROP|FINE|ERROR|Couldn't|Unknown|Failed" /tmp/server.log | head -300
+          JAVA_TOOL_OPTIONS=-Driccos.verifica=true timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -B6 "key layers" /tmp/server.log | head -20
+          grep -E "CONTA|STACK|SENZAATTREZZO|ATTREZZONON|key layers|NODROP|FINE|ERROR|Couldn't|Unknown|Failed" /tmp/server.log | head -300

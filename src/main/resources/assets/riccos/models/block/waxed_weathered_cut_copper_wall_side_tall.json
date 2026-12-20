@@ -1,7 +1,6 @@
 {
- "parent": "riccos:block/template_muretto_rame_side_tall",
+ "parent": "minecraft:block/template_wall_side_tall",
  "textures": {
-  "wall": "minecraft:block/weathered_cut_copper",
-  "side": "riccos:block/muretti_rame/weathered_cut_copper_wall_top"
+  "wall": "minecraft:block/weathered_cut_copper"
  }
 }

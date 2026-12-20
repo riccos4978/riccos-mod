@@ -3,11 +3,12 @@
  "category": "building",
  "pattern": [
   "###",
-  "###",
+  "#S#",
   "###"
  ],
  "key": {
-  "#": "riccos:riso"
+  "#": "riccos:riso",
+  "S": "minecraft:string"
  },
  "result": {
   "id": "riccos:sacco_riso"

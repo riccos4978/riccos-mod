@@ -113,6 +113,7 @@ public class RiccosMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Config.carica();
+		Verifica.registra();
 		String[] nomi = {"candelabro", "candelabro_white", "candelabro_light_gray", "candelabro_gray", "candelabro_black",
 			"candelabro_brown", "candelabro_red", "candelabro_orange", "candelabro_yellow", "candelabro_lime", "candelabro_green",
 			"candelabro_cyan", "candelabro_light_blue", "candelabro_blue", "candelabro_purple", "candelabro_magenta", "candelabro_pink"};

@@ -1,15 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "pattern": [
-    "##",
-    "##"
-  ],
-  "key": {
-    "#": "minecraft:purple_terracotta"
-  },
-  "result": {
-    "id": "riccos:purple_terracotta_shingles",
-    "count": 4
-  }
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "minecraft:purple_terracotta"
+ },
+ "result": {
+  "id": "riccos:purple_terracotta_shingles",
+  "count": 2
+ }
 }

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": "#minecraft:soul_fire_base_blocks",
+  "L": [
+   "minecraft:oak_log",
+   "minecraft:oak_wood",
+   "minecraft:stripped_oak_log",
+   "minecraft:stripped_oak_wood",
+   "minecraft:crimson_stem",
+   "minecraft:stripped_crimson_stem",
+   "minecraft:crimson_hyphae",
+   "minecraft:stripped_crimson_hyphae",
+   "minecraft:warped_stem",
+   "minecraft:stripped_warped_stem",
+   "minecraft:warped_hyphae",
+   "minecraft:stripped_warped_hyphae"
+  ],
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  " S ",
+  "S#S",
+  "LLL"
+ ],
+ "result": {
+  "id": "minecraft:soul_campfire"
+ }
+}

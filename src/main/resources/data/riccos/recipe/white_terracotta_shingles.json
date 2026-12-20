@@ -1,15 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "pattern": [
-    "##",
-    "##"
-  ],
-  "key": {
-    "#": "minecraft:white_terracotta"
-  },
-  "result": {
-    "id": "riccos:white_terracotta_shingles",
-    "count": 4
-  }
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "minecraft:white_terracotta"
+ },
+ "result": {
+  "id": "riccos:white_terracotta_shingles",
+  "count": 2
+ }
 }

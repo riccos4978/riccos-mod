@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "pattern": [
-  "##",
-  "##"
+  "#",
+  "#"
  ],
  "key": {
   "#": "minecraft:orange_terracotta"
  },
  "result": {
   "id": "riccos:orange_terracotta_panels",
-  "count": 4
+  "count": 2
  }
 }

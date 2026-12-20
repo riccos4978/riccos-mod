@@ -332,6 +332,7 @@ public final class Natura2 {
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
 				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				if (!l.getBiome(p).is(CAMPI_LAVANDA)) continue;
 				if (!l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) continue;
 				BlockState qui = l.getBlockState(p);
 				if (!qui.isAir() && !qui.is(Blocks.SHORT_GRASS)) continue;

@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:wisteria",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.wisteria.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.wisteria.title"
+  },
+  "width": 1
+}

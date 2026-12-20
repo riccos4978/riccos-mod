@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:clover_meadow",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.clover_meadow.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.clover_meadow.title"
+  },
+  "width": 4
+}

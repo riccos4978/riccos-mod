@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:roast_feast",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.roast_feast.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.roast_feast.title"
+  },
+  "width": 2
+}

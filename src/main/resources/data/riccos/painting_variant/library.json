@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:library",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.library.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.library.title"
+  },
+  "width": 2
+}

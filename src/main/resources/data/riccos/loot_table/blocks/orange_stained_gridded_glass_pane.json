@@ -9,9 +9,7 @@
      "name": "riccos:orange_stained_gridded_glass_pane"
     }
    ],
-   "condition": {
-    "type": "minecraft:tool/can_silk_touch"
-   }
+   "condition": "minecraft:tool/can_silk_touch"
   }
  ]
 }

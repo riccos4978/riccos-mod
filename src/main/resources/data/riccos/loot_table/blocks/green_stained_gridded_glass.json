@@ -9,9 +9,7 @@
      "name": "riccos:green_stained_gridded_glass"
     }
    ],
-   "condition": {
-    "type": "minecraft:tool/can_silk_touch"
-   }
+   "condition": "minecraft:tool/can_silk_touch"
   }
  ]
 }

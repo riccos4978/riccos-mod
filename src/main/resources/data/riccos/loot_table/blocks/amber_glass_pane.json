@@ -9,9 +9,7 @@
      "name": "riccos:amber_glass_pane"
     }
    ],
-   "condition": {
-    "type": "minecraft:tool/can_silk_touch"
-   }
+   "condition": "minecraft:tool/can_silk_touch"
   }
  ]
 }

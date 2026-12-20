@@ -36,10 +36,14 @@ for i,f in enumerate(['end_ruin.nbt','end_ruin2.nbt','end_ruin3.nbt'],1):
             while 0<=x+dx*k<sx and 0<=z+dz*k<sz and not pieno(x+dx*k,y,z+dz*k): k+=1
             if not (0<=x+dx*k<sx and 0<=z+dz*k<sz): return False
         return True
+    # sopra la buca l'aria resta fino in cima, così lo scavo è a cielo aperto e la terra non lo ricopre
+    fondo={}
+    for (x,y,z),v in g.items():
+        if v=='minecraft:air' and chiuso(x,y,z): fondo[(x,z)]=min(fondo.get((x,z),99),y)
     tenuti=[]
     for b in n['blocks']:
         x,y,z=map(int,b['pos'])
-        if g[(x,y,z)]=='minecraft:air' and not chiuso(x,y,z) and not (tx0<=x<=tx1 and tz0<=z<=tz1 and y>=ty): continue
+        if g[(x,y,z)]=='minecraft:air' and not chiuso(x,y,z) and not (tx0<=x<=tx1 and tz0<=z<=tz1 and y>=ty) and not y>=fondo.get((x,z),99): continue
         tenuti.append(b)
     print('  aria tolta',len(n['blocks'])-len(tenuti))
     n['blocks']=List[Compound](tenuti)

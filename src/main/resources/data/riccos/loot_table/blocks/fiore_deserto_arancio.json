@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riccos:fiore_deserto_arancio"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "riccos:blocks/fiore_deserto_arancio"
+}

@@ -197,6 +197,18 @@ public final class Fiori {
 		}
 	}
 
+	/** Fiore del deserto: sta anche sulla sabbia. */
+	public static class FioreDeserto extends FioreBonemeal {
+		public FioreDeserto(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> eff, float sec, Properties p) {
+			super(eff, sec, p);
+		}
+
+		@Override
+		protected boolean mayPlaceOn(BlockState s, net.minecraft.world.level.BlockGetter g, BlockPos p) {
+			return s.is(net.minecraft.tags.BlockTags.SAND) || super.mayPlaceOn(s, g, p);
+		}
+	}
+
 	static Identifier id(String n) {
 		return Identifier.fromNamespaceAndPath("riccos", n);
 	}
@@ -242,7 +254,21 @@ public final class Fiori {
 		oggetto("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
 		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
 		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
-		for (Block f : new Block[] {lav, ste}) {
+		// fiori del deserto (crescono sulla sabbia) e orchidee colorate
+		java.util.List<Block> vasabili = new java.util.ArrayList<>(java.util.List.of(lav, ste));
+		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco"}) {
+			Block b = blocco(n, new FioreDeserto(MobEffects.FIRE_RESISTANCE, 4, pr(n, Blocks.AZURE_BLUET)));
+			oggetto(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+			vasabili.add(b);
+		}
+		for (String n : new String[] {"yellow_orchid", "pink_orchid", "white_orchid"}) {
+			Block b = blocco(n, new FioreBonemeal(MobEffects.SATURATION, 0.35F, pr(n, Blocks.BLUE_ORCHID)));
+			oggetto(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+			vasabili.add(b);
+		}
+		Block cactusGiallo = blocco("yellow_cactus_flower", new net.minecraft.world.level.block.CactusFlowerBlock(pr("yellow_cactus_flower", Blocks.CACTUS_FLOWER)));
+		oggetto("yellow_cactus_flower", new BlockItem(cactusGiallo, ip("yellow_cactus_flower").useBlockDescriptionPrefix()));
+		for (Block f : vasabili) {
 			String n = "potted_" + BuiltInRegistries.BLOCK.getKey(f).getPath();
 			blocco(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
 		}
@@ -254,6 +280,11 @@ public final class Fiori {
 		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
 		genera("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
 		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
+		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco", "yellow_cactus_flower"})
+			genera("patch_" + n, Biomes.DESERT);
+		genera("patch_yellow_orchid", Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+		genera("patch_pink_orchid", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP);
+		genera("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
 		genera("patch_fiori_azzurri", Biomes.SNOWY_PLAINS);
 		genera("patch_fiori_magenta", Biomes.MEADOW);
 		genera("patch_fiori_rossi", Biomes.FOREST);

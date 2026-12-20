@@ -1973,5 +1973,20 @@
   "item.riccos.chorus_pottery_sherd": "Chorus Pottery Sherd",
   "block.riccos.spicchio": "Piece",
   "block.riccos.foglie_secche_verdi": "Green Leaf Litter",
-  "item.riccos.foglie_secche_verdi": "Green Leaf Litter"
+  "item.riccos.foglie_secche_verdi": "Green Leaf Litter",
+  "block.riccos.fiore_deserto_rosa": "Desert Rose",
+  "block.riccos.potted_fiore_deserto_rosa": "Potted Desert Rose",
+  "block.riccos.fiore_deserto_arancio": "Desert Marigold",
+  "block.riccos.potted_fiore_deserto_arancio": "Potted Desert Marigold",
+  "block.riccos.fiore_deserto_bianco": "Desert Lily",
+  "block.riccos.potted_fiore_deserto_bianco": "Potted Desert Lily",
+  "block.riccos.yellow_cactus_flower": "Yellow Cactus Flower",
+  "block.riccos.yellow_orchid": "Yellow Orchid",
+  "block.riccos.potted_yellow_orchid": "Potted Yellow Orchid",
+  "block.riccos.pink_orchid": "Pink Orchid",
+  "block.riccos.potted_pink_orchid": "Potted Pink Orchid",
+  "block.riccos.white_orchid": "White Orchid",
+  "block.riccos.potted_white_orchid": "Potted White Orchid",
+  "block.riccos.dyed_water_cauldron": "Dyed Water Cauldron",
+  "block.riccos.potion_cauldron": "Potion Cauldron"
 }

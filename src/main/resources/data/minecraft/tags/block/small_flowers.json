@@ -3,6 +3,12 @@
  "values": [
   "riccos:camomilla",
   "riccos:lavanda",
-  "riccos:stella_alpina"
+  "riccos:stella_alpina",
+  "riccos:fiore_deserto_rosa",
+  "riccos:fiore_deserto_arancio",
+  "riccos:fiore_deserto_bianco",
+  "riccos:yellow_orchid",
+  "riccos:pink_orchid",
+  "riccos:white_orchid"
  ]
 }

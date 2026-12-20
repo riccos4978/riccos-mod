@@ -1973,5 +1973,20 @@
   "item.riccos.chorus_pottery_sherd": "Coccio del chorus",
   "block.riccos.spicchio": "Spicchio",
   "block.riccos.foglie_secche_verdi": "Foglie verdi cadute",
-  "item.riccos.foglie_secche_verdi": "Foglie verdi cadute"
+  "item.riccos.foglie_secche_verdi": "Foglie verdi cadute",
+  "block.riccos.fiore_deserto_rosa": "Rosa del deserto",
+  "block.riccos.potted_fiore_deserto_rosa": "Rosa del deserto in vaso",
+  "block.riccos.fiore_deserto_arancio": "Calendula del deserto",
+  "block.riccos.potted_fiore_deserto_arancio": "Calendula del deserto in vaso",
+  "block.riccos.fiore_deserto_bianco": "Giglio del deserto",
+  "block.riccos.potted_fiore_deserto_bianco": "Giglio del deserto in vaso",
+  "block.riccos.yellow_cactus_flower": "Fiore di cactus giallo",
+  "block.riccos.yellow_orchid": "Orchidea gialla",
+  "block.riccos.potted_yellow_orchid": "Orchidea gialla in vaso",
+  "block.riccos.pink_orchid": "Orchidea rosa",
+  "block.riccos.potted_pink_orchid": "Orchidea rosa in vaso",
+  "block.riccos.white_orchid": "Orchidea bianca",
+  "block.riccos.potted_white_orchid": "Orchidea bianca in vaso",
+  "block.riccos.dyed_water_cauldron": "Calderone d'acqua colorata",
+  "block.riccos.potion_cauldron": "Calderone di pozione"
 }

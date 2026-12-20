@@ -1,0 +1,408 @@
+{
+ "feature": "riccos:fiore_deserto_arancio",
+ "placement": [
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 6
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:count",
+   "count": 6
+  },
+  {
+   "type": "minecraft:offset",
+   "x": {
+    "type": "minecraft:trapezoid",
+    "max": 3,
+    "min": -3,
+    "plateau": 0
+   },
+   "y": {
+    "type": "minecraft:trapezoid",
+    "max": 1,
+    "min": -1,
+    "plateau": 0
+   },
+   "z": {
+    "type": "minecraft:trapezoid",
+    "max": 3,
+    "min": -3,
+    "plateau": 0
+   }
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:all_of",
+    "predicates": [
+     {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:air"
+     },
+     {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+       "minecraft:sand"
+      ],
+      "offset": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         -1,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         0,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         -1,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         -1,
+         1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         0,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         -1,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         2,
+         0,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         2,
+         -1,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -2,
+         0,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -2,
+         -1,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         0,
+         2
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         -1,
+         2
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         0,
+         -2
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         0,
+         -1,
+         -2
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         0,
+         1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         -1,
+         1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         0,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         -1,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         0,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         1,
+         -1,
+         -1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         0,
+         1
+        ]
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+         "minecraft:cactus",
+         "minecraft:sandstone",
+         "minecraft:water",
+         "minecraft:dead_bush"
+        ],
+        "offset": [
+         -1,
+         -1,
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -44,6 +44,13 @@ public class RiccosModClient implements ClientModInitializer {
 			for (int i = 0; i < 6; i++) out.add(col[i] ? 0xFFFFFFFF : 0x00FFFFFF);
 		}, net.minecraft.world.level.block.Blocks.CHISELED_BOOKSHELF);
 		// pezzi dei gruppetti: gli steli di wildflowers (e degli altri fiori a tappeto) prendono il colore dell'erba
+		// calderoni: acqua del colore mescolato o della pozione
+		BlockColorRegistry.register((state, level, pos, out) -> {
+			int c = 0x3F76E4;
+			if (level != null && pos != null && level.getBlockEntity(pos) instanceof Calderoni.BE be)
+				c = state.is(Calderoni.POZIONE) ? be.pozione.getColor() : be.colore;
+			out.add(0xFF000000 | c);
+		}, Calderoni.COLORATO, Calderoni.POZIONE);
 		// pezzi del gruppetto: come i blocchi veri, solo gli steli di petali e fiori di campo (tinta 1) prendono il colore dell'erba
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			int tipo = state.getValue(Gruppetti.TIPO);

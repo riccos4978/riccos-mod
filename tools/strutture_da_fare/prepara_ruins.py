@@ -22,4 +22,25 @@ for i,f in enumerate(['end_ruin.nbt','end_ruin2.nbt','end_ruin3.nbt'],1):
         for x in range(sx):
             for z in range(sz): n['blocks'].append(Compound({'pos':List[Int]([Int(x),Int(0),Int(z)]),'state':Int(es)}))
         n['size']=List[Int]([Int(sx),Int(sy+1),Int(sz)])
+    # l'aria "di fuori" diventa vuoto di struttura, così la rovina non scava il terreno intorno:
+    # resta aria solo dove è chiusa da blocchi su tutti e quattro i lati nello stesso strato (la buca dentro le rovine)
+    # e dentro la tenda (dal pavimento in su, dove ci sono i pali)
+    sx,sy,sz=map(int,n['size'])
+    g={tuple(map(int,b['pos'])):str(pal[int(b['state'])]['id']) for b in n['blocks']}
+    pali=[p for p,v in g.items() if v=='minecraft:oak_fence']
+    tx0,tx1=min(p[0] for p in pali),max(p[0] for p in pali); tz0,tz1=min(p[2] for p in pali),max(p[2] for p in pali); ty=min(p[1] for p in pali)
+    def pieno(x,y,z): return g.get((x,y,z),'minecraft:air')!='minecraft:air'
+    def chiuso(x,y,z):
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+            k=1
+            while 0<=x+dx*k<sx and 0<=z+dz*k<sz and not pieno(x+dx*k,y,z+dz*k): k+=1
+            if not (0<=x+dx*k<sx and 0<=z+dz*k<sz): return False
+        return True
+    tenuti=[]
+    for b in n['blocks']:
+        x,y,z=map(int,b['pos'])
+        if g[(x,y,z)]=='minecraft:air' and not chiuso(x,y,z) and not (tx0<=x<=tx1 and tz0<=z<=tz1 and y>=ty): continue
+        tenuti.append(b)
+    print('  aria tolta',len(n['blocks'])-len(tenuti))
+    n['blocks']=List[Compound](tenuti)
     n.save(OUT+f'ruin_{i}.nbt'); print(f'ruin_{i}', list(map(int,n['size'])), 'contenitori',cont,'sospetti',sosp)

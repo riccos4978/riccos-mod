@@ -39,4 +39,4 @@ jobs:
           done
           printf 'say FINE\nstop\n' >> $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -iE "ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60
+          grep -iE "rovine|ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60

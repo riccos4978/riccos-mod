@@ -4,14 +4,18 @@
   {
    "rolls": {
     "type": "minecraft:uniform",
-    "min": 2,
+    "min": 1,
     "max": 3
    },
    "entries": [
     {
+     "type": "minecraft:empty",
+     "weight": 40
+    },
+    {
      "type": "minecraft:item",
-     "name": "minecraft:iron_ingot",
-     "weight": 20,
+     "name": "minecraft:chorus_fruit",
+     "weight": 40,
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -23,14 +27,66 @@
     },
     {
      "type": "minecraft:item",
+     "name": "minecraft:popped_chorus_fruit",
+     "weight": 20,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ender_pearl",
+     "weight": 14,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "weight": 30,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:gold_nugget",
+     "weight": 24,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 3,
+       "max": 8
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
      "name": "minecraft:gold_ingot",
      "weight": 16,
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 2,
-       "max": 5
+       "min": 1,
+       "max": 3
       }
      }
     },
@@ -43,40 +99,27 @@
       "count": {
        "type": "minecraft:uniform",
        "min": 1,
-       "max": 4
-      }
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:chorus_fruit",
-     "weight": 16,
-     "modifier": {
-      "type": "minecraft:set_count",
-      "count": {
-       "type": "minecraft:uniform",
-       "min": 2,
-       "max": 8
-      }
-     }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond",
-     "weight": 6,
-     "modifier": {
-      "type": "minecraft:set_count",
-      "count": {
-       "type": "minecraft:uniform",
-       "min": 1,
        "max": 2
       }
      }
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:book",
+     "name": "minecraft:diamond",
      "weight": 5,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 1
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:book",
+     "weight": 4,
      "modifier": {
       "type": "minecraft:enchant_randomly",
       "options": "#minecraft:on_random_loot"
@@ -162,11 +205,6 @@
       "type": "minecraft:enchant_randomly",
       "options": "#minecraft:on_random_loot"
      }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:diamond_hoe",
-     "weight": 1
     }
    ]
   }

@@ -202,6 +202,14 @@ public final class Natura2 {
 
 	static final String[] COLORI_PIOPPO = {"red", "orange", "yellow"};
 
+	static final ResourceKey<Biome> DAPPLED = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
+
+	/** La colonna è davvero bosco di pioppi o ciliegeto (non basta il bioma dell'angolo del chunk). */
+	private static boolean giusto(WorldGenLevel l, BlockPos p) {
+		var b = l.getBiome(p);
+		return b.is(DAPPLED) || b.is(Biomes.CHERRY_GROVE);
+	}
+
 	private static String coloreFoglie(WorldGenLevel l, BlockPos p) {
 		for (int h = 2; h < 26; h++) {
 			String k = BuiltInRegistries.BLOCK.getKey(l.getBlockState(p.above(h)).getBlock()).getPath();
@@ -248,6 +256,7 @@ public final class Natura2 {
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
 				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				if (!giusto(l, p)) continue;
 				BlockState qui = l.getBlockState(p);
 				if (!erboso(l.getBlockState(p.below()))) continue;
 				String c = coloreFoglie(l, p);
@@ -264,6 +273,7 @@ public final class Natura2 {
 		// chiazze di terra brulla (1-2 per chunk)
 		if (!ciliegi) for (int k = 1 + r.nextInt(2); k > 0; k--) {
 			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
+			if (!giusto(l, centro)) continue;
 			double rx = 1.5 + r.nextDouble() * 2, rz = 1.5 + r.nextDouble() * 2;
 			for (int dx = -4; dx <= 4; dx++)
 				for (int dz = -4; dz <= 4; dz++) {
@@ -273,8 +283,9 @@ public final class Natura2 {
 				}
 		}
 		// grande macchia di muschio colorato, circa in un chunk su due
-		if (!ciliegi && r.nextInt(4) == 0) {
-			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
+		if (!ciliegi && r.nextInt(6) == 0) {
+			BlockPos centro = terreno(l, new BlockPos(x0 + 4 + r.nextInt(8), 0, z0 + 4 + r.nextInt(8)));
+			if (!giusto(l, centro)) return fatto;
 			String c = coloreFoglie(l, centro);
 			if (c == null || c.equals("pink")) c = COLORI_PIOPPO[r.nextInt(3)];
 			Block muschio = blocco(c + "_moss_block"), tappeto = blocco(c + "_moss_carpet");
@@ -285,6 +296,7 @@ public final class Natura2 {
 					double d = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
 					if (d > 1 + r.nextFloat() * 0.35) continue; // bordo frastagliato
 					BlockPos p = terreno(l, centro.offset(dx, 0, dz));
+					if (!giusto(l, p)) continue;
 					BlockState sotto = l.getBlockState(p.below());
 					if (!erboso(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
 					BlockState qui = l.getBlockState(p);

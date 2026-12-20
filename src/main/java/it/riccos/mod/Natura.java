@@ -120,9 +120,7 @@ public final class Natura {
 		if (Config.saleNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),
 				GenerationStep.Decoration.UNDERGROUND_ORES, pf("ore_salgemma"));
-		if (Config.trifogliNelMondo)
-			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS),
-				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_trifogli"));
+		// i trifogli adesso nascono solo nella prateria di trifogli (bioma con TerraBlender)
 		if (Config.rampicantiNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST),
 				GenerationStep.Decoration.VEGETAL_DECORATION, pf("rampicanti_fioriti"));

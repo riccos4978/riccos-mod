@@ -277,7 +277,7 @@ public final class Fiori {
 			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
 		}
 
-		genera("patch_lavanda", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		// la lavanda adesso nasce solo nei campi di lavanda (bioma con TerraBlender)
 		genera("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
 		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
 		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco", "yellow_cactus_flower"})

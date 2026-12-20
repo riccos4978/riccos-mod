@@ -21,8 +21,8 @@ jobs:
           F=$D/data/t/function/prova.mcfunction
           echo "execute store result score #d t run locate biome riccos:lavender_fields" > $F
           for k in 0 500 1000 2000 4000 8000; do echo "execute if score #d t matches $k.. run say DISTANZA_ALMENO $k" >> $F; done
-          echo "execute store result score #d t run locate biome minecraft:sunflower_plains" >> $F
-          for k in 0 500 1000 2000 4000; do echo "execute if score #d t matches $k.. run say GIRASOLI_ALMENO $k" >> $F; done
+          echo "execute store result score #d t run locate biome riccos:clover_meadow" >> $F
+          for k in 0 500 1000 2000 4000; do echo "execute if score #d t matches $k.. run say TRIFOGLI_ALMENO $k" >> $F; done
           printf 'say FINE\nstop\n' >> $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
           grep -iE "terrablender|DISTANZA|GIRASOLI|FINE|ERROR|lavender" /tmp/server.log | head -40

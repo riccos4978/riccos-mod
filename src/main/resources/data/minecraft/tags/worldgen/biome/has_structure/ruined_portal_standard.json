@@ -4,6 +4,10 @@
   {
    "id": "riccos:lavender_fields",
    "required": false
+  },
+  {
+   "id": "riccos:clover_meadow",
+   "required": false
   }
  ]
 }

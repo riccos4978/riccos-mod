@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 77312904,
+    "separation": 7,
+    "spacing": 17
+  },
+  "structures": [
+    {
+      "structure": "riccos:end_ruins",
+      "weight": 1
+    }
+  ]
+}

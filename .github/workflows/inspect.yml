@@ -15,13 +15,9 @@ jobs:
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
           mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out
-          N=$(find ~/.gradle -name "fabric-networking-api-v1*.jar" | grep -v sources | head -1); S=$(find ~/.gradle -name "fabric-screen-api-v1*.jar" | grep -v sources | head -1); echo "N $N S $S"
-          javap -p -cp "$N" net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking 'net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context' 'net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler' > proc.txt 2>&1
-          javap -p -cp "$N" net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking >> proc.txt 2>&1
-          javap -p -cp "$S" net.fabricmc.fabric.api.client.screen.v1.ScreenEvents 'net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit' net.fabricmc.fabric.api.client.screen.v1.Screens >> proc.txt 2>&1
-          javap -p -cp "$C" net.minecraft.network.protocol.common.custom.CustomPacketPayload 'net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type' net.minecraft.network.codec.StreamCodec net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen net.minecraft.client.gui.screens.inventory.ContainerScreen net.minecraft.client.renderer.block.BlockModelRenderState net.minecraft.world.level.block.LayeredCauldronBlock net.minecraft.world.level.block.LavaCauldronBlock net.minecraft.core.cauldron.CauldronInteraction 'net.minecraft.core.cauldron.CauldronInteraction$Dispatcher' net.minecraft.world.level.block.entity.BlockEntityType >> proc.txt 2>&1
-          javap -c -p -cp "$C" net.minecraft.client.renderer.block.BlockModelRenderState >> proc.txt 2>&1
-          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/loot_table/*' 'data/minecraft/villager_trade/*' || true)
+          javap -c -p -cp "$C" net.minecraft.world.level.block.DecoratedPotBlock net.minecraft.world.level.block.entity.PotDecorations > proc.txt 2>&1
+          javap -c -p -cp "$C" net.minecraft.world.level.storage.loot.entries.DynamicLoot >> proc.txt 2>&1
+          javap -p -cp "$C" net.minecraft.world.level.storage.loot.LootParams 'net.minecraft.world.level.storage.loot.LootParams$Builder' 'net.minecraft.world.level.storage.loot.LootParams$DynamicDrop' >> proc.txt 2>&1
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

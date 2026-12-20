@@ -49,6 +49,8 @@ for i,f in enumerate(['end_ruin.nbt','end_ruin2.nbt','end_ruin3.nbt'],1):
     for b in n['blocks']:
         x,y,z=map(int,b['pos'])
         if g[(x,y,z)]=='minecraft:air' and not scavata(x,z) and not chiuso(x,y,z): continue
+        # l'end stone normale non si piazza: ci pensa il terreno dell'isola; resta solo la forma del cratere (l'aria) e il resto
+        if g[(x,y,z)]=='minecraft:end_stone': continue
         tenuti.append(b)
     print('  aria tolta',len(n['blocks'])-len(tenuti))
     n['blocks']=List[Compound](tenuti)

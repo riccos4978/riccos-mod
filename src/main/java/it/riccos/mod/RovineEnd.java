@@ -33,7 +33,22 @@ public class RovineEnd extends Structure {
 		for (int[] d : new int[][]{{0, 0}, {16, 16}, {-16, 16}, {16, -16}, {-16, -16}})
 			if (ctx.chunkGenerator().getFirstOccupiedHeight(x + d[0], z + d[1], Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState()) < 45)
 				return Optional.empty();
-		return dentro.findGenerationPoint(ctx);
+		Optional<GenerationStub> stub = dentro.findGenerationPoint(ctx);
+		if (stub.isEmpty()) return stub;
+		// la rovina deve stare dentro al terreno: la metto all'altezza mediana del terreno sotto di lei
+		// (il pavimento della tenda è lo strato 3 del file, quindi la tenda finisce a livello del terreno e il resto sotto)
+		var builder = stub.get().getPiecesBuilder();
+		var bb = builder.getBoundingBox();
+		int[] h = new int[9];
+		int k = 0;
+		for (int i = 0; i < 3; i++)
+			for (int j = 0; j < 3; j++)
+				h[k++] = ctx.chunkGenerator().getFirstOccupiedHeight(bb.minX() + (bb.maxX() - bb.minX()) * i / 2, bb.minZ() + (bb.maxZ() - bb.minZ()) * j / 2,
+					Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+		java.util.Arrays.sort(h);
+		int dy = (h[4] - 1) - (bb.minY() + 3);
+		builder.offsetPiecesVertically(dy);
+		return Optional.of(new GenerationStub(stub.get().position().offset(0, dy, 0), com.mojang.datafixers.util.Either.right(builder)));
 	}
 
 	@Override

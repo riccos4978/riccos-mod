@@ -50,32 +50,32 @@
     {
      "type": "minecraft:item",
      "name": "riccos:chorus_pottery_sherd",
-     "weight": 2
+     "weight": 4
     },
     {
      "type": "minecraft:item",
      "name": "riccos:occhio_pottery_sherd",
-     "weight": 2
+     "weight": 4
     },
     {
      "type": "minecraft:item",
      "name": "riccos:lanterna_pottery_sherd",
-     "weight": 2
+     "weight": 4
     },
     {
      "type": "minecraft:item",
      "name": "riccos:libro_pottery_sherd",
-     "weight": 2
+     "weight": 4
     },
     {
      "type": "minecraft:item",
      "name": "riccos:bussola_pottery_sherd",
-     "weight": 2
+     "weight": 4
     },
     {
      "type": "minecraft:item",
      "name": "riccos:scudo_pottery_sherd",
-     "weight": 2
+     "weight": 4
     }
    ]
   }

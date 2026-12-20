@@ -59,17 +59,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:lanterna_pottery_sherd",
-     "weight": 4
-    },
-    {
-     "type": "minecraft:item",
      "name": "riccos:libro_pottery_sherd",
-     "weight": 4
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:bussola_pottery_sherd",
      "weight": 4
     },
     {

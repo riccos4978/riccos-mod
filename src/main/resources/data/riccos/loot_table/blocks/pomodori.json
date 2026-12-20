@@ -5,6 +5,7 @@
  },
  "pools": [
   {
+   "rolls": 1,
    "entries": [
     {
      "type": "minecraft:alternatives",
@@ -30,12 +31,36 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:pomodoro"
+       "name": "riccos:semi_pomodoro"
       }
      ]
     }
-   ],
-   "rolls": 1
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:pomodori",
+    "state": {
+     "age": "3"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:semi_pomodoro",
+     "modifier": {
+      "type": "minecraft:apply_bonus",
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:binomial_with_bonus_count",
+      "parameters": {
+       "extra": 2,
+       "probability": 0.5714286
+      }
+     }
+    }
+   ]
   }
  ],
  "random_sequence": "riccos:blocks/pomodori"

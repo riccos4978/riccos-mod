@@ -296,7 +296,7 @@ public final class Costruzione {
 	/** Foglie, arboscello, tralci, trifogli e rampicanti nel compostiera (30%, come le foglie vanilla). */
 	public static void compostabili() {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
-			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "clovers", "flowering_vines"})
+			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
 				ctx.modify(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", n)),
 					b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 						new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW)));

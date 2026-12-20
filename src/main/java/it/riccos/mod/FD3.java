@@ -224,7 +224,7 @@ public final class FD3 {
 
 		@Override
 		protected ItemLike getBaseSeedId() {
-			return BuiltInRegistries.ITEM.getValue(id("pomodoro"));
+			return BuiltInRegistries.ITEM.getValue(id("semi_pomodoro"));
 		}
 
 		static boolean pianta(BlockState s) {

@@ -2,6 +2,7 @@
  "type": "minecraft:block",
  "pools": [
   {
+   "rolls": 1,
    "entries": [
     {
      "type": "minecraft:item",
@@ -15,8 +16,24 @@
       }
      }
     }
-   ],
-   "rolls": 1
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:semi_pomodoro",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    }
+   ]
   }
  ],
  "random_sequence": "riccos:blocks/pomodori_selvatici"

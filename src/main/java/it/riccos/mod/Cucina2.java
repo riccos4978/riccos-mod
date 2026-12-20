@@ -182,9 +182,12 @@ public final class Cucina2 {
 		Block cipB = blocco("cipolle", new Coltura(pr("cipolle", Blocks.BEETROOTS), () -> semi[1]));
 		Block latB = blocco("lattughe", new Coltura(pr("lattughe", Blocks.BEETROOTS), () -> semi[2]));
 		Block risB = blocco("riso_pianta", new Riso(pr("riso_pianta", Blocks.SHORT_GRASS).noCollision().instabreak()));
-		Item pomodoro = semi[0] = reg("pomodoro", new BlockItem(pomB, ip("pomodoro").food(cibo(2, 1), Consumables.DEFAULT_FOOD).useItemDescriptionPrefix()));
+		// semi di pomodoro e di lattuga (Farmer's Delight, MIT): si piantano i semi, il frutto si mangia
+		semi[0] = reg("semi_pomodoro", new BlockItem(pomB, ip("semi_pomodoro").useItemDescriptionPrefix()));
+		Item pomodoro = reg("pomodoro", new Item(ip("pomodoro").food(cibo(2, 1), Consumables.DEFAULT_FOOD)));
 		Item cipolla = semi[1] = reg("cipolla", new BlockItem(cipB, ip("cipolla").useItemDescriptionPrefix()));
-		Item lattuga = semi[2] = reg("lattuga", new BlockItem(latB, ip("lattuga").food(cibo(2, 1), Consumables.DEFAULT_FOOD).useItemDescriptionPrefix()));
+		semi[2] = reg("semi_lattuga", new BlockItem(latB, ip("semi_lattuga").useItemDescriptionPrefix()));
+		Item lattuga = reg("lattuga", new Item(ip("lattuga").food(cibo(2, 1), Consumables.DEFAULT_FOOD)));
 		Item riso = semi[3] = reg("riso", new BlockItem(risB, ip("riso").useItemDescriptionPrefix()));
 		Item risoCotto = piatto("riso_cotto", 2, 2, null, 64);
 		Item uovo = piatto("uovo_tegamino", 3, 3, null, 16);

@@ -15,8 +15,9 @@ jobs:
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
           mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out
-          javap -p -cp "$C" net.minecraft.client.renderer.block.BlockModelResolver net.minecraft.client.renderer.block.BlockModelRenderState net.minecraft.client.renderer.block.model.BlockStateModel net.minecraft.client.renderer.block.model.MultiPartModel net.minecraft.client.renderer.block.model.WeightedVariants net.minecraft.client.renderer.block.model.BlockDisplayContext > proc.txt 2>&1
-          javap -c -p -cp "$C" net.minecraft.client.renderer.block.BlockModelResolver net.minecraft.client.renderer.block.model.MultiPartModel net.minecraft.client.renderer.block.model.WeightedVariants >> proc.txt 2>&1
+          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/recipe/*' 'data/minecraft/tags/item/*' 'data/minecraft/tags/block/*' || true)
+          javap -p -cp "$C" net.minecraft.client.gui.screens.inventory.AbstractContainerScreen net.minecraft.client.gui.screens.inventory.ContainerScreen net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.Button 'net.minecraft.client.gui.components.Button$Builder' net.minecraft.world.inventory.AbstractContainerMenu net.minecraft.world.inventory.Slot net.minecraft.world.level.block.FlowerPotBlock net.minecraft.world.level.block.AbstractCauldronBlock net.minecraft.world.level.block.LayeredCauldronBlock net.minecraft.world.level.block.cauldron.CauldronInteraction 'net.minecraft.world.level.block.cauldron.CauldronInteraction$Dispatcher' net.minecraft.world.level.block.BucketPickup net.minecraft.client.gui.components.ImageButton net.minecraft.client.gui.components.AbstractWidget net.minecraft.world.inventory.ShulkerBoxMenu net.minecraft.world.inventory.ChestMenu > proc.txt 2>&1
+          javap -c -p -cp "$C" net.minecraft.world.level.block.FlowerPotBlock >> proc.txt 2>&1
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

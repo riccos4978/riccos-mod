@@ -49,6 +49,21 @@ public final class Calderoni {
 	private Calderoni() {}
 
 	public static Block COLORATO, POZIONE;
+	/** Colore dell'acqua nello stato del blocco (4 bit per canale): così la tinta non dipende dal blocco-entità e non sbaglia mai. */
+	public static final net.minecraft.world.level.block.state.properties.IntegerProperty TINTA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tinta", 0, 4095);
+
+	public static int comprimi(int c) {
+		return ((c >> 20 & 15) << 8) | ((c >> 12 & 15) << 4) | (c >> 4 & 15);
+	}
+
+	public static int espandi(int t) {
+		return (t >> 8 & 15) * 17 << 16 | (t >> 4 & 15) * 17 << 8 | (t & 15) * 17;
+	}
+
+	static void tingi(Level l, BlockPos p, int colore) {
+		BlockState s = l.getBlockState(p);
+		if (s.hasProperty(TINTA) && s.getValue(TINTA) != comprimi(colore)) l.setBlockAndUpdate(p, s.setValue(TINTA, comprimi(colore)));
+	}
 	public static BlockEntityType<BE> TIPO_BE;
 	/** Frecce intinte per ogni livello di pozione (come la Bedrock). */
 	static final int FRECCE_PER_LIVELLO = 16;
@@ -56,6 +71,7 @@ public final class Calderoni {
 	/** Colori delle tinte vanilla, nell'ordine di DyeColor. */
 	static final int[] COLORI = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52, 0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
 	static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> TINGIBILI = net.minecraft.tags.TagKey.create(Registries.ITEM, net.minecraft.resources.Identifier.withDefaultNamespace("dyeable"));
+	static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> LAVABILI = net.minecraft.tags.TagKey.create(Registries.ITEM, net.minecraft.resources.Identifier.withDefaultNamespace("cauldron_can_remove_dye"));
 
 	/** Il colore di una tinta, o -1 se l'oggetto non è una tinta. */
 	static int coloreTinta(ItemStack st) {
@@ -125,6 +141,13 @@ public final class Calderoni {
 		public Blocco(BlockBehaviour.Properties p, boolean pozioni) {
 			super(Biome.Precipitation.NONE, new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher(), p);
 			this.pozioni = pozioni;
+			registerDefaultState(defaultBlockState().setValue(TINTA, comprimi(0x3F76E4)));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(TINTA);
 		}
 
 		@Override
@@ -154,12 +177,13 @@ public final class Calderoni {
 			if (!l.isClientSide()) {
 				be.colore = mescola(be.colore, tinta);
 				be.aggiorna();
+				tingi(l, p, be.colore);
 				if (!pl.isCreative()) st.shrink(1);
 				l.playSound(null, p, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (st.is(TINGIBILI)) {
+		if (st.is(LAVABILI) || st.is(TINGIBILI) || st.has(DataComponents.DYED_COLOR)) {
 			if (!l.isClientSide()) {
 				st.set(DataComponents.DYED_COLOR, new DyedItemColor(be.colore));
 				abbassa(s, l, p);
@@ -233,6 +257,7 @@ public final class Calderoni {
 						be.colore = tinta;
 						be.aggiorna();
 					}
+					tingi(l, p, tinta);
 					if (!pl.isCreative()) st.shrink(1);
 					l.playSound(null, p, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}
@@ -247,6 +272,7 @@ public final class Calderoni {
 						be.pozione = pc;
 						be.aggiorna();
 					}
+					tingi(l, p, pc.getColor());
 					pl.setItemInHand(h, ItemUtils.createFilledResult(st, pl, new ItemStack(Items.GLASS_BOTTLE)));
 					l.playSound(null, p, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}

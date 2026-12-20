@@ -47,7 +47,7 @@ public class RovineEnd extends Structure {
 				h[k++] = ctx.chunkGenerator().getFirstOccupiedHeight(bb.minX() + (bb.maxX() - bb.minX()) * i / 2, bb.minZ() + (bb.maxZ() - bb.minZ()) * j / 2,
 					Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
 		java.util.Arrays.sort(h);
-		int dy = (h[2] - 1) - (bb.minY() + 3); // un po' sotto la mediana: meglio affondata che sporgente
+		int dy = (h[4] - 1) - (bb.minY() + 3); // alla mediana: la tenda a livello del terreno
 		builder.offsetPiecesVertically(dy);
 		if (contati < 30) {
 			contati++;

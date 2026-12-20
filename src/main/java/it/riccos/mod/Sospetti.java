@@ -37,7 +37,7 @@ public final class Sospetti {
 	}
 
 	public static void registra() {
-		Block end = Fango.blocco("suspicious_end_stone", p -> new Fermo(Blocks.END_STONE, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p.sound(net.minecraft.world.level.block.SoundType.STONE)), Blocks.SUSPICIOUS_GRAVEL);
+		Block end = Fango.blocco("suspicious_end_stone", p -> new Fermo(Blocks.END_STONE, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
 		Block terra = Fango.blocco("suspicious_dirt", p -> new Fermo(Blocks.DIRT, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(end);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(terra);

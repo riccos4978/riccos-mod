@@ -21,7 +21,7 @@ jobs:
           javap -p -cp "$S" net.fabricmc.fabric.api.client.screen.v1.ScreenEvents 'net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit' net.fabricmc.fabric.api.client.screen.v1.Screens >> proc.txt 2>&1
           javap -p -cp "$C" net.minecraft.network.protocol.common.custom.CustomPacketPayload 'net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type' net.minecraft.network.codec.StreamCodec net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen net.minecraft.client.gui.screens.inventory.ContainerScreen net.minecraft.client.renderer.block.BlockModelRenderState net.minecraft.world.level.block.LayeredCauldronBlock net.minecraft.world.level.block.LavaCauldronBlock net.minecraft.core.cauldron.CauldronInteraction 'net.minecraft.core.cauldron.CauldronInteraction$Dispatcher' net.minecraft.world.level.block.entity.BlockEntityType >> proc.txt 2>&1
           javap -c -p -cp "$C" net.minecraft.client.renderer.block.BlockModelRenderState >> proc.txt 2>&1
-          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/loot_table/blocks/pink_petals.json' 'data/minecraft/loot_table/blocks/sea_pickle.json' 'data/minecraft/loot_table/blocks/candle.json' || true)
+          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/loot_table/*' 'data/minecraft/villager_trade/*' || true)
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

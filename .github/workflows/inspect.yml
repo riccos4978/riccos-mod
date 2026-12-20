@@ -19,6 +19,7 @@ jobs:
           javap -p -cp "$V" net.fabricmc.fabric.api.blockview.v2.RenderDataBlockEntity net.fabricmc.fabric.api.blockview.v2.FabricBlockView > proc.txt 2>&1 || true
           javap -p -cp "$C" net.minecraft.client.renderer.LevelRenderer | grep -iE "dirty|blockChanged" >> proc.txt 2>&1 || true
           javap -p -cp "$C" net.minecraft.client.multiplayer.ClientLevel | grep -iE "sendBlockUpdated|setBlocksDirty|setSectionDirty" >> proc.txt 2>&1 || true
+          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/worldgen/biome/*' 'data/minecraft/worldgen/placed_feature/*' 'data/minecraft/worldgen/configured_feature/*' || true)
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

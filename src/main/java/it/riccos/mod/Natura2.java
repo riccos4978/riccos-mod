@@ -147,6 +147,7 @@ public final class Natura2 {
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
 		feature("foglie_verdi", Natura2::foglieVerdi);
+		feature("campo_lavanda_pieno", Natura2::campoLavanda);
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
@@ -315,6 +316,30 @@ public final class Natura2 {
 				}
 			fatto = true;
 		}
+		return fatto;
+	}
+
+	static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "lavender_fields"));
+
+	/** Campi di lavanda: quasi ogni blocco d'erba ha la sua lavanda (circa il 90%), un terzo è lavanda alta. */
+	private static boolean campoLavanda(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
+		Block bassa = blocco("lavanda"), alta = blocco("lavanda_alta");
+		boolean fatto = false;
+		for (int dx = 0; dx < 16; dx++)
+			for (int dz = 0; dz < 16; dz++) {
+				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				if (!l.getBiome(p).is(CAMPI_LAVANDA)) continue;
+				if (!l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) continue;
+				BlockState qui = l.getBlockState(p);
+				if (!qui.isAir() && !qui.is(Blocks.SHORT_GRASS)) continue;
+				if (r.nextFloat() >= 0.9F) continue;
+				if (r.nextInt(3) == 0 && (l.getBlockState(p.above()).isAir())) {
+					l.setBlock(p, alta.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 2);
+					l.setBlock(p.above(), alta.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
+				} else l.setBlock(p, bassa.defaultBlockState(), 2);
+				fatto = true;
+			}
 		return fatto;
 	}
 

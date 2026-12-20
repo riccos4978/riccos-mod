@@ -2062,5 +2062,7 @@
   "painting.riccos.tall_lavender.title": "Tall Lavender",
   "painting.riccos.tall_lavender.author": "Riccos",
   "painting.riccos.flowering_vines.title": "Flowering Vines",
-  "painting.riccos.flowering_vines.author": "Riccos"
+  "painting.riccos.flowering_vines.author": "Riccos",
+  "block.riccos.suspicious_end_stone": "Suspicious End Stone",
+  "block.riccos.suspicious_dirt": "Suspicious Dirt"
 }

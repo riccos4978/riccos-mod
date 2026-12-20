@@ -2012,5 +2012,7 @@
   "item.riccos.semi_pomodoro": "Semi di pomodoro",
   "item.riccos.semi_lattuga": "Semi di lattuga",
   "biome.riccos.lavender_fields": "Campi di lavanda",
-  "biome.riccos.clover_meadow": "Prateria di trifogli"
+  "biome.riccos.clover_meadow": "Prateria di trifogli",
+  "block.riccos.suspicious_end_stone": "Pietra dell'End sospetta",
+  "block.riccos.suspicious_dirt": "Terra sospetta"
 }

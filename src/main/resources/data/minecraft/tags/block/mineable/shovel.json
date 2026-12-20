@@ -1,17 +1,18 @@
 {
-  "replace": false,
-  "values": [
-    "riccos:ferruginous_dirt",
-    "riccos:rich_soil",
-    "riccos:rich_soil_farmland",
-    "riccos:organic_compost",
-    "riccos:vaso_agricolo_crudo",
-    "riccos:fioriera_crudo",
-    "riccos:clay_bricks",
-    "riccos:clay_brick_stairs",
-    "riccos:clay_brick_slab",
-    "riccos:clay_brick_wall",
-    "riccos:neve_dentro",
-    "riccos:volcanic_ash"
-  ]
+ "replace": false,
+ "values": [
+  "riccos:ferruginous_dirt",
+  "riccos:rich_soil",
+  "riccos:rich_soil_farmland",
+  "riccos:organic_compost",
+  "riccos:vaso_agricolo_crudo",
+  "riccos:fioriera_crudo",
+  "riccos:clay_bricks",
+  "riccos:clay_brick_stairs",
+  "riccos:clay_brick_slab",
+  "riccos:clay_brick_wall",
+  "riccos:neve_dentro",
+  "riccos:volcanic_ash",
+  "riccos:suspicious_dirt"
+ ]
 }

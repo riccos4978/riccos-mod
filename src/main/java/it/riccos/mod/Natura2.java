@@ -486,19 +486,24 @@ public final class Natura2 {
 
 	/** Chiazze di terra ferruginosa nella taiga secolare (una ogni 3 chunk circa, bordi irregolari). */
 	private static boolean ferruginosa(WorldGenLevel l, RandomSource r, BlockPos o) {
-		if (r.nextInt(3) != 0) return false;
+		// poche chiazze ma grandi: strisce lunghe e storte, come le vene di calcite nelle montagne
+		if (r.nextInt(9) != 0) return false;
 		Block terra = blocco("ferruginous_dirt");
 		BlockPos c = new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8));
-		double rx = 2 + r.nextDouble() * 2.5, rz = 2 + r.nextDouble() * 2.5;
+		double ang = r.nextDouble() * Math.PI, cos = Math.cos(ang), sin = Math.sin(ang);
+		double lung = 7 + r.nextDouble() * 5, larg = 1.8 + r.nextDouble() * 1.6, curva = (r.nextDouble() - 0.5) * 0.25;
 		boolean fatto = false;
-		for (int dx = -5; dx <= 5; dx++)
-			for (int dz = -5; dz <= 5; dz++) {
-				if (dx * dx / (rx * rx) + dz * dz / (rz * rz) > 1 + r.nextFloat() * 0.45) continue;
+		for (int dx = -13; dx <= 13; dx++)
+			for (int dz = -13; dz <= 13; dz++) {
+				double u = dx * cos + dz * sin, v = -dx * sin + dz * cos;
+				v -= curva * u * u / 2; // la striscia si piega un po'
+				double w = larg * (1 - 0.5 * (u / lung) * (u / lung)); // più sottile alle punte
+				if (Math.abs(u) > lung || Math.abs(v) > w + r.nextFloat() * 0.6) continue;
 				BlockPos q = terreno(l, c.offset(dx, 0, dz)).below();
 				BlockState s = l.getBlockState(q);
 				if (!s.is(Blocks.GRASS_BLOCK) && !s.is(Blocks.PODZOL) && !s.is(Blocks.COARSE_DIRT) && !s.is(Blocks.DIRT)) continue;
 				l.setBlock(q, terra.defaultBlockState(), 2);
-				if (r.nextInt(3) == 0 && l.getBlockState(q.below()).is(Blocks.DIRT)) l.setBlock(q.below(), terra.defaultBlockState(), 2);
+				if (r.nextInt(2) == 0 && l.getBlockState(q.below()).is(Blocks.DIRT)) l.setBlock(q.below(), terra.defaultBlockState(), 2);
 				fatto = true;
 			}
 		return fatto;

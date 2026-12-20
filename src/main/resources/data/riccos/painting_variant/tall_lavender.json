@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:tall_lavender",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.tall_lavender.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.tall_lavender.title"
+  },
+  "width": 1
+}

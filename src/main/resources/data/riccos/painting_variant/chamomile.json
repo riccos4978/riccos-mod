@@ -1,0 +1,13 @@
+{
+  "asset_id": "riccos:chamomile",
+  "author": {
+    "color": "gray",
+    "translate": "painting.riccos.chamomile.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.riccos.chamomile.title"
+  },
+  "width": 1
+}

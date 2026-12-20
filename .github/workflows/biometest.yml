@@ -19,10 +19,13 @@ jobs:
           echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
           printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
           F=$D/data/t/function/prova.mcfunction
-          echo "execute store result score #d t run locate biome riccos:lavender_fields" > $F
-          for k in 0 500 1000 2000 4000 8000; do echo "execute if score #d t matches $k.. run say DISTANZA_ALMENO $k" >> $F; done
-          echo "execute store result score #d t run locate biome riccos:clover_meadow" >> $F
-          for k in 0 500 1000 2000 4000; do echo "execute if score #d t matches $k.. run say TRIFOGLI_ALMENO $k" >> $F; done
+          : > $F
+          for bio in riccos:clover_meadow riccos:lavender_fields minecraft:plains minecraft:sunflower_plains minecraft:meadow; do
+            echo "scoreboard players set #d t -1" >> $F
+            echo "execute store result score #d t run locate biome $bio" >> $F
+            echo "execute if score #d t matches -1 run say $bio NON_TROVATO" >> $F
+            for k in 0 250 500 1000 2000 4000; do echo "execute if score #d t matches $k.. run say $bio ALMENO $k" >> $F; done
+          done
           printf 'say FINE\nstop\n' >> $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -iE "terrablender|DISTANZA|GIRASOLI|FINE|ERROR|lavender" /tmp/server.log | head -40
+          grep -iE "ALMENO|NON_TROVATO|FINE|ERROR|Registered region" /tmp/server.log | head -40

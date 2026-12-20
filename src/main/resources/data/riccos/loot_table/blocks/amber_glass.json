@@ -9,11 +9,9 @@
      "name": "riccos:amber_glass"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:tool/can_silk_touch"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:tool/can_silk_touch"
+   }
   }
  ]
 }

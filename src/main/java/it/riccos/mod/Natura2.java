@@ -96,8 +96,8 @@ public final class Natura2 {
 		@Override
 		protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
 			if (c.getItemInHand().is(asItem())) return !c.isSecondaryUseActive() && s.getValue(SASSI) < 4;
-			// come l'erba: un blocco piazzato sopra li sostituisce
-			return true;
+			// occupano il blocco: niente li sostituisce, si aggiungono solo altri sassi uguali
+			return false;
 		}
 
 		@Override

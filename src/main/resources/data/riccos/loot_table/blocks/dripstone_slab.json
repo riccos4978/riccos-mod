@@ -1,32 +1,30 @@
 {
-  "type": "minecraft:block",
-  "pools": [
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "riccos:dripstone_slab",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "riccos:dripstone_slab",
-                  "properties": {
-                    "type": "double"
-                  }
-                }
-              ],
-              "count": 2
-            },
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ]
+     "type": "minecraft:item",
+     "name": "riccos:dripstone_slab",
+     "modifier": [
+      {
+       "count": 2,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:dripstone_slab",
+        "state": {
+         "type": "double"
         }
-      ]
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "type": "minecraft:explosion_decay"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

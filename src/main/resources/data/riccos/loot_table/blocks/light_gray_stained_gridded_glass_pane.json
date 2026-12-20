@@ -1,1 +1,17 @@
-{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "riccos:light_gray_stained_gridded_glass_pane"}], "conditions": [{"condition": "minecraft:tool/can_silk_touch"}]}]}
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:light_gray_stained_gridded_glass_pane"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:tool/can_silk_touch"
+   }
+  }
+ ]
+}

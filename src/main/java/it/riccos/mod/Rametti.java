@@ -58,7 +58,7 @@ public final class Rametti {
 		/** Come l'erba: un blocco piazzato sopra li sostituisce. */
 		@Override
 		protected boolean canBeReplaced(BlockState s, net.minecraft.world.item.context.BlockPlaceContext c) {
-			return !c.getItemInHand().is(Items.STICK);
+			return false;
 		}
 
 		@Override

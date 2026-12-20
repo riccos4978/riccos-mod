@@ -6,52 +6,42 @@
   {
    "type": "minecraft:set_item",
    "item": "riccos:marmellata_mirtilli",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.5
-    }
-   ]
+   "condition": {
+    "chance": 0.5,
+    "type": "minecraft:random_chance"
+   }
   },
   {
    "type": "minecraft:set_item",
    "item": "riccos:marmellata_bacche_luminose",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.3333333333333333
-    }
-   ]
+   "condition": {
+    "chance": 0.3333333333333333,
+    "type": "minecraft:random_chance"
+   }
   },
   {
    "type": "minecraft:set_item",
    "item": "riccos:marmellata_mele",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.25
-    }
-   ]
+   "condition": {
+    "chance": 0.25,
+    "type": "minecraft:random_chance"
+   }
   },
   {
    "type": "minecraft:set_item",
    "item": "riccos:marmellata_zucca",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.2
-    }
-   ]
+   "condition": {
+    "chance": 0.2,
+    "type": "minecraft:random_chance"
+   }
   },
   {
    "type": "minecraft:set_item",
    "item": "riccos:marmellata_chorus",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.16666666666666666
-    }
-   ]
+   "condition": {
+    "chance": 0.16666666666666666,
+    "type": "minecraft:random_chance"
+   }
   }
  ],
  "max_uses": 12,

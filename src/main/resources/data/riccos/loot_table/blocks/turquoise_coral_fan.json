@@ -1,22 +1,20 @@
 {
-  "type": "minecraft:block",
-  "pools": [
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "name": "riccos:turquoise_coral_fan",
-              "conditions": [
-                "minecraft:tool/can_silk_touch"
-              ]
-            }
-          ]
-        }
-      ]
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "riccos:turquoise_coral_fan",
+       "condition": "minecraft:tool/can_silk_touch"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

@@ -1,55 +1,49 @@
 {
-  "type": "minecraft:block",
-  "pools": [
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "riccos:stone_pebbles",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "riccos:stone_pebbles",
-                  "properties": {
-                    "sassi": "2"
-                  }
-                }
-              ],
-              "count": 2
-            },
-            {
-              "function": "minecraft:set_count",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "riccos:stone_pebbles",
-                  "properties": {
-                    "sassi": "3"
-                  }
-                }
-              ],
-              "count": 3
-            },
-            {
-              "function": "minecraft:set_count",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "riccos:stone_pebbles",
-                  "properties": {
-                    "sassi": "4"
-                  }
-                }
-              ],
-              "count": 4
-            }
-          ]
+     "type": "minecraft:item",
+     "name": "riccos:stone_pebbles",
+     "modifier": [
+      {
+       "count": 2,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:stone_pebbles",
+        "state": {
+         "sassi": "2"
         }
-      ]
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": 3,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:stone_pebbles",
+        "state": {
+         "sassi": "3"
+        }
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": 4,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:stone_pebbles",
+        "state": {
+         "sassi": "4"
+        }
+       },
+       "type": "minecraft:set_count"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

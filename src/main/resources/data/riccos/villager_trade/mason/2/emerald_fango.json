@@ -7,22 +7,18 @@
   {
    "type": "minecraft:set_item",
    "item": "minecraft:mud_bricks",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.5
-    }
-   ]
+   "condition": {
+    "chance": 0.5,
+    "type": "minecraft:random_chance"
+   }
   },
   {
    "type": "minecraft:set_item",
    "item": "riccos:chiseled_mud_bricks",
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.3333333333333333
-    }
-   ]
+   "condition": {
+    "chance": 0.3333333333333333,
+    "type": "minecraft:random_chance"
+   }
   }
  ],
  "max_uses": 16,

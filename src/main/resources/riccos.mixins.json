@@ -18,7 +18,8 @@
   "ServerLevelNeveMixin",
   "ChiseledBookShelfBlockEntityMixin",
   "ItemFrameDropMixin",
-  "FlowerBedBlockMixin"
+  "FlowerBedBlockMixin",
+  "LeafLitterBlockMixin"
  ],
  "injectors": {
   "defaultRequire": 1

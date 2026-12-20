@@ -9,11 +9,9 @@
      "name": "riccos:nido_gallina"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
   },
   {
    "rolls": 1,
@@ -23,15 +21,13 @@
      "name": "minecraft:egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_1": "bianco"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_1": "bianco"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -41,15 +37,13 @@
      "name": "minecraft:brown_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_1": "marrone"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_1": "marrone"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -59,15 +53,13 @@
      "name": "minecraft:blue_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_1": "blu"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_1": "blu"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -77,15 +69,13 @@
      "name": "minecraft:egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_2": "bianco"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_2": "bianco"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -95,15 +85,13 @@
      "name": "minecraft:brown_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_2": "marrone"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_2": "marrone"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -113,15 +101,13 @@
      "name": "minecraft:blue_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_2": "blu"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_2": "blu"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -131,15 +117,13 @@
      "name": "minecraft:egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_3": "bianco"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_3": "bianco"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -149,15 +133,13 @@
      "name": "minecraft:brown_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_3": "marrone"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_3": "marrone"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -167,15 +149,13 @@
      "name": "minecraft:blue_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_3": "blu"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_3": "blu"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -185,15 +165,13 @@
      "name": "minecraft:egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_4": "bianco"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_4": "bianco"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -203,15 +181,13 @@
      "name": "minecraft:brown_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_4": "marrone"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_4": "marrone"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -221,15 +197,13 @@
      "name": "minecraft:blue_egg"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "uovo_4": "blu"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "uovo_4": "blu"
     }
-   ]
+   }
   },
   {
    "rolls": 1,
@@ -237,23 +211,19 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:feather",
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": 1
-      }
-     ]
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "piume": "1"
+     "modifier": {
+      "count": 1,
+      "type": "minecraft:set_count"
      }
     }
-   ]
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "piume": "1"
+    }
+   }
   },
   {
    "rolls": 1,
@@ -261,23 +231,19 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:feather",
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": 2
-      }
-     ]
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "piume": "2"
+     "modifier": {
+      "count": 2,
+      "type": "minecraft:set_count"
      }
     }
-   ]
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "piume": "2"
+    }
+   }
   },
   {
    "rolls": 1,
@@ -285,23 +251,19 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:feather",
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": 3
-      }
-     ]
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "riccos:nido_gallina",
-     "properties": {
-      "piume": "3"
+     "modifier": {
+      "count": 3,
+      "type": "minecraft:set_count"
      }
     }
-   ]
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:nido_gallina",
+    "state": {
+     "piume": "3"
+    }
+   }
   }
  ]
 }

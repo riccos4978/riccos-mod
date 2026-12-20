@@ -349,6 +349,18 @@ public final class Gruppetti {
 		return s;
 	}
 
+	private static java.util.Map<Block, Block> VASI_CON;
+	/** Il vaso con dentro questa pianta, o null se non si pianta. */
+	static Block vasoCon(Block pianta) {
+		if (VASI_CON == null) {
+			java.util.Map<Block, Block> m = new java.util.HashMap<>();
+			for (Block b : BuiltInRegistries.BLOCK)
+				if (b instanceof FlowerPotBlock fp && fp.getPotted() != Blocks.AIR) m.putIfAbsent(fp.getPotted(), b);
+			VASI_CON = m;
+		}
+		return VASI_CON.get(pianta);
+	}
+
 	public static void registra() {
 		var id = Fango.id("gruppetto");
 		GRUPPETTO = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)
@@ -381,6 +393,32 @@ public final class Gruppetti {
 					semplifica(l, p, be);
 				}
 				return InteractionResult.SUCCESS;
+			}
+
+			// vasi: piantare e togliere le piante, sia nel vaso da solo che in quello del gruppetto
+			Block pianta = st.getItem() instanceof BlockItem bi0 ? vasoCon(bi0.getBlock()) : null;
+			if (pianta != null && !pl.isSecondaryUseActive() && s.getBlock() instanceof FlowerPotBlock fp && fp.getPotted() == Blocks.AIR)
+				return InteractionResult.PASS; // vaso da solo: ci pensa il vanilla
+			if (s.is(GRUPPETTO) && l.getBlockEntity(p) instanceof BE bv && bv.oggetti[q].getBlock() instanceof FlowerPotBlock fq && !pl.isSecondaryUseActive()) {
+				if (pianta != null && fq.getPotted() == Blocks.AIR) {
+					if (!l.isClientSide()) {
+						bv.oggetti[q] = VasiFiori.copia(bv.oggetti[q], pianta.defaultBlockState());
+						l.playSound(null, p, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
+						if (!pl.isCreative()) st.shrink(1);
+						bv.aggiorna();
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (st.isEmpty() && fq.getPotted() != Blocks.AIR) {
+					if (!l.isClientSide()) {
+						ItemStack fiore = new ItemStack(fq.getPotted());
+						if (!pl.getInventory().add(fiore)) Block.popResource(l, p, fiore);
+						bv.oggetti[q] = VasiFiori.copia(bv.oggetti[q], Blocks.FLOWER_POT.defaultBlockState());
+						l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
+						bv.aggiorna();
+					}
+					return InteractionResult.SUCCESS;
+				}
 			}
 
 			// accendino / spegnere le candele nel gruppetto

@@ -27,17 +27,59 @@ public class PortoEnd extends Structure {
 		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "porto_end"), () -> CODEC);
 	}
 
+	private static int altezza(GenerationContext ctx, int x, int z) {
+		return ctx.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+	}
+
+	/** Punti campione di un riquadro: angoli, centro e metà dei lati. */
+	private static int[][] campioni(net.minecraft.world.level.levelgen.structure.BoundingBox bb) {
+		int x0 = bb.minX(), x1 = bb.maxX(), z0 = bb.minZ(), z1 = bb.maxZ(), xm = (x0 + x1) / 2, zm = (z0 + z1) / 2;
+		return new int[][]{{x0, z0}, {x1, z0}, {x0, z1}, {x1, z1}, {xm, zm}, {xm, z0}, {xm, z1}, {x0, zm}, {x1, zm}};
+	}
+
+	/**
+	 * Il porto deve stare sul bordo di un'isola: il porto sulla terra e la nave nel vuoto.
+	 * Provo qualche posizione vicino al chunk e le rotazioni finché la nave finisce sul vuoto.
+	 */
 	@Override
 	public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
-		int x = ctx.chunkPos().getMinBlockX(), z = ctx.chunkPos().getMinBlockZ();
-		int terra = 0;
-		for (int[] d : new int[][]{{0, 0}, {8, 8}, {-8, 8}, {8, -8}, {-8, -8}}) {
-			int y = ctx.chunkGenerator().getFirstOccupiedHeight(x + d[0], z + d[1], Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
-			if (y >= 45) terra++;
-		}
-		// serve terra sotto il porto (il centro e quasi tutto intorno)
-		if (terra < 4) return Optional.empty();
-		return dentro.findGenerationPoint(ctx);
+		int[] passi = {0, 16, -16, 32, -32};
+		for (int ox : passi)
+			for (int oz : passi) {
+				net.minecraft.world.level.ChunkPos cp = new net.minecraft.world.level.ChunkPos(ctx.chunkPos().x() + ox / 16, ctx.chunkPos().z() + oz / 16);
+				int x = cp.getMinBlockX(), z = cp.getMinBlockZ();
+				// prima un controllo veloce: serve terra qui
+				if (altezza(ctx, x, z) < 45) continue;
+				GenerationContext c = new GenerationContext(ctx.registryAccess(), ctx.chunkGenerator(), ctx.biomeSource(), ctx.climateSampler(), ctx.noiseBiomeResolver(),
+					ctx.randomState(), ctx.structureTemplateManager(), ctx.random(), ctx.seed(), cp, ctx.heightAccessor(), ctx.validBiome());
+				for (int prova = 0; prova < 4; prova++) {
+					Optional<GenerationStub> stub = dentro.findGenerationPoint(c);
+					if (stub.isEmpty()) continue;
+					var builder = stub.get().getPiecesBuilder();
+					net.minecraft.world.level.levelgen.structure.StructurePiece porto = null, nave = null;
+					for (var pz : builder.build().pieces()) {
+						if (pz instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe && pe.getElement().toString().contains("riccos:porto_end/nave")) nave = pz;
+						else if (porto == null) porto = pz;
+					}
+					if (porto == null || nave == null) continue;
+					// il porto tutto sulla terra
+					int terra = 0, cima = Integer.MIN_VALUE;
+					for (int[] q : campioni(porto.getBoundingBox())) {
+						int h = altezza(ctx, q[0], q[1]);
+						if (h >= 45) { terra++; cima = Math.max(cima, h); }
+					}
+					if (terra < 6) continue;
+					// la nave tutta sul vuoto
+					int vuoto = 0;
+					for (int[] q : campioni(nave.getBoundingBox())) if (altezza(ctx, q[0], q[1]) < 20) vuoto++;
+					if (vuoto < 8) continue;
+					// il pavimento del porto sopra il punto più alto del terreno, così niente resta sepolto
+					int dy = cima - porto.getBoundingBox().minY();
+					builder.offsetPiecesVertically(dy);
+					return Optional.of(new GenerationStub(stub.get().position().offset(0, dy, 0), com.mojang.datafixers.util.Either.right(builder)));
+				}
+			}
+		return Optional.empty();
 	}
 
 	@Override

@@ -21,7 +21,8 @@
   "FlowerBedBlockMixin",
   "LeafLitterBlockMixin",
   "DecoratedPotBlockMixin",
-  "PaintingAccessor"
+  "PaintingAccessor",
+  "BeardifierMixin"
  ],
  "injectors": {
   "defaultRequire": 1

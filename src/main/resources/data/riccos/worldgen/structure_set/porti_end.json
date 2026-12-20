@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 48151623,
+    "separation": 6,
+    "spacing": 14
+  },
+  "structures": [
+    {
+      "structure": "riccos:porto_end",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+name: strutturatest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server e locate
+        run: |
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          F=$D/data/t/function/prova.mcfunction
+          : > $F
+          echo "execute in minecraft:the_end run forceload add 3000 3000" >> $F
+          echo "execute in minecraft:the_end run place template riccos:porto_end/porto 3000 80 3000" >> $F
+          echo "execute in minecraft:the_end run place template riccos:porto_end/nave 3000 80 3030" >> $F
+          echo "execute in minecraft:the_end run data get block 3003 82 3005 LootTable" >> $F
+          echo "execute in minecraft:the_end run say blocco_porto" >> $F
+          for p in "1500 0" "0 1500" "-1500 -1500"; do
+            echo "scoreboard players set #d t -1" >> $F
+            echo "execute in minecraft:the_end positioned $p run execute store result score #d t run locate structure riccos:porto_end" >> $F
+            echo "execute if score #d t matches -1 run say $p NON_TROVATO" >> $F
+            for k in 0 250 500 1000 2000; do echo "execute if score #d t matches $k.. run say $p ALMENO $k" >> $F; done
+          done
+          printf 'say FINE\nstop\n' >> $F
+          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -iE "ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60

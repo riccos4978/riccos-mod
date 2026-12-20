@@ -25,7 +25,7 @@ jobs:
           echo "execute in minecraft:the_end run place template riccos:porto_end/nave 3000 80 3030" >> $F
           echo "execute in minecraft:the_end run data get block 3003 82 3005 LootTable" >> $F
           echo "execute in minecraft:the_end run say blocco_porto" >> $F
-          for p in "1500 0" "0 1500" "-1500 -1500"; do
+          for p in "1500 64 0" "0 64 1500" "-1500 64 -1500"; do
             echo "scoreboard players set #d t -1" >> $F
             echo "execute in minecraft:the_end positioned $p run execute store result score #d t run locate structure riccos:porto_end" >> $F
             echo "execute if score #d t matches -1 run say $p NON_TROVATO" >> $F

@@ -1,10 +1,7 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.VasoBlock;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DecoratedPotBlock;
@@ -21,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Vaso rotto (con spada, ascia, piccone...): le facce lisce ridanno il mattone, come in vanilla.
  * Noi salviamo i vasi lisci senza mattoni (così si impilano), quindi i mattoni li rimettiamo qui.
- * Un vaso colorato ridà anche la sua tinta.
  */
 @Mixin(DecoratedPotBlock.class)
 public abstract class DecoratedPotBlockMixin {
@@ -34,11 +30,6 @@ public abstract class DecoratedPotBlockMixin {
 		for (var faccia : List.of(d.back(), d.left(), d.right(), d.front())) if (faccia.isEmpty()) mattoni++;
 		List<ItemStack> l = new ArrayList<>(cir.getReturnValue());
 		if (mattoni > 0) l.add(new ItemStack(Items.BRICK, mattoni));
-		String c = VasoBlock.colore(s);
-		if (c != null) {
-			var tinta = BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(c + "_dye"));
-			tinta.ifPresent(t -> l.add(new ItemStack(t)));
-		}
 		cir.setReturnValue(l);
 	}
 }

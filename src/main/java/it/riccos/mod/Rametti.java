@@ -105,16 +105,23 @@ public final class Rametti {
 
 		// generazione: pochi rametti nei boschi (molti meno dei sassi)
 		Natura2.feature("rametti", Rametti::piazza);
-		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
-			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_FOREST).or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_TAIGA)),
+		var boschi = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_FOREST).or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_TAIGA))
+			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_JUNGLE));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(boschi,
 			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, id));
+		// in giro anche fuori dai boschi, ma più radi
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS, net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS,
+				net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.SAVANNA, net.minecraft.world.level.biome.Biomes.SAVANNA_PLATEAU,
+				net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.world.level.biome.Biomes.WINDSWEPT_HILLS, net.minecraft.world.level.biome.Biomes.RIVER),
+			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "rametti_radi")));
 	}
 
 	private static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
 		BlockState sotto = l.getBlockState(p.below());
 		if (!(sotto.is(net.minecraft.tags.BlockTags.DIRT) || sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL))) return false;
-		if (!l.getBlockState(p).isAir()) return false;
+		if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) return false;
 		int n = r.nextFloat() < 0.6F ? 1 : r.nextFloat() < 0.7F ? 2 : 3;
 		l.setBlock(p, RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)).setValue(Blocco.N, n).setValue(Blocco.VARIANTE, r.nextInt(5)), 2);
 		return true;

@@ -15,11 +15,10 @@ jobs:
       - run: |
           J=$(find ~/.gradle -path "*26.4/minecraft-extracted_server.jar" | head -1); echo "J $J"
           mkdir -p out && C=$(find ~/.gradle -path "*26.4*" -name "*client*.jar" | grep -v sources | head -1); cd out
-          V=$(find ~/.gradle -name "fabric-block-view-api-v2*.jar" | grep -v sources | head -1); echo "V $V"
-          javap -p -cp "$V" net.fabricmc.fabric.api.blockview.v2.RenderDataBlockEntity net.fabricmc.fabric.api.blockview.v2.FabricBlockView > proc.txt 2>&1 || true
-          javap -p -cp "$C" net.minecraft.client.renderer.LevelRenderer | grep -iE "dirty|blockChanged" >> proc.txt 2>&1 || true
-          javap -p -cp "$C" net.minecraft.client.multiplayer.ClientLevel | grep -iE "sendBlockUpdated|setBlocksDirty|setSectionDirty" >> proc.txt 2>&1 || true
-          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/worldgen/biome/*' 'data/minecraft/worldgen/placed_feature/*' 'data/minecraft/worldgen/configured_feature/*' || true)
+          javap -p -cp "$J" net.minecraft.world.level.levelgen.structure.structures.JigsawStructure > proc.txt 2>&1 || true
+          javap -p -cp "$J" net.minecraft.world.level.levelgen.structure.TerrainAdjustment >> proc.txt 2>&1 || true
+          javap -p -cp "$J" net.minecraft.world.level.levelgen.structure.structures.EndCityStructure >> proc.txt 2>&1 || true
+          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/worldgen/structure/*' 'data/minecraft/worldgen/structure_set/*' 'data/minecraft/worldgen/template_pool/trail_ruins/*' 'data/minecraft/worldgen/template_pool/ancient_city/*' 'data/minecraft/worldgen/processor_list/*' 'data/minecraft/tags/worldgen/biome/*' 'data/minecraft/worldgen/biome/end_highlands.json' 'data/minecraft/loot_table/chests/end_city_treasure.json' || true)
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

@@ -154,35 +154,7 @@ public final class Natura2 {
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
-				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN));
-		// funghi nuovi per terra: piccoli a gruppetti, tappeti e, raramente, giganti
-		var df = Biomes.DARK_FOREST; var bf = Biomes.BIRCH_FOREST; var ogb = Biomes.OLD_GROWTH_BIRCH_FOREST; var fo = Biomes.FOREST;
-		var tai = Biomes.TAIGA; var ogp = Biomes.OLD_GROWTH_PINE_TAIGA; var ogs = Biomes.OLD_GROWTH_SPRUCE_TAIGA;
-		java.util.Map<String, ResourceKey<Biome>[]> dove = new java.util.LinkedHashMap<>();
-		dove.put("porcini", arr(df, ogp, ogs, fo));
-		dove.put("green_russula", arr(bf, ogb, fo));
-		dove.put("saffron_milk_cap", arr(tai, ogp));
-		dove.put("chanterelle", arr(bf, ogp, ogs, dappled));
-		for (var e : dove.entrySet()) {
-			String t = e.getKey();
-			feature("funghi_" + t, (l, r, o) -> piccoli(l, r, o, blocco(t)));
-			feature("gigante_" + t, (l, r, o) -> gigante(l, r, o, t));
-			aggiungi("funghi_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
-			aggiungi("gigante_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
-		}
-		java.util.Map<String, ResourceKey<Biome>[]> tappeti = new java.util.LinkedHashMap<>();
-		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP));
-		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP));
-		tappeti.put("porcini_carpet", arr(df, ogp, ogs, fo));
-		tappeti.put("chanterelle_carpet", arr(bf, ogp, ogs, dappled));
-		tappeti.put("cremino_carpet", arr(fo, bf));
-		tappeti.put("prugnolo_carpet", arr(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.PLAINS));
-		for (var e : tappeti.entrySet()) {
-			String t = e.getKey();
-			feature(t, (l, r, o) -> tappeto(l, r, o, blocco(t)));
-			aggiungi(t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
-		}
+			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled));
 		net.minecraft.tags.TagKey<Biome> innevati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
 		net.minecraft.tags.TagKey<Biome> ghiacciati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
 		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -500,49 +472,6 @@ public final class Natura2 {
 	}
 
 	/** Funghi a mensola sui fianchi dei tronchi: chiari sulle betulle, scuri sulle querce scure. */
-	@SafeVarargs
-	private static ResourceKey<Biome>[] arr(ResourceKey<Biome>... b) {
-		return b;
-	}
-
-	private static boolean suoloFunghi(BlockState s) {
-		return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.DIRT) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.MYCELIUM);
-	}
-
-	/** Gruppetto di 2-5 funghi piccoli intorno al punto. */
-	private static boolean piccoli(WorldGenLevel l, RandomSource r, BlockPos o, Block fungo) {
-		int quanti = 2 + r.nextInt(4), fatti = 0;
-		for (int i = 0; i < 14 && fatti < quanti; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4));
-			BlockState qui = l.getBlockState(p);
-			if (!(qui.isAir() || qui.is(Blocks.SHORT_GRASS)) || !suoloFunghi(l.getBlockState(p.below()))) continue;
-			l.setBlock(p, fungo.defaultBlockState(), 2);
-			fatti++;
-		}
-		return fatti > 0;
-	}
-
-	/** Chiazza di 2-5 tappeti di funghetti, ognuno con 1-4 quarti e girato a caso. */
-	private static boolean tappeto(WorldGenLevel l, RandomSource r, BlockPos o, Block t) {
-		int quanti = 2 + r.nextInt(4), fatti = 0;
-		for (int i = 0; i < 12 && fatti < quanti; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(7) - 3, 0, r.nextInt(7) - 3));
-			BlockState qui = l.getBlockState(p);
-			if (!(qui.isAir() || qui.is(Blocks.SHORT_GRASS)) || !suoloFunghi(l.getBlockState(p.below()))) continue;
-			l.setBlock(p, t.defaultBlockState().setValue(net.minecraft.world.level.block.FlowerBedBlock.AMOUNT, 1 + r.nextInt(4))
-				.setValue(net.minecraft.world.level.block.FlowerBedBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)), 2);
-			fatti++;
-		}
-		return fatti > 0;
-	}
-
-	/** Fungo gigante raro, su terreno libero. */
-	private static boolean gigante(WorldGenLevel l, RandomSource r, BlockPos o, String tipo) {
-		BlockPos p = terreno(l, o);
-		if (!suoloFunghi(l.getBlockState(p.below()))) return false;
-		return Funghi.gigante(l, p, tipo, r);
-	}
-
 	private static boolean funghi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		// come i funghi vanilla sui tronchi caduti: si attaccano al legno dopo che gli alberi sono già stati generati.
 		// Il 60% dei tronchi in piedi ha un gruppetto di 2-4 funghi, a volte su due lati.
@@ -556,11 +485,8 @@ public final class Natura2 {
 				int giri = 0;
 				while (giri++ < 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).is(BlockTags.LEAVES))) p = p.below();
 				BlockState s = l.getBlockState(p);
-				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? blocco("fungo_mensola")
-					: s.is(Blocks.OAK_LOG) ? blocco("banded_shelf_fungus") : s.is(Blocks.JUNGLE_LOG) ? blocco("golden_shelf_fungus") : s.is(Blocks.PALE_OAK_LOG) ? blocco("pale_shelf_mushroom") : null;
+				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? blocco("fungo_mensola") : null;
 				if (fungo == null || s.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y) continue;
-				// sulle querce e nella giungla gli alberi sono tantissimi: lì solo un tronco ogni tanto
-				if ((s.is(Blocks.OAK_LOG) || s.is(Blocks.JUNGLE_LOG)) && r.nextInt(4) != 0) continue;
 				BlockPos base = p;
 				while (l.getBlockState(base.below()).is(s.getBlock())) base = base.below();
 				int altezza = p.getY() - base.getY() + 1;

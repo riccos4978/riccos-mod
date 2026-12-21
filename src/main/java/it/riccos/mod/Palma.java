@@ -45,7 +45,7 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
 /** Palme (texture da Ecologics, MIT): albero col tronco storto, cocchi appesi e oasi nel deserto. */
 public final class Palma {
-	public static Block COCCO_APPESO;
+	public static Block COCCO_APPESO, COCCO_BLOCCO;
 	public static Item COCCO, FETTA;
 
 	private Palma() {
@@ -102,8 +102,32 @@ public final class Palma {
 			if (a < 2) {
 				if (r.nextInt(5) == 0) l.setBlock(p, s.setValue(AGE, a + 1), 2);
 			} else if (r.nextInt(30) == 0) {
-				l.destroyBlock(p, true); // maturo: si stacca e cade
+				// maturo: si stacca e cade a terra, dove resta come blocco
+				net.minecraft.world.entity.item.FallingBlockEntity.fall(l, p, COCCO_BLOCCO.defaultBlockState());
 			}
+		}
+	}
+
+	/** Il cocco appoggiato per terra: si piazza, e se sotto non c'è niente cade come la sabbia. */
+	public static class CoccoATerra extends net.minecraft.world.level.block.FallingBlock {
+		private static final VoxelShape FORMA = Block.box(2, 0, 2, 14, 12, 14);
+
+		public CoccoATerra(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return FORMA;
+		}
+
+		@Override
+		public int getDustColor(BlockState s, BlockGetter l, BlockPos p) {
+			return 0xFF6B4A2B;
+		}
+
+		@Override
+		public void animateTick(BlockState s, net.minecraft.world.level.Level l, BlockPos p, RandomSource r) {
 		}
 	}
 
@@ -112,7 +136,9 @@ public final class Palma {
 		COCCO_APPESO = Registry.register(BuiltInRegistries.BLOCK, ic, new Cocco(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)
 			.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ic))));
 		Identifier ico = id("coconut"), ifo = id("coconut_slice");
-		COCCO = Registry.register(BuiltInRegistries.ITEM, ico, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ico))));
+		COCCO_BLOCCO = Registry.register(BuiltInRegistries.BLOCK, ico, new CoccoATerra(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)
+			.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ico))));
+		COCCO = Registry.register(BuiltInRegistries.ITEM, ico, new BlockItem(COCCO_BLOCCO, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ico)).useBlockDescriptionPrefix()));
 		FETTA = Registry.register(BuiltInRegistries.ITEM, ifo, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ifo))
 			.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build(), Consumables.DEFAULT_FOOD)));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS).register(out -> {

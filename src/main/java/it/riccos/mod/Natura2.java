@@ -509,7 +509,7 @@ public final class Natura2 {
 	}
 
 	private static boolean suoloFunghi(BlockState s) {
-		return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.DIRT) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.MYCELIUM);
+		return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.DIRT) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.MYCELIUM) || s.is(Blocks.MUD);
 	}
 
 	/** Gruppetto di 2-5 funghi piccoli intorno al punto. */

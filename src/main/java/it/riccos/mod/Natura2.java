@@ -162,14 +162,15 @@ public final class Natura2 {
 		java.util.Map<String, ResourceKey<Biome>[]> dove = new java.util.LinkedHashMap<>();
 		dove.put("porcini", arr(df, ogp, ogs, fo));
 		dove.put("green_russula", arr(bf, ogb, fo));
-		dove.put("saffron_milk_cap", arr(tai, ogp));
+		dove.put("saffron_milk_cap", arr(tai, ogp, Biomes.SNOWY_TAIGA));
 		dove.put("chanterelle", arr(bf, ogp, ogs, dappled));
 		for (var e : dove.entrySet()) {
 			String t = e.getKey();
 			feature("funghi_" + t, (l, r, o) -> piccoli(l, r, o, blocco(t)));
 			feature("gigante_" + t, (l, r, o) -> gigante(l, r, o, t));
 			aggiungi("funghi_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
-			aggiungi("gigante_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
+			// i giganti solo nell'isola dei funghi
+			aggiungi("gigante_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.MUSHROOM_FIELDS));
 		}
 		java.util.Map<String, ResourceKey<Biome>[]> tappeti = new java.util.LinkedHashMap<>();
 		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP));
@@ -539,7 +540,8 @@ public final class Natura2 {
 	/** Fungo gigante raro, su terreno libero. */
 	private static boolean gigante(WorldGenLevel l, RandomSource r, BlockPos o, String tipo) {
 		BlockPos p = terreno(l, o);
-		if (!suoloFunghi(l.getBlockState(p.below()))) return false;
+		BlockState sotto = l.getBlockState(p.below());
+		if (!suoloFunghi(sotto)) return false;
 		return Funghi.gigante(l, p, tipo, r);
 	}
 

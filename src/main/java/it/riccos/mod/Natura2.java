@@ -360,12 +360,22 @@ public final class Natura2 {
 	}
 
 	/** Dov'è il buco d'entrata di ogni tana (nel tetto, strato 2). */
-	private static final java.util.Map<String, BlockPos> BUCHI = java.util.Map.of(
-		"tana_1", new BlockPos(5, 2, 3), "tana_2", new BlockPos(5, 2, 3), "tana_3", new BlockPos(5, 2, 3), "tana_4", new BlockPos(5, 2, 3),
-		"tana_5", new BlockPos(3, 2, 2), "tana_6", new BlockPos(3, 2, 2),
-		"dappled_1", new BlockPos(5, 2, 3), "dappled_2", new BlockPos(5, 2, 3), "dappled_3", new BlockPos(1, 2, 1),
-		"deserto_1", new BlockPos(3, 2, 4), "deserto_2", new BlockPos(3, 2, 4), "deserto_3", new BlockPos(0, 2, 1),
-		"pale_1", new BlockPos(5, 2, 1), "pale_2", new BlockPos(5, 2, 1), "pale_3", new BlockPos(5, 2, 1));
+	private static final java.util.Map<String, BlockPos> BUCHI = java.util.Map.ofEntries(
+		java.util.Map.entry("tana_1", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("tana_2", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("tana_3", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("tana_4", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("tana_5", new BlockPos(3, 2, 2)),
+		java.util.Map.entry("tana_6", new BlockPos(3, 2, 2)),
+		java.util.Map.entry("dappled_1", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("dappled_2", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("dappled_3", new BlockPos(1, 2, 1)),
+		java.util.Map.entry("deserto_1", new BlockPos(3, 2, 4)),
+		java.util.Map.entry("deserto_2", new BlockPos(3, 2, 4)),
+		java.util.Map.entry("deserto_3", new BlockPos(0, 2, 1)),
+		java.util.Map.entry("pale_1", new BlockPos(5, 2, 1)),
+		java.util.Map.entry("pale_2", new BlockPos(5, 2, 1)),
+		java.util.Map.entry("pale_3", new BlockPos(5, 2, 1)));
 
 	/** Tana sottoterra: il tetto della tana diventa il terreno, da fuori si vede solo il buco d'entrata. */
 	private static boolean tana(WorldGenLevel l, RandomSource r, BlockPos o, String[] tane) {

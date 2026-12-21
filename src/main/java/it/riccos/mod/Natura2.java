@@ -243,6 +243,18 @@ public final class Natura2 {
 		return l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o);
 	}
 
+	/** Il blocco di terreno vero sotto la colonna: salta tappeti di muschio, foglie per terra, erba e simili. */
+	private static BlockPos suoloVero(WorldGenLevel l, BlockPos o) {
+		BlockPos p = terreno(l, o).below();
+		for (int k = 0; k < 4; k++) {
+			BlockState s = l.getBlockState(p);
+			if (s.isAir() || s.canBeReplaced() || s.is(Blocks.PALE_MOSS_CARPET) || s.is(Blocks.MOSS_CARPET) || s.is(Blocks.LEAF_LITTER)
+				|| s.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || !s.isSolid()) p = p.below();
+			else break;
+		}
+		return p;
+	}
+
 	private static boolean erboso(BlockState s) {
 		return s.is(BlockTags.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL);
 	}
@@ -386,10 +398,14 @@ public final class Natura2 {
 		String nome = tane[r.nextInt(tane.length)];
 		var tpl = l.getLevel().getServer().getStructureTemplateManager().get(id("tane/" + nome));
 		if (tpl.isEmpty()) return false;
-		BlockPos su = terreno(l, new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8)));
-		BlockPos suolo = su.below();
-		BlockState ss = l.getBlockState(suolo);
-		if (!ss.is(Blocks.GRASS_BLOCK) && !ss.is(Blocks.PODZOL) && !ss.is(Blocks.MOSS_BLOCK) && !ss.is(Blocks.PALE_MOSS_BLOCK) && !ss.is(Blocks.SAND)) return false;
+		// cerco un punto buono: provo qualche colonna (nei boschi fitti tante finiscono su un tronco)
+		BlockPos suolo = null;
+		for (int prova = 0; prova < 8 && suolo == null; prova++) {
+			BlockPos q = suoloVero(l, new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8)));
+			BlockState ss = l.getBlockState(q);
+			if (ss.is(Blocks.GRASS_BLOCK) || ss.is(Blocks.PODZOL) || ss.is(Blocks.MOSS_BLOCK) || ss.is(Blocks.PALE_MOSS_BLOCK) || ss.is(Blocks.SAND)) suolo = q;
+		}
+		if (suolo == null) return false;
 		var rot = net.minecraft.world.level.block.Rotation.getRandom(r);
 		var imp = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setRotation(rot).setIgnoreEntities(true);
 		// terreno abbastanza piatto: controllo i quattro angoli (girati come la tana)
@@ -397,7 +413,7 @@ public final class Natura2 {
 		var dim = tpl.get().getSize();
 		for (BlockPos c : new BlockPos[]{new BlockPos(0, 0, 0), new BlockPos(dim.getX() - 1, 0, 0), new BlockPos(0, 0, dim.getZ() - 1), new BlockPos(dim.getX() - 1, 0, dim.getZ() - 1)}) {
 			BlockPos q = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(c, net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
-			int h = terreno(l, q).getY() - 1;
+			int h = suoloVero(l, q).getY();
 			if (Math.abs(h - suolo.getY()) > 1) return false;
 		}
 		// prima mi segno com'è il terreno sopra la tana (il suo tetto), così dopo lo rimetto uguale e la tana si mimetizza

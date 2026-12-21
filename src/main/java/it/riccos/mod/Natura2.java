@@ -151,7 +151,11 @@ public final class Natura2 {
 		feature("tane", (l, r, o) -> tana(l, r, o, new String[]{"tana_1", "tana_2", "tana_3", "tana_4", "tana_5", "tana_6"}));
 		feature("tane_dappled", (l, r, o) -> tana(l, r, o, new String[]{"dappled_1", "dappled_2", "dappled_3"}));
 		feature("tane_deserto", (l, r, o) -> tana(l, r, o, new String[]{"deserto_1", "deserto_2", "deserto_3"}));
-		feature("tane_pale", (l, r, o) -> tana(l, r, o, new String[]{"pale_1", "pale_2", "pale_3"}));
+		// la pale_3 ha il cuore del creaking: rarissima (1 su 31 tane del pale garden)
+		String[] pale = new String[31];
+		for (int i = 0; i < 30; i++) pale[i] = i % 2 == 0 ? "pale_1" : "pale_2";
+		pale[30] = "pale_3";
+		feature("tane_pale", (l, r, o) -> tana(l, r, o, pale));
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));

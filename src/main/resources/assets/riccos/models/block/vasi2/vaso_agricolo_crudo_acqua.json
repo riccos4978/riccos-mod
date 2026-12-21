@@ -1,6 +1,0 @@
-{
- "parent": "riccos:block/vasi2/template_agricolo_acqua",
- "textures": {
-  "t": "minecraft:block/clay"
- }
-}

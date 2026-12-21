@@ -1,40 +1,16 @@
 package it.riccos.mod;
 
-import java.util.List;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import com.mojang.serialization.MapCodec;
-import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -654,32 +630,6 @@ public final class Natura2 {
 		return fatto;
 	}
 
-	/** Pozza: poca acqua bassa in una conca piana del prato. */
-	private static boolean pozza(WorldGenLevel l, RandomSource r, BlockPos o) {
-		BlockPos b0 = l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, o).below();
-		if (!l.getBlockState(b0).is(Blocks.GRASS_BLOCK)) return false;
-		double rx = 1.5 + r.nextDouble() * 1.5, rz = 1.5 + r.nextDouble() * 1.5;
-		List<BlockPos> acqua = new java.util.ArrayList<>();
-		for (int dx = -4; dx <= 4; dx++)
-			for (int dz = -4; dz <= 4; dz++)
-				if (dx * dx / (rx * rx) + dz * dz / (rz * rz) <= 1) acqua.add(b0.offset(dx, 0, dz));
-		for (BlockPos p : acqua) {
-			if (!l.getBlockState(p).is(Blocks.GRASS_BLOCK) && !l.getBlockState(p).is(Blocks.DIRT)) return false;
-			if (!l.getBlockState(p.below()).isSolid()) return false;
-			for (Direction d : Direction.Plane.HORIZONTAL) {
-				BlockPos n = p.relative(d);
-				if (!acqua.contains(n) && !l.getBlockState(n).isSolid()) return false;
-			}
-		}
-		for (BlockPos p : acqua) {
-			l.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
-			BlockState sopra = l.getBlockState(p.above());
-			if (!sopra.isAir() && !sopra.is(BlockTags.LOGS)) l.setBlock(p.above(), Blocks.AIR.defaultBlockState(), 2);
-			if (r.nextInt(3) == 0) l.setBlock(p.below(), Blocks.CLAY.defaultBlockState(), 2);
-		}
-		return true;
-	}
-
 	/** Chiazze di terra ferruginosa nella taiga secolare (una ogni 3 chunk circa, bordi irregolari). */
 	private static boolean ferruginosa(WorldGenLevel l, RandomSource r, BlockPos o) {
 		// poche chiazze ma grandi: strisce lunghe e storte, come le vene di calcite nelle montagne
@@ -741,47 +691,6 @@ public final class Natura2 {
 			if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) continue;
 			l.setBlock(p, blocco(tipo + "_pebbles").defaultBlockState().setValue(Sassi.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
 				.setValue(Sassi.SASSI, 1 + r.nextInt(4)).setValue(Sassi.VARIANTE, r.nextInt(5)), 2);
-			fatto = true;
-		}
-		return fatto;
-	}
-
-	/** Tana: piccola buca nel fianco di una collina, con dentro foglie secche, muschio o un cespuglio. */
-	private static boolean tana(WorldGenLevel l, RandomSource r, BlockPos o) {
-		BlockPos p = terreno(l, o);
-		for (Direction d : Direction.Plane.HORIZONTAL) {
-			BlockPos a = p.relative(d), b = a.relative(d);
-			// collina: davanti a noi c'è terra piena per 2 blocchi e anche sopra
-			if (!erboso(l.getBlockState(a)) && !l.getBlockState(a).is(Blocks.STONE)) continue;
-			if (!l.getBlockState(a.above()).isSolid() || !l.getBlockState(b).isSolid() || !l.getBlockState(b.above()).isSolid()) continue;
-			if (!l.getBlockState(p).isAir()) continue;
-			l.setBlock(a, Blocks.AIR.defaultBlockState(), 2);
-			l.setBlock(b, Blocks.AIR.defaultBlockState(), 2);
-			BlockPos fondo = b;
-			int s = r.nextInt(3);
-			BlockState dentro = switch (s) {
-				case 0 -> Blocks.LEAF_LITTER.defaultBlockState().setValue(BlockStateProperties.SEGMENT_AMOUNT, 2 + r.nextInt(3));
-				case 1 -> Blocks.MOSS_CARPET.defaultBlockState();
-				default -> Blocks.BUSH.defaultBlockState();
-			};
-			if (dentro.canSurvive(l, fondo)) l.setBlock(fondo, dentro, 2);
-			if (r.nextBoolean() && Blocks.LEAF_LITTER.defaultBlockState().canSurvive(l, a))
-				l.setBlock(a, Blocks.LEAF_LITTER.defaultBlockState().setValue(BlockStateProperties.SEGMENT_AMOUNT, 1 + r.nextInt(2)), 2);
-			return true;
-		}
-		return false;
-	}
-
-	/** Chiazze di muschio sopra le pietre sparse (massi di pietra e ciottolo), non in montagna. */
-	private static boolean muschioPietre(WorldGenLevel l, RandomSource r, BlockPos o) {
-		boolean fatto = false;
-		for (int i = 0; i < 16; i++) {
-			BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
-			BlockState sotto = l.getBlockState(p.below());
-			if (!(sotto.is(Blocks.COBBLESTONE) || sotto.is(Blocks.MOSSY_COBBLESTONE) || sotto.is(Blocks.STONE) || sotto.is(Blocks.ANDESITE)
-				|| sotto.is(Blocks.GRANITE) || sotto.is(Blocks.DIORITE))) continue;
-			if (!l.getBlockState(p).isAir()) continue;
-			l.setBlock(p, Blocks.MOSS_CARPET.defaultBlockState(), 2);
 			fatto = true;
 		}
 		return fatto;

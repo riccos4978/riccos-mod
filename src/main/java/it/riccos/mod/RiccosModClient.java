@@ -1,7 +1,6 @@
 package it.riccos.mod;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 
 /** Lato client: colora ogni libro della pila col suo colore. */
 public class RiccosModClient implements ClientModInitializer {

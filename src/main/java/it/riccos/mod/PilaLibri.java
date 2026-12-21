@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -24,10 +23,6 @@ public final class PilaLibri {
 
 	private PilaLibri() {}
 
-	public static boolean eLibro(ItemStack s) {
-		return s.is(Items.BOOK) || s.is(Items.WRITABLE_BOOK) || s.is(Items.WRITTEN_BOOK) || s.is(Items.ENCHANTED_BOOK);
-	}
-
 	public static int colore(ItemStack s) {
 		CustomModelData cmd = s.get(DataComponents.CUSTOM_MODEL_DATA);
 		if (cmd != null && !cmd.strings().isEmpty()) {
@@ -49,9 +44,4 @@ public final class PilaLibri {
 		return s;
 	}
 
-	public static CustomModelData dati(int[] colori) {
-		List<Integer> l = new ArrayList<>();
-		for (int c : colori) l.add(c);
-		return new CustomModelData(List.of(), List.of(), List.of(String.valueOf(colori.length)), l);
-	}
 }

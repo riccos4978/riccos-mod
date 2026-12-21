@@ -3,7 +3,6 @@ package it.riccos.mod;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,7 +18,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -257,10 +255,6 @@ public final class Costruzione {
 	static int gruppo(String[] g, String n) {
 		for (int i = 0; i < g.length; i++) if (n.matches(g[i])) return i;
 		return g.length;
-	}
-
-	static int gruppoCucina(String n) {
-		return gruppo(GRUPPI_CUCINA, n);
 	}
 
 	/** Chiave d'ordine dentro al gruppo: materiale (legni nell'ordine vanilla), poi forma, poi colore. */

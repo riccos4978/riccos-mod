@@ -2016,5 +2016,20 @@
   "block.riccos.suspicious_end_stone": "Pietra dell'End sospetta",
   "block.riccos.suspicious_dirt": "Terra sospetta",
   "block.riccos.chanterelle_block": "Blocco di gallinaccio",
-  "block.riccos.chanterelle_stem": "Gambo di gallinaccio"
+  "block.riccos.porcini": "Porcino",
+  "block.riccos.green_russula": "Colombina verde",
+  "block.riccos.saffron_milk_cap": "Sanguinello",
+  "block.riccos.chanterelle": "Gallinaccio",
+  "block.riccos.red_mushroom_carpet": "Tappeto di funghi rossi",
+  "block.riccos.brown_mushroom_carpet": "Tappeto di funghi marroni",
+  "block.riccos.porcini_carpet": "Tappeto di porcini",
+  "block.riccos.chanterelle_carpet": "Tappeto di gallinacci",
+  "block.riccos.cremino_carpet": "Tappeto di cremini",
+  "block.riccos.prugnolo_carpet": "Tappeto di prugnoli",
+  "block.riccos.banded_shelf_fungus": "Fungo a mensola a bande",
+  "block.riccos.golden_shelf_fungus": "Fungo a mensola dorato",
+  "block.riccos.pale_shelf_mushroom": "Fungo a mensola pallido",
+  "block.riccos.porcini_block": "Blocco di porcino",
+  "block.riccos.green_russula_block": "Blocco di colombina",
+  "block.riccos.saffron_milk_cap_block": "Blocco di sanguinello"
 }

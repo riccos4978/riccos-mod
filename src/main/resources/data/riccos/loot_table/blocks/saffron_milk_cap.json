@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:chanterelle_stem"
+     "name": "riccos:saffron_milk_cap"
     }
    ],
    "condition": {
@@ -14,5 +14,5 @@
    }
   }
  ],
- "random_sequence": "riccos:blocks/chanterelle_stem"
+ "random_sequence": "riccos:blocks/saffron_milk_cap"
 }

@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=north,mensole=1": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage0"
+  },
+  "facing=north,mensole=2": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1"
+  },
+  "facing=north,mensole=3": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1"
+  },
+  "facing=east,mensole=1": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage0",
+   "y": 90
+  },
+  "facing=east,mensole=2": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 90
+  },
+  "facing=east,mensole=3": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 90
+  },
+  "facing=south,mensole=1": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage0",
+   "y": 180
+  },
+  "facing=south,mensole=2": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 180
+  },
+  "facing=south,mensole=3": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 180
+  },
+  "facing=west,mensole=1": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage0",
+   "y": 270
+  },
+  "facing=west,mensole=2": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 270
+  },
+  "facing=west,mensole=3": {
+   "model": "riccos:block/funghi/pale_shelf_mushroom_stage1",
+   "y": 270
+  }
+ }
+}

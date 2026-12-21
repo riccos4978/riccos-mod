@@ -2066,5 +2066,20 @@
   "block.riccos.suspicious_end_stone": "Suspicious End Stone",
   "block.riccos.suspicious_dirt": "Suspicious Dirt",
   "block.riccos.chanterelle_block": "Chanterelle Block",
-  "block.riccos.chanterelle_stem": "Chanterelle Stem"
+  "block.riccos.porcini": "Porcini",
+  "block.riccos.green_russula": "Green Russula",
+  "block.riccos.saffron_milk_cap": "Saffron Milk Cap",
+  "block.riccos.chanterelle": "Chanterelle",
+  "block.riccos.red_mushroom_carpet": "Red Mushroom Carpet",
+  "block.riccos.brown_mushroom_carpet": "Brown Mushroom Carpet",
+  "block.riccos.porcini_carpet": "Porcini Carpet",
+  "block.riccos.chanterelle_carpet": "Chanterelle Carpet",
+  "block.riccos.cremino_carpet": "Cremino Carpet",
+  "block.riccos.prugnolo_carpet": "Prugnolo Carpet",
+  "block.riccos.banded_shelf_fungus": "Banded Shelf Fungus",
+  "block.riccos.golden_shelf_fungus": "Golden Shelf Fungus",
+  "block.riccos.pale_shelf_mushroom": "Pale Shelf Mushroom",
+  "block.riccos.porcini_block": "Porcini Block",
+  "block.riccos.green_russula_block": "Green Russula Block",
+  "block.riccos.saffron_milk_cap_block": "Saffron Milk Cap Block"
 }

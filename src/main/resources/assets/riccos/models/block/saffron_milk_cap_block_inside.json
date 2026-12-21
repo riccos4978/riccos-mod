@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/template_single_face",
  "textures": {
-  "texture": "riccos:block/chanterelle_stem"
+  "texture": "riccos:block/saffron_milk_cap_block_inside"
  }
 }

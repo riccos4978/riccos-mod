@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class FungoMensola extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.BonemealableBlock {
 	public static final IntegerProperty MENSOLE = IntegerProperty.create("mensole", 1, 3);
 	/** mensole verso nord (tronco a sud): x0, x1, y0, sporgenza */
-	static final int[][] M = {{1, 8, 10, 5}, {8, 15, 5, 4}, {3, 10, 1, 4}};
+	static final int[][] M = {{1, 8, 10, 5}, {8, 15, 5, 5}, {2, 9, 1, 5}};
 
 	public FungoMensola(Properties p) {
 		super(p);
@@ -42,10 +42,10 @@ public class FungoMensola extends HorizontalDirectionalBlock implements net.mine
 		for (int i = 0; i < n; i++) {
 			int x0 = M[i][0], x1 = M[i][1], y0 = M[i][2], dz = M[i][3];
 			VoxelShape b = switch (d) {
-				case SOUTH -> Block.box(16 - x1, y0, 0, 16 - x0, y0 + 2, dz);
-				case EAST -> Block.box(0, y0, x0, dz, y0 + 2, x1);
-				case WEST -> Block.box(16 - dz, y0, 16 - x1, 16, y0 + 2, 16 - x0);
-				default -> Block.box(x0, y0, 16 - dz, x1, y0 + 2, 16);
+				case SOUTH -> Block.box(16 - x1, y0, 0, 16 - x0, y0 + 3, dz);
+				case EAST -> Block.box(0, y0, x0, dz, y0 + 3, x1);
+				case WEST -> Block.box(16 - dz, y0, 16 - x1, 16, y0 + 3, 16 - x0);
+				default -> Block.box(x0, y0, 16 - dz, x1, y0 + 3, 16);
 			};
 			s = Shapes.or(s, b);
 		}

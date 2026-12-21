@@ -1,0 +1,118 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "riccos:block/funghi/m_sulfureo",
+  "particle": "riccos:block/funghi/m_sulfureo"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    11,
+    11
+   ],
+   "to": [
+    8,
+    13,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      7,
+      5
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      0,
+      6,
+      7,
+      8
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0,
+      6,
+      5,
+      8
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0,
+      6,
+      5,
+      8
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8,
+      8,
+      15,
+      13
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    10,
+    12
+   ],
+   "to": [
+    7,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8,
+      8,
+      13,
+      9
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      8,
+      8,
+      13,
+      9
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      8,
+      8,
+      13,
+      9
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8,
+      8,
+      13,
+      12
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

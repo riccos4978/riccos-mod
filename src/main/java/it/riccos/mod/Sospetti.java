@@ -41,7 +41,6 @@ public final class Sospetti {
 		Block terra = Fango.blocco("suspicious_dirt", p -> new Fermo(Blocks.DIRT, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
 		// blocchi del gallinaccio gigante (per ora solo da costruire)
 		Fango.blocco("chanterelle_block", net.minecraft.world.level.block.HugeMushroomBlock::new, Blocks.BROWN_MUSHROOM_BLOCK);
-		Fango.blocco("chanterelle_stem", net.minecraft.world.level.block.HugeMushroomBlock::new, Blocks.MUSHROOM_STEM);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(end);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(terra);
 	}

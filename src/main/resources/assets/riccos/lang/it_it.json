@@ -2031,5 +2031,9 @@
   "block.riccos.pale_shelf_mushroom": "Fungo a mensola pallido",
   "block.riccos.porcini_block": "Blocco di porcino",
   "block.riccos.green_russula_block": "Blocco di colombina",
-  "block.riccos.saffron_milk_cap_block": "Blocco di sanguinello"
+  "block.riccos.saffron_milk_cap_block": "Blocco di sanguinello",
+  "block.riccos.potted_porcini": "Porcino in vaso",
+  "block.riccos.potted_green_russula": "Colombina verde in vaso",
+  "block.riccos.potted_saffron_milk_cap": "Sanguinello in vaso",
+  "block.riccos.potted_chanterelle": "Gallinaccio in vaso"
 }

@@ -379,7 +379,22 @@ public final class Natura2 {
 			int h = terreno(l, q).getY() - 1;
 			if (Math.abs(h - suolo.getY()) > 1) return false;
 		}
+		// prima mi segno com'è il terreno sopra la tana (il suo tetto), così dopo lo rimetto uguale e la tana si mimetizza
+		java.util.Map<BlockPos, BlockState> prima = new java.util.HashMap<>();
+		for (int tx = 0; tx < dim.getX(); tx++)
+			for (int tz = 0; tz < dim.getZ(); tz++) {
+				BlockPos q = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(tx, dim.getY() - 1, tz), net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
+				prima.put(q, l.getBlockState(q));
+			}
 		tpl.get().placeInWorld(l, base, base, imp, r, 2);
+		BlockPos bucoTetto = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(BUCHI.get(nome), net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
+		for (var e : prima.entrySet()) {
+			if (e.getKey().equals(bucoTetto)) continue;
+			BlockState ora = l.getBlockState(e.getKey()), era = e.getValue();
+			boolean terraOra = ora.is(Blocks.DIRT) || ora.is(Blocks.COARSE_DIRT) || ora.is(Blocks.ROOTED_DIRT) || ora.is(Blocks.GRASS_BLOCK) || ora.is(Blocks.MOSS_BLOCK) || ora.is(Blocks.PODZOL);
+			boolean terraEra = era.is(Blocks.GRASS_BLOCK) || era.is(Blocks.PODZOL) || era.is(Blocks.MOSS_BLOCK) || era.is(Blocks.DIRT) || era.is(Blocks.COARSE_DIRT);
+			if (terraOra && terraEra) l.setBlock(e.getKey(), era, 2);
+		}
 		// sopra il buco via erba, fiori, sassi e simili, così si vede
 		BlockPos buco = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(BUCHI.get(nome), net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
 		for (int k = 1; k <= 2; k++) {

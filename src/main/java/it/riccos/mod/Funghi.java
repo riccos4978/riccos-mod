@@ -144,8 +144,11 @@ public final class Funghi {
 	}
 
 	public static void registra() {
-		for (String n : new String[]{"porcini", "green_russula", "saffron_milk_cap", "chanterelle"})
-			Fango.blocco(n, Piccolo::new, Blocks.BROWN_MUSHROOM);
+		for (String n : new String[]{"porcini", "green_russula", "saffron_milk_cap", "chanterelle"}) {
+			Block f = Fango.blocco(n, Piccolo::new, Blocks.BROWN_MUSHROOM);
+			// anche nei vasi (pure in quelli colorati, come i fiori)
+			Fiori.blocco("potted_" + n, new net.minecraft.world.level.block.FlowerPotBlock(f, Fiori.pr("potted_" + n, Blocks.POTTED_BROWN_MUSHROOM)));
+		}
 		for (String n : new String[]{"red_mushroom_carpet", "brown_mushroom_carpet", "porcini_carpet", "chanterelle_carpet", "cremino_carpet", "prugnolo_carpet"})
 			Fango.blocco(n, Tappeto::new, Blocks.PINK_PETALS);
 		for (String n : new String[]{"banded_shelf_fungus", "golden_shelf_fungus", "pale_shelf_mushroom"})

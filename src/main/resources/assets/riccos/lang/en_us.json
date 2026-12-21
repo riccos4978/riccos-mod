@@ -2081,5 +2081,9 @@
   "block.riccos.pale_shelf_mushroom": "Pale Shelf Mushroom",
   "block.riccos.porcini_block": "Porcini Block",
   "block.riccos.green_russula_block": "Green Russula Block",
-  "block.riccos.saffron_milk_cap_block": "Saffron Milk Cap Block"
+  "block.riccos.saffron_milk_cap_block": "Saffron Milk Cap Block",
+  "block.riccos.potted_porcini": "Potted Porcini",
+  "block.riccos.potted_green_russula": "Potted Green Russula",
+  "block.riccos.potted_saffron_milk_cap": "Potted Saffron Milk Cap",
+  "block.riccos.potted_chanterelle": "Potted Chanterelle"
 }

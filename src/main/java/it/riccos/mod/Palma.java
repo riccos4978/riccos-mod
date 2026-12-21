@@ -110,10 +110,28 @@ public final class Palma {
 
 	/** Il cocco appoggiato per terra: si piazza, e se sotto non c'è niente cade come la sabbia. */
 	public static class CoccoATerra extends net.minecraft.world.level.block.FallingBlock {
-		private static final VoxelShape FORMA = Block.box(2, 0, 2, 14, 12, 14);
+		private static final VoxelShape FORMA = Block.box(4, 0, 4, 12, 8, 12);
+		public static final IntegerProperty ROT = BlockStateProperties.ROTATION_16;
 
 		public CoccoATerra(BlockBehaviour.Properties p) {
 			super(p);
+			registerDefaultState(stateDefinition.any().setValue(ROT, 0));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(ROT);
+		}
+
+		/** Girato verso chi lo mette, in 16 direzioni come le teste. */
+		@Override
+		public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c) {
+			return defaultBlockState().setValue(ROT, net.minecraft.world.level.block.state.properties.RotationSegment.convertToSegment(c.getRotation() + 180.0F));
+		}
+
+		@Override
+		protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+			return s.setValue(ROT, r.rotate(s.getValue(ROT), 16));
 		}
 
 		@Override

@@ -1,7 +1,64 @@
 {
  "variants": {
-  "": {
+  "rotation=0": {
    "model": "riccos:block/cocco/coconut"
+  },
+  "rotation=1": {
+   "model": "riccos:block/cocco/coconut_r1"
+  },
+  "rotation=2": {
+   "model": "riccos:block/cocco/coconut_r2"
+  },
+  "rotation=3": {
+   "model": "riccos:block/cocco/coconut_r3",
+   "y": 90
+  },
+  "rotation=4": {
+   "model": "riccos:block/cocco/coconut",
+   "y": 90
+  },
+  "rotation=5": {
+   "model": "riccos:block/cocco/coconut_r1",
+   "y": 90
+  },
+  "rotation=6": {
+   "model": "riccos:block/cocco/coconut_r2",
+   "y": 90
+  },
+  "rotation=7": {
+   "model": "riccos:block/cocco/coconut_r3",
+   "y": 180
+  },
+  "rotation=8": {
+   "model": "riccos:block/cocco/coconut",
+   "y": 180
+  },
+  "rotation=9": {
+   "model": "riccos:block/cocco/coconut_r1",
+   "y": 180
+  },
+  "rotation=10": {
+   "model": "riccos:block/cocco/coconut_r2",
+   "y": 180
+  },
+  "rotation=11": {
+   "model": "riccos:block/cocco/coconut_r3",
+   "y": 270
+  },
+  "rotation=12": {
+   "model": "riccos:block/cocco/coconut",
+   "y": 270
+  },
+  "rotation=13": {
+   "model": "riccos:block/cocco/coconut_r1",
+   "y": 270
+  },
+  "rotation=14": {
+   "model": "riccos:block/cocco/coconut_r2",
+   "y": 270
+  },
+  "rotation=15": {
+   "model": "riccos:block/cocco/coconut_r3"
   }
  }
 }

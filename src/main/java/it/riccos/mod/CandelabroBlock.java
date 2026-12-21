@@ -21,18 +21,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Candelabro a 3 candele: in piedi sul pavimento o appeso al muro (stesso blocco, modello diverso). */
 public class CandelabroBlock extends LumeBlock {
 	public static final BooleanProperty MURO = BooleanProperty.create("muro");
+	/** Rotazione fine in piedi: 0-3 passi da 22,5° in senso orario oltre a FACING (16 direzioni come le teste). */
+	public static final net.minecraft.world.level.block.state.properties.IntegerProperty ANGOLO = net.minecraft.world.level.block.state.properties.IntegerProperty.create("angolo", 0, 3);
 	private static final VoxelShape SHAPE_NS = Block.box(1, 0, 6, 15, 14, 10);
 	private static final VoxelShape SHAPE_EW = Block.box(6, 0, 1, 10, 14, 15);
 
 	public CandelabroBlock(Properties props) {
 		super(props);
-		registerDefaultState(defaultBlockState().setValue(MURO, false));
+		registerDefaultState(defaultBlockState().setValue(MURO, false).setValue(ANGOLO, 0));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 		super.createBlockStateDefinition(b);
-		b.add(MURO);
+		b.add(MURO, ANGOLO);
 	}
 
 	@Override
@@ -41,7 +43,14 @@ public class CandelabroBlock extends LumeBlock {
 		if (face.getAxis().isHorizontal() && muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
 			return defaultBlockState().setValue(FACING, face).setValue(MURO, true);
 		}
-		return super.getStateForPlacement(ctx);
+		int seg = net.minecraft.world.level.block.state.properties.RotationSegment.convertToSegment(ctx.getRotation() + 180.0F);
+		Direction f = net.minecraft.world.level.block.state.properties.RotationSegment.convertToDirection(seg / 4 * 4).orElse(Direction.SOUTH);
+		return defaultBlockState().setValue(FACING, f).setValue(ANGOLO, seg % 4);
+	}
+
+	@Override
+	protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+		return s.setValue(FACING, r.rotate(s.getValue(FACING)));
 	}
 
 	@Override
@@ -73,6 +82,11 @@ public class CandelabroBlock extends LumeBlock {
 		double[][] wicks = {{8, 14.3, 8}, {3, 13.3, 8}, {13, 13.3, 8}};
 		for (double[] w : wicks) {
 			double[] xz = punto(f, w[0], w[2]);
+			if (!state.getValue(MURO) && state.getValue(ANGOLO) > 0) {
+				// girato di qualche passo da 22,5° in senso orario attorno al centro, come il modello
+				double a = Math.toRadians(22.5 * state.getValue(ANGOLO)), dx = xz[0] - 8, dz = xz[1] - 8;
+				xz = new double[]{8 + dx * Math.cos(a) - dz * Math.sin(a), 8 + dx * Math.sin(a) + dz * Math.cos(a)};
+			}
 			double px = pos.getX() + xz[0] / 16.0, py = pos.getY() + (w[1] + alza) / 16.0, pz = pos.getZ() + xz[1] / 16.0;
 			if (random.nextFloat() < 0.3f) level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0, 0, 0);
 			level.addParticle(ParticleTypes.SMALL_FLAME, px, py, pz, 0, 0, 0);

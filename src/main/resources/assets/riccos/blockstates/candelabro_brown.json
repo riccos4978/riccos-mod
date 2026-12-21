@@ -1,62 +1,242 @@
 {
  "variants": {
-  "facing=north,lit=false,muro=false": {
+  "angolo=0,facing=north,lit=false,muro=false": {
    "model": "riccos:block/candelabro_brown"
   },
-  "facing=north,lit=false,muro=true": {
+  "angolo=1,facing=north,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r1"
+  },
+  "angolo=2,facing=north,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r2"
+  },
+  "angolo=3,facing=north,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r3"
+  },
+  "angolo=0,facing=north,lit=false,muro=true": {
    "model": "riccos:block/candelabro_brown_muro"
   },
-  "facing=north,lit=true,muro=false": {
+  "angolo=1,facing=north,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro"
+  },
+  "angolo=2,facing=north,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro"
+  },
+  "angolo=3,facing=north,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro"
+  },
+  "angolo=0,facing=north,lit=true,muro=false": {
    "model": "riccos:block/candelabro_brown_acceso"
   },
-  "facing=north,lit=true,muro=true": {
+  "angolo=1,facing=north,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r1"
+  },
+  "angolo=2,facing=north,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r2"
+  },
+  "angolo=3,facing=north,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r3"
+  },
+  "angolo=0,facing=north,lit=true,muro=true": {
    "model": "riccos:block/candelabro_brown_muro_acceso"
   },
-  "facing=east,lit=false,muro=false": {
+  "angolo=1,facing=north,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso"
+  },
+  "angolo=2,facing=north,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso"
+  },
+  "angolo=3,facing=north,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso"
+  },
+  "angolo=0,facing=east,lit=false,muro=false": {
    "model": "riccos:block/candelabro_brown",
    "y": 90
   },
-  "facing=east,lit=false,muro=true": {
+  "angolo=1,facing=east,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r1",
+   "y": 90
+  },
+  "angolo=2,facing=east,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r2",
+   "y": 90
+  },
+  "angolo=3,facing=east,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r3",
+   "y": 90
+  },
+  "angolo=0,facing=east,lit=false,muro=true": {
    "model": "riccos:block/candelabro_brown_muro",
    "y": 90
   },
-  "facing=east,lit=true,muro=false": {
+  "angolo=1,facing=east,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 90
+  },
+  "angolo=2,facing=east,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 90
+  },
+  "angolo=3,facing=east,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 90
+  },
+  "angolo=0,facing=east,lit=true,muro=false": {
    "model": "riccos:block/candelabro_brown_acceso",
    "y": 90
   },
-  "facing=east,lit=true,muro=true": {
+  "angolo=1,facing=east,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r1",
+   "y": 90
+  },
+  "angolo=2,facing=east,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r2",
+   "y": 90
+  },
+  "angolo=3,facing=east,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r3",
+   "y": 90
+  },
+  "angolo=0,facing=east,lit=true,muro=true": {
    "model": "riccos:block/candelabro_brown_muro_acceso",
    "y": 90
   },
-  "facing=south,lit=false,muro=false": {
+  "angolo=1,facing=east,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 90
+  },
+  "angolo=2,facing=east,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 90
+  },
+  "angolo=3,facing=east,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 90
+  },
+  "angolo=0,facing=south,lit=false,muro=false": {
    "model": "riccos:block/candelabro_brown",
    "y": 180
   },
-  "facing=south,lit=false,muro=true": {
+  "angolo=1,facing=south,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r1",
+   "y": 180
+  },
+  "angolo=2,facing=south,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r2",
+   "y": 180
+  },
+  "angolo=3,facing=south,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r3",
+   "y": 180
+  },
+  "angolo=0,facing=south,lit=false,muro=true": {
    "model": "riccos:block/candelabro_brown_muro",
    "y": 180
   },
-  "facing=south,lit=true,muro=false": {
+  "angolo=1,facing=south,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 180
+  },
+  "angolo=2,facing=south,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 180
+  },
+  "angolo=3,facing=south,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 180
+  },
+  "angolo=0,facing=south,lit=true,muro=false": {
    "model": "riccos:block/candelabro_brown_acceso",
    "y": 180
   },
-  "facing=south,lit=true,muro=true": {
+  "angolo=1,facing=south,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r1",
+   "y": 180
+  },
+  "angolo=2,facing=south,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r2",
+   "y": 180
+  },
+  "angolo=3,facing=south,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r3",
+   "y": 180
+  },
+  "angolo=0,facing=south,lit=true,muro=true": {
    "model": "riccos:block/candelabro_brown_muro_acceso",
    "y": 180
   },
-  "facing=west,lit=false,muro=false": {
+  "angolo=1,facing=south,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 180
+  },
+  "angolo=2,facing=south,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 180
+  },
+  "angolo=3,facing=south,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 180
+  },
+  "angolo=0,facing=west,lit=false,muro=false": {
    "model": "riccos:block/candelabro_brown",
    "y": 270
   },
-  "facing=west,lit=false,muro=true": {
+  "angolo=1,facing=west,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r1",
+   "y": 270
+  },
+  "angolo=2,facing=west,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r2",
+   "y": 270
+  },
+  "angolo=3,facing=west,lit=false,muro=false": {
+   "model": "riccos:block/candelabro_brown_r3",
+   "y": 270
+  },
+  "angolo=0,facing=west,lit=false,muro=true": {
    "model": "riccos:block/candelabro_brown_muro",
    "y": 270
   },
-  "facing=west,lit=true,muro=false": {
+  "angolo=1,facing=west,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 270
+  },
+  "angolo=2,facing=west,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 270
+  },
+  "angolo=3,facing=west,lit=false,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro",
+   "y": 270
+  },
+  "angolo=0,facing=west,lit=true,muro=false": {
    "model": "riccos:block/candelabro_brown_acceso",
    "y": 270
   },
-  "facing=west,lit=true,muro=true": {
+  "angolo=1,facing=west,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r1",
+   "y": 270
+  },
+  "angolo=2,facing=west,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r2",
+   "y": 270
+  },
+  "angolo=3,facing=west,lit=true,muro=false": {
+   "model": "riccos:block/candelabro_brown_acceso_r3",
+   "y": 270
+  },
+  "angolo=0,facing=west,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 270
+  },
+  "angolo=1,facing=west,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 270
+  },
+  "angolo=2,facing=west,lit=true,muro=true": {
+   "model": "riccos:block/candelabro_brown_muro_acceso",
+   "y": 270
+  },
+  "angolo=3,facing=west,lit=true,muro=true": {
    "model": "riccos:block/candelabro_brown_muro_acceso",
    "y": 270
   }

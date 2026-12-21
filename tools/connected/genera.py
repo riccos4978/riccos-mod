@@ -31,13 +31,32 @@ def pezzo_griglia(base,bordi,angoli,k,c,riga=None):
     if 'R' not in bordi: im.paste(im.crop((S-2,0,S-1,S)),(S-1,0))
     if 'B' not in bordi: im.paste(im.crop((0,S-2,S,S-1)),(0,S-1))
     return im
-def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None, griglia=False, riga=None):
+def pezzo_luce(base,bordi,angoli,k,c):
+    """froglight: dove c'è un vicino la fascia del bordo prende i pixel del centro, così non resta la sfumatura scura."""
+    S=base.size[0]; im=base.copy(); m=S//2-k//2
+    if 'T' not in bordi: im.paste(base.crop((0,m,S,m+k)),(0,0))
+    if 'B' not in bordi: im.paste(base.crop((0,m,S,m+k)),(0,S-k))
+    if 'L' not in bordi: im.paste(im.crop((m,0,m+k,S)),(0,0))
+    if 'R' not in bordi: im.paste(im.crop((m,0,m+k,S)),(S-k,0))
+    # dove il bordo resta, i pezzi di bordo vicini a un lato unito si raccordano col centro
+    if 'T' in bordi and 'L' not in bordi: im.paste(base.crop((m,0,m+k,k)),(0,0))
+    if 'T' in bordi and 'R' not in bordi: im.paste(base.crop((m,0,m+k,k)),(S-k,0))
+    if 'B' in bordi and 'L' not in bordi: im.paste(base.crop((m,S-k,m+k,S)),(0,S-k))
+    if 'B' in bordi and 'R' not in bordi: im.paste(base.crop((m,S-k,m+k,S)),(S-k,S-k))
+    if 'L' in bordi and 'T' not in bordi: im.paste(base.crop((0,m,k,m+k)),(0,0))
+    if 'R' in bordi and 'T' not in bordi: im.paste(base.crop((S-k,m,S,m+k)),(S-k,0))
+    if 'L' in bordi and 'B' not in bordi: im.paste(base.crop((0,m,k,m+k)),(0,S-k))
+    if 'R' in bordi and 'B' not in bordi: im.paste(base.crop((S-k,m,S,m+k)),(S-k,S-k))
+    for a,(x,y),lati in (('a',(0,0),'TL'),('b',(S-c,0),'TR'),('c',(0,S-c),'BL'),('d',(S-c,S-c),'BR')):
+        if a in angoli and not any(l in bordi for l in lati): im.paste(base.crop((x,y,x+c,y+c)),(x,y))
+    return im
+def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None, griglia=False, riga=None, luce=False):
     os.makedirs(cartella,exist_ok=True)
     src=Image.open(base_png).convert('RGBA'); S=src.size[0]; frames=src.size[1]//S
     for i,(b,a) in enumerate(TILES):
         out=Image.new('RGBA',(S,S*frames))
         for f in range(frames):
-            out.paste((pezzo_griglia(src.crop((0,f*S,S,(f+1)*S)),b,a,k,c,riga) if griglia else pezzo(src.crop((0,f*S,S,(f+1)*S)),b,a,k,c)),(0,f*S))
+            fr=src.crop((0,f*S,S,(f+1)*S)); out.paste(pezzo_griglia(fr,b,a,k,c,riga) if griglia else (pezzo_luce(fr,b,a,k,c) if luce else pezzo(fr,b,a,k,c)),(0,f*S))
         out.save(f'{cartella}/{i}.png')
         if mcmeta: shutil.copy(mcmeta,f'{cartella}/{i}.png.mcmeta')
     for nome,blocco,facce in blocchi:
@@ -59,5 +78,5 @@ if __name__=='__main__':
     for ns,cart,c in F:
         n=f'{c}_froglight'; tid=(f'minecraft:block/{n}' if ns=='minecraft' else f'riccos:block/froglight/{n}')
         for parte in ('side','top'):
-            genera(cart+f'{n}_{parte}.png',O+f'froglight/{n}_{parte}',[(f'{n}_{parte}',f'{ns}:{n}',None)],f'{tid}_{parte}',k=3,c=2)
+            genera(cart+f'{n}_{parte}.png',O+f'froglight/{n}_{parte}',[(f'{n}_{parte}',f'{ns}:{n}',None)],f'{tid}_{parte}',k=4,c=1,luce=True)
     json.dump({"pack":{"description":"§driccos's connected §7- vetri e lanterne che si uniscono (serve Continuity)","min_format":97,"max_format":110}},open('/tmp/ctm/pack/pack.mcmeta','w'),ensure_ascii=False)

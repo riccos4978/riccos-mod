@@ -30,7 +30,13 @@ jobs:
           echo "fill 1040 99 1040 1060 99 1060 minecraft:grass_block" >> $F
           echo "fill 1040 100 1040 1060 125 1060 minecraft:air" >> $F
           echo "place feature riccos:baobab 1050 100 1050" >> $F
-          echo "execute if block 1050 100 1050 riccos:baobab_log run say BAOBAB_OK" >> $F
+          echo "scoreboard players set #n t 0" >> $F
+          echo "execute store result score #n t run fill 1040 100 1040 1060 130 1060 minecraft:glass replace riccos:baobab_log" >> $F
+          echo "execute if score #n t matches 20.. run say BAOBAB_OK" >> $F
+          echo "execute if score #n t matches ..19 run say BAOBAB_POCHI" >> $F
+          echo "scoreboard players set #n t 0" >> $F
+          echo "execute store result score #n t run fill 990 100 990 1030 130 1030 minecraft:glass replace riccos:hanging_coconut" >> $F
+          echo "execute if score #n t matches 1.. run say COCCHI_OK" >> $F
           printf 'say FINE\nstop\n' >> $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
           grep -iE "OK|Placed|Failed|place|rovine|ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60

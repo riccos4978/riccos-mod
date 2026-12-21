@@ -28,4 +28,20 @@ for f in sorted(glob.glob(D+'*.nbt')):
             t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana'); b['nbt']=t
         if (x,y,z)==BUCHI.get(os.path.basename(f)): b['state']=Int(aria)
     nome=os.path.basename(f).replace('tana_dappled_forest','dappled_').replace('tana_deserto','deserto_').replace('tana_pale_forest','pale_').replace('tana','tana_')
+    if 'deserto' in nome:
+        # un po' di sabbia diventa sabbia sospetta: solo dove sotto c'è un blocco pieno, così non cade
+        ss=next((i for i,q in enumerate(pal) if str(q['id'])=='minecraft:suspicious_sand'),None)
+        if ss is None: pal.append(Compound({'id':String('minecraft:suspicious_sand'),'properties':Compound({'dusted':String('0')})})); ss=len(pal)-1
+        g={tuple(map(int,b['pos'])):b for b in n['blocks']}
+        def pieno(p): return p in g and str(pal[int(g[p]['state'])]['id']) in ('minecraft:sand','minecraft:sandstone')
+        import random; random.seed(nome)
+        cand=[b for b in n['blocks'] if str(pal[int(b['state'])]['id'])=='minecraft:sand' and int(b['pos'][1])<2 and (int(b['pos'][1])==0 or pieno((int(b['pos'][0]),int(b['pos'][1])-1,int(b['pos'][2]))))]
+        # meglio quelle che toccano l'interno della tana (si vedono da dentro)
+        def interno(b):
+            x,y,z=map(int,b['pos'])
+            return any(str(pal[int(g[q]['state'])]['id'])!='minecraft:sand' and str(pal[int(g[q]['state'])]['id'])!='minecraft:sandstone' for q in [(x+1,y,z),(x-1,y,z),(x,y,z+1),(x,y,z-1),(x,y+1,z)] if q in g)
+        cand.sort(key=lambda b: not interno(b)); scelti=cand[:6]
+        for b in scelti:
+            b['state']=Int(ss); b['nbt']=Compound({'id':String('minecraft:brushable_block'),'LootTable':String('riccos:archaeology/tana_deserto')})
+        print('  sabbia sospetta',len(scelti))
     n.save(OUT+nome); print(nome)

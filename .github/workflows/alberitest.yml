@@ -26,7 +26,7 @@ jobs:
           echo "place feature riccos:palm 1000 100 1000" >> $F
           echo "execute if block 1000 100 1000 riccos:palm_log run say PALMA_OK" >> $F
           echo "place feature riccos:oasi 1015 100 1015" >> $F
-          echo "execute store result score #o t run fill 1003 95 1003 1027 99 1027 minecraft:water replace minecraft:water" >> $F
+          echo "execute store result score #o t run fill 1003 95 1003 1027 99 1027 minecraft:glass replace minecraft:water" >> $F
           echo "execute if score #o t matches 10.. run say OASI_OK" >> $F
           echo "fill 1040 99 1040 1060 99 1060 minecraft:grass_block" >> $F
           echo "fill 1040 100 1040 1060 125 1060 minecraft:air" >> $F

@@ -75,8 +75,10 @@ public class FungoMensola extends HorizontalDirectionalBlock implements net.mine
 
 	@Override
 	protected boolean canSurvive(BlockState s, LevelReader level, BlockPos pos) {
-		BlockState dietro = level.getBlockState(pos.relative(s.getValue(FACING).getOpposite()));
-		return dietro.is(BlockTags.LOGS);
+		// si attacca al lato di qualsiasi blocco pieno (nel mondo nascono comunque solo sui tronchi)
+		Direction f = s.getValue(FACING);
+		BlockPos dietro = pos.relative(f.getOpposite());
+		return level.getBlockState(dietro).isFaceSturdy(level, dietro, f) || level.getBlockState(dietro).is(BlockTags.LOGS);
 	}
 
 	@Override

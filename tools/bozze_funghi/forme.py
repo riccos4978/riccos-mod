@@ -26,8 +26,6 @@ def sanguinello(h=4):
     b=[(0,y,0,'gambo') for y in range(h)]
     for x,z in disco(1): b.append((x,h,z,'cap'))
     for x,z in anello(3,1): b.append((x,h+1,z,'cap'))
-    for x,z in disco(1): 
-        if (x,z)!=(0,0): b.append((x,h+1,z,'cap'))   # conca bassa: solo il centro resta incavato
     return b
 def gallinaccio(h=4,seme=3):
     random.seed(seme); b=[(0,y,0,'gambo') for y in range(h)]

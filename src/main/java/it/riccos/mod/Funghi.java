@@ -98,7 +98,6 @@ public final class Funghi {
 				for (int y = 0; y < h; y++) gambo.add(base.above(y));
 				for (int[] c : disco(1, true)) cappello.add(base.offset(c[0], h, c[1]));
 				for (int[] c : anello(3, 1)) cappello.add(base.offset(c[0], h + 1, c[1]));
-				for (int[] c : disco(1, true)) if (c[0] != 0 || c[1] != 0) cappello.add(base.offset(c[0], h + 1, c[1]));
 			}
 			case "chanterelle" -> {
 				h = 3 + r.nextInt(2);

@@ -4,6 +4,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import terrablender.api.Region;
+import terrablender.api.RegionType;
+import terrablender.api.Regions;
 import terrablender.api.TerraBlenderApi;
 
 /**

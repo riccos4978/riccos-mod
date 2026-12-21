@@ -158,8 +158,12 @@ public final class Costruzione {
 		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
 		"clay_brick.*",
 		// ambra e vetri
-		"amber_(block|stairs|slab|wall)|amber_brick.*", "amber_glass.*", "gridded_glass.*",
-		".*_pillar",
+		"amber_(block|stairs|slab|wall)|amber_brick.*", "amber_glass|amber_glass_pane",
+		"gridded_glass|gridded_glass_pane|tinted_glass_pane|tinted_gridded_glass|tinted_gridded_glass_pane",
+		// colonne nell'ordine delle pietre vanilla
+		"stone_pillar|granite_pillar|diorite_pillar|andesite_pillar|deepslate_pillar|tuff_pillar|dripstone_pillar|sandstone_pillar|red_sandstone_pillar|mud_pillar|ferruginous_mud_pillar|prismarine_pillar|blackstone_pillar|end_stone_pillar|cinnabar_pillar|sulfur_pillar",
+		// scale, lastre e muretti che mancavano in vanilla, nell'ordine dei materiali vanilla
+		"(stone|smooth_stone)_(stairs|slab|wall)|polished_(granite|diorite|andesite)_wall|deepslate_(stairs|slab|wall)|(cut_|smooth_)?(red_)?sandstone_(stairs|slab|wall)|(prismarine_brick|dark_prismarine)_wall|netherrack_(stairs|slab|wall)|end_stone_(stairs|slab|wall)|purpur_wall|(smooth_)?quartz(_brick)?_(stairs|slab|wall)|cut_copper_wall|exposed_cut_copper_wall|weathered_cut_copper_wall|oxidized_cut_copper_wall|waxed_cut_copper_wall|waxed_exposed_cut_copper_wall|waxed_weathered_cut_copper_wall|waxed_oxidized_cut_copper_wall|packed_mud_(stairs|slab|wall)|salt_(stairs|slab|wall)|thatch_(stairs|slab|wall)",
 		".*_(stairs|slab|wall)",
 		"sabuulum_slate|thatch.*|straw_bale"};
 	/** Scheda dei colorati: pannelli, tegole, terracotta, mattoni di terracotta, mattoni, mattoni di fango, cemento. */
@@ -271,7 +275,7 @@ public final class Costruzione {
 		for (int i = 0; i < FORME.length; i++) if (n.equals(FORME[i]) || n.endsWith("_" + FORME[i])) forma = i;
 		if (forma != 99 && m.endsWith("_" + FORME[forma])) m = m.substring(0, m.length() - FORME[forma].length() - 1);
 		else if (forma != 99 && FORME[forma].startsWith("stripped_")) m = m.substring(0, m.lastIndexOf('_'));
-		String ml = m.replaceFirst("^(hollow|carved|cancello_largo)_", "").replaceFirst("_(log|stem|block)$", "");
+		String ml = m.replaceFirst("^(hollow|carved|cancello_largo|credenza)_", "").replaceFirst("_(log|stem|block)$", "");
 		for (int i = 0; i < LEGNI.length; i++) if ((ml.equals(LEGNI[i]) || ml.startsWith(LEGNI[i] + "_")) && (leg == 99 || LEGNI[i].length() > LEGNI[leg].length())) leg = i;
 		String mat = leg != 99 ? String.format("%02d", leg) : m;
 		// senza colore prima di tutti i colori (candelabro, poi candelabro bianco...)
@@ -303,7 +307,7 @@ public final class Costruzione {
 							case "colorati" -> GRUPPI_COLORATI;
 							default -> GRUPPI_CERAMICA;
 						};
-						boolean forme = !sc[0].equals("cucina");
+						boolean forme = true;
 						// ordine: gruppo, poi l'ordine delle voci scritte nel gruppo, poi materiale/forma/colore (mai alfabetico puro)
 						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
 							.thenComparingInt(i -> posto(g, BuiltInRegistries.ITEM.getKey(i).getPath()))

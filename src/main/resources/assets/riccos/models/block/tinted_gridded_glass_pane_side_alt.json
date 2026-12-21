@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side_alt",
+ "textures": {
+  "pane": "riccos:block/vetro_quadretti/tinted_gridded_glass",
+  "edge": "riccos:block/vetro_quadretti/tinted_glass_pane_top"
+ }
+}

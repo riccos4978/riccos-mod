@@ -138,6 +138,10 @@ public class Ambra {
 			Fango.blocco(v, p -> new TransparentBlock(p) {}, Blocks.GLASS);
 			Fango.blocco(v + "_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 		}
+		// vetro oscurato: il pannello che manca in vanilla, e la versione a quadretti (blocca la luce come quello vanilla)
+		Fango.blocco("tinted_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		Fango.blocco("tinted_gridded_glass", net.minecraft.world.level.block.TintedGlassBlock::new, Blocks.TINTED_GLASS);
+		Fango.blocco("tinted_gridded_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 
 		torcia("amber", ParticleTypes.FLAME);
 		torcia("sulfur", FIAMMA_ZOLFO);

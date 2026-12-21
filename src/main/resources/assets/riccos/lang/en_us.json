@@ -2237,5 +2237,11 @@
   "block.riccos.pink_froglight": "Pink Froglight",
   "item.riccos.pink_froglight": "Pink Froglight",
   "block.riccos.onion_flower": "Onion Flower",
-  "block.riccos.potted_onion_flower": "Potted Onion Flower"
+  "block.riccos.potted_onion_flower": "Potted Onion Flower",
+  "block.riccos.tinted_glass_pane": "Tinted Glass Pane",
+  "item.riccos.tinted_glass_pane": "Tinted Glass Pane",
+  "block.riccos.tinted_gridded_glass": "Tinted Gridded Glass",
+  "item.riccos.tinted_gridded_glass": "Tinted Gridded Glass",
+  "block.riccos.tinted_gridded_glass_pane": "Tinted Gridded Glass Pane",
+  "item.riccos.tinted_gridded_glass_pane": "Tinted Gridded Glass Pane"
 }

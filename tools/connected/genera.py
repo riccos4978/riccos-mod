@@ -80,12 +80,13 @@ if __name__=='__main__':
     genera(V+'sea_lantern.png',O+'sea_lantern',[('sea_lantern','minecraft:sea_lantern',None)],'minecraft:block/sea_lantern',k=4,c=2,mcmeta=V+'sea_lantern.png.mcmeta')
     genera(R+'ambra/amber_glass.png',O+'amber_glass',[('amber_glass','riccos:amber_glass',None),('amber_glass_pane','riccos:amber_glass_pane','sides')],'riccos:block/ambra/amber_glass',griglia=True,riga=5)
     genera(R+'vetro_quadretti/gridded_glass.png',O+'gridded_glass',[('gridded_glass','riccos:gridded_glass',None),('gridded_glass_pane','riccos:gridded_glass_pane','sides')],'riccos:block/vetro_quadretti/gridded_glass',griglia=True)
+    genera(R+'vetro_quadretti/tinted_gridded_glass.png',O+'tinted_gridded_glass',[('tinted_gridded_glass','riccos:tinted_gridded_glass',None),('tinted_gridded_glass_pane','riccos:tinted_gridded_glass_pane','sides')],'riccos:block/vetro_quadretti/tinted_gridded_glass',griglia=True)
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_gridded_glass'
         genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n,griglia=True)
     # vetri vanilla (normale, oscurato e i 16 colorati, con i pannelli)
     genera(V+'glass.png',O+'vetro/glass',[('glass','minecraft:glass',None),('glass_pane','minecraft:glass_pane','sides')],'minecraft:block/glass')
-    genera(V+'tinted_glass.png',O+'vetro/tinted_glass',[('tinted_glass','minecraft:tinted_glass',None)],'minecraft:block/tinted_glass')
+    genera(V+'tinted_glass.png',O+'vetro/tinted_glass',[('tinted_glass','minecraft:tinted_glass',None),('tinted_glass_pane','riccos:tinted_glass_pane','sides')],'minecraft:block/tinted_glass')
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_glass'
         genera(V+f'{n}.png',O+f'vetro/{n}',[(n,'minecraft:'+n,None),(n+'_pane','minecraft:'+n+'_pane','sides')],'minecraft:block/'+n)

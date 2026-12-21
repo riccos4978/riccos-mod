@@ -50,6 +50,13 @@ for f in sorted(glob.glob(D+'*.nbt')):
                 erbe=[b for b in tetto if int(b['state'])==erba]; random.shuffle(erbe)
                 for b in erbe[:2]: b['state']=Int(idx2(tipo))
     if 'deserto' in nome:
+        # pochissima terra brulla sul tetto (2 blocchi di sabbia), come segno della tana
+        import random; random.seed(nome+'brulla')
+        sy=int(n['size'][1])-1
+        cd=next((i for i,q in enumerate(pal) if str(q['id'])=='minecraft:coarse_dirt'),None)
+        if cd is None: pal.append(Compound({'id':String('minecraft:coarse_dirt')})); cd=len(pal)-1
+        sab=[b for b in n['blocks'] if int(b['pos'][1])==sy and str(pal[int(b['state'])]['id'])=='minecraft:sand']; random.shuffle(sab)
+        for b in sab[:2]: b['state']=Int(cd)
         # un po' di sabbia diventa sabbia sospetta: solo dove sotto c'è un blocco pieno, così non cade
         ss=next((i for i,q in enumerate(pal) if str(q['id'])=='minecraft:suspicious_sand'),None)
         if ss is None: pal.append(Compound({'id':String('minecraft:suspicious_sand'),'properties':Compound({'dusted':String('0')})})); ss=len(pal)-1

@@ -202,6 +202,9 @@ public final class Natura2 {
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		aggiungi("palme_spiaggia", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
+		aggiungi("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
+		aggiungi("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		aggiungi("baobab_savana", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));

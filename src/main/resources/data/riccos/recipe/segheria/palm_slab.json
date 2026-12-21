@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:palm_planks",
+ "result": {
+  "id": "riccos:palm_slab",
+  "count": 2
+ }
+}

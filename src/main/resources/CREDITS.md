@@ -5,3 +5,6 @@
 - Texture del legno di baobab (tronco, assi, foglie, arboscello, porta, botola, mensola, cartelli, barche):
   dalla mod **Nekomas Fixed** di Green_Jab, licenza MIT. Le texture derivate (falò, ceppo, persiana,
   credenza, legno intagliato) sono ricolorate a partire da quelle del salice.
+- Texture della palma e del cocco (tronco, assi, foglie, germoglio, porta, botola, mensola, cartelli, barche,
+  cocco appeso, fetta di cocco): dalla mod **Ecologics** (SameButDifferent e altri), licenza MIT.
+  Le foglie sono state colorate di verde; le texture derivate sono ricolorate da quelle del salice.

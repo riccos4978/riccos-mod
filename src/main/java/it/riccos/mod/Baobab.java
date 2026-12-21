@@ -105,7 +105,12 @@ public final class Baobab {
 					}
 			}
 		}
-		// distanza delle foglie dal legno, come gli alberi vanilla: così non si seccano e si staccano bene quando tagli
+		metteFoglie(l, legni, messe, foglie);
+		return true;
+	}
+
+	/** Distanza delle foglie dal legno, come gli alberi vanilla: così non si seccano e si staccano bene quando tagli. */
+	static void metteFoglie(WorldGenLevel l, Set<BlockPos> legni, Set<BlockPos> messe, Block foglie) {
 		Map<BlockPos, Integer> dist = new HashMap<>();
 		ArrayDeque<BlockPos> coda = new ArrayDeque<>();
 		for (BlockPos p : legni) {
@@ -129,6 +134,9 @@ public final class Baobab {
 			if (d == null) continue; // troppo lontana dal legno: niente foglia
 			l.setBlock(p, foglie.defaultBlockState().setValue(LeavesBlock.DISTANCE, d).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
-		return true;
+	}
+
+	static boolean liberoPub(WorldGenLevel l, BlockPos p) {
+		return libero(l, p);
 	}
 }

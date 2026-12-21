@@ -100,6 +100,7 @@ public final class Pietre {
 		Fango.blocco("carved_poplar", Block::new, v("poplar_planks"));
 		Fango.blocco("carved_willow", Block::new, Blocks.OAK_PLANKS);
 		Fango.blocco("carved_baobab", Block::new, Blocks.OAK_PLANKS);
+		Fango.blocco("carved_palm", Block::new, Blocks.OAK_PLANKS);
 		Fango.blocco("carved_charcoal", Block::new, Blocks.OAK_PLANKS);
 		for (int i = 0; i < PILASTRI.length; i++) {
 			String n = PILASTRI[i];

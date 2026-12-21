@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "S": "riccos:palm_slab",
+  "T": "riccos:palm_trapdoor"
+ },
+ "pattern": [
+  "SSS",
+  "T T",
+  "SSS"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:credenza_palm"
+ }
+}

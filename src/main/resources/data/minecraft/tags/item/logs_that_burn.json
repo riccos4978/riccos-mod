@@ -2,6 +2,7 @@
  "replace": false,
  "values": [
   "#riccos:willow_logs",
+  "#riccos:palm_logs",
   "#riccos:baobab_logs"
  ]
 }

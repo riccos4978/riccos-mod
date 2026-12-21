@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "riccos:coconut_slice",
+       "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+         "items": "#minecraft:axes"
+        }
+       },
+       "modifier": {
+        "type": "minecraft:set_count",
+        "count": 2
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:coconut"
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "riccos:hanging_coconut",
+     "properties": {
+      "age": "2"
+     }
+    }
+   ]
+  }
+ ]
+}

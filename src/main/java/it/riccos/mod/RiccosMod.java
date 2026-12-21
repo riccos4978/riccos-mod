@@ -342,6 +342,7 @@ public class RiccosMod implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
 		Salice.registra();
+		Palma.registra();
 		Carbonizzato.registra();
 		Tela.registra();
 		Legna.registra();

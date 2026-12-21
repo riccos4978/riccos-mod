@@ -81,7 +81,13 @@ public final class Salice {
 		Block leaves = blocco(w + "_leaves", p -> new UntintedParticleLeavesBlock(0.01F, net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle), java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
-		blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {}, come(Blocks.OAK_SAPLING), NATURA);
+		boolean sabbia = w.equals("palm");
+		blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {
+			@Override
+			protected boolean mayPlaceOn(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos pos) {
+				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND));
+			}
+		}, come(Blocks.OAK_SAPLING), NATURA);
 		if (tralci) TRALCI = blocco(w + "_fronds", TralciBlock::new, come(Blocks.VINE), NATURA);
 
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);
@@ -101,6 +107,7 @@ public final class Salice {
 	public static void registra() {
 		legno("willow", 0xFF4E6E22, true);
 		legno("baobab", 0xFF6E8A2C, false);
+		legno("palm", 0xFF5E8C2E, false);
 		TralciDecorator.TIPO = Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, id("tralci"),
 			new net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<>(TralciDecorator.CODEC));
 

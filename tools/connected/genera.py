@@ -54,4 +54,10 @@ if __name__=='__main__':
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_gridded_glass'
         genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n,griglia=True)
+    # froglight: le 3 vanilla e le 13 colorate della mod, sia il lato che la cima
+    F=[('minecraft',V,c) for c in ('ochre','verdant','pearlescent')]+[('riccos',R+'froglight/',c) for c in ('white','light_gray','gray','black','brown','red','orange','lime','cyan','light_blue','blue','magenta','pink')]
+    for ns,cart,c in F:
+        n=f'{c}_froglight'; tid=(f'minecraft:block/{n}' if ns=='minecraft' else f'riccos:block/froglight/{n}')
+        for parte in ('side','top'):
+            genera(cart+f'{n}_{parte}.png',O+f'froglight/{n}_{parte}',[(f'{n}_{parte}',f'{ns}:{n}',None)],f'{tid}_{parte}',k=3,c=2)
     json.dump({"pack":{"description":"§driccos's connected §7- vetri e lanterne che si uniscono (serve Continuity)","min_format":97,"max_format":110}},open('/tmp/ctm/pack/pack.mcmeta','w'),ensure_ascii=False)

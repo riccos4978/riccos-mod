@@ -17,13 +17,20 @@ def pezzo(base,bordi,angoli,k,c):
     for a,(x,y),lati in (('a',(0,0),'TL'),('b',(S-c,0),'TR'),('c',(0,S-c),'BL'),('d',(S-c,S-c),'BR')):
         if a in angoli and not any(l in bordi for l in lati): im.paste(base.crop((x,y,x+c,y+c)),(x,y))
     return im
-def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None):
+def pezzo_griglia(base,bordi,angoli,k,c):
+    """vetro a quadretti: la cornice in alto e a sinistra resta (fa da riga della griglia),
+    quella a destra e in basso sparisce dove c'è un vicino, così i quadretti restano quadretti."""
+    S=base.size[0]; im=base.copy()
+    if 'R' not in bordi: im.paste(im.crop((S-2,0,S-1,S)),(S-1,0))
+    if 'B' not in bordi: im.paste(im.crop((0,S-2,S,S-1)),(0,S-1))
+    return im
+def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None, griglia=False):
     os.makedirs(cartella,exist_ok=True)
     src=Image.open(base_png).convert('RGBA'); S=src.size[0]; frames=src.size[1]//S
     for i,(b,a) in enumerate(TILES):
         out=Image.new('RGBA',(S,S*frames))
         for f in range(frames):
-            out.paste(pezzo(src.crop((0,f*S,S,(f+1)*S)),b,a,k,c),(0,f*S))
+            out.paste((pezzo_griglia if griglia else pezzo)(src.crop((0,f*S,S,(f+1)*S)),b,a,k,c),(0,f*S))
         out.save(f'{cartella}/{i}.png')
         if mcmeta: shutil.copy(mcmeta,f'{cartella}/{i}.png.mcmeta')
     for nome,blocco,facce in blocchi:
@@ -35,9 +42,9 @@ if __name__=='__main__':
     O='/tmp/ctm/pack/assets/minecraft/optifine/ctm/'
     shutil.rmtree('/tmp/ctm/pack',ignore_errors=True)
     genera(V+'sea_lantern.png',O+'sea_lantern',[('sea_lantern','minecraft:sea_lantern',None)],'minecraft:block/sea_lantern',k=4,c=2,mcmeta=V+'sea_lantern.png.mcmeta')
-    genera(R+'ambra/amber_glass.png',O+'amber_glass',[('amber_glass','riccos:amber_glass',None),('amber_glass_pane','riccos:amber_glass_pane','sides')],'riccos:block/ambra/amber_glass')
-    genera(R+'vetro_quadretti/gridded_glass.png',O+'gridded_glass',[('gridded_glass','riccos:gridded_glass',None),('gridded_glass_pane','riccos:gridded_glass_pane','sides')],'riccos:block/vetro_quadretti/gridded_glass')
+    genera(R+'ambra/amber_glass.png',O+'amber_glass',[('amber_glass','riccos:amber_glass',None),('amber_glass_pane','riccos:amber_glass_pane','sides')],'riccos:block/ambra/amber_glass',griglia=True)
+    genera(R+'vetro_quadretti/gridded_glass.png',O+'gridded_glass',[('gridded_glass','riccos:gridded_glass',None),('gridded_glass_pane','riccos:gridded_glass_pane','sides')],'riccos:block/vetro_quadretti/gridded_glass',griglia=True)
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_gridded_glass'
-        genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n)
+        genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n,griglia=True)
     json.dump({"pack":{"description":"§driccos's connected §7- vetri e lanterne che si uniscono (serve Continuity)","min_format":97,"max_format":110}},open('/tmp/ctm/pack/pack.mcmeta','w'),ensure_ascii=False)

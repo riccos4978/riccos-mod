@@ -14,6 +14,8 @@ for f in sorted(glob.glob(D+'*.nbt')):
     for b in n['blocks']:
         nm=str(pal[int(b['state'])]['id']); x,y,z=map(int,b['pos'])
         if nm=='minecraft:structure_block': b['state']=Int(terra); b.pop('nbt',None)
+        if nm=='riccos:suspicious_dirt':
+            t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana'); b['nbt']=t
         if (x,y,z)==(5,2,3) and os.path.basename(f) in ('tana1.nbt','tana2.nbt','tana3.nbt','tana4.nbt','tana_dappled_forest1.nbt','tana_dappled_forest2.nbt'):
             b['state']=Int(aria)
     nome=os.path.basename(f).replace('tana_dappled_forest','dappled_').replace('tana','tana_')

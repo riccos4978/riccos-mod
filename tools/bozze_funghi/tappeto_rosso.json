@@ -1,0 +1,1 @@
+{"textures": {"cappello": "t_rosso_cappello", "sotto": "t_rosso_sotto", "gambo": "t_rosso_gambo"}, "pos": {"1": [[2, 3, true], [5, 6, false]], "2": [[3, 11, false], [5, 13, true], [1, 14, false]], "3": [[11, 10, true], [14, 13, false]], "4": [[10, 5, false], [13, 2, true]]}}

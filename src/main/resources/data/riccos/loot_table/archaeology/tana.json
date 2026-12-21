@@ -7,7 +7,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:stick",
-     "weight": 12,
+     "weight": 18,
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -16,11 +16,6 @@
        "max": 2
       }
      }
-    },
-    {
-     "type": "minecraft:item",
-     "name": "riccos:rametti",
-     "weight": 6
     },
     {
      "type": "minecraft:item",

@@ -11,9 +11,15 @@ for f in sorted(glob.glob(D+'*.nbt')):
             if str(p['id'])==nome and 'properties' not in p: return i
         pal.append(Compound({'id':String(nome)})); return len(pal)-1
     terra=idx('minecraft:dirt'); aria=idx('minecraft:air')
+    sosp=next((i for i,p in enumerate(pal) if str(p['id'])=='riccos:suspicious_dirt'),None)
+    if sosp is None:
+        pal.append(Compound({'id':String('riccos:suspicious_dirt'),'properties':Compound({'dusted':String('0')})})); sosp=len(pal)-1
     for b in n['blocks']:
         nm=str(pal[int(b['state'])]['id']); x,y,z=map(int,b['pos'])
         if nm=='minecraft:structure_block': b['state']=Int(terra); b.pop('nbt',None)
+        if nm=='minecraft:gravel':
+            # la ghiaia diventa terra sospetta (richiesta di Riccardo)
+            b['state']=Int(sosp); nm='riccos:suspicious_dirt'
         if nm=='riccos:suspicious_dirt':
             t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana'); b['nbt']=t
         if (x,y,z)==(5,2,3) and os.path.basename(f) in ('tana1.nbt','tana2.nbt','tana3.nbt','tana4.nbt','tana_dappled_forest1.nbt','tana_dappled_forest2.nbt'):

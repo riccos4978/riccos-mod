@@ -128,6 +128,7 @@ public final class Costruzione {
 			|| n.matches("barile_.*|rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat")) return "decorazioni";
 		if (n.matches(".*(coccio|sherd|vaso|tornio|forno_vasaio|mattone_crudo|fioriera).*")) return "ceramica";
 		if (n.matches("(amber|sulfur)_(torch|lantern)|gold_chain|.*_item_frame")) return "decorazioni";
+		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*")) return "cucina";
 		if (n.matches("volcanic_ash|coconut|coconut_slice|suspicious_.*|chanterelle.*|porcini.*|green_russula.*|saffron_milk_cap.*|.*_mushroom_carpet|cremino_carpet|prugnolo_carpet|.*shelf_fungus|pale_shelf_mushroom")) return "natura";
 		if (n.matches(".*campfire|pennello_.*|abbeveratoio|cancello_largo_.*")) return "decorazioni";
 		if (n.matches("falce_.*")) return "natura";
@@ -178,21 +179,36 @@ public final class Costruzione {
 		"baobab_(leaves|sapling)",
 		"(stripped_)?palm_(log|wood)|palm_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"palm_(leaves|sapling)",
-		"charcoal_.*",
+		"charcoal_(?!stump).*",
 		"(stripped_)?hollow_.*",
 		"segheria", ".*_stump", "carved_.*"};
 	static final String[] GRUPPI_NATURA = {
 		"camomilla|lavanda|lavanda_alta|stella_alpina|yellow_orchid|pink_orchid|white_orchid|fiore_deserto_.*|yellow_cactus_flower|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",
 		"wild_.*",
-		"rich_soil.*|organic_compost|.*_mushroom_colony|ferruginous_dirt|salgemma",
-		"fungo_mensola.*",
-		"nido_gallina", "foglie_secche_.*", ".*_moss_(block|carpet)|.*_shrub", "snowy_spruce_leaves", ".*_pebbles",
-		".*_coral.*", "volcanic_ash", "falce_.*"};
+		"rich_soil.*|organic_compost|ferruginous_dirt|salgemma",
+		// funghi: piccoli, tappeti, a mensola, colonie, blocchi giganti
+		"porcini|green_russula|saffron_milk_cap|chanterelle",
+		"red_mushroom_carpet|brown_mushroom_carpet|porcini_carpet|chanterelle_carpet|cremino_carpet|prugnolo_carpet",
+		"banded_shelf_fungus|golden_shelf_fungus|pale_shelf_mushroom|fungo_mensola.*",
+		"brown_mushroom_colony|red_mushroom_colony",
+		"porcini_block|green_russula_block|saffron_milk_cap_block|chanterelle_block",
+		"nido_gallina", "foglie_secche_.*", ".*_moss_block|.*_moss_carpet", ".*_shrub", "snowy_spruce_leaves", ".*_pebbles",
+		"coconut|coconut_slice",
+		// coralli: prima i vivi poi i morti, per ognuno corallo, ventaglio, blocco
+		"lime_coral|green_coral|turquoise_coral|light_blue_coral|orange_coral",
+		"lime_coral_fan|green_coral_fan|turquoise_coral_fan|light_blue_coral_fan|orange_coral_fan",
+		"lime_coral_block|green_coral_block|turquoise_coral_block|light_blue_coral_block|orange_coral_block",
+		"dead_lime_coral|dead_green_coral|dead_turquoise_coral|dead_light_blue_coral|dead_orange_coral",
+		"dead_lime_coral_fan|dead_green_coral_fan|dead_turquoise_coral_fan|dead_light_blue_coral_fan|dead_orange_coral_fan",
+		"dead_lime_coral_block|dead_green_coral_block|dead_turquoise_coral_block|dead_light_blue_coral_block|dead_orange_coral_block",
+		"suspicious_dirt|suspicious_end_stone|volcanic_ash",
+		"falce_rame|falce_ferro|falce_oro|falce_diamante|falce_netherite"};
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello_paglia", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio|cancello_largo_.*"};
+		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio|cancello_largo_.*",
+		COLORATI.replace(".*", "item_frame"), COLORATI.replace(".*", "glow_item_frame")};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
@@ -249,6 +265,7 @@ public final class Costruzione {
 	/** Chiave d'ordine dentro al gruppo: materiale (legni nell'ordine vanilla), poi forma, poi colore. */
 	static String chiave(String n) {
 		int col = 99, leg = 99, forma = 99;
+		String nn = n;
 		String m = n.replace("stripped_", "");
 		for (int i = 0; i < COLORI.length; i++) if (m.startsWith(COLORI[i] + "_") && (col == 99 || COLORI[i].length() > COLORI[col].length())) col = i;
 		if (col != 99) m = m.substring(COLORI[col].length() + 1);
@@ -257,9 +274,11 @@ public final class Costruzione {
 		for (int i = 0; i < FORME.length; i++) if (n.equals(FORME[i]) || n.endsWith("_" + FORME[i])) forma = i;
 		if (forma != 99 && m.endsWith("_" + FORME[forma])) m = m.substring(0, m.length() - FORME[forma].length() - 1);
 		else if (forma != 99 && FORME[forma].startsWith("stripped_")) m = m.substring(0, m.lastIndexOf('_'));
-		for (int i = 0; i < LEGNI.length; i++) if ((m.equals(LEGNI[i]) || m.startsWith(LEGNI[i] + "_")) && (leg == 99 || LEGNI[i].length() > LEGNI[leg].length())) leg = i;
-		String mat = leg != 99 && !m.startsWith("hollow") ? String.format("%02d", leg) : m;
-		return mat + "|" + String.format("%02d|%02d", forma == 99 ? 0 : forma, col) + "|" + n;
+		String ml = m.replaceFirst("^(hollow|carved|cancello_largo)_", "").replaceFirst("_(log|stem|block)$", "");
+		for (int i = 0; i < LEGNI.length; i++) if ((ml.equals(LEGNI[i]) || ml.startsWith(LEGNI[i] + "_")) && (leg == 99 || LEGNI[i].length() > LEGNI[leg].length())) leg = i;
+		String mat = leg != 99 ? String.format("%02d", leg) : m;
+		// senza colore prima di tutti i colori (candelabro, poi candelabro bianco...)
+		return mat + "|" + String.format("%02d|%02d", forma == 99 ? 0 : forma, col == 99 ? -1 : col) + "|" + n;
 	}
 
 	public static void schedaCreativo() {

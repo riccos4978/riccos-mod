@@ -42,7 +42,7 @@ if __name__=='__main__':
     O='/tmp/ctm/pack/assets/minecraft/optifine/ctm/'
     shutil.rmtree('/tmp/ctm/pack',ignore_errors=True)
     genera(V+'sea_lantern.png',O+'sea_lantern',[('sea_lantern','minecraft:sea_lantern',None)],'minecraft:block/sea_lantern',k=4,c=2,mcmeta=V+'sea_lantern.png.mcmeta')
-    genera(R+'ambra/amber_glass.png',O+'amber_glass',[('amber_glass','riccos:amber_glass',None),('amber_glass_pane','riccos:amber_glass_pane','sides')],'riccos:block/ambra/amber_glass',griglia=True)
+    genera(R+'ambra/amber_glass.png',O+'amber_glass',[('amber_glass','riccos:amber_glass',None),('amber_glass_pane','riccos:amber_glass_pane','sides')],'riccos:block/ambra/amber_glass')
     genera(R+'vetro_quadretti/gridded_glass.png',O+'gridded_glass',[('gridded_glass','riccos:gridded_glass',None),('gridded_glass_pane','riccos:gridded_glass_pane','sides')],'riccos:block/vetro_quadretti/gridded_glass',griglia=True)
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_gridded_glass'

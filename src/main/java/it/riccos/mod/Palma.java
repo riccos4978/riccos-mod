@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -52,17 +51,11 @@ public final class Palma {
 	/** Cocco appeso sotto le foglie: cresce in tre stadi, quando è maturo ogni tanto cade da solo. */
 	public static class Cocco extends Block {
 		public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
-		public static final MapCodec<Cocco> CODEC = simpleCodec(Cocco::new);
 		private static final VoxelShape[] FORME = {Block.box(5, 9, 5, 11, 16, 11), Block.box(4, 6, 4, 12, 16, 12), Block.box(3, 3, 3, 13, 16, 13)};
 
 		public Cocco(BlockBehaviour.Properties p) {
 			super(p);
 			registerDefaultState(stateDefinition.any().setValue(AGE, 0));
-		}
-
-		@Override
-		protected MapCodec<? extends Block> codec() {
-			return CODEC;
 		}
 
 		@Override

@@ -1,0 +1,20 @@
+# Prepara le tane di Riccardo: via lo structure block (diventa terra) e, per quelle con l'entrata di lato,
+# un buco nel tetto proprio sopra l'entrata: da fuori si vede solo un blocco aperto.
+import nbtlib, glob, os
+from nbtlib import Int, String, Compound
+D='/home/claude/riccos-mod/tools/strutture_da_fare/tane/'; OUT='/home/claude/riccos-mod/src/main/resources/data/riccos/structure/tane/'
+os.makedirs(OUT,exist_ok=True)
+for f in sorted(glob.glob(D+'*.nbt')):
+    n=nbtlib.load(f); pal=n['palette']
+    def idx(nome):
+        for i,p in enumerate(pal):
+            if str(p['id'])==nome and 'properties' not in p: return i
+        pal.append(Compound({'id':String(nome)})); return len(pal)-1
+    terra=idx('minecraft:dirt'); aria=idx('minecraft:air')
+    for b in n['blocks']:
+        nm=str(pal[int(b['state'])]['id']); x,y,z=map(int,b['pos'])
+        if nm=='minecraft:structure_block': b['state']=Int(terra); b.pop('nbt',None)
+        if (x,y,z)==(5,2,3) and os.path.basename(f) in ('tana1.nbt','tana2.nbt','tana3.nbt','tana4.nbt','tana_dappled_forest1.nbt','tana_dappled_forest2.nbt'):
+            b['state']=Int(aria)
+    nome=os.path.basename(f).replace('tana_dappled_forest','dappled_').replace('tana','tana_')
+    n.save(OUT+nome); print(nome)

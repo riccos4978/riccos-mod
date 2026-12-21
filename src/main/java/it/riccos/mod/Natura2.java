@@ -148,6 +148,8 @@ public final class Natura2 {
 		feature("coralli_nuovi", Natura2::coralli);
 		feature("foglie_verdi", Natura2::foglieVerdi);
 		feature("campo_lavanda_pieno", Natura2::campoLavanda);
+		feature("tane", (l, r, o) -> tana(l, r, o, new String[]{"tana_1", "tana_2", "tana_3", "tana_4", "tana_5", "tana_6"}));
+		feature("tane_dappled", (l, r, o) -> tana(l, r, o, new String[]{"dappled_1", "dappled_2", "dappled_3"}));
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
@@ -162,6 +164,9 @@ public final class Natura2 {
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+		aggiungi("tane", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW))
+			.and(BiomeSelectors.excludeByKey(dappled)));
+		aggiungi("tane_dappled", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(dappled));
 		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
@@ -317,6 +322,40 @@ public final class Natura2 {
 			fatto = true;
 		}
 		return fatto;
+	}
+
+	/** Dov'è il buco d'entrata di ogni tana (nel tetto, strato 2). */
+	private static final java.util.Map<String, BlockPos> BUCHI = java.util.Map.of(
+		"tana_1", new BlockPos(5, 2, 3), "tana_2", new BlockPos(5, 2, 3), "tana_3", new BlockPos(5, 2, 3), "tana_4", new BlockPos(5, 2, 3),
+		"tana_5", new BlockPos(3, 2, 2), "tana_6", new BlockPos(3, 2, 2),
+		"dappled_1", new BlockPos(5, 2, 3), "dappled_2", new BlockPos(5, 2, 3), "dappled_3", new BlockPos(1, 2, 1));
+
+	/** Tana sottoterra: il tetto della tana diventa il terreno, da fuori si vede solo il buco d'entrata. */
+	private static boolean tana(WorldGenLevel l, RandomSource r, BlockPos o, String[] tane) {
+		String nome = tane[r.nextInt(tane.length)];
+		var tpl = l.getLevel().getServer().getStructureTemplateManager().get(id("tane/" + nome));
+		if (tpl.isEmpty()) return false;
+		BlockPos su = terreno(l, new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8)));
+		BlockPos suolo = su.below();
+		if (!l.getBlockState(suolo).is(Blocks.GRASS_BLOCK) && !l.getBlockState(suolo).is(Blocks.PODZOL) && !l.getBlockState(suolo).is(Blocks.MOSS_BLOCK)) return false;
+		var rot = net.minecraft.world.level.block.Rotation.getRandom(r);
+		var imp = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setRotation(rot).setIgnoreEntities(true);
+		// terreno abbastanza piatto: controllo i quattro angoli (girati come la tana)
+		BlockPos base = suolo.below(2);
+		var dim = tpl.get().getSize();
+		for (BlockPos c : new BlockPos[]{new BlockPos(0, 0, 0), new BlockPos(dim.getX() - 1, 0, 0), new BlockPos(0, 0, dim.getZ() - 1), new BlockPos(dim.getX() - 1, 0, dim.getZ() - 1)}) {
+			BlockPos q = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(c, net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
+			int h = terreno(l, q).getY() - 1;
+			if (Math.abs(h - suolo.getY()) > 1) return false;
+		}
+		tpl.get().placeInWorld(l, base, base, imp, r, 2);
+		// sopra il buco via erba, fiori, sassi e simili, così si vede
+		BlockPos buco = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(BUCHI.get(nome), net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
+		for (int k = 1; k <= 2; k++) {
+			BlockState s = l.getBlockState(buco.above(k));
+			if (!s.isAir() && (s.canBeReplaced() || s.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || s.is(Blocks.SNOW))) l.setBlock(buco.above(k), Blocks.AIR.defaultBlockState(), 2);
+		}
+		return true;
 	}
 
 	static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "lavender_fields"));

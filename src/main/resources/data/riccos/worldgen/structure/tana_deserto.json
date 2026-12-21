@@ -1,0 +1,12 @@
+{
+  "type": "riccos:tana",
+  "biomes": "#riccos:has_structure/tana_deserto",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "tane": [
+    "deserto_1",
+    "deserto_2",
+    "deserto_3"
+  ]
+}

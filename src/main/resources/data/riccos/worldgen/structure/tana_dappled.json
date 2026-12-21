@@ -1,0 +1,12 @@
+{
+  "type": "riccos:tana",
+  "biomes": "#riccos:has_structure/tana_dappled",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "tane": [
+    "dappled_1",
+    "dappled_2",
+    "dappled_3"
+  ]
+}

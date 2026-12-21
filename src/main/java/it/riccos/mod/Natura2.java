@@ -157,15 +157,6 @@ public final class Natura2 {
 		feature("coralli_nuovi", Natura2::coralli);
 		feature("foglie_verdi", Natura2::foglieVerdi);
 		feature("campo_lavanda_pieno", Natura2::campoLavanda);
-		feature("tane", (l, r, o) -> tana(l, r, o, new String[]{"tana_1", "tana_2", "tana_3", "tana_4", "tana_5", "tana_6"}));
-		feature("tane_dappled", (l, r, o) -> tana(l, r, o, new String[]{"dappled_1", "dappled_2", "dappled_3"}));
-		feature("tane_neve", (l, r, o) -> tana(l, r, o, new String[]{"neve_1", "neve_2", "neve_3", "neve_4", "neve_5", "neve_6"}));
-		feature("tane_deserto", (l, r, o) -> tana(l, r, o, new String[]{"deserto_1", "deserto_2", "deserto_3"}));
-		// la pale_3 ha il cuore del creaking: rarissima (1 su 31 tane del pale garden)
-		String[] pale = new String[31];
-		for (int i = 0; i < 30; i++) pale[i] = i % 2 == 0 ? "pale_1" : "pale_2";
-		pale[30] = "pale_3";
-		feature("tane_pale", (l, r, o) -> tana(l, r, o, pale));
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
@@ -211,12 +202,6 @@ public final class Natura2 {
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
-		aggiungi("tane", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW))
-			.and(BiomeSelectors.excludeByKey(dappled, Biomes.PALE_GARDEN, Biomes.GROVE)));
-		aggiungi("tane_neve", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE));
-		aggiungi("tane_dappled", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(dappled));
-		aggiungi("tane_deserto", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.DESERT));
-		aggiungi("tane_pale", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.PALE_GARDEN));
 		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
@@ -407,19 +392,20 @@ public final class Natura2 {
 		java.util.Map.entry("pale_3", new BlockPos(5, 2, 1)));
 
 	/** Tana sottoterra: il tetto della tana diventa il terreno, da fuori si vede solo il buco d'entrata. */
-	private static boolean tana(WorldGenLevel l, RandomSource r, BlockPos o, String[] tane) {
-		String nome = tane[r.nextInt(tane.length)];
+	static boolean suoloTana(BlockState ss) {
+		return ss.is(Blocks.GRASS_BLOCK) || ss.is(Blocks.PODZOL) || ss.is(Blocks.MOSS_BLOCK) || ss.is(Blocks.PALE_MOSS_BLOCK) || ss.is(Blocks.SAND);
+	}
+
+	/** Usata dalla struttura riccos:tana_*: piazza la tana nella colonna x,z già scelta. */
+	static boolean tanaQui(WorldGenLevel l, RandomSource r, int x, int z, String nome, net.minecraft.world.level.block.Rotation rot) {
+		BlockPos suolo = suoloVero(l, new BlockPos(x, 0, z));
+		if (!suoloTana(l.getBlockState(suolo))) return false;
+		return piazzaTana(l, r, suolo, nome, rot);
+	}
+
+	private static boolean piazzaTana(WorldGenLevel l, RandomSource r, BlockPos suolo, String nome, net.minecraft.world.level.block.Rotation rot) {
 		var tpl = l.getLevel().getServer().getStructureTemplateManager().get(id("tane/" + nome));
 		if (tpl.isEmpty()) return false;
-		// cerco un punto buono: provo qualche colonna (nei boschi fitti tante finiscono su un tronco)
-		BlockPos suolo = null;
-		for (int prova = 0; prova < 8 && suolo == null; prova++) {
-			BlockPos q = suoloVero(l, new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8)));
-			BlockState ss = l.getBlockState(q);
-			if (ss.is(Blocks.GRASS_BLOCK) || ss.is(Blocks.PODZOL) || ss.is(Blocks.MOSS_BLOCK) || ss.is(Blocks.PALE_MOSS_BLOCK) || ss.is(Blocks.SAND)) suolo = q;
-		}
-		if (suolo == null) return false;
-		var rot = net.minecraft.world.level.block.Rotation.getRandom(r);
 		var imp = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setRotation(rot).setIgnoreEntities(true);
 		// terreno abbastanza piatto: controllo i quattro angoli (girati come la tana)
 		BlockPos base = suolo.below(2);

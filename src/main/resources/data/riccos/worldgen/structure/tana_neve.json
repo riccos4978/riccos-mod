@@ -1,0 +1,15 @@
+{
+  "type": "riccos:tana",
+  "biomes": "#riccos:has_structure/tana_neve",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "tane": [
+    "neve_1",
+    "neve_2",
+    "neve_3",
+    "neve_4",
+    "neve_5",
+    "neve_6"
+  ]
+}

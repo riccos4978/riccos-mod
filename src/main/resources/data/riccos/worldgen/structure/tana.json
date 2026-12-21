@@ -1,0 +1,15 @@
+{
+  "type": "riccos:tana",
+  "biomes": "#riccos:has_structure/tana",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "tane": [
+    "tana_1",
+    "tana_2",
+    "tana_3",
+    "tana_4",
+    "tana_5",
+    "tana_6"
+  ]
+}

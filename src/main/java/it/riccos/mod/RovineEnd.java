@@ -74,6 +74,21 @@ public class RovineEnd extends Structure {
 					else break;
 				}
 			}
+		// pezzi di end stone rimasti a mezz'aria (sopra i crateri o ai bordi): li tolgo, colonna per colonna
+		var END = net.minecraft.world.level.block.Blocks.END_STONE;
+		for (int x = Math.max(bb.minX() - 3, chunk.minX()); x <= Math.min(bb.maxX() + 3, chunk.maxX()); x++)
+			for (int z = Math.max(bb.minZ() - 3, chunk.minZ()); z <= Math.min(bb.maxZ() + 3, chunk.maxZ()); z++) {
+				boolean vuoto = false;
+				for (int y = bb.minY() - 2; y <= cima + 16; y++) {
+					net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(x, y, z);
+					var s = l.getBlockState(p);
+					if (s.isAir()) vuoto = true;
+					else if (s.is(END) || s.is(net.minecraft.world.level.block.Blocks.CHORUS_PLANT) || s.is(net.minecraft.world.level.block.Blocks.CHORUS_FLOWER)) {
+						// end stone con sotto il vuoto: è sospesa, via (e tutto quello che le sta sopra, fino al prossimo vuoto)
+						if (vuoto) l.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+					} else vuoto = false; // un blocco della rovina regge quello che c'è sopra
+				}
+			}
 	}
 
 	@Override

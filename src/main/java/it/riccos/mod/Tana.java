@@ -49,7 +49,7 @@ public class Tana extends Structure {
 	public StructureType<?> type() { return TIPO; }
 
 	private static int h(GenerationContext c, int x, int z, Heightmap.Types t) {
-		return c.chunkGenerator().getBaseHeight(x, z, t, c.heightAccessor(), c.randomState());
+		return c.chunkGenerator().getFirstFreeHeight(x, z, t, c.heightAccessor(), c.randomState());
 	}
 
 	@Override

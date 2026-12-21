@@ -354,36 +354,99 @@ public final class Palma {
 		return albero(l, r, o);
 	}
 
+	/**
+	 * Forma della pozza dell'oasi, in 4 versioni senza una forma precisa:
+	 * 0 macchia fatta di più bolle, 1 bordo frastagliato, 2 due pozze unite da un rivolo, 3 a fagiolo storto.
+	 */
+	static boolean[][] formaOasi(RandomSource r, int R) {
+		int N = 2 * R + 1;
+		boolean[][] m = new boolean[N][N];
+		int tipo = r.nextInt(4);
+		double f1 = r.nextDouble() * 6.3, f2 = r.nextDouble() * 6.3, f3 = r.nextDouble() * 6.3;
+		java.util.List<double[]> bolle = new java.util.ArrayList<>();
+		if (tipo == 0) {
+			int n = 3 + r.nextInt(3);
+			for (int i = 0; i < n; i++) bolle.add(new double[]{(r.nextDouble() - .5) * R * .9, (r.nextDouble() - .5) * R * .9, 1.8 + r.nextDouble() * 1.8});
+		} else if (tipo == 2) {
+			double a = r.nextDouble() * Math.PI, d = R * .55;
+			bolle.add(new double[]{Math.cos(a) * d, Math.sin(a) * d, 2.2 + r.nextDouble() * 1.2});
+			bolle.add(new double[]{-Math.cos(a) * d, -Math.sin(a) * d, 1.8 + r.nextDouble() * 1.4});
+			for (int k = -2; k <= 2; k++) bolle.add(new double[]{Math.cos(a) * d * k / 3 + (r.nextDouble() - .5), Math.sin(a) * d * k / 3 + (r.nextDouble() - .5), 0.9 + r.nextDouble() * .4});
+		} else if (tipo == 3) {
+			double a0 = r.nextDouble() * 6.3, curva = 0.6 + r.nextDouble() * .8;
+			for (int k = 0; k <= 6; k++) {
+				double t = a0 + (k - 3) * curva / 3;
+				bolle.add(new double[]{Math.cos(t) * R * .5, Math.sin(t) * R * .5, 1.5 + 1.2 * Math.sin(Math.PI * k / 6) + r.nextDouble() * .5});
+			}
+		}
+		for (int x = 0; x < N; x++)
+			for (int z = 0; z < N; z++) {
+				double dx = x - R, dz = z - R;
+				boolean in = false;
+				if (tipo == 1) {
+					double ang = Math.atan2(dz, dx), raggio = R * .62 * (1 + .25 * Math.sin(3 * ang + f1) + .15 * Math.sin(5 * ang + f2) + .1 * Math.sin(2 * ang + f3));
+					in = Math.hypot(dx, dz) <= raggio;
+				} else
+					for (double[] b : bolle) if (Math.hypot(dx - b[0], dz - b[1]) <= b[2]) in = true;
+				m[x][z] = in;
+			}
+		return m;
+	}
+
 	/** Oasi: una pozza d'acqua nel deserto con l'erba intorno, canne da zucchero e qualche palma. */
 	static boolean oasi(WorldGenLevel l, RandomSource r, BlockPos o) {
-		BlockPos c = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, o).below();
+		var HM = net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG;
+		BlockPos c = l.getHeightmapPos(HM, o).below();
 		if (!l.getBlockState(c).is(BlockTags.SAND)) return false;
-		int rx = 3 + r.nextInt(3), rz = 3 + r.nextInt(3), erba = 3;
+		int R = 5 + r.nextInt(2), erba = 3, N = 2 * R + 1;
+		boolean[][] acqua = formaOasi(r, R);
 		// terreno abbastanza piatto
-		for (int dx = -rx - erba; dx <= rx + erba; dx += 2)
-			for (int dz = -rz - erba; dz <= rz + erba; dz += 2) {
-				int y = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, c.offset(dx, 0, dz)).getY() - 1;
+		for (int dx = -R - erba; dx <= R + erba; dx += 2)
+			for (int dz = -R - erba; dz <= R + erba; dz += 2) {
+				int y = l.getHeightmapPos(HM, c.offset(dx, 0, dz)).getY() - 1;
 				if (Math.abs(y - c.getY()) > 2) return false;
 			}
+		// distanze: dentro la pozza dal bordo (per la profondità), fuori dalla pozza (per l'erba)
+		int M = N + 2 * erba;
+		int[][] fuori = new int[M][M], dentro = new int[M][M];
+		java.util.ArrayDeque<int[]> q1 = new java.util.ArrayDeque<>(), q2 = new java.util.ArrayDeque<>();
+		for (int x = 0; x < M; x++)
+			for (int z = 0; z < M; z++) {
+				int ax = x - erba, az = z - erba;
+				boolean w = ax >= 0 && az >= 0 && ax < N && az < N && acqua[ax][az];
+				fuori[x][z] = w ? 0 : 99;
+				dentro[x][z] = w ? 99 : 0;
+				if (w) q1.add(new int[]{x, z}); else q2.add(new int[]{x, z});
+			}
+		for (int[][] dist : new int[][][]{fuori, dentro}) {
+			java.util.ArrayDeque<int[]> q = dist == fuori ? q1 : q2;
+			while (!q.isEmpty()) {
+				int[] p = q.poll();
+				for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+					int x = p[0] + d[0], z = p[1] + d[1];
+					if (x < 0 || z < 0 || x >= M || z >= M || dist[x][z] <= dist[p[0]][p[1]] + 1) continue;
+					dist[x][z] = dist[p[0]][p[1]] + 1;
+					q.add(new int[]{x, z});
+				}
+			}
+		}
 		List<BlockPos> riva = new ArrayList<>();
-		for (int dx = -rx - erba; dx <= rx + erba; dx++)
-			for (int dz = -rz - erba; dz <= rz + erba; dz++) {
-				double e = (dx * dx) / (double) (rx * rx) + (dz * dz) / (double) (rz * rz);
-				double ee = (dx * dx) / (double) ((rx + erba) * (rx + erba)) + (dz * dz) / (double) ((rz + erba) * (rz + erba));
-				BlockPos q = c.offset(dx, 0, dz);
-				if (e <= 1) {
-					// la pozza: profonda 2 al centro, 1 sul bordo
-					int prof = e < 0.45 ? 2 : 1;
-					for (int k = 1; k <= 4; k++) l.setBlock(q.above(k), Blocks.AIR.defaultBlockState(), 2);
-					for (int k = 0; k < prof; k++) l.setBlock(q.below(k), Blocks.WATER.defaultBlockState(), 2);
-					l.setBlock(q.below(prof), r.nextInt(3) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.SAND.defaultBlockState(), 2);
-				} else if (ee <= 1 && r.nextFloat() < 1.2 - ee) {
+		for (int x = 0; x < M; x++)
+			for (int z = 0; z < M; z++) {
+				BlockPos qq = c.offset(x - erba - R, 0, z - erba - R);
+				if (fuori[x][z] == 0) {
+					// la pozza: 1 sul bordo, 2 più dentro, 3 al centro delle pozze grandi
+					int prof = dentro[x][z] >= 3 ? 3 : dentro[x][z] >= 2 ? 2 : 1;
+					for (int k = 1; k <= 4; k++) l.setBlock(qq.above(k), Blocks.AIR.defaultBlockState(), 2);
+					for (int k = 0; k < prof; k++) l.setBlock(qq.below(k), Blocks.WATER.defaultBlockState(), 2);
+					l.setBlock(qq.below(prof), r.nextInt(3) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.SAND.defaultBlockState(), 2);
+				} else if (fuori[x][z] <= erba && r.nextFloat() < 1.15F - fuori[x][z] * 0.28F) {
 					// l'erba intorno: piena vicino all'acqua, si dirada verso il deserto
-					BlockPos t = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, q).below();
+					BlockPos t = l.getHeightmapPos(HM, qq).below();
 					if (!l.getBlockState(t).is(BlockTags.SAND)) continue;
 					l.setBlock(t, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
 					l.setBlock(t.below(), Blocks.DIRT.defaultBlockState(), 2);
-					if (e < 1.6) riva.add(t);
+					if (fuori[x][z] == 1) riva.add(t);
 					else if (r.nextInt(3) == 0 && l.getBlockState(t.above()).isAir())
 						l.setBlock(t.above(), (r.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS).defaultBlockState(), 2);
 				}
@@ -391,19 +454,18 @@ public final class Palma {
 		// canne da zucchero sul bordo dell'acqua
 		for (BlockPos t : riva) {
 			if (r.nextInt(4) != 0 || !l.getBlockState(t.above()).isAir()) continue;
-			boolean acqua = false;
-			for (Direction d : Direction.Plane.HORIZONTAL) if (l.getFluidState(t.relative(d)).is(Fluids.WATER)) acqua = true;
-			if (!acqua) continue;
+			boolean bagnato = false;
+			for (Direction d : Direction.Plane.HORIZONTAL) if (l.getFluidState(t.relative(d)).is(Fluids.WATER)) bagnato = true;
+			if (!bagnato) continue;
 			int hh = 1 + r.nextInt(3);
 			for (int k = 1; k <= hh; k++) l.setBlock(t.above(k), Blocks.SUGAR_CANE.defaultBlockState(), 2);
 		}
-		// palme intorno alla pozza
+		// palme sulla riva
 		int palme = 2 + r.nextInt(3), messe = 0;
-		for (int prova = 0; prova < 20 && messe < palme; prova++) {
-			double a = r.nextDouble() * Math.PI * 2;
-			int dx = (int) Math.round(Math.cos(a) * (rx + 1 + r.nextInt(2))), dz = (int) Math.round(Math.sin(a) * (rz + 1 + r.nextInt(2)));
-			BlockPos t = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, c.offset(dx, 0, dz));
-			if (albero(l, r, t)) messe++;
+		Collections.shuffle(riva, new Random(r.nextLong()));
+		for (BlockPos t : riva) {
+			if (messe >= palme) break;
+			if (r.nextInt(2) == 0 && albero(l, r, t.above())) messe++;
 		}
 		return true;
 	}

@@ -506,6 +506,8 @@ public final class Natura2 {
 					if (visti.contains(p) || !s.is(BlockTags.LOGS) || !s.hasProperty(BlockStateProperties.AXIS)) continue;
 					Direction.Axis ax = s.getValue(BlockStateProperties.AXIS);
 					if (ax == Direction.Axis.Y) break;
+					// palme e baobab hanno tronchi storti e rami orizzontali appoggiati a terra: non sono tronchi caduti
+					if (s.getBlock() == blocco("palm_log") || s.getBlock() == blocco("baobab_log")) break;
 					Block cavo = BuiltInRegistries.BLOCK.getValue(id("hollow_" + BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath()));
 					if (cavo == null || cavo == Blocks.AIR) break;
 					// tutto il tronco caduto, lungo il suo asse
@@ -537,6 +539,17 @@ public final class Natura2 {
 	}
 
 	/** Barriere dei coralli nuovi nell'oceano caldo: piccoli blocchi di corallo con sopra coralli e ventagli, e ventagli sui fianchi. */
+	/** C'è un corallo vanilla qui vicino? (le barriere coralline vere, non tutto l'oceano caldo) */
+	private static boolean scogliera(WorldGenLevel l, BlockPos p) {
+		for (int dx = -8; dx <= 8; dx += 2)
+			for (int dz = -8; dz <= 8; dz += 2)
+				for (int dy = -3; dy <= 3; dy++) {
+					BlockState s = l.getBlockState(p.offset(dx, dy, dz));
+					if ((s.is(BlockTags.CORAL_BLOCKS) || s.is(BlockTags.CORAL_PLANTS)) && BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("minecraft")) return true;
+				}
+		return false;
+	}
+
 	private static boolean coralli(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 3; i++) {
@@ -544,6 +557,7 @@ public final class Natura2 {
 			Block blocco = blocco(c + "_coral_block"), pianta = blocco(c + "_coral"), ventaglio = blocco(c + "_coral_fan"), muro = blocco(c + "_coral_wall_fan");
 			BlockPos fondo = l.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
 			if (!l.getBlockState(fondo).is(Blocks.WATER) || !l.getBlockState(fondo.above(3)).is(Blocks.WATER)) continue;
+			if (!scogliera(l, fondo)) continue; // solo dove c'è già una barriera corallina vanilla
 			java.util.List<BlockPos> blocchi = new java.util.ArrayList<>();
 			int alto = 1 + r.nextInt(3);
 			for (int y = 0; y < alto; y++) blocchi.add(fondo.above(y));

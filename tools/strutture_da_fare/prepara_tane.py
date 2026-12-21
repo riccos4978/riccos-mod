@@ -28,6 +28,27 @@ for f in sorted(glob.glob(D+'*.nbt')):
             t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana_pale' if 'pale' in os.path.basename(f) else 'riccos:archaeology/tana'); b['nbt']=t
         if (x,y,z)==BUCHI.get(os.path.basename(f)): b['state']=Int(aria)
     nome=os.path.basename(f).replace('tana_dappled_forest','dappled_').replace('tana_deserto','deserto_').replace('tana_pale_forest','pale_').replace('tana','tana_')
+    if 'deserto' not in nome:
+        # tetto: la terra normale diventa erba, così risaltano la terra brulla e quella con le radici;
+        # se mancano, ne metto un paio di ciascuna
+        import random; random.seed(nome+'tetto')
+        sy=int(n['size'][1])-1
+        def idx2(nm):
+            for i,q in enumerate(pal):
+                if str(q['id'])==nm and 'properties' not in q: return i
+            pal.append(Compound({'id':String(nm)})); return len(pal)-1
+        erba=None
+        for i,q in enumerate(pal):
+            if str(q['id'])=='minecraft:grass_block': erba=i
+        if erba is None:
+            pal.append(Compound({'id':String('minecraft:grass_block'),'properties':Compound({'snowy':String('false')})})); erba=len(pal)-1
+        tetto=[b for b in n['blocks'] if int(b['pos'][1])==sy]
+        for b in tetto:
+            if str(pal[int(b['state'])]['id'])=='minecraft:dirt': b['state']=Int(erba)
+        for tipo in ('minecraft:coarse_dirt','minecraft:rooted_dirt'):
+            if not any(str(pal[int(b['state'])]['id'])==tipo for b in tetto):
+                erbe=[b for b in tetto if int(b['state'])==erba]; random.shuffle(erbe)
+                for b in erbe[:2]: b['state']=Int(idx2(tipo))
     if 'deserto' in nome:
         # un po' di sabbia diventa sabbia sospetta: solo dove sotto c'è un blocco pieno, così non cade
         ss=next((i for i,q in enumerate(pal) if str(q['id'])=='minecraft:suspicious_sand'),None)

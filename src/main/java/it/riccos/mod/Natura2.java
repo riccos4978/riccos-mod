@@ -428,6 +428,8 @@ public final class Natura2 {
 		for (var e : prima.entrySet()) {
 			if (e.getKey().equals(bucoTetto)) continue;
 			BlockState ora = l.getBlockState(e.getKey()), era = e.getValue();
+			// la terra brulla e quella con le radici del tetto restano: sono il segno che lì sotto c'è una tana
+			if (ora.is(Blocks.COARSE_DIRT) || ora.is(Blocks.ROOTED_DIRT)) continue;
 			boolean terraOra = ora.is(Blocks.DIRT) || ora.is(Blocks.COARSE_DIRT) || ora.is(Blocks.ROOTED_DIRT) || ora.is(Blocks.GRASS_BLOCK) || ora.is(Blocks.MOSS_BLOCK) || ora.is(Blocks.PODZOL)
 				|| ora.is(Blocks.PALE_MOSS_BLOCK) || ora.is(Blocks.SAND) || ora.is(Blocks.SANDSTONE);
 			boolean terraEra = era.is(Blocks.GRASS_BLOCK) || era.is(Blocks.PODZOL) || era.is(Blocks.MOSS_BLOCK) || era.is(Blocks.DIRT) || era.is(Blocks.COARSE_DIRT)

@@ -16,7 +16,6 @@ public class RovineEnd extends Structure {
 	public static final MapCodec<RovineEnd> CODEC = JigsawStructure.CODEC.xmap(RovineEnd::new, p -> p.dentro);
 	public static StructureType<RovineEnd> TIPO;
 	private final JigsawStructure dentro;
-	private static int contati = 0;
 
 	public RovineEnd(JigsawStructure dentro) {
 		super(new StructureSettings(dentro.biomes(), dentro.spawnOverrides(), dentro.step(), dentro.terrainAdaptation()));
@@ -49,13 +48,32 @@ public class RovineEnd extends Structure {
 		java.util.Arrays.sort(h);
 		int dy = (h[4] - 1) - (bb.minY() + 3); // alla mediana: la tenda a livello del terreno
 		builder.offsetPiecesVertically(dy);
-		if (contati < 30) {
-			contati++;
-			for (var pz : builder.build().pieces())
-				if (pz instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe)
-					org.slf4j.LoggerFactory.getLogger("riccos").info("[rovine] variante {}", pe.getElement());
-		}
 		return Optional.of(new GenerationStub(stub.get().position().offset(0, dy, 0), com.mojang.datafixers.util.Either.right(builder)));
+	}
+
+	/**
+	 * Dopo aver piazzato la rovina: dove la cima della rovina è aria (sopra il cratere e la tenda),
+	 * tolgo l'end stone dell'isola che resta più in alto, così cratere e tenda si vedono da fuori.
+	 */
+	@Override
+	public void afterPlace(net.minecraft.world.level.WorldGenLevel l, net.minecraft.world.level.StructureManager sm, net.minecraft.world.level.chunk.ChunkGenerator g,
+			net.minecraft.util.RandomSource r, net.minecraft.world.level.levelgen.structure.BoundingBox chunk, net.minecraft.world.level.ChunkPos cp,
+			net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer pezzi) {
+		var bb = pezzi.calculateBoundingBox();
+		int cima = bb.maxY();
+		for (int x = Math.max(bb.minX(), chunk.minX()); x <= Math.min(bb.maxX(), chunk.maxX()); x++)
+			for (int z = Math.max(bb.minZ(), chunk.minZ()); z <= Math.min(bb.maxZ(), chunk.maxZ()); z++) {
+				net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(x, cima, z);
+				var top = l.getBlockState(p);
+				if (!top.isAir() && !top.is(net.minecraft.tags.BlockTags.WOOL_CARPETS) && !top.getBlock().getDescriptionId().contains("wool_slab")) continue;
+				for (int k = 1; k <= 40; k++) {
+					var s = l.getBlockState(p.above(k));
+					if (s.isAir()) break;
+					if (s.is(net.minecraft.world.level.block.Blocks.END_STONE) || s.is(net.minecraft.world.level.block.Blocks.CHORUS_PLANT) || s.is(net.minecraft.world.level.block.Blocks.CHORUS_FLOWER))
+						l.setBlock(p.above(k), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+					else break;
+				}
+			}
 	}
 
 	@Override

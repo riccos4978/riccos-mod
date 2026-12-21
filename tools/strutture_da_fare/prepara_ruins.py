@@ -28,7 +28,10 @@ for i,f in enumerate(['end_ruin.nbt','end_ruin2.nbt','end_ruin3.nbt'],1):
     sx,sy,sz=map(int,n['size'])
     g={tuple(map(int,b['pos'])):str(pal[int(b['state'])]['id']) for b in n['blocks']}
     pali=[p for p,v in g.items() if v=='minecraft:oak_fence']
-    tx0,tx1=min(p[0] for p in pali),max(p[0] for p in pali); tz0,tz1=min(p[2] for p in pali),max(p[2] for p in pali); ty=min(p[1] for p in pali)
+    ty=min(p[1] for p in pali)
+    # la tenda è tutto quello che sta sotto il telo (lastre di lana) e i pali
+    telo=pali+[p for p,v in g.items() if v.endswith('wool_slab')]
+    tx0,tx1=min(p[0] for p in telo),max(p[0] for p in telo); tz0,tz1=min(p[2] for p in telo),max(p[2] for p in telo)
     def pieno(x,y,z): return g.get((x,y,z),'minecraft:air')!='minecraft:air'
     def chiuso(x,y,z):
         for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):

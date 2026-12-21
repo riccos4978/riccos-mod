@@ -373,10 +373,11 @@ public final class Palma {
 			bolle.add(new double[]{-Math.cos(a) * d, -Math.sin(a) * d, 1.8 + r.nextDouble() * 1.4});
 			for (int k = -2; k <= 2; k++) bolle.add(new double[]{Math.cos(a) * d * k / 3 + (r.nextDouble() - .5), Math.sin(a) * d * k / 3 + (r.nextDouble() - .5), 0.9 + r.nextDouble() * .4});
 		} else if (tipo == 3) {
-			double a0 = r.nextDouble() * 6.3, curva = 0.6 + r.nextDouble() * .8;
+			// fagiolo: bolle lungo un arco largo, più grosse in mezzo
+			double a0 = r.nextDouble() * 6.3, passo = 0.35 + r.nextDouble() * 0.2;
 			for (int k = 0; k <= 6; k++) {
-				double t = a0 + (k - 3) * curva / 3;
-				bolle.add(new double[]{Math.cos(t) * R * .5, Math.sin(t) * R * .5, 1.5 + 1.2 * Math.sin(Math.PI * k / 6) + r.nextDouble() * .5});
+				double t = a0 + (k - 3) * passo;
+				bolle.add(new double[]{Math.cos(t) * R * .62, Math.sin(t) * R * .62, 1.3 + 1.1 * Math.sin(Math.PI * k / 6) + r.nextDouble() * .4});
 			}
 		}
 		for (int x = 0; x < N; x++)

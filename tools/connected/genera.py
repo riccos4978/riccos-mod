@@ -50,7 +50,7 @@ def pezzo_luce(base,bordi,angoli,k,c):
     for a,(x,y),lati in (('a',(0,0),'TL'),('b',(S-c,0),'TR'),('c',(0,S-c),'BL'),('d',(S-c,S-c),'BR')):
         if a in angoli and not any(l in bordi for l in lati): im.paste(base.crop((x,y,x+c,y+c)),(x,y))
     return im
-def libreria(png,cartella):
+def libreria(png,cartella,nome='bookshelf'):
     os.makedirs(cartella,exist_ok=True); b=Image.open(png).convert('RGBA'); S=b.size[0]
     def senza(im,lato):
         im=im.copy()
@@ -59,7 +59,7 @@ def libreria(png,cartella):
         return im
     pezzi=[senza(b,'R'), senza(senza(b,'L'),'R'), senza(b,'L'), b]  # 0 inizio, 1 mezzo, 2 fine, 3 da sola
     for i,im in enumerate(pezzi): im.save(f'{cartella}/{i}.png')
-    open(f'{cartella}/bookshelf.properties','w').write('method=horizontal\nmatchBlocks=minecraft:bookshelf\nmatchTiles=minecraft:block/bookshelf\ntiles=0-3\nfaces=sides\nconnect=block\n')
+    open(f'{cartella}/{nome}.properties','w').write(f'method=horizontal\nmatchBlocks=minecraft:bookshelf\nmatchTiles=minecraft:block/{nome}\ntiles=0-3\nfaces=sides\nconnect=block\n')
 def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None, griglia=False, riga=None, luce=False):
     os.makedirs(cartella,exist_ok=True)
     src=Image.open(base_png).convert('RGBA'); S=src.size[0]; frames=src.size[1]//S
@@ -91,6 +91,8 @@ if __name__=='__main__':
         genera(V+f'{n}.png',O+f'vetro/{n}',[(n,'minecraft:'+n,None),(n+'_pane','minecraft:'+n+'_pane','sides')],'minecraft:block/'+n)
     # librerie: si uniscono di fianco (4 pezzi: inizio, mezzo, fine, da sola)
     libreria(V+'bookshelf.png',O+'bookshelf')
+    # le 11 varianti della pack riccos's extras
+    for i in range(11): libreria(f'/tmp/extras/assets/minecraft/textures/block/bookshelf{i}.png',O+f'bookshelf_{i}',f'bookshelf{i}')
     # froglight: le 3 vanilla e le 13 colorate della mod, sia il lato che la cima
     F=[('minecraft','/home/claude/riccos-mod/src/main/resources/assets/minecraft/textures/block/',c) for c in ('ochre','verdant','pearlescent')]+[('riccos',R+'froglight/',c) for c in ('white','light_gray','gray','black','brown','red','orange','lime','cyan','light_blue','blue','magenta','pink')]
     for ns,cart,c in F:

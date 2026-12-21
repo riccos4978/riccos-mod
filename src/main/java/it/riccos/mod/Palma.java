@@ -166,6 +166,8 @@ public final class Palma {
 		TroncoStorto.TIPO = Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, id("slanted_trunk_placer"), new TrunkPlacerType<>(TroncoStorto.CODEC));
 		Chioma.TIPO = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id("palm_foliage_placer"), new FoliagePlacerType<>(Chioma.CODEC));
 		Baobab.registra();
+		// froglight colorate (texture di Nekomas Fixed, MIT): come quelle vanilla, una per colore
+		for (String c : Costruzione.COLORI) Fango.blocco(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
 		Natura2.feature("palme_acqua", Palma::vicinoAcqua);
 		Natura2.feature("oasi", Palma::oasi);
 	}

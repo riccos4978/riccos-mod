@@ -171,7 +171,8 @@ public final class Costruzione {
 		COLORATI.replace(".*", "brick.*"),
 		COLORATI.replace(".*", "mud_brick.*"),
 		COLORATI.replace(".*", "concrete.*"),
-		COLORATI.replace(".*", "stained_gridded_glass.*")};
+		COLORATI.replace(".*", "stained_gridded_glass.*"),
+		COLORATI.replace(".*", "froglight")};
 	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",

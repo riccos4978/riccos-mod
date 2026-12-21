@@ -8,3 +8,4 @@
 - Texture della palma e del cocco (tronco, assi, foglie, germoglio, porta, botola, mensola, cartelli, barche,
   cocco appeso, fetta di cocco): dalla mod **Ecologics** (SameButDifferent e altri), licenza MIT.
   Le foglie sono state colorate di verde; le texture derivate sono ricolorate da quelle del salice.
+- Texture delle froglight colorate: dalla mod **Nekomas Fixed** di Green_Jab, licenza MIT.

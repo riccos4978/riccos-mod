@@ -2014,5 +2014,7 @@
   "biome.riccos.lavender_fields": "Campi di lavanda",
   "biome.riccos.clover_meadow": "Prateria di trifogli",
   "block.riccos.suspicious_end_stone": "Pietra dell'End sospetta",
-  "block.riccos.suspicious_dirt": "Terra sospetta"
+  "block.riccos.suspicious_dirt": "Terra sospetta",
+  "block.riccos.chanterelle_block": "Blocco di gallinaccio",
+  "block.riccos.chanterelle_stem": "Gambo di gallinaccio"
 }

@@ -25,7 +25,7 @@ for f in sorted(glob.glob(D+'*.nbt')):
             # la ghiaia diventa terra sospetta (richiesta di Riccardo)
             b['state']=Int(sosp); nm='riccos:suspicious_dirt'
         if nm=='riccos:suspicious_dirt':
-            t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana'); b['nbt']=t
+            t=b.get('nbt',Compound({'id':String('minecraft:brushable_block')})); t['LootTable']=String('riccos:archaeology/tana_pale' if 'pale' in os.path.basename(f) else 'riccos:archaeology/tana'); b['nbt']=t
         if (x,y,z)==BUCHI.get(os.path.basename(f)): b['state']=Int(aria)
     nome=os.path.basename(f).replace('tana_dappled_forest','dappled_').replace('tana_deserto','deserto_').replace('tana_pale_forest','pale_').replace('tana','tana_')
     if 'deserto' in nome:

@@ -150,6 +150,7 @@ public final class Natura2 {
 		feature("campo_lavanda_pieno", Natura2::campoLavanda);
 		feature("tane", (l, r, o) -> tana(l, r, o, new String[]{"tana_1", "tana_2", "tana_3", "tana_4", "tana_5", "tana_6"}));
 		feature("tane_dappled", (l, r, o) -> tana(l, r, o, new String[]{"dappled_1", "dappled_2", "dappled_3"}));
+		feature("tane_neve", (l, r, o) -> tana(l, r, o, new String[]{"neve_1", "neve_2", "neve_3", "neve_4", "neve_5", "neve_6"}));
 		feature("tane_deserto", (l, r, o) -> tana(l, r, o, new String[]{"deserto_1", "deserto_2", "deserto_3"}));
 		// la pale_3 ha il cuore del creaking: rarissima (1 su 31 tane del pale garden)
 		String[] pale = new String[31];
@@ -202,7 +203,8 @@ public final class Natura2 {
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 		aggiungi("tane", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW))
-			.and(BiomeSelectors.excludeByKey(dappled, Biomes.PALE_GARDEN)));
+			.and(BiomeSelectors.excludeByKey(dappled, Biomes.PALE_GARDEN, Biomes.GROVE)));
+		aggiungi("tane_neve", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE));
 		aggiungi("tane_dappled", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(dappled));
 		aggiungi("tane_deserto", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		aggiungi("tane_pale", GenerationStep.Decoration.UNDERGROUND_STRUCTURES, BiomeSelectors.includeByKey(Biomes.PALE_GARDEN));
@@ -377,6 +379,8 @@ public final class Natura2 {
 
 	/** Dov'è il buco d'entrata di ogni tana (nel tetto, strato 2). */
 	private static final java.util.Map<String, BlockPos> BUCHI = java.util.Map.ofEntries(
+		java.util.Map.entry("neve_1", new BlockPos(5, 2, 3)), java.util.Map.entry("neve_2", new BlockPos(5, 2, 3)), java.util.Map.entry("neve_3", new BlockPos(5, 2, 3)),
+		java.util.Map.entry("neve_4", new BlockPos(5, 2, 3)), java.util.Map.entry("neve_5", new BlockPos(3, 2, 2)), java.util.Map.entry("neve_6", new BlockPos(3, 2, 2)),
 		java.util.Map.entry("tana_1", new BlockPos(5, 2, 3)),
 		java.util.Map.entry("tana_2", new BlockPos(5, 2, 3)),
 		java.util.Map.entry("tana_3", new BlockPos(5, 2, 3)),
@@ -435,6 +439,19 @@ public final class Natura2 {
 			boolean terraEra = era.is(Blocks.GRASS_BLOCK) || era.is(Blocks.PODZOL) || era.is(Blocks.MOSS_BLOCK) || era.is(Blocks.DIRT) || era.is(Blocks.COARSE_DIRT)
 				|| era.is(Blocks.PALE_MOSS_BLOCK) || era.is(Blocks.SAND) || era.is(Blocks.SANDSTONE);
 			if (terraOra && terraEra) l.setBlock(e.getKey(), era, 2);
+		}
+		if (nome.startsWith("neve_")) {
+			// un po' di neve sul tetto, ma la terra brulla e quella con le radici restano scoperte: si capisce che sotto c'è qualcosa
+			for (BlockPos q : prima.keySet()) {
+				if (q.equals(bucoTetto)) continue;
+				BlockState t = l.getBlockState(q), sopra = l.getBlockState(q.above());
+				if (t.is(Blocks.COARSE_DIRT) || t.is(Blocks.ROOTED_DIRT)) {
+					if (sopra.is(Blocks.SNOW)) l.setBlock(q.above(), Blocks.AIR.defaultBlockState(), 2);
+				} else if (t.is(Blocks.GRASS_BLOCK) && sopra.isAir()) {
+					l.setBlock(q.above(), Blocks.SNOW.defaultBlockState(), 2);
+					l.setBlock(q, t.setValue(BlockStateProperties.SNOWY, true), 2);
+				}
+			}
 		}
 		// sopra il buco via erba, fiori, sassi e simili, così si vede
 		BlockPos buco = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(BUCHI.get(nome), net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));

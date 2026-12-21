@@ -73,3 +73,10 @@ for f in sorted(glob.glob(D+'*.nbt')):
             b['state']=Int(ss); b['nbt']=Compound({'id':String('minecraft:brushable_block'),'LootTable':String('riccos:archaeology/tana_deserto')})
         print('  sabbia sospetta',len(scelti))
     n.save(OUT+nome); print(nome)
+    if nome.startswith('tana_'):
+        # versione per i biomi innevati: uguale, ma con le uova blu
+        for q in pal:
+            if str(q['id'])=='riccos:nido_gallina' and 'properties' in q:
+                for k,v in q['properties'].items():
+                    if k.startswith('uovo') and str(v) in ('bianco','marrone'): q['properties'][k]=String('blu')
+        n.save(OUT+nome.replace('tana_','neve_')); print(nome.replace('tana_','neve_'))

@@ -1,0 +1,36 @@
+name: alberitest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server e locate
+        run: |
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          F=$D/data/t/function/prova.mcfunction
+          : > $F
+          echo "forceload add 990 990 1060 1060" >> $F
+          echo "fill 990 99 990 1030 99 1030 minecraft:sand" >> $F
+          echo "fill 990 100 990 1030 120 1030 minecraft:air" >> $F
+          echo "place feature riccos:palm 1000 100 1000" >> $F
+          echo "execute if block 1000 100 1000 riccos:palm_log run say PALMA_OK" >> $F
+          echo "place feature riccos:oasi 1015 100 1015" >> $F
+          echo "execute if block 1015 99 1015 minecraft:water run say OASI_OK" >> $F
+          echo "fill 1040 99 1040 1060 99 1060 minecraft:grass_block" >> $F
+          echo "fill 1040 100 1040 1060 125 1060 minecraft:air" >> $F
+          echo "place feature riccos:baobab 1050 100 1050" >> $F
+          echo "execute if block 1050 100 1050 riccos:baobab_log run say BAOBAB_OK" >> $F
+          printf 'say FINE\nstop\n' >> $F
+          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -iE "OK|Placed|Failed|place|rovine|ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60

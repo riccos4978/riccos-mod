@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riccos:block/natura/dead_lime_coral_wall_fan"
+    },
+    "facing=east": {
+      "model": "riccos:block/natura/dead_lime_coral_wall_fan",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riccos:block/natura/dead_lime_coral_wall_fan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riccos:block/natura/dead_lime_coral_wall_fan",
+      "y": 270
+    }
+  }
+}

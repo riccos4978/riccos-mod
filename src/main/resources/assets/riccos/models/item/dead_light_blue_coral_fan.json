@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "riccos:block/natura/dead_light_blue_coral_fan"
+  }
+}

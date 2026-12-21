@@ -14,7 +14,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "minecraft:dead_bubble_coral_block",
+       "name": "riccos:dead_turquoise_coral_block",
        "condition": {
         "type": "minecraft:survives_explosion"
        }

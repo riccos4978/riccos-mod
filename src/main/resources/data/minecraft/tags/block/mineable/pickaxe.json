@@ -571,6 +571,11 @@
   "riccos:waxed_weathered_cut_copper_wall",
   "riccos:oxidized_cut_copper_wall",
   "riccos:waxed_oxidized_cut_copper_wall",
-  "riccos:suspicious_end_stone"
+  "riccos:suspicious_end_stone",
+  "riccos:dead_lime_coral_block",
+  "riccos:dead_green_coral_block",
+  "riccos:dead_turquoise_coral_block",
+  "riccos:dead_light_blue_coral_block",
+  "riccos:dead_orange_coral_block"
  ]
 }

@@ -14,7 +14,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "minecraft:dead_tube_coral_block",
+       "name": "riccos:dead_green_coral_block",
        "condition": {
         "type": "minecraft:survives_explosion"
        }

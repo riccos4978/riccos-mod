@@ -113,8 +113,17 @@ public final class Natura2 {
 	}
 
 	private static void registraCorallo(String c, String morto) {
-		Block mortoPianta = vanilla("dead_" + morto + "_coral"), mortoVentaglio = vanilla("dead_" + morto + "_coral_fan"),
-			mortoMuro = vanilla("dead_" + morto + "_coral_wall_fan"), mortoBlocco = vanilla("dead_" + morto + "_coral_block");
+		// versioni morte proprie della mod
+		Block mortoPianta = Fango.blocco("dead_" + c + "_coral", BaseCoralPlantBlock::new, Blocks.DEAD_TUBE_CORAL);
+		Block mortoBlocco = Fango.blocco("dead_" + c + "_coral_block", Block::new, Blocks.DEAD_TUBE_CORAL_BLOCK);
+		Identifier dv = id("dead_" + c + "_coral_fan"), dm = id("dead_" + c + "_coral_wall_fan");
+		Block mortoVentaglio = Registry.register(BuiltInRegistries.BLOCK, dv,
+			new BaseCoralFanBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN).setId(ResourceKey.create(Registries.BLOCK, dv))));
+		Block mortoMuro = Registry.register(BuiltInRegistries.BLOCK, dm,
+			new BaseCoralWallFanBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_WALL_FAN).overrideLootTable(mortoVentaglio.getLootTable())
+				.overrideDescription(mortoVentaglio.getDescriptionId()).setId(ResourceKey.create(Registries.BLOCK, dm))));
+		Registry.register(BuiltInRegistries.ITEM, dv, new StandingAndWallBlockItem(mortoVentaglio, mortoMuro, Direction.DOWN,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, dv)).useBlockDescriptionPrefix()));
 		Fango.blocco(c + "_coral", p -> new CoralPlantBlock(mortoPianta, p), Blocks.TUBE_CORAL);
 		Fango.blocco(c + "_coral_block", p -> new CoralBlock(mortoBlocco, p), Blocks.TUBE_CORAL_BLOCK);
 		Identifier iv = id(c + "_coral_fan"), im = id(c + "_coral_wall_fan");

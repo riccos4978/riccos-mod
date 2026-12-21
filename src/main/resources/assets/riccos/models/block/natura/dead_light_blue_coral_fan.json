@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/coral_fan",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fan": "riccos:block/natura/dead_light_blue_coral_fan"
+  }
+}

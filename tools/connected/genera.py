@@ -50,6 +50,16 @@ def pezzo_luce(base,bordi,angoli,k,c):
     for a,(x,y),lati in (('a',(0,0),'TL'),('b',(S-c,0),'TR'),('c',(0,S-c),'BL'),('d',(S-c,S-c),'BR')):
         if a in angoli and not any(l in bordi for l in lati): im.paste(base.crop((x,y,x+c,y+c)),(x,y))
     return im
+def libreria(png,cartella):
+    os.makedirs(cartella,exist_ok=True); b=Image.open(png).convert('RGBA'); S=b.size[0]
+    def senza(im,lato):
+        im=im.copy()
+        if lato=='L': im.paste(b.crop((1,0,2,S)),(0,0))
+        else: im.paste(b.crop((S-2,0,S-1,S)),(S-1,0))
+        return im
+    pezzi=[senza(b,'R'), senza(senza(b,'L'),'R'), senza(b,'L'), b]  # 0 inizio, 1 mezzo, 2 fine, 3 da sola
+    for i,im in enumerate(pezzi): im.save(f'{cartella}/{i}.png')
+    open(f'{cartella}/bookshelf.properties','w').write('method=horizontal\nmatchBlocks=minecraft:bookshelf\nmatchTiles=minecraft:block/bookshelf\ntiles=0-3\nfaces=sides\nconnect=block\n')
 def genera(base_png, cartella, blocchi, tile_id, k=1, c=1, mcmeta=None, griglia=False, riga=None, luce=False):
     os.makedirs(cartella,exist_ok=True)
     src=Image.open(base_png).convert('RGBA'); S=src.size[0]; frames=src.size[1]//S
@@ -73,6 +83,14 @@ if __name__=='__main__':
     for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
         n=f'{col}_stained_gridded_glass'
         genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n,griglia=True)
+    # vetri vanilla (normale, oscurato e i 16 colorati, con i pannelli)
+    genera(V+'glass.png',O+'vetro/glass',[('glass','minecraft:glass',None),('glass_pane','minecraft:glass_pane','sides')],'minecraft:block/glass')
+    genera(V+'tinted_glass.png',O+'vetro/tinted_glass',[('tinted_glass','minecraft:tinted_glass',None)],'minecraft:block/tinted_glass')
+    for col in ['white','light_gray','gray','black','brown','red','orange','yellow','lime','green','cyan','light_blue','blue','purple','magenta','pink']:
+        n=f'{col}_stained_glass'
+        genera(V+f'{n}.png',O+f'vetro/{n}',[(n,'minecraft:'+n,None),(n+'_pane','minecraft:'+n+'_pane','sides')],'minecraft:block/'+n)
+    # librerie: si uniscono di fianco (4 pezzi: inizio, mezzo, fine, da sola)
+    libreria(V+'bookshelf.png',O+'bookshelf')
     # froglight: le 3 vanilla e le 13 colorate della mod, sia il lato che la cima
     F=[('minecraft','/home/claude/riccos-mod/src/main/resources/assets/minecraft/textures/block/',c) for c in ('ochre','verdant','pearlescent')]+[('riccos',R+'froglight/',c) for c in ('white','light_gray','gray','black','brown','red','orange','lime','cyan','light_blue','blue','magenta','pink')]
     for ns,cart,c in F:

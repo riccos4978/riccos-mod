@@ -78,7 +78,9 @@ public final class Salice {
 		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id(w + "_hanging_sign"), new HangingSignItem(hsign, whsign,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(w + "_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
 		Block shelf = blocco(w + "_shelf", ShelfBlock::new, come(Blocks.OAK_SHELF), COSTRUZIONE);
-		Block leaves = blocco(w + "_leaves", p -> new UntintedParticleLeavesBlock(0.01F, net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle), java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
+		var part = net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle);
+		Block leaves = blocco(w + "_leaves", w.equals("palm") ? p -> new Palma.Foglie(0.01F, part, p)
+			: p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
 		boolean sabbia = w.equals("palm");

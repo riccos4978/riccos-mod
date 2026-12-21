@@ -31,6 +31,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.*;
+import java.util.function.BiConsumer;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
 /** Palme (texture da Ecologics, MIT): albero col tronco storto, cocchi appesi e oasi nel deserto. */
 public final class Palma {
@@ -108,8 +119,9 @@ public final class Palma {
 			out.accept(COCCO);
 			out.accept(FETTA);
 		});
-		Natura2.feature("palm", Palma::albero);
-		Natura2.feature("palme_spiaggia", Palma::albero);
+		TroncoStorto.TIPO = Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, id("slanted_trunk_placer"), new TrunkPlacerType<>(TroncoStorto.CODEC));
+		Chioma.TIPO = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id("palm_foliage_placer"), new FoliagePlacerType<>(Chioma.CODEC));
+		Baobab.registra();
 		Natura2.feature("palme_acqua", Palma::vicinoAcqua);
 		Natura2.feature("oasi", Palma::oasi);
 	}
@@ -118,59 +130,169 @@ public final class Palma {
 		return s.is(BlockTags.SAND) || s.is(BlockTags.DIRT) || s.is(Blocks.GRASS_BLOCK);
 	}
 
-	/** La palma: tronco che si piega da una parte, chioma a ombrello con le fronde che ricadono, qualche cocco. */
+	/** Piazza l'albero della palma (riccos:palm, lo stesso del germoglio). */
 	static boolean albero(WorldGenLevel l, RandomSource r, BlockPos o) {
-		if (!suolo(l.getBlockState(o.below()))) return false;
-		Block log = b("palm_log"), foglie = b("palm_leaves");
-		int h = 6 + r.nextInt(4);
-		Direction pieg = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-		Set<BlockPos> legni = new HashSet<>();
-		BlockPos p = o;
-		// tronco storto: ogni tanto si sposta di un blocco verso la piega, sempre di più verso la cima
-		List<BlockPos> tronco = new ArrayList<>();
-		for (int y = 0; y < h; y++) {
-			if (y > 1 && r.nextInt(y > h / 2 ? 2 : 4) == 0) {
-				BlockPos q = p.relative(pieg);
-				tronco.add(p); // il gradino: tiene unito il tronco quando si sposta
-				p = q;
+		var f = l.registryAccess().lookupOrThrow(Registries.FEATURE).getValue(id("palm"));
+		if (f == null) return false;
+		return f.place(l, l.getLevel().getChunkSource().getGenerator(), r, o);
+	}
+
+	/** Tronco storto della palma, come in Ecologics (SameButDifferent, MIT). */
+	public static class TroncoStorto extends TrunkPlacer {
+		public static final MapCodec<TroncoStorto> CODEC = RecordCodecBuilder.mapCodec(i -> trunkPlacerParts(i).apply(i, TroncoStorto::new));
+		public static TrunkPlacerType<TroncoStorto> TIPO;
+
+		public TroncoStorto(int a, int b, int c) {
+			super(a, b, c);
+		}
+
+		@Override
+		protected TrunkPlacerType<?> type() {
+			return TIPO;
+		}
+
+		@Override
+		public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource r, int h, BlockPos pos, TreeFeature cfg) {
+			Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+			BlockPos.MutableBlockPos m = pos.mutable();
+			placeLog(level, setter, r, m.relative(dir.getOpposite()), cfg, s -> s.setValue(RotatedPillarBlock.AXIS, dir.getAxis()));
+			placeLog(level, setter, r, m.relative(r.nextInt(2) == 0 ? dir.getClockWise() : dir.getCounterClockWise()), cfg);
+			for (int i = 0; i < h; i++) {
+				if (r.nextFloat() < 0.4F && i > 2) m.move(dir);
+				placeLog(level, setter, r, m, cfg);
+				m.move(Direction.UP);
 			}
-			tronco.add(p);
-			p = p.above();
+			return List.of(new FoliagePlacer.FoliageAttachment(m, 0, false));
 		}
-		for (BlockPos q : tronco) if (!Baobab.liberoPub(l, q) && !q.equals(o)) return false;
-		for (BlockPos q : tronco) {
-			l.setBlock(q, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y), 3);
-			legni.add(q);
+	}
+
+	/** Chioma della palma con i cocchi appesi, come in Ecologics. */
+	public static class Chioma extends FoliagePlacer {
+		public static final MapCodec<Chioma> CODEC = RecordCodecBuilder.mapCodec(i -> foliagePlacerParts(i).apply(i, Chioma::new));
+		public static FoliagePlacerType<Chioma> TIPO;
+
+		public Chioma(IntProvider a, IntProvider b) {
+			super(a, b);
 		}
-		BlockPos cima = tronco.get(tronco.size() - 1);
-		// chioma: un ciuffo in cima e 8 fronde che escono e poi ricadono
-		Set<BlockPos> messe = new HashSet<>();
-		messe.add(cima.above());
-		for (Direction d : Direction.Plane.HORIZONTAL) messe.add(cima.above().relative(d));
-		int[][] dir = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
-		for (int[] d : dir) {
-			boolean diag = d[0] != 0 && d[1] != 0;
-			int lung = (diag ? 2 : 3) + r.nextInt(2);
-			BlockPos f = cima.above();
-			for (int k = 1; k <= lung; k++) {
-				f = f.offset(d[0], 0, d[1]);
-				if (k >= lung - (diag ? 0 : 1)) f = f.below(); // la punta ricade
-				messe.add(f);
+
+		@Override
+		protected FoliagePlacerType<?> type() {
+			return TIPO;
+		}
+
+		@Override
+		protected void createFoliage(WorldGenLevel l, FoliageSetter s, RandomSource r, TreeFeature cfg, int maxH, FoliageAttachment att, int fh, int rad, int off) {
+			BlockPos p = att.pos();
+			tryPlaceLeaf(l, s, r, cfg, p);
+			for (Direction d : new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) quadrante(d, p, l, s, r, cfg);
+		}
+
+		private static void quadrante(Direction d, BlockPos p, WorldGenLevel l, FoliageSetter s, RandomSource r, TreeFeature cfg) {
+			BlockPos.MutableBlockPos m = p.mutable();
+			m.move(d);
+			tryPlaceLeaf(l, s, r, cfg, m);
+			if (r.nextInt(2) == 0 && l.isStateAtPosition(m.below(), BlockState::isAir)) s.set(m.below(), COCCO_APPESO.defaultBlockState());
+			if (r.nextInt(2) == 0 && l.isStateAtPosition(m.below().relative(d.getCounterClockWise()), BlockState::isAir))
+				s.set(m.below().relative(d.getCounterClockWise()), COCCO_APPESO.defaultBlockState());
+			for (int i = 0; i < 2; i++) {
+				m.move(d);
+				tryPlaceLeaf(l, s, r, cfg, m);
+				m.move(Direction.DOWN);
+				tryPlaceLeaf(l, s, r, cfg, m);
 			}
-			if (r.nextBoolean()) messe.add(f.below()); // punta che pende ancora un po'
+			m.set(p);
+			m.move(d).move(d.getCounterClockWise());
+			tryPlaceLeaf(l, s, r, cfg, m);
+			m.move(Direction.DOWN).move(d.getCounterClockWise());
+			tryPlaceLeaf(l, s, r, cfg, m);
+			m.move(d);
+			tryPlaceLeaf(l, s, r, cfg, m.relative(d.getClockWise()));
+			for (int i = 0; i < 3; i++) {
+				tryPlaceLeaf(l, s, r, cfg, m);
+				m.move(Direction.DOWN);
+			}
 		}
-		messe.removeIf(q -> legni.contains(q) || !Baobab.liberoPub(l, q));
-		Baobab.metteFoglie(l, legni, messe, foglie);
-		// cocchi appesi sotto la chioma, attaccati al tronco
-		int cocchi = r.nextInt(4);
-		List<Direction> lati = new ArrayList<>(Direction.Plane.HORIZONTAL.stream().toList());
-		Collections.shuffle(lati, new Random(r.nextLong()));
-		for (int i = 0; i < cocchi && i < lati.size(); i++) {
-			BlockPos c = cima.relative(lati.get(i));
-			if (l.getBlockState(c).isAir() && l.getBlockState(c.above()).is(BlockTags.LEAVES))
-				l.setBlock(c, COCCO_APPESO.defaultBlockState().setValue(Cocco.AGE, r.nextInt(3)), 3);
+
+		@Override
+		public int foliageHeight(RandomSource r, int h, TreeFeature cfg) {
+			return 0;
 		}
-		return true;
+
+		@Override
+		protected boolean shouldSkipLocation(RandomSource r, int dx, int y, int dz, int rad, boolean big) {
+			return dx + dz > 9;
+		}
+	}
+
+	/** Foglie di palma: le fronde arrivano lontano dal tronco, quindi tengono la distanza fino a 9 (come in Ecologics). */
+	public static class Foglie extends UntintedParticleLeavesBlock {
+		public static final IntegerProperty DISTANCE_9 = IntegerProperty.create("distance_9", 1, 9);
+
+		public Foglie(float p, ParticleOptions part, BlockBehaviour.Properties props) {
+			super(p, part, Optional.empty(), props);
+			registerDefaultState(stateDefinition.any().setValue(DISTANCE_9, 9).setValue(PERSISTENT, false).setValue(DISTANCE, 7).setValue(WATERLOGGED, false));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(DISTANCE_9);
+		}
+
+		@Override
+		protected boolean isRandomlyTicking(BlockState s) {
+			return s.getValue(DISTANCE) == 7 && s.getValue(DISTANCE_9) == 9 && !s.getValue(PERSISTENT);
+		}
+
+		@Override
+		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+			// prima ricontrollo la distanza: le fronde lontane appena generate potrebbero non averla ancora giusta
+			BlockState n = distanza(s, l, p);
+			if (n != s) {
+				l.setBlock(p, n, 3);
+				s = n;
+			}
+			if (decaying(s)) {
+				dropResources(s, l, p);
+				l.removeBlock(p, false);
+			}
+		}
+
+		@Override
+		protected boolean decaying(BlockState s) {
+			return !s.getValue(PERSISTENT) && s.getValue(DISTANCE) == 7 && s.getValue(DISTANCE_9) == 9;
+		}
+
+		@Override
+		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+			l.setBlock(p, distanza(s, l, p), 3);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
+			if (s.getValue(WATERLOGGED)) t.scheduleTick(p, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+			int k = dist(n) + 1;
+			if (k != 1 || s.getValue(DISTANCE_9) != k) t.scheduleTick(p, this, 1);
+			return s;
+		}
+
+		private static BlockState distanza(BlockState s, net.minecraft.world.level.LevelAccessor l, BlockPos p) {
+			int k = 9;
+			BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+			for (Direction d : Direction.values()) {
+				m.setWithOffset(p, d);
+				k = Math.min(k, dist(l.getBlockState(m)) + 1);
+				if (k == 1) break;
+			}
+			return s.setValue(DISTANCE_9, k).setValue(DISTANCE, Math.min(k, 7));
+		}
+
+		private static int dist(BlockState s) {
+			if (s.is(BlockTags.LOGS)) return 0;
+			if (s.getBlock() instanceof Foglie) return s.getValue(DISTANCE) < 7 ? s.getValue(DISTANCE) : s.getValue(DISTANCE_9);
+			if (s.hasProperty(DISTANCE)) return s.getValue(DISTANCE);
+			return 9;
+		}
 	}
 
 	/** C'è acqua vicina (entro 6 blocchi, sullo stesso livello o poco sotto)? */

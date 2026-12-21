@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -20,16 +19,10 @@ public final class Funghi {
 
 	/** Fungo piccolo da piantare: sta su terra, muschio, podzol, micelio e blocchi pieni. */
 	public static class Piccolo extends VegetationBlock {
-		public static final MapCodec<Piccolo> CODEC = simpleCodec(Piccolo::new);
 		private static final VoxelShape FORMA = Block.box(4, 0, 4, 12, 9, 12);
 
 		public Piccolo(Properties p) {
 			super(p);
-		}
-
-		@Override
-		protected MapCodec<? extends VegetationBlock> codec() {
-			return CODEC;
 		}
 
 		@Override

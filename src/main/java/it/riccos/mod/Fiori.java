@@ -255,7 +255,10 @@ public final class Fiori {
 		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
 		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
 		// fiori del deserto (crescono sulla sabbia) e orchidee colorate
-		java.util.List<Block> vasabili = new java.util.ArrayList<>(java.util.List.of(lav, ste));
+		// fiore di cipolla: l'allium vanilla di una volta, si ottiene rompendo la cipolla selvatica
+		Block cip = blocco("onion_flower", new FioreBonemeal(MobEffects.FIRE_RESISTANCE, 4, pr("onion_flower", Blocks.ALLIUM)));
+		oggetto("onion_flower", new BlockItem(cip, ip("onion_flower").useBlockDescriptionPrefix()));
+		java.util.List<Block> vasabili = new java.util.ArrayList<>(java.util.List.of(lav, ste, cip));
 		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco"}) {
 			Block b = blocco(n, new FioreDeserto(MobEffects.FIRE_RESISTANCE, 4, pr(n, Blocks.AZURE_BLUET)));
 			oggetto(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));

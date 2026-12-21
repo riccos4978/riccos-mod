@@ -9,6 +9,15 @@
      "name": "riccos:cipolla"
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:onion_flower"
+    }
+   ]
   }
  ]
 }

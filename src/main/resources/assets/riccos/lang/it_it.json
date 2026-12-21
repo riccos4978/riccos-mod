@@ -2185,5 +2185,7 @@
   "block.riccos.magenta_froglight": "Luce di rana magenta",
   "item.riccos.magenta_froglight": "Luce di rana magenta",
   "block.riccos.pink_froglight": "Luce di rana rosa",
-  "item.riccos.pink_froglight": "Luce di rana rosa"
+  "item.riccos.pink_froglight": "Luce di rana rosa",
+  "block.riccos.onion_flower": "Fiore di cipolla",
+  "block.riccos.potted_onion_flower": "Fiore di cipolla in vaso"
 }

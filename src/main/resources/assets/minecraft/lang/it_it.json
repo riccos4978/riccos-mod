@@ -1,3 +1,6 @@
 {
- "item.minecraft.pumpkin_pie": "Crostata di zucca"
+  "item.minecraft.pumpkin_pie": "Crostata di zucca",
+  "block.minecraft.ochre_froglight": "Luce di rana gialla",
+  "block.minecraft.verdant_froglight": "Luce di rana verde",
+  "block.minecraft.pearlescent_froglight": "Luce di rana viola"
 }

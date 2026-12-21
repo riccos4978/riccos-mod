@@ -167,7 +167,9 @@ public final class Palma {
 		Chioma.TIPO = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id("palm_foliage_placer"), new FoliagePlacerType<>(Chioma.CODEC));
 		Baobab.registra();
 		// froglight colorate (texture di Nekomas Fixed, MIT): come quelle vanilla, una per colore
-		for (String c : Costruzione.COLORI) Fango.blocco(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
+		// giallo, verde e viola sono quelle vanilla (ocra, verdastra, perlacea), che qui prendono il nome del colore
+		for (String c : Costruzione.COLORI)
+			if (!c.equals("yellow") && !c.equals("green") && !c.equals("purple")) Fango.blocco(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
 		Natura2.feature("palme_acqua", Palma::vicinoAcqua);
 		Natura2.feature("oasi", Palma::oasi);
 	}

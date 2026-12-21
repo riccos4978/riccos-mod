@@ -3,8 +3,8 @@
  "category": "misc",
  "group": "froglight",
  "input": "#riccos:froglights",
- "material": "minecraft:yellow_dye",
+ "material": "minecraft:green_dye",
  "result": {
-  "id": "riccos:yellow_froglight"
+  "id": "minecraft:verdant_froglight"
  }
 }

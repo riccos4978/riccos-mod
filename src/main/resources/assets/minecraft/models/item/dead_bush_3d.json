@@ -1,0 +1,1 @@
+{"format_version":"1.21.6","credit":"cyberia was here","parent":"minecraft:item/grass_block_template","textures":{"0":"block/dead_bush","particle":"block/dead_bush"},"gui_light":"front","display":{"gui":{"rotation":[30,0,0],"translation":[-0.5,-4.25,0],"scale":[1.15625,1.15625,1.15625]}}}

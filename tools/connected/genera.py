@@ -74,7 +74,7 @@ if __name__=='__main__':
         n=f'{col}_stained_gridded_glass'
         genera(R+f'vetro_quadretti/{n}.png',O+n,[(n,'riccos:'+n,None),(n+'_pane','riccos:'+n+'_pane','sides')],'riccos:block/vetro_quadretti/'+n,griglia=True)
     # froglight: le 3 vanilla e le 13 colorate della mod, sia il lato che la cima
-    F=[('minecraft',V,c) for c in ('ochre','verdant','pearlescent')]+[('riccos',R+'froglight/',c) for c in ('white','light_gray','gray','black','brown','red','orange','lime','cyan','light_blue','blue','magenta','pink')]
+    F=[('minecraft','/home/claude/riccos-mod/src/main/resources/assets/minecraft/textures/block/',c) for c in ('ochre','verdant','pearlescent')]+[('riccos',R+'froglight/',c) for c in ('white','light_gray','gray','black','brown','red','orange','lime','cyan','light_blue','blue','magenta','pink')]
     for ns,cart,c in F:
         n=f'{c}_froglight'; tid=(f'minecraft:block/{n}' if ns=='minecraft' else f'riccos:block/froglight/{n}')
         for parte in ('side','top'):

@@ -51,38 +51,38 @@ public final class Salice {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
-	public static void registra() {
-		WoodType legno = new WoodType("willow", BlockSetType.DEFAULT_WOOD);
+	private static void legno(String w, int particelle, boolean tralci) {
+		WoodType legno = new WoodType(w, BlockSetType.DEFAULT_WOOD);
 		BlockSetType set = BlockSetType.DEFAULT_WOOD;
-		Block log = blocco("willow_log", RotatedPillarBlock::new, come(Blocks.OAK_LOG), COSTRUZIONE);
-		Block wood = blocco("willow_wood", RotatedPillarBlock::new, come(Blocks.OAK_WOOD), COSTRUZIONE);
-		Block slog = blocco("stripped_willow_log", RotatedPillarBlock::new, come(Blocks.STRIPPED_OAK_LOG), COSTRUZIONE);
-		Block swood = blocco("stripped_willow_wood", RotatedPillarBlock::new, come(Blocks.STRIPPED_OAK_WOOD), COSTRUZIONE);
-		Block planks = blocco("willow_planks", Block::new, come(Blocks.OAK_PLANKS), COSTRUZIONE);
-		blocco("willow_stairs", p -> new StairBlock(planks.defaultBlockState(), p) {}, come(Blocks.OAK_STAIRS), COSTRUZIONE);
-		blocco("willow_slab", SlabBlock::new, come(Blocks.OAK_SLAB), COSTRUZIONE);
-		blocco("willow_fence", FenceBlock::new, come(Blocks.OAK_FENCE), COSTRUZIONE);
-		blocco("willow_fence_gate", p -> new FenceGateBlock(legno, p), come(Blocks.OAK_FENCE_GATE), COSTRUZIONE);
-		Block door = blocco("willow_door", p -> new DoorBlock(set, p) {}, come(Blocks.OAK_DOOR), null);
-		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id("willow_door"), new net.minecraft.world.item.DoubleHighBlockItem(door,
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_door"))).useBlockDescriptionPrefix())));
-		blocco("willow_trapdoor", p -> new TrapDoorBlock(set, p) {}, come(Blocks.OAK_TRAPDOOR), COSTRUZIONE);
-		blocco("willow_button", p -> new ButtonBlock(set, 30, p) {}, come(Blocks.OAK_BUTTON), COSTRUZIONE);
-		blocco("willow_pressure_plate", p -> new PressurePlateBlock(set, p) {}, come(Blocks.OAK_PRESSURE_PLATE), COSTRUZIONE);
-		Block sign = blocco("willow_sign", p -> new StandingSignBlock(legno, p), come(Blocks.OAK_SIGN), null);
-		Block wsign = blocco("willow_wall_sign", p -> new WallSignBlock(legno, p), come(Blocks.OAK_WALL_SIGN).overrideLootTable(sign.getLootTable()), null);
-		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id("willow_sign"), new StandingAndWallBlockItem(sign, wsign, Direction.DOWN,
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
-		Block hsign = blocco("willow_hanging_sign", p -> new CeilingHangingSignBlock(legno, p), come(Blocks.OAK_HANGING_SIGN), null);
-		Block whsign = blocco("willow_wall_hanging_sign", p -> new WallHangingSignBlock(legno, p), come(Blocks.OAK_WALL_HANGING_SIGN).overrideLootTable(hsign.getLootTable()), null);
-		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id("willow_hanging_sign"), new HangingSignItem(hsign, whsign,
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("willow_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
-		Block shelf = blocco("willow_shelf", ShelfBlock::new, come(Blocks.OAK_SHELF), COSTRUZIONE);
-		Block leaves = blocco("willow_leaves", p -> new UntintedParticleLeavesBlock(0.01F, net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF4E6E22), java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
-		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id("willow"));
+		Block log = blocco(w + "_log", RotatedPillarBlock::new, come(Blocks.OAK_LOG), COSTRUZIONE);
+		Block wood = blocco(w + "_wood", RotatedPillarBlock::new, come(Blocks.OAK_WOOD), COSTRUZIONE);
+		Block slog = blocco("stripped_" + w + "_log", RotatedPillarBlock::new, come(Blocks.STRIPPED_OAK_LOG), COSTRUZIONE);
+		Block swood = blocco("stripped_" + w + "_wood", RotatedPillarBlock::new, come(Blocks.STRIPPED_OAK_WOOD), COSTRUZIONE);
+		Block planks = blocco(w + "_planks", Block::new, come(Blocks.OAK_PLANKS), COSTRUZIONE);
+		blocco(w + "_stairs", p -> new StairBlock(planks.defaultBlockState(), p) {}, come(Blocks.OAK_STAIRS), COSTRUZIONE);
+		blocco(w + "_slab", SlabBlock::new, come(Blocks.OAK_SLAB), COSTRUZIONE);
+		blocco(w + "_fence", FenceBlock::new, come(Blocks.OAK_FENCE), COSTRUZIONE);
+		blocco(w + "_fence_gate", p -> new FenceGateBlock(legno, p), come(Blocks.OAK_FENCE_GATE), COSTRUZIONE);
+		Block door = blocco(w + "_door", p -> new DoorBlock(set, p) {}, come(Blocks.OAK_DOOR), null);
+		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id(w + "_door"), new net.minecraft.world.item.DoubleHighBlockItem(door,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(w + "_door"))).useBlockDescriptionPrefix())));
+		blocco(w + "_trapdoor", p -> new TrapDoorBlock(set, p) {}, come(Blocks.OAK_TRAPDOOR), COSTRUZIONE);
+		blocco(w + "_button", p -> new ButtonBlock(set, 30, p) {}, come(Blocks.OAK_BUTTON), COSTRUZIONE);
+		blocco(w + "_pressure_plate", p -> new PressurePlateBlock(set, p) {}, come(Blocks.OAK_PRESSURE_PLATE), COSTRUZIONE);
+		Block sign = blocco(w + "_sign", p -> new StandingSignBlock(legno, p), come(Blocks.OAK_SIGN), null);
+		Block wsign = blocco(w + "_wall_sign", p -> new WallSignBlock(legno, p), come(Blocks.OAK_WALL_SIGN).overrideLootTable(sign.getLootTable()), null);
+		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id(w + "_sign"), new StandingAndWallBlockItem(sign, wsign, Direction.DOWN,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(w + "_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
+		Block hsign = blocco(w + "_hanging_sign", p -> new CeilingHangingSignBlock(legno, p), come(Blocks.OAK_HANGING_SIGN), null);
+		Block whsign = blocco(w + "_wall_hanging_sign", p -> new WallHangingSignBlock(legno, p), come(Blocks.OAK_WALL_HANGING_SIGN).overrideLootTable(hsign.getLootTable()), null);
+		COSTRUZIONE.add(Registry.register(BuiltInRegistries.ITEM, id(w + "_hanging_sign"), new HangingSignItem(hsign, whsign,
+			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(w + "_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
+		Block shelf = blocco(w + "_shelf", ShelfBlock::new, come(Blocks.OAK_SHELF), COSTRUZIONE);
+		Block leaves = blocco(w + "_leaves", p -> new UntintedParticleLeavesBlock(0.01F, net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle), java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
+		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
-		blocco("willow_sapling", p -> new SaplingBlock(grower, p) {}, come(Blocks.OAK_SAPLING), NATURA);
-		TRALCI = blocco("willow_fronds", TralciBlock::new, come(Blocks.VINE), NATURA);
+		blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {}, come(Blocks.OAK_SAPLING), NATURA);
+		if (tralci) TRALCI = blocco(w + "_fronds", TralciBlock::new, come(Blocks.VINE), NATURA);
 
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(wsign);
@@ -94,8 +94,13 @@ public final class Salice {
 		for (Block b : List.of(log, wood, slog, swood)) fuoco.setFlammable(b, 5, 5);
 		fuoco.setFlammable(planks, 5, 20);
 		fuoco.setFlammable(leaves, 30, 60);
-		fuoco.setFlammable(TRALCI, 15, 100);
+		if (tralci) fuoco.setFlammable(TRALCI, 15, 100);
 
+	}
+
+	public static void registra() {
+		legno("willow", 0xFF4E6E22, true);
+		legno("baobab", 0xFF6E8A2C, false);
 		TralciDecorator.TIPO = Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, id("tralci"),
 			new net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<>(TralciDecorator.CODEC));
 

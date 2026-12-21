@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "riccos:hollow_baobab_log"
+ ],
+ "result": {
+  "id": "riccos:baobab_planks",
+  "count": 2
+ }
+}

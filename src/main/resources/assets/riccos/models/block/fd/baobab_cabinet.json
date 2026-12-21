@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "riccos:block/fd/baobab_cabinet_front",
+  "side": "riccos:block/fd/baobab_cabinet_side",
+  "top": "riccos:block/fd/baobab_cabinet_top"
+ }
+}

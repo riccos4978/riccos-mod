@@ -155,6 +155,7 @@ public final class Natura2 {
 		feature("abete_innevato", Natura2::abeti);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
+		feature("baobab", Baobab::albero);
 		feature("foglie_verdi", Natura2::foglieVerdi);
 		feature("campo_lavanda_pieno", Natura2::campoLavanda);
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
@@ -201,6 +202,7 @@ public final class Natura2 {
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
 		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		aggiungi("baobab_savana", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,

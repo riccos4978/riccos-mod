@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:baobab_planks",
+ "result": {
+  "id": "riccos:baobab_stairs",
+  "count": 1
+ }
+}

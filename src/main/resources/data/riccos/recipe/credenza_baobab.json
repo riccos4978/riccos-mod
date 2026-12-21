@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "S": "riccos:baobab_slab",
+  "T": "riccos:baobab_trapdoor"
+ },
+ "pattern": [
+  "SSS",
+  "T T",
+  "SSS"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:credenza_baobab"
+ }
+}

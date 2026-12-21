@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_normal_0",
+ "textures": {
+  "base": "riccos:block/shutter/baobab_shutter",
+  "particle": "riccos:block/baobab_planks"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "riccos:baobab_fence_gate"
+ },
+ "result": {
+  "id": "riccos:cancello_largo_baobab",
+  "count": 1
+ }
+}

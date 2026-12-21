@@ -18,8 +18,10 @@ public abstract class LayerDefinitionsMixin {
 	@Inject(method = "createRoots", at = @At("RETURN"), cancellable = true)
 	private static void riccos$barche(CallbackInfoReturnable<Map<ModelLayerLocation, LayerDefinition>> cir) {
 		Map<ModelLayerLocation, LayerDefinition> m = new HashMap<>(cir.getReturnValue());
-		m.put(new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/willow"), "main"), BoatModel.createBoatModel());
-		m.put(new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/willow"), "main"), BoatModel.createChestBoatModel());
+		for (String w : it.riccos.mod.Barche.LEGNI) {
+			m.put(new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/" + w), "main"), BoatModel.createBoatModel());
+			m.put(new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/" + w), "main"), BoatModel.createChestBoatModel());
+		}
 		m.put(it.riccos.mod.ManichinoRenderer.LAYER, LayerDefinition.create(net.minecraft.client.model.player.PlayerModel.createMesh(net.minecraft.client.model.geom.builders.CubeDeformation.NONE, false), 64, 64));
 		cir.setReturnValue(Map.copyOf(m));
 	}

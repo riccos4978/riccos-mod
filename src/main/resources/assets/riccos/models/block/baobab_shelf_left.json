@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_shelf_left",
+ "textures": {
+  "all": "riccos:block/baobab_shelf",
+  "particle": "riccos:block/stripped_baobab_log"
+ }
+}

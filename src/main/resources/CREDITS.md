@@ -2,3 +2,6 @@
 
 - Texture dei mattoni colorati (`textures/block/mattoni/<colore>_bricks.png`): dalla mod
   **Nekomas Fixed** di Green_Jab, rilasciata con licenza MIT.
+- Texture del legno di baobab (tronco, assi, foglie, arboscello, porta, botola, mensola, cartelli, barche):
+  dalla mod **Nekomas Fixed** di Green_Jab, licenza MIT. Le texture derivate (falò, ceppo, persiana,
+  credenza, legno intagliato) sono ricolorate a partire da quelle del salice.

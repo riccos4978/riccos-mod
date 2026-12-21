@@ -459,7 +459,7 @@ public final class Cucina3 {
 		reg("fornello", new BlockItem(forn, ip("fornello").useBlockDescriptionPrefix()));
 
 		// credenze (Farmer's Delight)
-		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow"}) {
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab"}) {
 			String n = "credenza_" + l;
 			Block b = blocco(n, new Credenza(pr(n, Blocks.BARREL)));
 			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(b);

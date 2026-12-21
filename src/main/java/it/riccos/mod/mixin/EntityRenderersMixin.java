@@ -24,12 +24,14 @@ public abstract class EntityRenderersMixin {
 		EntityRendererProvider<CorniceSpettrale> luminosa = ctx -> new CorniceSpettraleRenderer(ctx);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), normale);
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), luminosa);
-		ModelLayerLocation b = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/willow"), "main");
-		ModelLayerLocation c = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/willow"), "main");
-		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barca = ctx -> new BoatRenderer(ctx, b);
-		EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_boat"), barca);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "willow_chest_boat"), barcaBaule);
+		for (String w : it.riccos.mod.Barche.LEGNI) {
+			ModelLayerLocation b = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/" + w), "main");
+			ModelLayerLocation c = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/" + w), "main");
+			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barca = ctx -> new BoatRenderer(ctx, b);
+			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
+			Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", w + "_boat"), barca);
+			Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", w + "_chest_boat"), barcaBaule);
+		}
 		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.ManichinoRenderer::new;
 		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "manichino"), manichino);
 		EntityRendererProvider<it.riccos.mod.Legna.Sedile> sedile = net.minecraft.client.renderer.entity.NoopRenderer::new;

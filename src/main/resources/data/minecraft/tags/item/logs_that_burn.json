@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "#riccos:willow_logs"
+  "#riccos:willow_logs",
+  "#riccos:baobab_logs"
  ]
 }

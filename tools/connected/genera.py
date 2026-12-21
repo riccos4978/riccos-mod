@@ -78,5 +78,5 @@ if __name__=='__main__':
     for ns,cart,c in F:
         n=f'{c}_froglight'; tid=(f'minecraft:block/{n}' if ns=='minecraft' else f'riccos:block/froglight/{n}')
         for parte in ('side','top'):
-            genera(cart+f'{n}_{parte}.png',O+f'froglight/{n}_{parte}',[(f'{n}_{parte}',f'{ns}:{n}',None)],f'{tid}_{parte}',k=4,c=1,luce=True)
+            genera(cart+f'{n}_top.png',O+f'froglight/{n}_{parte}',[(f'{n}_{parte}',f'{ns}:{n}',None)],f'{tid}_{parte}',k=4,c=1,luce=True)
     json.dump({"pack":{"description":"§driccos's connected §7- vetri e lanterne che si uniscono (serve Continuity)","min_format":97,"max_format":110}},open('/tmp/ctm/pack/pack.mcmeta','w'),ensure_ascii=False)

@@ -6,23 +6,18 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:cancello_largo_poplar"
-    }
-   ],
-   "condition": {
-    "type": "minecraft:all_of",
-    "terms": [
-     {
-      "type": "minecraft:survives_explosion"
-     },
-     {
-      "type": "minecraft:block_state_property",
-      "block": "riccos:cancello_largo_poplar",
-      "properties": {
+     "name": "riccos:cancello_largo_poplar",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "riccos:cancello_largo_poplar",
+      "state": {
        "lato": "sinistra"
       }
      }
-    ]
+    }
+   ],
+   "condition": {
+    "type": "minecraft:survives_explosion"
    }
   }
  ]

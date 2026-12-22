@@ -102,6 +102,8 @@ public final class Salice {
 		for (Block b : List.of(log, wood, slog, swood)) fuoco.setFlammable(b, 5, 5);
 		fuoco.setFlammable(planks, 5, 20);
 		fuoco.setFlammable(leaves, 30, 60);
+		// ulivo: anche le foglie con le olive, come l'azalea fiorita
+		if (w.equals("olive")) fuoco.setFlammable(blocco("fruiting_olive_leaves", p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA), 30, 60);
 		if (tralci) fuoco.setFlammable(TRALCI, 15, 100);
 
 	}

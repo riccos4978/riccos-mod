@@ -185,7 +185,7 @@ public final class Costruzione {
 		"(stripped_)?palm_(log|wood)|palm_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"palm_(leaves|sapling)",
 		"(stripped_)?olive_(log|wood)|olive_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
-		"olive_(leaves|sapling)",
+		"(fruiting_)?olive_(leaves|sapling)",
 		"charcoal_(?!stump).*",
 		"(stripped_)?hollow_.*",
 		"segheria", ".*_stump", "carved_.*"};
@@ -322,7 +322,7 @@ public final class Costruzione {
 	/** Foglie, arboscello, tralci, trifogli e rampicanti nel compostiera (30%, come le foglie vanilla). */
 	public static void compostabili() {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
-			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "baobab_leaves", "baobab_sapling", "palm_leaves", "palm_sapling", "olive_leaves", "olive_sapling", "coconut", "coconut_slice", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
+			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "baobab_leaves", "baobab_sapling", "palm_leaves", "palm_sapling", "olive_leaves", "fruiting_olive_leaves", "olive_sapling", "coconut", "coconut_slice", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
 				ctx.modify(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", n)),
 					b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 						new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW)));

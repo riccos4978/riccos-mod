@@ -98,13 +98,14 @@ public final class Olivo {
 			for (int k = 0; k < n; k++) {
 				double ang = partenza + k * Math.PI * 2 / n + (r.nextDouble() - 0.5) * 0.6;
 				double dx = Math.cos(ang), dz = Math.sin(ang);
-				int lung = 2 + r.nextInt(3);
+				int lung = 3 + r.nextInt(3);
 				BlockPos.MutableBlockPos b = cima.mutable();
+				if (r.nextBoolean()) b.move(Direction.DOWN); // alcuni rami partono un po' più in basso
 				double fx = b.getX() + 0.5, fz = b.getZ() + 0.5;
 				for (int i = 0; i < lung; i++) {
 					fx += dx;
 					fz += dz;
-					int ny = b.getY() + (r.nextFloat() < 0.6F ? 1 : 0);
+					int ny = b.getY() + (r.nextFloat() < 0.55F ? 1 : 0);
 					b.set((int) Math.floor(fx), ny, (int) Math.floor(fz));
 					Direction.Axis asse = Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z;
 					if (i % 2 == 1) nodo(l, s, r, b, cfg);
@@ -135,7 +136,7 @@ public final class Olivo {
 			// cupola schiacciata e irregolare: sotto stretta, in mezzo larga, sopra di nuovo più stretta
 			int[] raggi = {2, 3, 3, 2};
 			for (int i = 0; i < raggi.length; i++) {
-				int dy = i, rr = raggi[i];
+				int dy = i - 1, rr = raggi[i];
 				for (int dx = -rr; dx <= rr; dx++)
 					for (int dz = -rr; dz <= rr; dz++) {
 						double d = dx * dx + dz * dz;

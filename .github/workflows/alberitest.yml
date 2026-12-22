@@ -41,6 +41,8 @@ jobs:
           echo "execute if block 1080 100 1080 riccos:olive_log run say ULIVO_OK" >> $F
           echo "execute store result score #u t run fill 1070 100 1070 1090 115 1090 minecraft:stone replace riccos:olive_leaves" >> $F
           echo "execute if score #u t matches 10.. run say ULIVO_FOGLIE_OK" >> $F
+          echo "execute store result score #v t run fill 1070 100 1070 1090 115 1090 minecraft:stone replace riccos:fruiting_olive_leaves" >> $F
+          echo "execute if score #v t matches 1.. run say ULIVO_OLIVE_OK" >> $F
           echo "execute if score #n t matches ..19 run say BAOBAB_POCHI" >> $F
           echo "scoreboard players set #f t 0" >> $F
           echo "execute store result score #f t run fill 993 100 993 1027 125 1027 minecraft:stone replace riccos:palm_leaves" >> $F

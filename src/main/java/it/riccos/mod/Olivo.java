@@ -142,7 +142,9 @@ public final class Olivo {
 						if (d > rr * rr + 0.6) continue;
 						// bordo sfrangiato: verso l'esterno saltano più foglie
 						if (d > (rr - 1) * (rr - 1) + 0.5 && r.nextFloat() < 0.35F) continue;
-						tryPlaceLeaf(l, s, r, cfg, p.offset(dx, dy, dz));
+						BlockPos q = p.offset(dx, dy, dz);
+						// una foglia su quattro ha le olive, come l'azalea fiorita
+						if (tryPlaceLeaf(l, s, r, cfg, q) && r.nextInt(4) == 0) s.set(q, BuiltInRegistries.BLOCK.getValue(id("fruiting_olive_leaves")).defaultBlockState());
 					}
 			}
 		}

@@ -1,0 +1,137 @@
+{
+ "textures": {
+  "assi": "riccos:block/willow_planks",
+  "palo": "riccos:block/willow_log",
+  "particle": "riccos:block/willow_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    15,
+    5,
+    2.5
+   ],
+   "to": [
+    16,
+    12,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    3
+   ],
+   "to": [
+    15.5,
+    6,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#palo"
+    },
+    "south": {
+     "texture": "#palo"
+    },
+    "east": {
+     "texture": "#palo"
+    },
+    "west": {
+     "texture": "#palo"
+    },
+    "up": {
+     "texture": "#palo"
+    },
+    "down": {
+     "texture": "#palo"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    11
+   ],
+   "to": [
+    15.5,
+    6,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#palo"
+    },
+    "south": {
+     "texture": "#palo"
+    },
+    "east": {
+     "texture": "#palo"
+    },
+    "west": {
+     "texture": "#palo"
+    },
+    "up": {
+     "texture": "#palo"
+    },
+    "down": {
+     "texture": "#palo"
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    2,
+    5
+   ],
+   "to": [
+    15.0,
+    3,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#palo"
+    },
+    "south": {
+     "texture": "#palo"
+    },
+    "east": {
+     "texture": "#palo"
+    },
+    "west": {
+     "texture": "#palo"
+    },
+    "up": {
+     "texture": "#palo"
+    },
+    "down": {
+     "texture": "#palo"
+    }
+   }
+  }
+ ]
+}

@@ -130,7 +130,7 @@ public final class Costruzione {
 		if (n.matches("(amber|sulfur)_(torch|lantern)|gold_chain|.*_item_frame")) return "decorazioni";
 		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*")) return "cucina";
 		if (n.matches("volcanic_ash|coconut|coconut_slice|suspicious_.*|chanterelle.*|porcini.*|green_russula.*|saffron_milk_cap.*|.*_mushroom_carpet|cremino_carpet|prugnolo_carpet|.*shelf_fungus|pale_shelf_mushroom")) return "natura";
-		if (n.matches(".*campfire|pennello_.*|abbeveratoio|cancello_largo_.*")) return "decorazioni";
+		if (n.matches(".*campfire|pennello_.*|abbeveratoio|mangiatoia_.*|cancello_largo_.*")) return "decorazioni";
 		if (n.matches("falce_.*")) return "natura";
 		if (n.matches(".*(willow|baobab|palm|charcoal|hollow|stump|segheria).*|carved_.*")) return "legna";
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|fungo_mensola|foglie_secche|nido_gallina|_moss_block|_moss_carpet|_shrub|_coral|snowy_spruce_leaves|_pebbles|lavanda|stella_alpina|onion_flower|fiore_deserto|_orchid|yellow_cactus_flower|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
@@ -212,7 +212,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello_paglia", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio|cancello_largo_.*",
+		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio", "mangiatoia_.*", "cancello_largo_.*",
 		COLORATI.replace(".*", "item_frame"), COLORATI.replace(".*", "glow_item_frame")};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {

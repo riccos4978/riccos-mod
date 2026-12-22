@@ -2193,5 +2193,22 @@
   "block.riccos.tinted_gridded_glass": "Vetro oscurato a quadretti",
   "item.riccos.tinted_gridded_glass": "Vetro oscurato a quadretti",
   "block.riccos.tinted_gridded_glass_pane": "Pannello di vetro oscurato a quadretti",
-  "item.riccos.tinted_gridded_glass_pane": "Pannello di vetro oscurato a quadretti"
+  "item.riccos.tinted_gridded_glass_pane": "Pannello di vetro oscurato a quadretti",
+  "block.riccos.mangiatoia_oak": "Mangiatoia di quercia",
+  "block.riccos.mangiatoia_spruce": "Mangiatoia di abete",
+  "block.riccos.mangiatoia_birch": "Mangiatoia di betulla",
+  "block.riccos.mangiatoia_jungle": "Mangiatoia di giungla",
+  "block.riccos.mangiatoia_acacia": "Mangiatoia di acacia",
+  "block.riccos.mangiatoia_dark_oak": "Mangiatoia di quercia scura",
+  "block.riccos.mangiatoia_mangrove": "Mangiatoia di mangrovia",
+  "block.riccos.mangiatoia_cherry": "Mangiatoia di ciliegio",
+  "block.riccos.mangiatoia_pale_oak": "Mangiatoia di quercia pallida",
+  "block.riccos.mangiatoia_bamboo": "Mangiatoia di bambù",
+  "block.riccos.mangiatoia_crimson": "Mangiatoia di cremisi",
+  "block.riccos.mangiatoia_warped": "Mangiatoia di distorta",
+  "block.riccos.mangiatoia_poplar": "Mangiatoia di pioppo",
+  "block.riccos.mangiatoia_willow": "Mangiatoia di salice",
+  "block.riccos.mangiatoia_baobab": "Mangiatoia di baobab",
+  "block.riccos.mangiatoia_palm": "Mangiatoia di palma",
+  "container.riccos.mangiatoia": "Mangiatoia"
 }

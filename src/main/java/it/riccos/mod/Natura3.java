@@ -134,7 +134,8 @@ public final class Natura3 {
 
 	/**
 	 * Nido di paglia: 4 posti per le uova (anche di tipi diversi insieme) e 3 per le piume.
-	 * Le galline ci depongono (le uova vicine finiscono dentro), ogni tanto ci perdono una piuma e, con una gallina accanto, le uova si schiudono.
+	 * Le galline che stanno per fare l'uovo ci vanno da sole e lo depongono dentro (dove non sparisce), ci perdono piume
+	 * e, se una gallina ci sta seduta, ogni tanto un uovo si schiude.
 	 */
 	public static class Nido extends Block {
 		@SuppressWarnings("unchecked")
@@ -250,14 +251,31 @@ public final class Natura3 {
 				}
 				if (st.isEmpty()) it.discard();
 			}
+			double cx = p.getX() + 0.5, cy = p.getY() + 0.1, cz = p.getZ() + 0.5;
+			// le galline che stanno per fare l'uovo vengono al nido (se c'è posto) e lo fanno qui dentro
+			boolean posto = aggiungi(s, TipoUovo.BIANCO) != null;
+			boolean seduta = false;
+			for (Chicken c : l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(8, 3, 8), c -> !c.isBaby() && c.isAlive())) {
+				double d = c.distanceToSqr(cx, cy, cz);
+				if (d < 1.1) {
+					seduta = true;
+					if (posto && c.eggTime < 1200 && c.eggTime > 1) {
+						c.eggTime = 1; // depone al prossimo tick: l'uovo cade nel nido e lo raccolgo al giro dopo
+						// mentre si sistema perde spesso una piuma
+						if (s.getValue(PIUME) < 3 && r.nextInt(3) == 0) s = s.setValue(PIUME, s.getValue(PIUME) + 1);
+					}
+				} else if (posto && c.eggTime < 1200 && !c.isPassenger() && !c.isLeashed()) {
+					c.getNavigation().moveTo(cx, cy, cz, 1.0);
+				}
+			}
 			List<Chicken> galline = l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(2.0), c -> !c.isBaby());
 			// una gallina vicina ogni tanto perde una piuma nel nido (circa una ogni 5 minuti)
 			if (!galline.isEmpty() && s.getValue(PIUME) < 3 && r.nextInt(150) == 0) {
 				s = s.setValue(PIUME, s.getValue(PIUME) + 1);
 			}
-			// cova: con una gallina adulta accanto, ogni tanto un uovo si schiude
+			// cova: solo con una gallina seduta sul nido, e di rado (così le uova si possono raccogliere)
 			EnumProperty<TipoUovo> u = ultimo(s);
-			if (u != null && !galline.isEmpty() && r.nextInt(90) == 0) {
+			if (u != null && seduta && r.nextInt(200) == 0) {
 				Chicken pulcino = (Chicken) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("chicken")).create(l, EntitySpawnReason.BREEDING);
 				if (pulcino != null) {
 					pulcino.setAge(-24000);

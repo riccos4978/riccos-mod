@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "mangiatoia",
+ "pattern": [
+  "P P",
+  "PPP",
+  "S S"
+ ],
+ "key": {
+  "P": "minecraft:dark_oak_planks",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:mangiatoia_dark_oak",
+  "count": 2
+ }
+}

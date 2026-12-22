@@ -1,0 +1,123 @@
+{
+ "textures": {
+  "assi": "minecraft:block/jungle_planks",
+  "palo": "minecraft:block/jungle_log",
+  "particle": "minecraft:block/jungle_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    5,
+    5
+   ],
+   "to": [
+    16,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    4
+   ],
+   "to": [
+    16,
+    12,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   },
+   "rotation": {
+    "angle": -15,
+    "axis": "x",
+    "origin": [
+     8,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    11
+   ],
+   "to": [
+    16,
+    12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   },
+   "rotation": {
+    "angle": 15,
+    "axis": "x",
+    "origin": [
+     8,
+     5,
+     11
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "textures": {
+  "c": "riccos:block/mangiatoia/cibo_mele",
+  "particle": "riccos:block/mangiatoia/cibo_mele"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    6,
+    4.496
+   ],
+   "to": [
+    16,
+    9.0,
+    11.504
+   ],
+   "faces": {
+    "up": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

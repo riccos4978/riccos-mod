@@ -9,3 +9,5 @@
   cocco appeso, fetta di cocco): dalla mod **Ecologics** (SameButDifferent e altri), licenza MIT.
   Le foglie sono state colorate di verde; le texture derivate sono ricolorate da quelle del salice.
 - Texture delle froglight colorate: dalla mod **Nekomas Fixed** di Green_Jab, licenza MIT.
+- Texture di casse e sacchi (`textures/block/crate/`) e del cibo nella mangiatoia (`textures/block/mangiatoia/cibo_*`,
+  ritagliate dalle casse): dalla mod **Crate Delight**, licenza MIT.

@@ -2243,5 +2243,22 @@
   "block.riccos.tinted_gridded_glass": "Tinted Gridded Glass",
   "item.riccos.tinted_gridded_glass": "Tinted Gridded Glass",
   "block.riccos.tinted_gridded_glass_pane": "Tinted Gridded Glass Pane",
-  "item.riccos.tinted_gridded_glass_pane": "Tinted Gridded Glass Pane"
+  "item.riccos.tinted_gridded_glass_pane": "Tinted Gridded Glass Pane",
+  "block.riccos.mangiatoia_oak": "Oak Feeder",
+  "block.riccos.mangiatoia_spruce": "Spruce Feeder",
+  "block.riccos.mangiatoia_birch": "Birch Feeder",
+  "block.riccos.mangiatoia_jungle": "Jungle Feeder",
+  "block.riccos.mangiatoia_acacia": "Acacia Feeder",
+  "block.riccos.mangiatoia_dark_oak": "Dark Oak Feeder",
+  "block.riccos.mangiatoia_mangrove": "Mangrove Feeder",
+  "block.riccos.mangiatoia_cherry": "Cherry Feeder",
+  "block.riccos.mangiatoia_pale_oak": "Pale Oak Feeder",
+  "block.riccos.mangiatoia_bamboo": "Bamboo Feeder",
+  "block.riccos.mangiatoia_crimson": "Crimson Feeder",
+  "block.riccos.mangiatoia_warped": "Warped Feeder",
+  "block.riccos.mangiatoia_poplar": "Poplar Feeder",
+  "block.riccos.mangiatoia_willow": "Willow Feeder",
+  "block.riccos.mangiatoia_baobab": "Baobab Feeder",
+  "block.riccos.mangiatoia_palm": "Palm Feeder",
+  "container.riccos.mangiatoia": "Feeder"
 }

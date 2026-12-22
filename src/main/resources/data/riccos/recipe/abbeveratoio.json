@@ -6,7 +6,7 @@
   "SSS"
  ],
  "key": {
-  "S": "minecraft:stone"
+  "S": "minecraft:stone_bricks"
  },
  "result": {
   "id": "riccos:abbeveratoio",

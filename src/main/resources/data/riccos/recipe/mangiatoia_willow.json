@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "mangiatoia",
+ "pattern": [
+  "P P",
+  "PPP",
+  "S S"
+ ],
+ "key": {
+  "P": "riccos:willow_planks",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:mangiatoia_willow",
+  "count": 2
+ }
+}

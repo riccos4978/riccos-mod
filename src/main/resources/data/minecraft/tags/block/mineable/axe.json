@@ -208,6 +208,22 @@
   "riccos:chanterelle_block",
   "riccos:porcini_block",
   "riccos:green_russula_block",
-  "riccos:saffron_milk_cap_block"
+  "riccos:saffron_milk_cap_block",
+  "riccos:mangiatoia_oak",
+  "riccos:mangiatoia_spruce",
+  "riccos:mangiatoia_birch",
+  "riccos:mangiatoia_jungle",
+  "riccos:mangiatoia_acacia",
+  "riccos:mangiatoia_dark_oak",
+  "riccos:mangiatoia_mangrove",
+  "riccos:mangiatoia_cherry",
+  "riccos:mangiatoia_pale_oak",
+  "riccos:mangiatoia_bamboo",
+  "riccos:mangiatoia_crimson",
+  "riccos:mangiatoia_warped",
+  "riccos:mangiatoia_poplar",
+  "riccos:mangiatoia_willow",
+  "riccos:mangiatoia_baobab",
+  "riccos:mangiatoia_palm"
  ]
 }

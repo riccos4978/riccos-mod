@@ -195,10 +195,8 @@ public class Fattoria {
 	}
 
 	/**
-	 * Abbeveratoio di pietra con rinforzi di ferro: col secchio d'acqua fa da abbeveratoio,
-	 * con grano, semi o ortaggi (fino a 4) fa da mangiatoia. I pezzi messi in fila sono una vasca sola:
-	 * acqua e cibo si vedono e si consumano in tutta la fila.
-	 * Con il cibo giusto, le galline vicine fanno uova più spesso, gli adulti ogni tanto vanno in amore e i piccoli crescono prima.
+	 * Abbeveratoio di mattoni di pietra: col secchio d'acqua si riempie, col secchio vuoto si svuota.
+	 * I pezzi messi in fila sono una vasca sola: l'acqua si vede in tutta la fila. Il cibo va nella mangiatoia.
 	 */
 	public static class Abbeveratoio extends Vasca {
 		public static final EnumProperty<Contenuto> CONTENUTO = EnumProperty.create("contenuto", Contenuto.class);
@@ -280,54 +278,18 @@ public class Fattoria {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			Cibo c = Cibo.di(st);
-			if (c == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
-			int q = s.getValue(QUANTITA);
-			boolean vuota = ora == Contenuto.VUOTO;
-			if (!vuota && (ora.cibo() != c || q >= 4)) return InteractionResult.FAIL;
-			if (!l.isClientSide()) {
-				riempi(l, p, s, Contenuto.di(c), vuota ? 1 : q + 1);
-				if (!pl.isCreative()) st.shrink(1);
-				l.playSound(null, p, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.8F, 1F);
-			}
-			return InteractionResult.SUCCESS;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 
+		/** Abbeveratoi vecchi col cibo dentro (ora il cibo va nella mangiatoia): restituisce il cibo e si svuota. */
 		@Override
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
-			l.scheduleTick(p, this, 100);
 			Cibo c = s.getValue(CONTENUTO).cibo();
 			if (c == null) return;
-			ItemStack cibo = c.esempio();
-			List<Animal> vicini = l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(5, 2, 5), a -> a.isFood(cibo));
-			if (vicini.isEmpty()) return;
-			int consumo = 0;
-			for (Animal a : vicini) {
-				// galline: le uova arrivano circa al doppio della velocità
-				if (a instanceof Chicken g && !g.isBaby()) g.eggTime = Math.max(1, g.eggTime - 100);
-				// piccoli: ogni tanto mangiano e crescono
-				if (a.isBaby() && r.nextInt(4) == 0) {
-					a.ageUp(AgeableMobHelper.secondi(a), true);
-					if (r.nextInt(3) == 0) consumo++;
-				}
-			}
-			// adulti: ogni tanto due della stessa specie vanno in amore
-			if (r.nextInt(30) == 0) {
-				for (Animal a : vicini) {
-					if (a.isBaby() || !a.canFallInLove() || a.getAge() != 0) continue;
-					Animal b = vicini.stream().filter(x -> x != a && x.getType() == a.getType() && !x.isBaby() && x.canFallInLove() && x.getAge() == 0).findFirst().orElse(null);
-					if (b == null) continue;
-					a.setInLove(null);
-					b.setInLove(null);
-					consumo++;
-					break;
-				}
-			}
-			if (consumo > 0) {
-				int q = s.getValue(QUANTITA) - consumo;
-				riempi(l, p, s, q <= 0 ? Contenuto.VUOTO : s.getValue(CONTENUTO), Math.max(1, q));
-				l.playSound(null, p, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.5F, 1F);
-			}
+			ItemStack st = c.esempio();
+			st.setCount(s.getValue(QUANTITA));
+			Block.popResource(l, p.above(), st);
+			l.setBlock(p, s.setValue(CONTENUTO, Contenuto.VUOTO).setValue(QUANTITA, 1), Block.UPDATE_ALL);
 		}
 	}
 
@@ -337,6 +299,253 @@ public class Fattoria {
 			return Math.max(1, (int) (-a.getAge() / 20 * 0.1F));
 		}
 	}
+
+	// ======================= mangiatoia di legno =======================
+
+	public enum CiboM implements StringRepresentable {
+		VUOTO, GRANO, SEMI, CAROTE, PATATE, BARBABIETOLE, MELE;
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase();
+		}
+
+		static CiboM di(ItemStack s) {
+			if (s.is(Items.WHEAT)) return GRANO;
+			if (s.is(Items.WHEAT_SEEDS) || s.is(Items.BEETROOT_SEEDS) || s.is(Items.MELON_SEEDS) || s.is(Items.PUMPKIN_SEEDS)
+				|| s.is(Items.TORCHFLOWER_SEEDS) || s.is(Items.PITCHER_POD)) return SEMI;
+			if (s.is(Items.CARROT)) return CAROTE;
+			if (s.is(Items.POTATO)) return PATATE;
+			if (s.is(Items.BEETROOT)) return BARBABIETOLE;
+			if (s.is(Items.APPLE)) return MELE;
+			return null;
+		}
+	}
+
+	public static net.minecraft.world.level.block.entity.BlockEntityType<MangiatoiaBE> MANGIATOIA_BE;
+
+	/**
+	 * Mangiatoia di legno: tiene fino a 9 pile di un solo tipo di cibo (anche dalla tramoggia) e si vede cosa c'è dentro.
+	 * Gli animali vicini che mangiano quel cibo ci vanno da soli: i piccoli crescono, gli adulti vanno in amore.
+	 */
+	public static class Mangiatoia extends Vasca implements net.minecraft.world.level.block.EntityBlock {
+		public static final EnumProperty<CiboM> CIBO = EnumProperty.create("cibo", CiboM.class);
+		public static final IntegerProperty LIVELLO = IntegerProperty.create("livello", 1, 4);
+		private static final VoxelShape X = Block.box(0, 0, 2, 16, 12, 14), Z = Block.box(2, 0, 0, 14, 12, 16);
+
+		public Mangiatoia(Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(INIZIO, false).setValue(FINE, false)
+				.setValue(CIBO, CiboM.VUOTO).setValue(LIVELLO, 1));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			super.createBlockStateDefinition(b);
+			b.add(CIBO, LIVELLO);
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
+		}
+
+		@Override
+		public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos p, BlockState s) {
+			return new MangiatoiaBE(p, s);
+		}
+
+		@Override
+		@SuppressWarnings("unchecked")
+		public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s, net.minecraft.world.level.block.entity.BlockEntityType<T> t) {
+			if (l.isClientSide() || t != MANGIATOIA_BE) return null;
+			return (lv, p, st, be) -> MangiatoiaBE.tick((ServerLevel) lv, p, (MangiatoiaBE) be);
+		}
+
+		@Override
+		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
+			if (CiboM.di(st) == null || !(l.getBlockEntity(p) instanceof MangiatoiaBE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (!be.accetta(st)) return InteractionResult.FAIL;
+			if (!l.isClientSide()) {
+				ItemStack resto = be.metti(pl.isCreative() ? st.copy() : st);
+				if (!pl.isCreative()) pl.setItemInHand(h, resto);
+				l.playSound(null, p, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.8F, 1F);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
+			if (!l.isClientSide() && l.getBlockEntity(p) instanceof MangiatoiaBE be) pl.openMenu(be);
+			return InteractionResult.SUCCESS;
+		}
+
+	}
+
+	public static class MangiatoiaBE extends net.minecraft.world.level.block.entity.BaseContainerBlockEntity {
+		net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(9, ItemStack.EMPTY);
+		int attesa;
+
+		public MangiatoiaBE(BlockPos p, BlockState s) {
+			super(MANGIATOIA_BE, p, s);
+			attesa = Math.floorMod(p.hashCode(), 80); // le mangiatoie non lavorano tutte nello stesso tick
+		}
+
+		CiboM tipo() {
+			for (ItemStack i : items) if (!i.isEmpty()) return CiboM.di(i);
+			return CiboM.VUOTO;
+		}
+
+		int totale() {
+			int n = 0;
+			for (ItemStack i : items) n += i.getCount();
+			return n;
+		}
+
+		boolean accetta(ItemStack st) {
+			CiboM c = CiboM.di(st), t = tipo();
+			return c != null && (t == CiboM.VUOTO || t == c);
+		}
+
+		/** Mette quanto ci sta e restituisce quello che avanza. */
+		ItemStack metti(ItemStack st) {
+			for (int i = 0; i < items.size() && !st.isEmpty(); i++) {
+				ItemStack x = items.get(i);
+				if (x.isEmpty()) {
+					items.set(i, st.split(Math.min(st.getCount(), st.getMaxStackSize())));
+				} else if (ItemStack.isSameItemSameComponents(x, st) && x.getCount() < x.getMaxStackSize()) {
+					int n = Math.min(st.getCount(), x.getMaxStackSize() - x.getCount());
+					x.grow(n);
+					st.shrink(n);
+				}
+			}
+			setChanged();
+			return st;
+		}
+
+		/** Toglie un pezzo di cibo (quello che mangia l'animale). */
+		ItemStack togli() {
+			for (int i = items.size() - 1; i >= 0; i--) {
+				ItemStack x = items.get(i);
+				if (!x.isEmpty()) {
+					ItemStack un = x.split(1);
+					setChanged();
+					return un;
+				}
+			}
+			return ItemStack.EMPTY;
+		}
+
+		@Override
+		public boolean canPlaceItem(int slot, ItemStack st) {
+			if (!accetta(st)) return false;
+			// tipi di semi diversi vanno bene insieme, ma non nella stessa pila
+			return true;
+		}
+
+		@Override
+		public void setChanged() {
+			super.setChanged();
+			if (level == null || level.isClientSide()) return;
+			BlockState s = getBlockState();
+			if (!s.hasProperty(Mangiatoia.CIBO)) return;
+			int n = totale();
+			CiboM t = tipo();
+			int liv = n <= 4 ? 1 : n <= 16 ? 2 : n <= 64 ? 3 : 4;
+			BlockState nuovo = s.setValue(Mangiatoia.CIBO, t).setValue(Mangiatoia.LIVELLO, liv);
+			if (nuovo != s) level.setBlock(worldPosition, nuovo, Block.UPDATE_CLIENTS);
+		}
+
+		static void tick(ServerLevel l, BlockPos p, MangiatoiaBE be) {
+			if (++be.attesa < 80) return;
+			be.attesa = 0;
+			CiboM t = be.tipo();
+			if (t == CiboM.VUOTO) return;
+			ItemStack cibo = ItemStack.EMPTY;
+			for (ItemStack i : be.items) if (!i.isEmpty()) { cibo = i; break; }
+			final ItemStack esempio = cibo;
+			double cx = p.getX() + 0.5, cy = p.getY(), cz = p.getZ() + 0.5;
+			List<Animal> vicini = l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(7, 2, 7), a -> a.isAlive() && a.isFood(esempio));
+			if (vicini.isEmpty()) return;
+			int mosse = 0;
+			for (Animal a : vicini) {
+				boolean cavallo = CAVALLI.contains(BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).getPath());
+				// galline: con i semi le uova arrivano circa al doppio della velocità
+				if (a instanceof Chicken g && !g.isBaby() && t == CiboM.SEMI) g.eggTime = Math.max(1, g.eggTime - 80);
+				boolean piccolo = a.isBaby();
+				// gli adulti vanno in amore solo se pronti, non a cavallo, e se non ce ne sono già troppi (niente allevamenti infiniti)
+				boolean amore = !piccolo && !cavallo && a.getAge() == 0 && a.canFallInLove()
+					&& l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(10, 4, 10), x -> x.getType() == a.getType()).size() < 24;
+				if (!piccolo && !amore) continue;
+				double d = a.distanceToSqr(cx, cy, cz);
+				if (d > 2.6 * 2.6) {
+					if (mosse++ < 3) a.getNavigation().moveTo(cx, cy, cz, 1.0);
+					continue;
+				}
+				// è arrivato: mangia un pezzo
+				ItemStack preso = be.togli();
+				if (preso.isEmpty()) return;
+				a.getLookControl().setLookAt(cx, cy + 0.6, cz);
+				if (piccolo) {
+					a.ageUp(AgeableMobHelper.secondi(a), true);
+					l.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, a.getX(), a.getY() + 0.6, a.getZ(), 4, 0.3, 0.3, 0.3, 0);
+				} else {
+					a.setInLove(null);
+				}
+				l.playSound(null, p, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.6F, 0.9F + l.getRandom().nextFloat() * 0.2F);
+				if (be.tipo() == CiboM.VUOTO) return;
+			}
+		}
+
+		@Override
+		protected net.minecraft.network.chat.Component getDefaultName() {
+			return net.minecraft.network.chat.Component.translatable("container.riccos.mangiatoia");
+		}
+
+		@Override
+		protected net.minecraft.core.NonNullList<ItemStack> getItems() {
+			return items;
+		}
+
+		@Override
+		protected void setItems(net.minecraft.core.NonNullList<ItemStack> l) {
+			items = l;
+		}
+
+		@Override
+		public int getContainerSize() {
+			return 9;
+		}
+
+		@Override
+		protected net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv) {
+			return new net.minecraft.world.inventory.DispenserMenu(id, inv, this);
+		}
+
+		@Override
+		protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+			super.loadAdditional(in);
+			items = net.minecraft.core.NonNullList.withSize(9, ItemStack.EMPTY);
+			net.minecraft.world.ContainerHelper.loadAllItems(in, items);
+		}
+
+		@Override
+		protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+			super.saveAdditional(out);
+			net.minecraft.world.ContainerHelper.saveAllItems(out, items);
+		}
+
+		@Override
+		public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+			if (level != null) net.minecraft.world.Containers.dropContents(level, pos, this);
+			super.preRemoveSideEffects(pos, state);
+		}
+	}
+
+	/** Cavalli & co. si riproducono solo con mele e carote d'oro date a mano: dalla mangiatoia crescono soltanto. */
+	static final java.util.Set<String> CAVALLI = java.util.Set.of("horse", "donkey", "mule", "llama", "trader_llama", "camel", "skeleton_horse", "zombie_horse");
+
+	public static final String[] LEGNI_MANGIATOIA = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm"};
 
 	// ======================= cancello largo =======================
 
@@ -456,7 +665,16 @@ public class Fattoria {
 			if (m == ToolMaterial.NETHERITE) p = p.fireResistant();
 			Registry.register(BuiltInRegistries.ITEM, id(nomi[i]), new Falce(p));
 		}
-		blocco("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE);
+		blocco("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE_BRICKS);
+		// mangiatoie di legno
+		java.util.Set<Block> mangiatoie = new java.util.HashSet<>();
+		for (String w : LEGNI_MANGIATOIA) {
+			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_planks"));
+			if (base == null || base == Blocks.AIR) base = BuiltInRegistries.BLOCK.getValue(id(w + "_planks"));
+			if (base == null || base == Blocks.AIR) base = Blocks.OAK_PLANKS;
+			mangiatoie.add(blocco("mangiatoia_" + w, p -> new Mangiatoia(p.noOcclusion().strength(2.0F)), base));
+		}
+		MANGIATOIA_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mangiatoia"), new net.minecraft.world.level.block.entity.BlockEntityType<>(MangiatoiaBE::new, mangiatoie));
 		// cancelli larghi in tutti i legni
 		for (String w : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm", "charcoal"}) {
 			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_fence_gate"));

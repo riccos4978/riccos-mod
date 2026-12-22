@@ -1,0 +1,795 @@
+{
+ "riccos:acacia_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:acacia_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:acacia_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:acacia_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:amber_lantern": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:amber_torch": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:amber_wall_torch": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:baobab_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:baobab_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:baobab_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:baobab_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:barattolo_lucciole": {
+  "color": [
+   200,
+   255,
+   80
+  ]
+ },
+ "riccos:birch_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:birch_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:birch_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:birch_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:black_froglight": {
+  "color": [
+   110,
+   90,
+   140
+  ]
+ },
+ "riccos:blue_froglight": {
+  "color": [
+   60,
+   90,
+   255
+  ]
+ },
+ "riccos:brown_froglight": {
+  "color": [
+   220,
+   140,
+   80
+  ]
+ },
+ "riccos:candelabro": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_black": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_blue": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_brown": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_cyan": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_gray": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_green": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_light_blue": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_light_gray": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_lime": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_magenta": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_orange": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_pink": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_purple": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_red": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_white": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:candelabro_yellow": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:cherry_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:cherry_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:cherry_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:cherry_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:crostata_bacche_luminose": {
+  "hex": "c0ff1f"
+ },
+ "riccos:cyan_froglight": {
+  "color": [
+   40,
+   230,
+   230
+  ]
+ },
+ "riccos:dark_oak_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:dark_oak_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:dark_oak_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:dark_oak_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:fornello": {
+  "color": [
+   255,
+   170,
+   80
+  ]
+ },
+ "riccos:forno_vasaio": {
+  "color": [
+   255,
+   170,
+   80
+  ]
+ },
+ "riccos:gray_froglight": {
+  "color": [
+   160,
+   160,
+   175
+  ]
+ },
+ "riccos:jungle_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:jungle_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:jungle_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:jungle_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:lampadario": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_black": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_blue": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_brown": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_cyan": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_gray": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_green": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_light_blue": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_light_gray": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_lime": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_magenta": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_orange": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_pink": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_purple": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_red": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_white": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lampadario_yellow": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:light_blue_froglight": {
+  "color": [
+   100,
+   190,
+   255
+  ]
+ },
+ "riccos:light_gray_froglight": {
+  "color": [
+   215,
+   215,
+   225
+  ]
+ },
+ "riccos:lime_froglight": {
+  "color": [
+   160,
+   255,
+   40
+  ]
+ },
+ "riccos:magenta_froglight": {
+  "color": [
+   230,
+   70,
+   230
+  ]
+ },
+ "riccos:mangrove_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:mangrove_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:mangrove_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:mangrove_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:marmellata_bacche_luminose": {
+  "hex": "c0ff1f"
+ },
+ "riccos:oak_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:oak_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:oak_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:orange_froglight": {
+  "color": [
+   255,
+   140,
+   30
+  ]
+ },
+ "riccos:pale_oak_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:pale_oak_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:pale_oak_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:pale_oak_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:palm_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:palm_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:palm_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:palm_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:pink_froglight": {
+  "color": [
+   255,
+   140,
+   190
+  ]
+ },
+ "riccos:poplar_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:poplar_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:poplar_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:poplar_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:red_froglight": {
+  "color": [
+   255,
+   60,
+   50
+  ]
+ },
+ "riccos:spruce_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:spruce_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:spruce_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:spruce_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:sulfur_lantern": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:sulfur_torch": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:sulfur_wall_torch": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "riccos:teschio_candela": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:teschio_candela_muro": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:torta_bacche_luminose": {
+  "hex": "c0ff1f"
+ },
+ "riccos:white_froglight": {
+  "color": [
+   255,
+   255,
+   255
+  ]
+ },
+ "riccos:willow_amber_campfire": {
+  "color": [
+   255,
+   150,
+   40
+  ]
+ },
+ "riccos:willow_copper_campfire": {
+  "color": [
+   120,
+   255,
+   120
+  ]
+ },
+ "riccos:willow_soul_campfire": {
+  "color": [
+   0,
+   240,
+   255
+  ]
+ },
+ "riccos:willow_sulfur_campfire": {
+  "color": [
+   120,
+   110,
+   255
+  ]
+ },
+ "minecraft:ochre_froglight": {
+  "color": [
+   255,
+   230,
+   60
+  ]
+ },
+ "minecraft:verdant_froglight": {
+  "color": [
+   90,
+   220,
+   60
+  ]
+ },
+ "minecraft:pearlescent_froglight": {
+  "color": [
+   170,
+   80,
+   255
+  ]
+ }
+}

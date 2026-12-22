@@ -147,9 +147,9 @@ public class RiccosMod implements ModInitializer {
 		Identifier cfr = id("cespuglio_fragole");
 		CESPUGLIO_FRAGOLE = Registry.register(BuiltInRegistries.BLOCK, cfr,
 			new CespuglioFragoleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cfr))));
-		Identifier fid = id("fragole");
-		FRAGOLE = Registry.register(BuiltInRegistries.ITEM, fid,
-			new BlockItem(CESPUGLIO_FRAGOLE, new Item.Properties().setId(ik(fid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
+		Identifier frid = id("fragole");
+		FRAGOLE = Registry.register(BuiltInRegistries.ITEM, frid,
+			new BlockItem(CESPUGLIO_FRAGOLE, new Item.Properties().setId(ik(frid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
 
 		List<Item> cibo = new ArrayList<>();
 		cibo.add(MIRTILLI);

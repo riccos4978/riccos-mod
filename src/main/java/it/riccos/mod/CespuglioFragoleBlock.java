@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -28,7 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Piantina di fragole: 4 stadi (piccola, cresciuta, in fiore, con le fragole). Non punge. */
 public class CespuglioFragoleBlock extends VegetationBlock implements BonemealableBlock {
-	public static final MapCodec<CespuglioFragoleBlock> CODEC = simpleCodec(CespuglioFragoleBlock::new);
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	private static final VoxelShape PICCOLA = Block.box(4, 0, 4, 12, 6, 12), GRANDE = Block.box(1, 0, 1, 15, 10, 15);
 
@@ -36,9 +34,6 @@ public class CespuglioFragoleBlock extends VegetationBlock implements Bonemealab
 		super(p);
 		registerDefaultState(stateDefinition.any().setValue(AGE, 0));
 	}
-
-	@Override
-	public MapCodec<CespuglioFragoleBlock> codec() { return CODEC; }
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(AGE); }

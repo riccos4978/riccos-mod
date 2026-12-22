@@ -198,7 +198,7 @@ public final class Costruzione {
 		"banded_shelf_fungus|golden_shelf_fungus|pale_shelf_mushroom|fungo_mensola.*",
 		"brown_mushroom_colony|red_mushroom_colony",
 		"porcini_block|green_russula_block|saffron_milk_cap_block|chanterelle_block",
-		"nido_gallina", "foglie_secche_.*", ".*_moss_block|.*_moss_carpet", ".*_shrub", "snowy_spruce_leaves", ".*_pebbles",
+		"nido_gallina", "foglie_secche_.*", ".*_moss_block|.*_moss_carpet", ".*_shrub", ".*_pebbles",
 		"coconut|coconut_slice",
 		// coralli: prima i vivi poi i morti, per ognuno corallo, ventaglio, blocco
 		"lime_coral|green_coral|turquoise_coral|light_blue_coral|orange_coral",
@@ -283,7 +283,7 @@ public final class Costruzione {
 	}
 
 	public static void schedaCreativo() {
-		java.util.Set<String> nascosti = java.util.Set.of("barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
+		java.util.Set<String> nascosti = java.util.Set.of("snowy_spruce_leaves", "barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
 		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "candelabro"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),

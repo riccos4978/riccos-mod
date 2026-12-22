@@ -428,17 +428,10 @@ public final class Natura3 {
 
 		@Override
 		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
-			// si scioglie con la luce, come la neve vanilla
-			if (l.getBrightness(LightLayer.BLOCK, p) > 11) {
-				l.setBlockAndUpdate(p, dentro(l, p));
-				return;
-			}
-			// neve dei mondi vecchi: se dentro c'è una pianta comune, passa alla neve senza blocco-entità
-			int k = s.getValue(PIANTA) > 0 ? s.getValue(PIANTA) : l.getBlockEntity(p) instanceof NeveBE be ? indice(be.dentro) : 0;
-			if (k > 0) {
-				l.removeBlockEntity(p);
-				l.setBlock(p, NEVE_PIANTA.defaultBlockState().setValue(NevePianta.LAYERS, s.getValue(LAYERS)).setValue(NevePianta.PIANTA, k), 3);
-			}
+			// la neve dentro le piante ora la fa la mod Snow: questa (dei mondi vecchi) torna la pianta che c'era dentro
+			BlockState in = dentro(l, p);
+			l.removeBlockEntity(p);
+			l.setBlock(p, in.isAir() ? Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, s.getValue(LAYERS)) : in, 3);
 		}
 	}
 
@@ -495,7 +488,7 @@ public final class Natura3 {
 
 		@Override
 		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
-			if (l.getBrightness(LightLayer.BLOCK, p) > 11) l.setBlockAndUpdate(p, pianta(s));
+			l.setBlock(p, pianta(s), 3); // blocco dei mondi vecchi: torna la pianta
 		}
 	}
 
@@ -537,28 +530,6 @@ public final class Natura3 {
 			ItemStack st = pl.getItemInHand(h);
 			BlockPos p = hit.getBlockPos();
 			BlockState s = l.getBlockState(p);
-			// neve: sul blocco stesso, o sul terreno sotto una pianta
-			if (st.is(Items.SNOW)) {
-				if (s.is(NEVE) || s.is(NEVE_PIANTA)) {
-					int n = s.getValue(Neve.LAYERS);
-					if (n >= 8) return InteractionResult.PASS;
-					if (!l.isClientSide()) {
-						l.setBlockAndUpdate(p, s.setValue(Neve.LAYERS, n + 1));
-						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, p, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1F, 0.8F);
-					}
-					return InteractionResult.SUCCESS;
-				}
-				BlockPos q = accettaNeve(s) ? p : (hit.getDirection() == Direction.UP && accettaNeve(l.getBlockState(p.above())) ? p.above() : null);
-				if (q == null || !NEVE.defaultBlockState().canSurvive(l, q)) return InteractionResult.PASS;
-				if (!l.isClientSide()) {
-					if (innevaBlocco(l, q, 1)) {
-						if (!pl.isCreative()) st.shrink(1);
-						l.playSound(null, q, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1F, 0.8F);
-					}
-				}
-				return InteractionResult.SUCCESS;
-			}
 			// vasi decorati che hanno ancora un fiore alto (funzione tolta): accovacciati a mano vuota per riprenderlo
 			if (s.getBlock() instanceof DecoratedPotBlock && pl.isShiftKeyDown() && l.getBlockEntity(p) instanceof DecoratedPotBlockEntity be && be instanceof FioreVaso fv) {
 				if (fv.riccos$fiore() != null && st.isEmpty()) {

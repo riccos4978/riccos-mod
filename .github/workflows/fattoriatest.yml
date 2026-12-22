@@ -34,6 +34,7 @@ jobs:
           summon minecraft:cow 2003 100 1997 {Age:-24000,PersistenceRequired:1b}
           setblock 2015 100 2015 riccos:nido_gallina
           summon minecraft:chicken 2019 100 2015 {EggLayTime:1100,PersistenceRequired:1b}
+          summon minecraft:armor_stand 2010 100 2000
           schedule function t:controlla 700t
           schedule function t:spia 200t
           EOF
@@ -44,6 +45,7 @@ jobs:
           execute unless block 2000 100 2000 riccos:mangiatoia_oak[cibo=vuoto] run say STATO_OK
           execute unless block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_OK
           execute if block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_VUOTO
+          execute if entity @e[type=armor_stand,nbt={ShowArms:1b}] run say BRACCIA_OK
           say FINE
           stop
           EOF
@@ -55,5 +57,5 @@ jobs:
           schedule function t:spia 100t
           EOF
           sed -i 's/^          //' $F $D/data/t/function/controlla.mcfunction $D/data/t/function/spia.mcfunction
-          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -E "\[Server\]|ERROR|Exception|Tried to load" /tmp/server.log | grep -v "echo" | sort | uniq -c | sort -rn | head -40
+          RICCOS_LUCI=1 timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -E "\[Server\]|ERROR|Exception|Tried to load" /tmp/server.log | grep -v "echo" | sort | uniq -c | sort -rn | head -40; grep -o "LUCE .*" /tmp/server.log

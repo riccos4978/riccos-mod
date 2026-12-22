@@ -15,7 +15,6 @@
   "BeehiveBlockMixin",
   "CampfireBlockMixin",
   "StonecutterMenuMixin",
-  "ServerLevelNeveMixin",
   "ChiseledBookShelfBlockEntityMixin",
   "ItemFrameDropMixin",
   "FlowerBedBlockMixin",

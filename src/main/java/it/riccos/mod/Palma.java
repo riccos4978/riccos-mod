@@ -103,7 +103,8 @@ public final class Palma {
 				if (r.nextInt(5) == 0) l.setBlock(p, s.setValue(AGE, a + 1), 2);
 			} else if (r.nextInt(30) == 0) {
 				// maturo: si stacca e cade a terra, dove resta come blocco
-				net.minecraft.world.entity.item.FallingBlockEntity.fall(l, p, COCCO_BLOCCO.defaultBlockState());
+				// cade girato verso una delle 4 direzioni principali
+				net.minecraft.world.entity.item.FallingBlockEntity.fall(l, p, COCCO_BLOCCO.defaultBlockState().setValue(CoccoATerra.ROT, 4 * r.nextInt(4)));
 			}
 		}
 	}

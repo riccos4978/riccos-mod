@@ -153,7 +153,18 @@ public final class Natura2 {
 		}
 		for (String m : new String[] {"orange", "yellow"}) Fango.blocco(m + "_shrub", BushBlock::new, Blocks.BUSH);
 		for (String[] c : CORALLI) registraCorallo(c[0], c[1]);
-		abeteInnevato = Fango.blocco("snowy_spruce_leaves", p -> new TintedParticleLeavesBlock(0.01F, p), Blocks.SPRUCE_LEAVES);
+		// foglie innevate dei mondi vecchi (ora le fa la mod Snow): tornano foglie di abete normali
+		abeteInnevato = Fango.blocco("snowy_spruce_leaves", p -> new TintedParticleLeavesBlock(0.01F, p) {
+			@Override
+			protected boolean isRandomlyTicking(BlockState s) {
+				return true;
+			}
+
+			@Override
+			protected void randomTick(BlockState s, net.minecraft.server.level.ServerLevel l, BlockPos q, RandomSource r) {
+				l.setBlock(q, Blocks.SPRUCE_LEAVES.withPropertiesOf(s), 2);
+			}
+		}, Blocks.SPRUCE_LEAVES);
 		for (String s : SASSI) Fango.blocco(s + "_pebbles", p -> new Sassi(p.noCollision().noOcclusion().instabreak()), vanilla(s));
 
 		// ---- generazione ----
@@ -161,7 +172,6 @@ public final class Natura2 {
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
 		feature("terra_ferruginosa", Natura2::ferruginosa);
-		feature("abete_innevato", Natura2::abeti);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
 		feature("foglie_verdi", Natura2::foglieVerdi);
@@ -208,7 +218,6 @@ public final class Natura2 {
 			BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(innevati).negate()).and(BiomeSelectors.tag(ghiacciati).negate()));
 		aggiungi("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
-		aggiungi("abete_innevato", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		aggiungi("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
 		aggiungi("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
@@ -743,35 +752,4 @@ public final class Natura2 {
 		return fatto;
 	}
 
-	/** Negli abeti dei biomi freddi le foglie in cima diventano innevate. */
-	private static boolean abeti(WorldGenLevel l, RandomSource r, BlockPos o) {
-		boolean fatto = false;
-		for (int x = 0; x < 16; x++)
-			for (int z = 0; z < 16; z++) {
-				BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(o.getX() + x, 0, o.getZ() + z)).below();
-				for (int k = 0; k < 2; k++) {
-					BlockPos p = top.below(k);
-					BlockState s = l.getBlockState(p);
-					if (s.is(Blocks.SPRUCE_LEAVES) && l.getBiome(p).value().coldEnoughToSnow(p, l.getSeaLevel())) {
-						l.setBlock(p, abeteInnevato.withPropertiesOf(s), 2);
-						fatto = true;
-					}
-					// piante basse nei biomi innevati: nascono già con la neve dentro
-					BlockPos pianta = p.above();
-					if (k == 0 && Natura3.accettaNeve(l.getBlockState(pianta)) && l.getBiome(pianta).value().coldEnoughToSnow(pianta, l.getSeaLevel())) fatto |= Natura3.innevaBlocco(l, pianta, 1);
-				}
-			}
-		return fatto;
-	}
-
-	/** Usato dal mixin: quando nevica su un abete, le foglie in cima si innevano. */
-	public static void nevica(net.minecraft.server.level.ServerLevel l, BlockPos top) {
-		if (!l.isRaining() || !l.getBiome(top).value().coldEnoughToSnow(top, l.getSeaLevel())) return;
-		BlockPos p = top.below();
-		BlockState s = l.getBlockState(p);
-		if (s.is(Blocks.SPRUCE_LEAVES)) l.setBlockAndUpdate(p, abeteInnevato.withPropertiesOf(s));
-		// neve dentro piante, staccionate e sbarre (come in Bedrock)
-		if (Natura3.accettaNeve(l.getBlockState(top))) Natura3.innevaBlocco(l, top, 1);
-		else if (Natura3.accettaNeve(s)) Natura3.innevaBlocco(l, p, 1);
-	}
 }

@@ -21,7 +21,7 @@ jobs:
           javap -p -cp "$J" $AS > armorstand.txt 2>&1 || true
           javap -p -cp "$J" net.minecraft.world.entity.player.Inventory > inventory.txt 2>&1 || true
           echo "C $C" > client.txt; javap -p -cp "$C:$J" net.minecraft.client.multiplayer.MultiPlayerGameMode >> client.txt 2>&1 || true
-          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/worldgen/structure/*' 'data/minecraft/worldgen/structure_set/*' 'data/minecraft/worldgen/template_pool/trail_ruins/*' 'data/minecraft/worldgen/template_pool/ancient_city/*' 'data/minecraft/worldgen/processor_list/*' 'data/minecraft/tags/worldgen/biome/*' 'data/minecraft/worldgen/biome/end_highlands.json' 'data/minecraft/loot_table/chests/end_city_treasure.json' || true)
+          mkdir -p data && (cd data && unzip -q -o "$J" 'data/minecraft/structure/pillager_outpost/*' 'data/minecraft/worldgen/structure/*' 'data/minecraft/worldgen/structure_set/*' 'data/minecraft/worldgen/template_pool/trail_ruins/*' 'data/minecraft/worldgen/template_pool/ancient_city/*' 'data/minecraft/worldgen/processor_list/*' 'data/minecraft/tags/worldgen/biome/*' 'data/minecraft/worldgen/biome/end_highlands.json' 'data/minecraft/loot_table/chests/end_city_treasure.json' || true)
       - run: |
           cd out && git init -q && git checkout -q -b dump
           git config user.name "github-actions" && git config user.email "actions@github.com"

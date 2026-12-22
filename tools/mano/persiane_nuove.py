@@ -37,3 +37,24 @@ for i,n in enumerate(('palm','baobab')):
     W.paste(Image.open(f'/tmp/mano/block_{n}_shutter.png').resize((384,384),Image.NEAREST),(i*394,0))
     it=Image.open(f'/tmp/mano/item_{n}_shutter.png').resize((128,128),Image.NEAREST); W.alpha_composite(it,(788+i*138,0))
 W.save('/tmp/mano/pers.png')
+
+def icona(legno,stile):
+    P=tavolozza(legno)
+    src=Image.open('/tmp/mano/old_item_palm.png').convert('RGBA')
+    im=Image.open(f'{T}item/shutter/{legno}_shutter.png').convert('RGBA') if False else src.copy()
+    # ricoloro la sagoma vecchia coi colori del legno (per luminosità)
+    cs=sorted({src.getpixel((x,y))[:3] for x in range(16) for y in range(16) if src.getpixel((x,y))[3]},key=lum)
+    chiavi=['O','d','m','b','l','L']
+    p=im.load()
+    for y in range(16):
+        for x in range(16):
+            if p[x,y][3]: p[x,y]=P[chiavi[min(5,cs.index(p[x,y][:3])*6//len(cs))]]+(255,)
+    # ante: due rettangoli dentro la cornice
+    for (x0,x1) in ((3,6),(9,12)):
+        y0,y1=4,14
+        for y in range(y0,y1+1):
+            for x in range(x0,x1+1): p[x,y]=P[stile(x,y,x0,y0,x1,y1)]+(255,)
+    im.save(f'/tmp/mano/item_{legno}_shutter.png'); return im
+a=icona('palm',intreccio); b=icona('baobab',traversa)
+W=Image.new('RGBA',(276,128),(40,40,46))
+W.alpha_composite(a.resize((128,128),Image.NEAREST),(0,0)); W.alpha_composite(b.resize((128,128),Image.NEAREST),(138,0)); W.save('/tmp/mano/icone2.png')

@@ -35,6 +35,7 @@ jobs:
           setblock 2015 100 2015 riccos:nido_gallina
           summon minecraft:chicken 2019 100 2015 {EggLayTime:1100,PersistenceRequired:1b}
           schedule function t:controlla 700t
+          schedule function t:spia 200t
           EOF
           cat > $D/data/t/function/controlla.mcfunction <<'EOF'
           execute store result score #w t run data get block 2000 100 2000 Items[0].count
@@ -46,6 +47,13 @@ jobs:
           say FINE
           stop
           EOF
-          sed -i 's/^          //' $F $D/data/t/function/controlla.mcfunction
+          cat > $D/data/t/function/spia.mcfunction <<'EOF'
+          execute if entity @e[type=chicken,x=2015,y=100,z=2015,distance=..2] run say GALLINA_AL_NIDO
+          execute unless entity @e[type=chicken,x=2015,y=100,z=2015,distance=..2] run say GALLINA_LONTANA
+          execute if entity @e[type=item,nbt={Item:{id:"minecraft:egg"}}] run say UOVO_A_TERRA
+          execute if entity @e[type=cow,nbt={InLove:1}] run say MUCCA
+          schedule function t:spia 100t
+          EOF
+          sed -i 's/^          //' $F $D/data/t/function/controlla.mcfunction $D/data/t/function/spia.mcfunction
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
           grep -E "_OK|VUOTO|RIMASTO|FINE|ERROR|Exception|Tried to load" /tmp/server.log | grep -v "echo" | sort | uniq -c | sort -rn | head -40

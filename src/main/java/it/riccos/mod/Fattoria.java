@@ -472,9 +472,10 @@ public class Fattoria {
 				boolean cavallo = CAVALLI.contains(BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).getPath());
 				// galline: con i semi le uova arrivano circa al doppio della velocità
 				if (a instanceof Chicken g && !g.isBaby() && t == CiboM.SEMI) g.eggTime = Math.max(1, g.eggTime - 80);
-				boolean piccolo = a.isBaby();
+				// i piccoli mangiano ogni tanto, non a ogni giro (se no svuotano la mangiatoia)
+				boolean piccolo = a.isBaby() && l.getRandom().nextInt(4) == 0;
 				// gli adulti vanno in amore solo se pronti, non a cavallo, e se non ce ne sono già troppi (niente allevamenti infiniti)
-				boolean amore = !piccolo && !cavallo && a.getAge() == 0 && a.canFallInLove()
+				boolean amore = !a.isBaby() && !cavallo && a.getAge() == 0 && a.canFallInLove()
 					&& l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(10, 4, 10), x -> x.getType() == a.getType()).size() < 24;
 				if (!piccolo && !amore) continue;
 				double d = a.distanceToSqr(cx, cy, cz);

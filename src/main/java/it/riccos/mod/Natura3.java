@@ -256,8 +256,9 @@ public final class Natura3 {
 			boolean posto = aggiungi(s, TipoUovo.BIANCO) != null;
 			boolean seduta = false;
 			for (Chicken c : l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(8, 3, 8), c -> !c.isBaby() && c.isAlive())) {
-				double d = c.distanceToSqr(cx, cy, cz);
-				if (d < 1.1) {
+				double dx = c.getX() - cx, dz = c.getZ() - cz;
+				double d = dx * dx + dz * dz;
+				if (d < 2.4 && Math.abs(c.getY() - p.getY()) < 1.0) {
 					seduta = true;
 					if (posto && c.eggTime < 1200 && c.eggTime > 1) {
 						c.eggTime = 1; // depone al prossimo tick: l'uovo cade nel nido e lo raccolgo al giro dopo

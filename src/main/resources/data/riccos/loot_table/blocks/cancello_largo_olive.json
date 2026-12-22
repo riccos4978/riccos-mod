@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:cancello_largo_olive",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "riccos:cancello_largo_olive",
+      "state": {
+       "lato": "sinistra"
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
+  }
+ ]
+}

@@ -21,6 +21,21 @@
     {
      "if_true": {
       "type": "minecraft:matching_blocks",
+      "blocks": "riccos:olive_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_olive_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
       "blocks": "riccos:baobab_log"
      },
      "then": {
@@ -57,6 +72,21 @@
       "type": "minecraft:copy_properties",
       "source": {
        "id": "riccos:stripped_willow_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:olive_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_olive_wood",
        "properties": {
         "axis": "y"
        }
@@ -657,6 +687,720 @@
       "type": "minecraft:copy_properties",
       "source": {
        "id": "riccos:stripped_hollow_willow_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_olive_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_olive_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_baobab_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_baobab_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_palm_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_palm_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "item_damage_per_use": 1,
+  "sound": "minecraft:item.axe.strip"
+ },
+ {
+  "block_state_provider": {
+   "type": "minecraft:rule_based",
+   "rules": [
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:olive_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_olive_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:baobab_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_baobab_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:palm_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_palm_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:olive_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_olive_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:baobab_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_baobab_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:palm_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_palm_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:oak_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_oak_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:dark_oak_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_dark_oak_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:dark_oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_dark_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:pale_oak_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_pale_oak_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:pale_oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_pale_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:poplar_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_poplar_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:poplar_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_poplar_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:acacia_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_acacia_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:acacia_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_acacia_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:cherry_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_cherry_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:cherry_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_cherry_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:birch_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_birch_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:birch_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_birch_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:jungle_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_jungle_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:jungle_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_jungle_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:spruce_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_spruce_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:spruce_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_spruce_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:warped_stem"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_warped_stem",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:warped_hyphae"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_warped_hyphae",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:crimson_stem"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_crimson_stem",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:crimson_hyphae"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_crimson_hyphae",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:mangrove_wood"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_mangrove_wood",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:mangrove_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_mangrove_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:bamboo_block"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "minecraft:stripped_bamboo_block",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_spruce_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_spruce_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_birch_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_birch_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_jungle_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_jungle_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_acacia_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_acacia_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_dark_oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_dark_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_mangrove_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_mangrove_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_cherry_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_cherry_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_pale_oak_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_pale_oak_log",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_crimson_stem"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_crimson_stem",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_warped_stem"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_warped_stem",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_bamboo_block"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_bamboo_block",
+       "properties": {
+        "axis": "y"
+       }
+      }
+     }
+    },
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "riccos:hollow_olive_log"
+     },
+     "then": {
+      "type": "minecraft:copy_properties",
+      "source": {
+       "id": "riccos:stripped_hollow_olive_log",
        "properties": {
         "axis": "y"
        }

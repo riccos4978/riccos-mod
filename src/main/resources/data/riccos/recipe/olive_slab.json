@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "wooden_slab",
+ "key": {
+  "#": "riccos:olive_planks"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:olive_slab"
+ }
+}

@@ -5,7 +5,7 @@ from PIL import Image
 R='/home/claude/riccos-mod/src/main/resources/'
 N='/tmp/altre/n/assets/'
 SALTA=re.compile(r'weeping_willow|willow_fronds|worldgen|trees_swamp|willow_grande|willow_piccolo')
-NOMI={'baobab':('Baobab','baobab'),'palm':('Palm','palma')}
+NOMI={'baobab':('Baobab','baobab'),'palm':('Palm','palma'),'olive':('Olive','ulivo')}
 W=sys.argv[1] if len(sys.argv)>1 else 'baobab'
 def nuovo(p): return p.replace('willow',W)
 # 1) file json con willow nel nome -> copia
@@ -62,6 +62,8 @@ if W=='baobab':
     M=R+'assets/minecraft/textures/'
     shutil.copy(NB+'block/baobab_sign.png',M+'block/baobab_sign.png'); shutil.copy(NB+'block/baobab_hanging_sign.png',M+'block/baobab_hanging_sign.png')
     shutil.copy(N+'minecraft/textures/gui/signs/baobab.png',M+'gui/signs/baobab.png'); shutil.copy(N+'minecraft/textures/gui/hanging_signs/baobab.png',M+'gui/hanging_signs/baobab.png')
+elif W=='olive':
+    import olivo_texture; olivo_texture.copia(R)
 else:
     import palma_texture; palma_texture.copia(R)
 # 5) texture derivate: ricoloro quelle del salice con la palette del baobab (stessa luminosità relativa)

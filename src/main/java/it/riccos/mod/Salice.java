@@ -110,6 +110,7 @@ public final class Salice {
 		legno("willow", 0xFF4E6E22, true);
 		legno("baobab", 0xFF6E8A2C, false);
 		legno("palm", 0xFF5E8C2E, false);
+		legno("olive", 0xFF7E8C5A, false);
 		TralciDecorator.TIPO = Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, id("tralci"),
 			new net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<>(TralciDecorator.CODEC));
 

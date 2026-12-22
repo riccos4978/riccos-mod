@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:olive_planks",
+ "result": {
+  "id": "riccos:olive_stairs",
+  "count": 1
+ }
+}

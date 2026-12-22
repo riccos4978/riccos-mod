@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/olive_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/olive_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/olive_slab_top"
+  }
+ }
+}

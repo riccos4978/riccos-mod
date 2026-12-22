@@ -34,6 +34,13 @@ jobs:
           echo "scoreboard players set #n t 0" >> $F
           echo "execute store result score #n t run fill 1040 100 1040 1060 130 1060 minecraft:glass replace riccos:baobab_log" >> $F
           echo "execute if score #n t matches 20.. run say BAOBAB_OK" >> $F
+          echo "forceload add 1070 1070 1090 1090" >> $F
+          echo "fill 1070 99 1070 1090 99 1090 minecraft:grass_block" >> $F
+          echo "fill 1070 100 1070 1090 115 1090 minecraft:air" >> $F
+          echo "place feature riccos:olive 1080 100 1080" >> $F
+          echo "execute if block 1080 100 1080 riccos:olive_log run say ULIVO_OK" >> $F
+          echo "execute store result score #u t run fill 1070 100 1070 1090 115 1090 minecraft:stone replace riccos:olive_leaves" >> $F
+          echo "execute if score #u t matches 10.. run say ULIVO_FOGLIE_OK" >> $F
           echo "execute if score #n t matches ..19 run say BAOBAB_POCHI" >> $F
           echo "scoreboard players set #f t 0" >> $F
           echo "execute store result score #f t run fill 993 100 993 1027 125 1027 minecraft:stone replace riccos:palm_leaves" >> $F

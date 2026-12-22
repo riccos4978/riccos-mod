@@ -1,0 +1,590 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_corpo",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "collegato_inizio": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_inizio",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "collegato_fine": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_fine",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "grano",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "grano",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "grano",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "grano",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "semi",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "semi",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "semi",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "semi",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "carote",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "carote",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "carote",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "carote",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "patate",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "patate",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "patate",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "patate",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "barbabietole",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "barbabietole",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "barbabietole",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "barbabietole",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "mele",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "mele",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "mele",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "cibo": "mele",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_corpo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "collegato_inizio": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_inizio",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "collegato_fine": "false"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_olive_fine",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "grano",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "grano",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "grano",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "grano",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "semi",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "semi",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "semi",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "semi",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "carote",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "carote",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "carote",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "carote",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "patate",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "patate",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "patate",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "patate",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "barbabietole",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "barbabietole",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "barbabietole",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "barbabietole",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "mele",
+    "livello": "1"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "mele",
+    "livello": "2"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "mele",
+    "livello": "3"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "cibo": "mele",
+    "livello": "4"
+   },
+   "apply": {
+    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4",
+    "y": 90
+   }
+  }
+ ]
+}

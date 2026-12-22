@@ -153,7 +153,7 @@ public class Ambra {
 		Fango.blocco("gold_chain", net.minecraft.world.level.block.ChainBlock::new, Blocks.IRON_CHAIN);
 
 		// falò d'ambra e allo zolfo, in tutti i legni dei falò della mod
-		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm"})
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive"})
 			for (String v : new String[] {"amber_", "sulfur_"}) {
 				String n = l + "_" + v + "campfire";
 				Block f = solo(n, new CampfireBlock(true, 1, bp(n, Blocks.CAMPFIRE)));

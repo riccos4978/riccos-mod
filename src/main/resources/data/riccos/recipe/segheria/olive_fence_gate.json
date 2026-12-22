@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:olive_planks",
+ "result": {
+  "id": "riccos:olive_fence_gate",
+  "count": 1
+ }
+}

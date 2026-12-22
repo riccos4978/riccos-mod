@@ -546,7 +546,7 @@ public class Fattoria {
 	/** Cavalli & co. si riproducono solo con mele e carote d'oro date a mano: dalla mangiatoia crescono soltanto. */
 	static final java.util.Set<String> CAVALLI = java.util.Set.of("horse", "donkey", "mule", "llama", "trader_llama", "camel", "skeleton_horse", "zombie_horse");
 
-	public static final String[] LEGNI_MANGIATOIA = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm"};
+	public static final String[] LEGNI_MANGIATOIA = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm", "olive"};
 
 	// ======================= cancello largo =======================
 
@@ -677,7 +677,7 @@ public class Fattoria {
 		}
 		MANGIATOIA_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mangiatoia"), new net.minecraft.world.level.block.entity.BlockEntityType<>(MangiatoiaBE::new, mangiatoie));
 		// cancelli larghi in tutti i legni
-		for (String w : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm", "charcoal"}) {
+		for (String w : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar", "willow", "baobab", "palm", "olive", "charcoal"}) {
 			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_fence_gate"));
 			if (base == null || base == Blocks.AIR) base = BuiltInRegistries.BLOCK.getValue(id(w + "_fence_gate"));
 			if (base == null || base == Blocks.AIR) base = Blocks.OAK_FENCE_GATE;

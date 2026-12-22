@@ -70,43 +70,98 @@ public final class Funghi {
 		return out;
 	}
 
+	private static void strato(java.util.List<BlockPos> out, BlockPos base, int y, java.util.List<int[]> forma) {
+		for (int[] c : forma) out.add(base.offset(c[0], y, c[1]));
+	}
+
+	private static void gamboSottile(java.util.List<BlockPos> out, BlockPos base, int h) {
+		for (int y = 0; y < h; y++) out.add(base.above(y));
+	}
+
+	/** Gambo grosso del porcino: 3x3 (o a croce) che si stringe a croce sotto il cappello. */
+	private static void gamboGrosso(java.util.List<BlockPos> out, BlockPos base, int h, boolean pieno) {
+		var croce = java.util.List.of(new int[]{0, 0}, new int[]{1, 0}, new int[]{-1, 0}, new int[]{0, 1}, new int[]{0, -1});
+		for (int y = 0; y < h; y++) strato(out, base, y, pieno && y < h - 1 ? disco(1, true) : croce);
+	}
+
 	/** Prova a far crescere il fungo gigante di quel tipo; se non c'è spazio non fa niente e restituisce false. */
 	public static boolean gigante(net.minecraft.world.level.LevelAccessor l, BlockPos base, String tipo, net.minecraft.util.RandomSource r) {
 		Block cap = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", tipo + "_block"));
 		if (cap == Blocks.AIR) return false;
 		var gambo = new java.util.ArrayList<BlockPos>();
 		var cappello = new java.util.ArrayList<BlockPos>();
-		int h;
+		int h, v = r.nextInt(3); // 3 varianti per tipo: cambiano altezza e forma del cappello
 		switch (tipo) {
 			case "porcini" -> {
-				h = 3 + r.nextInt(2);
-				for (int y = 0; y < h; y++)
-					for (int[] c : y < h - 1 ? disco(1, true) : java.util.List.of(new int[]{0, 0}, new int[]{1, 0}, new int[]{-1, 0}, new int[]{0, 1}, new int[]{0, -1}))
-						gambo.add(base.offset(c[0], y, c[1]));
-				for (int[] c : disco(3, false)) cappello.add(base.offset(c[0], h, c[1]));
-				for (int[] c : disco(2, true)) cappello.add(base.offset(c[0], h + 1, c[1]));
-				for (int[] c : disco(1, false)) cappello.add(base.offset(c[0], h + 2, c[1]));
+				if (v == 0) { // classico: gambo tozzo, cappello a pagnotta
+					h = 3 + r.nextInt(2);
+					gamboGrosso(gambo, base, h, true);
+					strato(cappello, base, h, disco(3, false));
+					strato(cappello, base, h + 1, disco(2, true));
+					strato(cappello, base, h + 2, disco(1, false));
+				} else if (v == 1) { // alto: gambo a croce, cappello stretto e bombato
+					h = 5 + r.nextInt(2);
+					gamboGrosso(gambo, base, h, false);
+					strato(cappello, base, h, disco(2, false));
+					strato(cappello, base, h + 1, disco(2, true));
+					strato(cappello, base, h + 2, disco(1, true));
+					strato(cappello, base, h + 3, disco(0, true));
+				} else { // basso e largo: cappello schiacciato enorme
+					h = 2 + r.nextInt(2);
+					gamboGrosso(gambo, base, h, true);
+					strato(cappello, base, h, disco(4, false));
+					strato(cappello, base, h + 1, disco(3, false));
+					strato(cappello, base, h + 2, disco(1, true));
+				}
 			}
 			case "green_russula" -> {
-				h = 4 + r.nextInt(2);
-				for (int y = 0; y < h; y++) gambo.add(base.above(y));
-				for (int[] c : disco(3, false)) cappello.add(base.offset(c[0], h, c[1]));
-				for (int[] c : disco(2, false)) cappello.add(base.offset(c[0], h + 1, c[1]));
+				if (v == 0) { // piatto
+					h = 4 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(3, false));
+					strato(cappello, base, h + 1, disco(2, false));
+				} else if (v == 1) { // alto e piccolo
+					h = 6 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(2, false));
+					strato(cappello, base, h + 1, disco(1, true));
+				} else { // largo a scodella: il bordo si alza e il centro resta incavato
+					h = 3 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(4, false));
+					strato(cappello, base, h + 1, anello(4, 2));
+				}
 			}
 			case "saffron_milk_cap" -> {
-				h = 3 + r.nextInt(2);
-				for (int y = 0; y < h; y++) gambo.add(base.above(y));
-				for (int[] c : disco(1, true)) cappello.add(base.offset(c[0], h, c[1]));
-				for (int[] c : anello(3, 1)) cappello.add(base.offset(c[0], h + 1, c[1]));
+				if (v == 0) { // imbuto basso
+					h = 3 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(1, true));
+					strato(cappello, base, h + 1, anello(3, 1));
+				} else if (v == 1) { // imbuto profondo a tre gradini
+					h = 3 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(1, true));
+					strato(cappello, base, h + 1, anello(2, 1));
+					strato(cappello, base, h + 2, anello(3, 2));
+				} else { // alto con il cappello piccolo
+					h = 5 + r.nextInt(2);
+					gamboSottile(gambo, base, h);
+					strato(cappello, base, h, disco(1, true));
+					strato(cappello, base, h + 1, anello(2, 1));
+				}
 			}
 			case "chanterelle" -> {
-				h = 3 + r.nextInt(2);
-				for (int y = 0; y < h; y++) gambo.add(base.above(y));
-				for (int[] c : disco(1, true)) cappello.add(base.offset(c[0], h, c[1]));
-				for (int[] c : anello(2, 1)) cappello.add(base.offset(c[0], h + 1, c[1]));
-				for (int[] c : anello(3, 2)) {
-					cappello.add(base.offset(c[0], h + 2, c[1]));
-					if (r.nextFloat() < 0.25F) cappello.add(base.offset(c[0], h + 3, c[1])); // bordo ondulato
+				int largo = v == 0 ? 3 : v == 1 ? 2 : 4;
+				h = v == 0 ? 3 + r.nextInt(2) : v == 1 ? 2 + r.nextInt(2) : 4 + r.nextInt(2);
+				gamboSottile(gambo, base, h);
+				// trombetta che si apre salendo, col bordo ondulato
+				strato(cappello, base, h, disco(1, true));
+				for (int k = 2; k <= largo; k++) {
+					for (int[] c : anello(k, k - 1)) {
+						cappello.add(base.offset(c[0], h + k - 1, c[1]));
+						if (k == largo && r.nextFloat() < 0.3F) cappello.add(base.offset(c[0], h + k, c[1]));
+					}
 				}
 			}
 			default -> {
@@ -116,13 +171,9 @@ public final class Funghi {
 		// c'è spazio?
 		for (BlockPos q : gambo) if (!q.equals(base) && !libero(l, q)) return false;
 		for (BlockPos q : cappello) if (!libero(l, q)) return false;
-		var tutti = new java.util.HashSet<BlockPos>(gambo);
-		tutti.addAll(cappello);
 		var cappSet = new java.util.HashSet<BlockPos>(cappello);
 		for (BlockPos q : gambo)
-			l.setBlock(q, Blocks.MUSHROOM_STEM.defaultBlockState().setValue(HugeMushroomBlock.UP, false).setValue(HugeMushroomBlock.DOWN, false)
-				.setValue(HugeMushroomBlock.NORTH, !tutti.contains(q.north())).setValue(HugeMushroomBlock.SOUTH, !tutti.contains(q.south()))
-				.setValue(HugeMushroomBlock.EAST, !tutti.contains(q.east())).setValue(HugeMushroomBlock.WEST, !tutti.contains(q.west())), 2);
+			l.setBlock(q, Blocks.MUSHROOM_STEM.defaultBlockState(), 2); // gambo: texture esterna su tutte le facce
 		for (BlockPos q : cappello)
 			// sotto si vede la parte interna (lamelle o tubuli), sopra e ai lati il cappello
 			l.setBlock(q, cap.defaultBlockState().setValue(HugeMushroomBlock.DOWN, false).setValue(HugeMushroomBlock.UP, !cappSet.contains(q.above()))

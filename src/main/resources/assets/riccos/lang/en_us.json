@@ -2303,5 +2303,9 @@
   "block.riccos.olive_sulfur_campfire": "Sulfur Olive Campfire",
   "block.riccos.cancello_largo_olive": "Wide Olive Gate",
   "block.riccos.mangiatoia_olive": "Olive Feeder",
-  "block.riccos.fruiting_olive_leaves": "Fruiting Olive Leaves"
+  "block.riccos.fruiting_olive_leaves": "Fruiting Olive Leaves",
+  "block.riccos.potted_willow_sapling": "Potted Willow Sapling",
+  "block.riccos.potted_baobab_sapling": "Potted Baobab Sapling",
+  "block.riccos.potted_palm_sapling": "Potted Palm Sapling",
+  "block.riccos.potted_olive_sapling": "Potted Olive Sapling"
 }

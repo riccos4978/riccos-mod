@@ -2253,5 +2253,9 @@
   "block.riccos.olive_sulfur_campfire": "Falò allo zolfo d'ulivo",
   "block.riccos.cancello_largo_olive": "Cancello largo d'ulivo",
   "block.riccos.mangiatoia_olive": "Mangiatoia d'ulivo",
-  "block.riccos.fruiting_olive_leaves": "Foglie d'ulivo con olive"
+  "block.riccos.fruiting_olive_leaves": "Foglie d'ulivo con olive",
+  "block.riccos.potted_willow_sapling": "Alberello di salice in vaso",
+  "block.riccos.potted_baobab_sapling": "Alberello di baobab in vaso",
+  "block.riccos.potted_palm_sapling": "Alberello di palma in vaso",
+  "block.riccos.potted_olive_sapling": "Alberello d'ulivo in vaso"
 }

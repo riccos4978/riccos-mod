@@ -84,12 +84,13 @@ public final class Salice {
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
 		boolean sabbia = w.equals("palm");
-		blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {
+		Block sapling = blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {
 			@Override
 			protected boolean mayPlaceOn(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos pos) {
 				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND));
 			}
 		}, come(Blocks.OAK_SAPLING), NATURA);
+		Fiori.blocco("potted_" + w + "_sapling", new net.minecraft.world.level.block.FlowerPotBlock(sapling, Fiori.pr("potted_" + w + "_sapling", Blocks.POTTED_OAK_SAPLING)));
 		if (tralci) TRALCI = blocco(w + "_fronds", TralciBlock::new, come(Blocks.VINE), NATURA);
 
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);

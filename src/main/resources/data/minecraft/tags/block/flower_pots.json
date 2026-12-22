@@ -1,12 +1,16 @@
 {
- "values": [
-  "riccos:potted_lavanda",
-  "riccos:potted_stella_alpina",
-  "riccos:potted_fiore_deserto_rosa",
-  "riccos:potted_fiore_deserto_arancio",
-  "riccos:potted_fiore_deserto_bianco",
-  "riccos:potted_yellow_orchid",
-  "riccos:potted_pink_orchid",
-  "riccos:potted_white_orchid"
- ]
+  "values": [
+    "riccos:potted_lavanda",
+    "riccos:potted_stella_alpina",
+    "riccos:potted_fiore_deserto_rosa",
+    "riccos:potted_fiore_deserto_arancio",
+    "riccos:potted_fiore_deserto_bianco",
+    "riccos:potted_yellow_orchid",
+    "riccos:potted_pink_orchid",
+    "riccos:potted_white_orchid",
+    "riccos:potted_willow_sapling",
+    "riccos:potted_baobab_sapling",
+    "riccos:potted_palm_sapling",
+    "riccos:potted_olive_sapling"
+  ]
 }

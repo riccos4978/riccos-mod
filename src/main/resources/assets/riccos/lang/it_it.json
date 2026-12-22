@@ -2257,5 +2257,6 @@
   "block.riccos.potted_willow_sapling": "Alberello di salice in vaso",
   "block.riccos.potted_baobab_sapling": "Alberello di baobab in vaso",
   "block.riccos.potted_palm_sapling": "Alberello di palma in vaso",
-  "block.riccos.potted_olive_sapling": "Alberello d'ulivo in vaso"
+  "block.riccos.potted_olive_sapling": "Alberello d'ulivo in vaso",
+  "biome.riccos.olive_grove": "Uliveto"
 }

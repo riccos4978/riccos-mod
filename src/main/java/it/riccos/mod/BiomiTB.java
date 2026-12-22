@@ -19,8 +19,11 @@ public class BiomiTB implements TerraBlenderApi {
 
 	public static final ResourceKey<Biome> PRATERIA_TRIFOGLI = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "clover_meadow"));
 
+	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
+
 	@Override
 	public void onTerraBlenderInitialized() {
+		Regions.register(new RegioneUliveto(Identifier.fromNamespaceAndPath("riccos", "uliveto"), 2));
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli
 		// (le pianure sono grandi e comuni, quindi lo diventano anche questi due biomi)
 		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "campi"), 2, CAMPI_LAVANDA, false));
@@ -54,6 +57,25 @@ public class BiomiTB implements TerraBlenderApi {
 					p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(min, meta), p.offset()), bioma));
 				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
 					p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(meta, max), p.offset()), b));
+			}
+		}
+	}
+
+	/** Uliveto: prende il posto della savana solo dove l'erosione è bassa, cioè dove il terreno viene a colline
+	 *  (la forma del terreno la decidono i parametri del clima, non il bioma). */
+	static class RegioneUliveto extends Region {
+		RegioneUliveto(Identifier id, int peso) { super(id, RegionType.OVERWORLD, peso); }
+
+		@Override
+		public void addBiomes(net.minecraft.core.Registry<Biome> registro,
+				java.util.function.Consumer<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+			long collina = net.minecraft.world.level.biome.Climate.quantizeCoord(0.05F);
+			for (var coppia : new terrablender.api.ModifiedVanillaOverworldBuilder().build()) {
+				var p = coppia.getFirst(); var b = coppia.getSecond();
+				boolean savana = b.equals(Biomes.SAVANNA) || b.equals(Biomes.SAVANNA_PLATEAU) || b.equals(Biomes.PLAINS) && p.temperature().min() >= net.minecraft.world.level.biome.Climate.quantizeCoord(0.2F);
+				if (savana && p.erosion().max() <= collina && p.continentalness().min() >= net.minecraft.world.level.biome.Climate.quantizeCoord(-0.11F))
+					mapper.accept(com.mojang.datafixers.util.Pair.of(p, ULIVETO));
+				else mapper.accept(coppia);
 			}
 		}
 	}

@@ -2307,5 +2307,6 @@
   "block.riccos.potted_willow_sapling": "Potted Willow Sapling",
   "block.riccos.potted_baobab_sapling": "Potted Baobab Sapling",
   "block.riccos.potted_palm_sapling": "Potted Palm Sapling",
-  "block.riccos.potted_olive_sapling": "Potted Olive Sapling"
+  "block.riccos.potted_olive_sapling": "Potted Olive Sapling",
+  "biome.riccos.olive_grove": "Olive Grove"
 }

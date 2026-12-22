@@ -16,3 +16,9 @@ def copia(R):
         rel=f[len(Q+'derivate/'):]
         d=(M+rel[len('minecraft/'):]) if rel.startswith('minecraft/') else T+rel
         os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy(f,d)
+    # ultima versione: tutto ricolorato dalle texture vanilla (tools/olivo/vanilla.py)
+    V=Q.replace('texture/','texture_vanilla/')
+    for f in glob.glob(V+'**/*.png',recursive=True):
+        rel=f[len(V):]
+        d=(M+rel[len('minecraft/'):]) if rel.startswith('minecraft/') else T+rel
+        os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy(f,d)

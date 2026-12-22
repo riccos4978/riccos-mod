@@ -791,5 +791,117 @@
    80,
    255
   ]
+ },
+ "minecraft:torch": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "minecraft:wall_torch": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "minecraft:campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "minecraft:lantern": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:acacia_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:baobab_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:birch_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:cherry_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:dark_oak_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:jungle_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:mangrove_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:pale_oak_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:palm_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:poplar_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:spruce_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
+ },
+ "riccos:willow_campfire": {
+  "color": [
+   255,
+   240,
+   215
+  ]
  }
 }

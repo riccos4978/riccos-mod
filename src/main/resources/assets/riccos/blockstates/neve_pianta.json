@@ -70,16 +70,7 @@
    },
    "apply": [
     {
-     "model": "minecraft:block/grass"
-    },
-    {
-     "model": "minecraft:block/grass2"
-    },
-    {
-     "model": "minecraft:block/grass3"
-    },
-    {
-     "model": "minecraft:block/grass4"
+     "model": "minecraft:block/short_grass"
     }
    ]
   },
@@ -90,15 +81,6 @@
    "apply": [
     {
      "model": "minecraft:block/fern"
-    },
-    {
-     "model": "minecraft:block/fern2"
-    },
-    {
-     "model": "minecraft:block/fern3"
-    },
-    {
-     "model": "minecraft:block/fern4"
     }
    ]
   },
@@ -109,18 +91,6 @@
    "apply": [
     {
      "model": "minecraft:block/bush"
-    },
-    {
-     "model": "minecraft:block/bush1"
-    },
-    {
-     "model": "minecraft:block/bush2"
-    },
-    {
-     "model": "minecraft:block/bush3"
-    },
-    {
-     "model": "minecraft:block/bush4"
     }
    ]
   },
@@ -131,18 +101,6 @@
    "apply": [
     {
      "model": "minecraft:block/dead_bush"
-    },
-    {
-     "model": "minecraft:block/dead_bush1"
-    },
-    {
-     "model": "minecraft:block/dead_bush2"
-    },
-    {
-     "model": "minecraft:block/dead_bush3"
-    },
-    {
-     "model": "minecraft:block/dead_bush4"
     }
    ]
   },
@@ -153,18 +111,6 @@
    "apply": [
     {
      "model": "minecraft:block/short_dry_grass"
-    },
-    {
-     "model": "minecraft:block/short_dry_grass1"
-    },
-    {
-     "model": "minecraft:block/short_dry_grass2"
-    },
-    {
-     "model": "minecraft:block/short_dry_grass3"
-    },
-    {
-     "model": "minecraft:block/short_dry_grass4"
     }
    ]
   },
@@ -175,18 +121,6 @@
    "apply": [
     {
      "model": "minecraft:block/tall_dry_grass"
-    },
-    {
-     "model": "minecraft:block/tall_dry_grass1"
-    },
-    {
-     "model": "minecraft:block/tall_dry_grass2"
-    },
-    {
-     "model": "minecraft:block/tall_dry_grass3"
-    },
-    {
-     "model": "minecraft:block/tall_dry_grass4"
     }
    ]
   }

@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "assi": "minecraft:block/pale_oak_planks",
+  "palo": "minecraft:block/pale_oak_log",
+  "particle": "minecraft:block/pale_oak_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    5,
+    12.5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#palo"
+    },
+    "south": {
+     "texture": "#palo"
+    },
+    "east": {
+     "texture": "#palo"
+    },
+    "west": {
+     "texture": "#palo"
+    },
+    "up": {
+     "texture": "#palo"
+    },
+    "down": {
+     "texture": "#palo"
+    }
+   }
+  }
+ ]
+}

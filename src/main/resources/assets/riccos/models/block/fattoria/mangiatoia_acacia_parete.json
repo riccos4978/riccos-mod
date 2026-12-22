@@ -1,0 +1,50 @@
+{
+ "textures": {
+  "assi": "minecraft:block/acacia_planks",
+  "palo": "minecraft:block/acacia_log",
+  "particle": "minecraft:block/acacia_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    5,
+    4
+   ],
+   "to": [
+    12,
+    12,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   },
+   "rotation": {
+    "angle": -15,
+    "axis": "x",
+    "origin": [
+     8,
+     5,
+     5
+    ]
+   }
+  }
+ ]
+}

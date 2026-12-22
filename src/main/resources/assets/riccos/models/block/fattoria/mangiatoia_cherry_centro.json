@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "assi": "minecraft:block/cherry_planks",
+  "palo": "minecraft:block/cherry_log",
+  "particle": "minecraft:block/cherry_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   }
+  }
+ ]
+}

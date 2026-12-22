@@ -1,0 +1,37 @@
+{
+ "textures": {
+  "c": "minecraft:block/hay_block_top",
+  "particle": "minecraft:block/hay_block_top"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    6,
+    0
+   ],
+   "to": [
+    11,
+    10.05,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

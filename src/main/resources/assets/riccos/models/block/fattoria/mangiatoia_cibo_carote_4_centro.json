@@ -1,0 +1,37 @@
+{
+ "textures": {
+  "c": "riccos:block/mangiatoia/cibo_carote",
+  "particle": "riccos:block/mangiatoia/cibo_carote"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    6,
+    5
+   ],
+   "to": [
+    11,
+    11.4,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

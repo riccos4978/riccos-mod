@@ -1,0 +1,181 @@
+{
+ "textures": {
+  "lato": "minecraft:block/stone_bricks",
+  "bordo": "minecraft:block/smooth_stone",
+  "fondo": "minecraft:block/stone",
+  "particle": "minecraft:block/stone_bricks"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "to": [
+    15,
+    1,
+    1
+   ],
+   "faces": {
+    "east": {
+     "texture": "#fondo"
+    },
+    "west": {
+     "texture": "#fondo"
+    },
+    "up": {
+     "texture": "#fondo"
+    },
+    "down": {
+     "texture": "#fondo"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    0
+   ],
+   "to": [
+    13,
+    2,
+    3
+   ],
+   "faces": {
+    "up": {
+     "texture": "#fondo"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    1,
+    0
+   ],
+   "to": [
+    3,
+    9,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lato"
+    },
+    "south": {
+     "texture": "#lato"
+    },
+    "east": {
+     "texture": "#lato"
+    },
+    "west": {
+     "texture": "#lato"
+    },
+    "up": {
+     "texture": "#bordo"
+    },
+    "down": {
+     "texture": "#fondo"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    1,
+    0
+   ],
+   "to": [
+    14.5,
+    9,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lato"
+    },
+    "south": {
+     "texture": "#lato"
+    },
+    "east": {
+     "texture": "#lato"
+    },
+    "west": {
+     "texture": "#lato"
+    },
+    "up": {
+     "texture": "#bordo"
+    },
+    "down": {
+     "texture": "#fondo"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    9,
+    0
+   ],
+   "to": [
+    3.5,
+    10.5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bordo"
+    },
+    "south": {
+     "texture": "#bordo"
+    },
+    "east": {
+     "texture": "#bordo"
+    },
+    "west": {
+     "texture": "#bordo"
+    },
+    "up": {
+     "texture": "#bordo"
+    },
+    "down": {
+     "texture": "#bordo"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    9,
+    0
+   ],
+   "to": [
+    15,
+    10.5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bordo"
+    },
+    "south": {
+     "texture": "#bordo"
+    },
+    "east": {
+     "texture": "#bordo"
+    },
+    "west": {
+     "texture": "#bordo"
+    },
+    "up": {
+     "texture": "#bordo"
+    },
+    "down": {
+     "texture": "#bordo"
+    }
+   }
+  }
+ ]
+}

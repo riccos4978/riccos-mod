@@ -125,46 +125,108 @@ public class Fattoria {
 	}
 
 	/** Vasca lunga: si collega ai pezzi uguali messi in fila. */
+	/**
+	 * Vasca che si collega ai pezzi uguali nelle quattro direzioni (dritta, a L, a T, a croce): ogni lato è aperto
+	 * se c'è un pezzo accanto, chiuso da una parete se no. Le sottoclassi danno la forma di centro, braccio e parete.
+	 */
 	public static class Vasca extends Block {
-		public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
-		public static final BooleanProperty INIZIO = BooleanProperty.create("collegato_inizio");
-		public static final BooleanProperty FINE = BooleanProperty.create("collegato_fine");
-		private static final VoxelShape X = Shapes.or(Block.box(0, 0, 2, 16, 2, 14), Block.box(0, 0, 2, 16, 10, 4), Block.box(0, 0, 12, 16, 10, 14));
-		private static final VoxelShape Z = Shapes.or(Block.box(2, 0, 0, 14, 2, 16), Block.box(2, 0, 0, 4, 10, 16), Block.box(12, 0, 0, 14, 10, 16));
+		public static final BooleanProperty NORD = BlockStateProperties.NORTH, EST = BlockStateProperties.EAST, SUD = BlockStateProperties.SOUTH, OVEST = BlockStateProperties.WEST;
+		private final VoxelShape[] forme = new VoxelShape[16];
 
 		public Vasca(Properties p) {
 			super(p);
 		}
 
+		static BooleanProperty lato(Direction d) {
+			return switch (d) {
+				case NORTH -> NORD;
+				case EAST -> EST;
+				case SOUTH -> SUD;
+				default -> OVEST;
+			};
+		}
+
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-			b.add(AXIS, INIZIO, FINE);
+			b.add(NORD, EST, SUD, OVEST);
+		}
+
+		boolean simile(BlockState n) {
+			return n.getBlock().getClass() == getClass();
 		}
 
 		BlockState collega(BlockState s, LevelReader l, BlockPos p) {
-			Direction.Axis a = s.getValue(AXIS);
-			Direction neg = Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE);
-			BlockState n = l.getBlockState(p.relative(neg)), q = l.getBlockState(p.relative(neg.getOpposite()));
-			return s.setValue(INIZIO, n.is(this) && n.getValue(AXIS) == a).setValue(FINE, q.is(this) && q.getValue(AXIS) == a);
+			for (Direction d : Direction.Plane.HORIZONTAL) s = s.setValue(lato(d), simile(l.getBlockState(p.relative(d))));
+			return s;
 		}
 
 		@Override
 		public BlockState getStateForPlacement(BlockPlaceContext c) {
-			// la vasca si mette di traverso davanti a chi la piazza
-			BlockState s = defaultBlockState().setValue(AXIS, c.getHorizontalDirection().getClockWise().getAxis());
-			BlockState n = c.getLevel().getBlockState(c.getClickedPos().relative(c.getClickedFace().getOpposite()));
-			if (n.is(this) && c.getClickedFace().getAxis().isHorizontal() && c.getClickedFace().getAxis() == n.getValue(AXIS)) s = s.setValue(AXIS, n.getValue(AXIS));
-			return collega(s, c.getLevel(), c.getClickedPos());
+			return collega(defaultBlockState(), c.getLevel(), c.getClickedPos());
 		}
 
 		@Override
 		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
-			return d.getAxis() == s.getValue(AXIS) ? collega(s, l, p) : s;
+			return d.getAxis().isHorizontal() ? s.setValue(lato(d), simile(n)) : s;
+		}
+
+		/** Forma vista da nord: il centro, il braccio verso nord (se collegato) o la parete nord (se chiuso), in sedicesimi. */
+		double[][] centro() {
+			return new double[][] {{2, 0, 2, 14, 2, 14}};
+		}
+
+		double[][] braccio() {
+			return new double[][] {{2, 0, 0, 14, 2, 2}, {2, 0, 0, 4, 10, 2}, {12, 0, 0, 14, 10, 2}};
+		}
+
+		double[][] parete() {
+			return new double[][] {{2, 0, 2, 14, 10, 4}};
+		}
+
+		static VoxelShape box(double[] b, int giri) {
+			double x0 = b[0], z0 = b[2], x1 = b[3], z1 = b[5];
+			for (int k = 0; k < giri; k++) { // un quarto di giro in senso orario visto dall'alto: nord -> est
+				double nx0 = 16 - z1, nx1 = 16 - z0, nz0 = x0, nz1 = x1;
+				x0 = nx0; x1 = nx1; z0 = nz0; z1 = nz1;
+			}
+			return Block.box(x0, b[1], z0, x1, b[4], z1);
 		}
 
 		@Override
 		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-			return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
+			int m = (s.getValue(NORD) ? 1 : 0) | (s.getValue(EST) ? 2 : 0) | (s.getValue(SUD) ? 4 : 0) | (s.getValue(OVEST) ? 8 : 0);
+			VoxelShape v = forme[m];
+			if (v == null) {
+				v = Shapes.empty();
+				for (double[] b : centro()) v = Shapes.or(v, box(b, 0));
+				int k = 0;
+				for (Direction d : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+					for (double[] b : ((m >> k & 1) == 1 ? braccio() : parete())) v = Shapes.or(v, box(b, k));
+					k++;
+				}
+				forme[m] = v;
+			}
+			return v;
+		}
+
+		/** Tutti i pezzi collegati (fino a 128). */
+		static List<BlockPos> gruppo(LevelReader l, BlockPos p) {
+			List<BlockPos> tutti = new java.util.ArrayList<>();
+			java.util.Set<BlockPos> visti = new java.util.HashSet<>();
+			java.util.ArrayDeque<BlockPos> coda = new java.util.ArrayDeque<>();
+			coda.add(p);
+			visti.add(p);
+			while (!coda.isEmpty() && tutti.size() < 128) {
+				BlockPos q = coda.poll();
+				BlockState s = l.getBlockState(q);
+				if (!(s.getBlock() instanceof Vasca)) continue;
+				tutti.add(q);
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					BlockPos n = q.relative(d);
+					if (s.getValue(lato(d)) && visti.add(n)) coda.add(n);
+				}
+			}
+			return tutti;
 		}
 	}
 
@@ -204,7 +266,7 @@ public class Fattoria {
 
 		public Abbeveratoio(Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(INIZIO, false).setValue(FINE, false)
+			registerDefaultState(stateDefinition.any().setValue(NORD, false).setValue(EST, false).setValue(SUD, false).setValue(OVEST, false)
 				.setValue(CONTENUTO, Contenuto.VUOTO).setValue(QUANTITA, 1));
 		}
 
@@ -214,20 +276,9 @@ public class Fattoria {
 			b.add(CONTENUTO, QUANTITA);
 		}
 
-		/** Tutti i pezzi della stessa vasca (in fila e collegati). */
+		/** Tutti i pezzi della stessa vasca (collegati in qualsiasi direzione). */
 		List<BlockPos> fila(Level l, BlockPos p, BlockState s) {
-			List<BlockPos> tutti = new java.util.ArrayList<>();
-			tutti.add(p);
-			Direction.Axis a = s.getValue(AXIS);
-			for (Direction d : new Direction[] {Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE), Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE)}) {
-				BlockPos q = p.relative(d);
-				for (int i = 0; i < 64; i++, q = q.relative(d)) {
-					BlockState n = l.getBlockState(q);
-					if (!n.is(this) || n.getValue(AXIS) != a) break;
-					tutti.add(q);
-				}
-			}
-			return tutti;
+			return gruppo(l, p);
 		}
 
 		/** Mette lo stesso contenuto in tutta la vasca. */
@@ -243,10 +294,9 @@ public class Fattoria {
 			BlockState s = super.getStateForPlacement(c);
 			if (s == null) return null;
 			// un pezzo nuovo prende il contenuto della vasca a cui si attacca
-			Direction.Axis a = s.getValue(AXIS);
-			for (Direction d : new Direction[] {Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE), Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE)}) {
+			for (Direction d : Direction.Plane.HORIZONTAL) {
 				BlockState n = c.getLevel().getBlockState(c.getClickedPos().relative(d));
-				if (n.is(this) && n.getValue(AXIS) == a) return s.setValue(CONTENUTO, n.getValue(CONTENUTO)).setValue(QUANTITA, n.getValue(QUANTITA));
+				if (s.getValue(lato(d)) && n.hasProperty(CONTENUTO)) return s.setValue(CONTENUTO, n.getValue(CONTENUTO)).setValue(QUANTITA, n.getValue(QUANTITA));
 			}
 			return s;
 		}
@@ -331,23 +381,37 @@ public class Fattoria {
 	public static class Mangiatoia extends Vasca implements net.minecraft.world.level.block.EntityBlock {
 		public static final EnumProperty<CiboM> CIBO = EnumProperty.create("cibo", CiboM.class);
 		public static final IntegerProperty LIVELLO = IntegerProperty.create("livello", 1, 4);
-		private static final VoxelShape X = Block.box(0, 0, 2, 16, 12, 14), Z = Block.box(2, 0, 0, 14, 12, 16);
 
 		public Mangiatoia(Properties p) {
 			super(p);
-			registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(INIZIO, false).setValue(FINE, false)
+			registerDefaultState(stateDefinition.any().setValue(NORD, false).setValue(EST, false).setValue(SUD, false).setValue(OVEST, false)
 				.setValue(CIBO, CiboM.VUOTO).setValue(LIVELLO, 1));
+		}
+
+		@Override
+		boolean simile(BlockState n) {
+			return n.getBlock() instanceof Mangiatoia; // anche fra legni diversi
+		}
+
+		@Override
+		double[][] centro() {
+			return new double[][] {{3, 0, 3, 13, 6, 13}};
+		}
+
+		@Override
+		double[][] braccio() {
+			return new double[][] {{3, 5, 0, 13, 6, 3}, {2, 5, 0, 5, 12, 3}, {11, 5, 0, 14, 12, 3}};
+		}
+
+		@Override
+		double[][] parete() {
+			return new double[][] {{2, 5, 2, 14, 12, 5}};
 		}
 
 		@Override
 		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 			super.createBlockStateDefinition(b);
 			b.add(CIBO, LIVELLO);
-		}
-
-		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-			return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
 		}
 
 		@Override
@@ -367,7 +431,8 @@ public class Fattoria {
 			if (CiboM.di(st) == null || !(l.getBlockEntity(p) instanceof MangiatoiaBE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!be.accetta(st)) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
-				ItemStack resto = be.metti(pl.isCreative() ? st.copy() : st);
+				// il cibo si sparge in tutta la mangiatoia collegata, così sale tutta insieme
+				ItemStack resto = MangiatoiaBE.spargi(l, p, pl.isCreative() ? st.copy() : st);
 				if (!pl.isCreative()) pl.setItemInHand(h, resto);
 				l.playSound(null, p, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.8F, 1F);
 			}
@@ -403,8 +468,72 @@ public class Fattoria {
 		}
 
 		boolean accetta(ItemStack st) {
-			CiboM c = CiboM.di(st), t = tipo();
+			CiboM c = CiboM.di(st), t = level == null ? tipo() : tipoGruppo(level, worldPosition);
 			return c != null && (t == CiboM.VUOTO || t == c);
+		}
+
+		static List<MangiatoiaBE> tutte(Level l, BlockPos p) {
+			List<MangiatoiaBE> out = new java.util.ArrayList<>();
+			for (BlockPos q : Vasca.gruppo(l, p)) if (l.getBlockEntity(q) instanceof MangiatoiaBE be) out.add(be);
+			return out;
+		}
+
+		static CiboM tipoGruppo(Level l, BlockPos p) {
+			for (MangiatoiaBE be : tutte(l, p)) if (be.tipo() != CiboM.VUOTO) return be.tipo();
+			return CiboM.VUOTO;
+		}
+
+		/** Mette il cibo un pezzo alla volta nella mangiatoia più vuota del gruppo; restituisce quello che avanza. */
+		static ItemStack spargi(Level l, BlockPos p, ItemStack st) {
+			List<MangiatoiaBE> g = tutte(l, p);
+			boolean[] piena = new boolean[g.size()];
+			muto = true;
+			try {
+				while (!st.isEmpty()) {
+					int scelta = -1;
+					for (int i = 0; i < g.size(); i++) if (!piena[i] && (scelta < 0 || g.get(i).totale() < g.get(scelta).totale())) scelta = i;
+					if (scelta < 0) break;
+					ItemStack uno = st.split(1);
+					ItemStack r = g.get(scelta).metti(uno);
+					if (!r.isEmpty()) {
+						piena[scelta] = true;
+						st.grow(1);
+					}
+				}
+			} finally {
+				muto = false;
+			}
+			aggiorna(l, p);
+			return st;
+		}
+
+		/** Toglie un pezzo dalla mangiatoia più piena del gruppo. */
+		static ItemStack prendi(Level l, BlockPos p) {
+			MangiatoiaBE piu = null;
+			for (MangiatoiaBE be : tutte(l, p)) if (piu == null || be.totale() > piu.totale()) piu = be;
+			return piu == null ? ItemStack.EMPTY : piu.togli();
+		}
+
+		static boolean muto;
+
+		/** Tutto il gruppo mostra lo stesso cibo e lo stesso livello (la media dei pezzi). */
+		static void aggiorna(Level l, BlockPos p) {
+			List<MangiatoiaBE> g = tutte(l, p);
+			if (g.isEmpty()) return;
+			int somma = 0;
+			CiboM t = CiboM.VUOTO;
+			for (MangiatoiaBE be : g) {
+				somma += be.totale();
+				if (t == CiboM.VUOTO) t = be.tipo();
+			}
+			int media = (somma + g.size() - 1) / g.size();
+			int liv = media <= 4 ? 1 : media <= 16 ? 2 : media <= 64 ? 3 : 4;
+			for (MangiatoiaBE be : g) {
+				BlockState s = be.getBlockState();
+				if (!s.hasProperty(Mangiatoia.CIBO)) continue;
+				BlockState nuovo = s.setValue(Mangiatoia.CIBO, t).setValue(Mangiatoia.LIVELLO, liv);
+				if (nuovo != s) l.setBlock(be.worldPosition, nuovo, Block.UPDATE_CLIENTS);
+			}
 		}
 
 		/** Mette quanto ci sta e restituisce quello che avanza. */
@@ -446,23 +575,20 @@ public class Fattoria {
 		@Override
 		public void setChanged() {
 			super.setChanged();
-			if (level == null || level.isClientSide()) return;
-			BlockState s = getBlockState();
-			if (!s.hasProperty(Mangiatoia.CIBO)) return;
-			int n = totale();
-			CiboM t = tipo();
-			int liv = n <= 4 ? 1 : n <= 16 ? 2 : n <= 64 ? 3 : 4;
-			BlockState nuovo = s.setValue(Mangiatoia.CIBO, t).setValue(Mangiatoia.LIVELLO, liv);
-			if (nuovo != s) level.setBlock(worldPosition, nuovo, Block.UPDATE_CLIENTS);
+			if (level == null || level.isClientSide() || muto) return;
+			aggiorna(level, worldPosition);
 		}
 
 		static void tick(ServerLevel l, BlockPos p, MangiatoiaBE be) {
 			if (++be.attesa < 80) return;
 			be.attesa = 0;
-			CiboM t = be.tipo();
+			CiboM t = tipoGruppo(l, p);
 			if (t == CiboM.VUOTO) return;
 			ItemStack cibo = ItemStack.EMPTY;
-			for (ItemStack i : be.items) if (!i.isEmpty()) { cibo = i; break; }
+			for (MangiatoiaBE x : tutte(l, p)) {
+				for (ItemStack i : x.items) if (!i.isEmpty()) { cibo = i.copy(); break; }
+				if (!cibo.isEmpty()) break;
+			}
 			final ItemStack esempio = cibo;
 			double cx = p.getX() + 0.5, cy = p.getY(), cz = p.getZ() + 0.5;
 			List<Animal> vicini = l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(7, 2, 7), a -> a.isAlive() && a.isFood(esempio));
@@ -484,7 +610,7 @@ public class Fattoria {
 					continue;
 				}
 				// è arrivato: mangia un pezzo
-				ItemStack preso = be.togli();
+				ItemStack preso = prendi(l, p);
 				if (preso.isEmpty()) return;
 				a.getLookControl().setLookAt(cx, cy + 0.6, cz);
 				if (piccolo) {
@@ -494,7 +620,7 @@ public class Fattoria {
 					a.setInLove(null);
 				}
 				l.playSound(null, p, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.6F, 0.9F + l.getRandom().nextFloat() * 0.2F);
-				if (be.tipo() == CiboM.VUOTO) return;
+				if (tipoGruppo(l, p) == CiboM.VUOTO) return;
 			}
 		}
 

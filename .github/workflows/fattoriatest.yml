@@ -35,6 +35,12 @@ jobs:
           setblock 2015 100 2015 riccos:nido_gallina
           summon minecraft:chicken 2019 100 2015 {EggLayTime:1100,PersistenceRequired:1b}
           summon minecraft:armor_stand 2010 100 2000
+          setblock 2020 100 2000 riccos:mangiatoia_oak
+          setblock 2021 100 2000 riccos:mangiatoia_oak
+          setblock 2021 100 2001 riccos:mangiatoia_birch
+          setblock 2025 100 2000 riccos:abbeveratoio
+          setblock 2026 100 2000 riccos:abbeveratoio
+          setblock 2025 100 2001 riccos:abbeveratoio
           schedule function t:controlla 700t
           schedule function t:spia 200t
           EOF
@@ -46,6 +52,8 @@ jobs:
           execute unless block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_OK
           execute if block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_VUOTO
           execute if entity @e[type=armor_stand,nbt={ShowArms:1b}] run say BRACCIA_OK
+          execute if block 2021 100 2000 riccos:mangiatoia_oak[west=true,south=true,east=false] run say ELLE_OK
+          execute if block 2025 100 2000 riccos:abbeveratoio[east=true,south=true] run say ABB_ELLE_OK
           say FINE
           stop
           EOF

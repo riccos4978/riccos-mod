@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "assi": "riccos:block/baobab_planks",
+  "palo": "riccos:block/baobab_log",
+  "particle": "riccos:block/baobab_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assi"
+    },
+    "south": {
+     "texture": "#assi"
+    },
+    "east": {
+     "texture": "#assi"
+    },
+    "west": {
+     "texture": "#assi"
+    },
+    "up": {
+     "texture": "#assi"
+    },
+    "down": {
+     "texture": "#assi"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:simple_block",
+ "to_place": {
+  "id": "riccos:cespuglio_fragole",
+  "properties": {
+   "age": "3"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "pezzi=1": {
+   "model": "riccos:block/crostata_fragole_1"
+  },
+  "pezzi=2": {
+   "model": "riccos:block/crostata_fragole_2"
+  },
+  "pezzi=3": {
+   "model": "riccos:block/crostata_fragole_3"
+  },
+  "pezzi=4": {
+   "model": "riccos:block/crostata_fragole"
+  }
+ }
+}

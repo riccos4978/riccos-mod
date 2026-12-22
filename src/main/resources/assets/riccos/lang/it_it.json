@@ -2262,5 +2262,17 @@
   "block.riccos.prickly_pear": "Fico d'India",
   "item.riccos.prickly_pear_fruit": "Frutto di fico d'India",
   "block.riccos.desert_rose": "Rosa del deserto",
-  "block.riccos.desert_rose_bud": "Germoglio di rosa del deserto"
+  "block.riccos.desert_rose_bud": "Germoglio di rosa del deserto",
+  "item.riccos.fragole": "Fragole",
+  "block.riccos.cespuglio_fragole": "Cespuglio di fragole",
+  "block.riccos.torta_fragole": "Torta di fragole",
+  "block.riccos.crostata_fragole": "Crostata di fragole",
+  "item.riccos.marmellata_fragole": "Marmellata di fragole",
+  "block.riccos.marmellata_fragole": "Marmellata di fragole",
+  "block.riccos.crate_of_strawberries": "Cassa di fragole",
+  "item.riccos.succo_fragole": "Succo di fragole",
+  "item.riccos.pane_marmellata_fragole": "Pane con marmellata di fragole",
+  "item.riccos.marmellata_fragole_1": "Marmellata di fragole (1/4)",
+  "item.riccos.marmellata_fragole_2": "Marmellata di fragole (2/4)",
+  "item.riccos.marmellata_fragole_3": "Marmellata di fragole (3/4)"
 }

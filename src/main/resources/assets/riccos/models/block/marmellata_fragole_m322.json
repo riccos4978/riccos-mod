@@ -1,0 +1,12 @@
+{
+ "parent": "riccos:block/barattolo_tpl/3_2_2",
+ "textures": {
+  "s": "riccos:block/barattoli/marmellata_fragole",
+  "t": "riccos:block/barattoli/marmellata_fragole_top",
+  "g": "riccos:block/barattoli/vetro",
+  "l": "riccos:block/barattoli/sughero",
+  "c": "riccos:block/barattoli/sughero",
+  "f": "riccos:block/barattoli/spago",
+  "particle": "riccos:block/barattoli/vetro"
+ }
+}

@@ -162,7 +162,7 @@ public final class Marmellate {
 
 	public static void registra() {
 		Item vuoto = BuiltInRegistries.ITEM.getValue(id("barattolo_vuoto"));
-		Item[][] frutti = {{RiccosMod.MIRTILLI}, {Items.SWEET_BERRIES}, {Items.GLOW_BERRIES}, {Items.APPLE}, {Items.PUMPKIN}, {Items.CHORUS_FRUIT}};
+		Item[][] frutti = {{RiccosMod.MIRTILLI}, {Items.SWEET_BERRIES}, {Items.GLOW_BERRIES}, {Items.APPLE}, {Items.PUMPKIN}, {Items.CHORUS_FRUIT}, {RiccosMod.FRAGOLE}};
 		for (int g = 0; g < RiccosMod.MARMELLATE.length; g++) {
 			String gusto = RiccosMod.MARMELLATE[g];
 			Identifier bi = id("marmellata_" + gusto);

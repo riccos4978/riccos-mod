@@ -2312,5 +2312,17 @@
   "block.riccos.prickly_pear": "Prickly Pear Cactus",
   "item.riccos.prickly_pear_fruit": "Prickly Pear",
   "block.riccos.desert_rose": "Desert Rose",
-  "block.riccos.desert_rose_bud": "Desert Rose Bud"
+  "block.riccos.desert_rose_bud": "Desert Rose Bud",
+  "item.riccos.fragole": "Strawberries",
+  "block.riccos.cespuglio_fragole": "Strawberry Bush",
+  "block.riccos.torta_fragole": "Strawberry Cake",
+  "block.riccos.crostata_fragole": "Strawberry Pie",
+  "item.riccos.marmellata_fragole": "Strawberry Jam",
+  "block.riccos.marmellata_fragole": "Strawberry Jam",
+  "block.riccos.crate_of_strawberries": "Crate of Strawberries",
+  "item.riccos.succo_fragole": "Strawberry Juice",
+  "item.riccos.pane_marmellata_fragole": "Bread with Strawberry Jam",
+  "item.riccos.marmellata_fragole_1": "Strawberry Jam (1/4)",
+  "item.riccos.marmellata_fragole_2": "Strawberry Jam (2/4)",
+  "item.riccos.marmellata_fragole_3": "Strawberry Jam (3/4)"
 }

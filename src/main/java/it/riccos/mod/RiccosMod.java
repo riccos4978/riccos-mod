@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,7 +43,8 @@ public class RiccosMod implements ModInitializer {
 
 	public static Block CANDELABRO;
 	public static Block CESPUGLIO_MIRTILLI;
-	public static Item MIRTILLI;
+	public static Item MIRTILLI, FRAGOLE;
+	public static Block CESPUGLIO_FRAGOLE;
 	public static Block CROSTATA_ZUCCA;
 	public static Block BARATTOLO_MIELE;
 	public static Item BARATTOLO_MIELE_ITEM;
@@ -65,10 +67,10 @@ public class RiccosMod implements ModInitializer {
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
 	public static Item CORNICE_LUMINOSA_ITEM;
-	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus"};
+	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus", "fragole"};
 	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
-	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose"};
+	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose", "fragole"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
 	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
@@ -76,7 +78,7 @@ public class RiccosMod implements ModInitializer {
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
 		"campana", "ancora", "stella", "chiave", "smeraldo",
 		"rana", "conchiglia", "anfora", "bussola", "lanterna", "vette", "libro", "scudo", "occhio", "chorus"};
-	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca", "chorus"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca", "chorus", "fragole"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
 		return ResourceKey.create(Registries.BLOCK, i);
@@ -141,8 +143,17 @@ public class RiccosMod implements ModInitializer {
 		MIRTILLI = Registry.register(BuiltInRegistries.ITEM, mid,
 			new BlockItem(CESPUGLIO_MIRTILLI, new Item.Properties().setId(ik(mid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
 
+		// Piantina di fragole + fragole (le fragole si piantano)
+		Identifier cfr = id("cespuglio_fragole");
+		CESPUGLIO_FRAGOLE = Registry.register(BuiltInRegistries.BLOCK, cfr,
+			new CespuglioFragoleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cfr))));
+		Identifier fid = id("fragole");
+		FRAGOLE = Registry.register(BuiltInRegistries.ITEM, fid,
+			new BlockItem(CESPUGLIO_FRAGOLE, new Item.Properties().setId(ik(fid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
+
 		List<Item> cibo = new ArrayList<>();
 		cibo.add(MIRTILLI);
+		cibo.add(FRAGOLE);
 		for (String t : TORTE) {
 			Identifier tid = id("torta_" + t);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, tid,
@@ -274,6 +285,11 @@ public class RiccosMod implements ModInitializer {
 				ResourceKey.create(Registries.PLACED_FEATURE, id("patch_mirtilli_" + k)));
 		}
 
+		// Fragole selvatiche nei boschi e nei prati
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST,
+			net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.MEADOW),
+			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, id("patch_fragole_common")));
+
 		// Forno da vasaio: cuoce al doppio, ma solo blocchi (niente minerali né cibo)
 		Identifier cott = id("cottura");
 		COTTURA = Registry.register(BuiltInRegistries.RECIPE_TYPE, cott, new net.minecraft.world.item.crafting.RecipeType<FornoRecipe>() {
@@ -373,7 +389,7 @@ public class RiccosMod implements ModInitializer {
 		FD.registra();
 		FD2.registra();
 		FD3.registra();
-		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "sunflower_crate"}) {
+		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "crate_of_strawberries", "sunflower_crate"}) {
 			Identifier cid = id(c);
 			Block cb = Registry.register(BuiltInRegistries.BLOCK, cid, new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(bk(cid))));
 			Item ci = Registry.register(BuiltInRegistries.ITEM, cid, new BlockItem(cb, new Item.Properties().setId(ik(cid)).useBlockDescriptionPrefix()));

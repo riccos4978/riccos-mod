@@ -46,7 +46,7 @@ public final class Bottiglie {
 
 	/** Ordine dei modelli (proprietà "tipo" del blocco modello). */
 	public static final String[] TIPI = {"bottiglia_allungata", "salsa_pomodoro", "salsa_pomodoro_3", "salsa_pomodoro_2", "salsa_pomodoro_1",
-		"succo_anguria", "sidro_mele", "succo_bacche", "succo_mirtilli", "succo_carota", "milk_bottle"};
+		"succo_anguria", "sidro_mele", "succo_bacche", "succo_mirtilli", "succo_fragole", "succo_carota", "milk_bottle"};
 
 	public static Block BLOCCO;
 	public static Block MODELLO;

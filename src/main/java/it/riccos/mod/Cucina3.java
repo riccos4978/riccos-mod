@@ -355,7 +355,7 @@ public final class Cucina3 {
 
 	public static void registra() {
 		Item pomodoro = it("pomodoro"), cipolla = it("cipolla"), lattuga = it("lattuga"), fetta = it("fetta_formaggio");
-		Item sale = it("sale"), mirtilli = it("mirtilli");
+		Item sale = it("sale"), mirtilli = it("mirtilli"), fragole = it("fragole");
 		barattoli();
 
 		// salsa di pomodoro: 4 dosi, ogni uso torna la bottiglia con una dose in meno
@@ -379,6 +379,7 @@ public final class Cucina3 {
 		Item cioc = bevanda("cioccolata_calda", 2, 2, Items.GLASS_BOTTLE);
 		Item sBac = bevanda("succo_bacche", 1.5F, 1.5F, bott);
 		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F, bott);
+		Item sFra = bevanda("succo_fragole", 1.5F, 1.5F, bott);
 		Item sCar = bevanda("succo_carota", 1.5F, 1.5F, bott);
 		Item vetro = bott;
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.SUGAR)), vetro, sAng, 1, 200));
@@ -386,6 +387,7 @@ public final class Cucina3 {
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.COCOA_BEANS), Cucina.di(Items.MILK_BUCKET), Cucina.di(Items.SUGAR)), Items.GLASS_BOTTLE, cioc, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SWEET_BERRIES), Cucina.di(Items.SUGAR)), vetro, sBac, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(Items.SUGAR)), vetro, sMir, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(fragole), Cucina.di(fragole), Cucina.di(fragole), Cucina.di(Items.SUGAR)), vetro, sFra, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.SUGAR)), vetro, sCar, 1, 200));
 
 		// panini al tagliere: 2 pani + fetta di formaggio + carne cotta -> 2

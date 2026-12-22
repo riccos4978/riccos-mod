@@ -139,7 +139,7 @@ public final class Costruzione {
 		if (n.matches(".*(marmellata|barattolo|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
-			+ "^sale$|mirtilli|cupcake|biscott).*")) return "cucina";
+			+ "^sale$|mirtilli|fragole|cupcake|biscott).*")) return "cucina";
 		// blocchi da costruzione colorati (e la loro base senza colore) nella scheda dei colorati
 		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return "colorati";
 		return "costruzione";
@@ -219,7 +219,7 @@ public final class Costruzione {
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
-		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|riso|riso_cotto|mirtilli|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
+		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|riso|riso_cotto|mirtilli|fragole|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
 		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",

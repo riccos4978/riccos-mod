@@ -290,7 +290,8 @@ public final class Fiori {
 		genera("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
 		genera("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
 		genera("patch_fiori_magenta", Biomes.MEADOW);
-		genera("patch_fiori_rossi", Biomes.FOREST);
+		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
+		genera("patch_fiori_rossi", Biomes.FOREST, uliveto);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),
 			GenerationStep.Decoration.UNDERGROUND_ORES, pf("argilla_extra"));
@@ -302,8 +303,8 @@ public final class Fiori {
 		genera("patch_wild_beetroots", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA);
 		genera("patch_wild_carrots", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.PLAINS);
 		genera("patch_wild_potatoes", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST);
-		genera("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
-		genera("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+		genera("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
+		genera("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
 		genera("patch_wild_cabbages", Biomes.TAIGA, Biomes.MEADOW, Biomes.FOREST);
 		// Riso selvatico di Farmer's Delight: come la tifa, cresce in acqua.
 		Block riso = blocco("wild_rice", new Tifa(pr("wild_rice", Blocks.PEONY)));

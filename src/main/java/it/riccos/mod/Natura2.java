@@ -171,6 +171,7 @@ public final class Natura2 {
 		feature("sottobosco_pioppo", Natura2::sottobosco);
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
+		feature("massi_mediterranei", Natura2::massi);
 		feature("terra_ferruginosa", Natura2::ferruginosa);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
@@ -201,8 +202,9 @@ public final class Natura2 {
 				: BiomeSelectors.includeByKey(Biomes.MUSHROOM_FIELDS));
 		}
 		java.util.Map<String, ResourceKey<Biome>[]> tappeti = new java.util.LinkedHashMap<>();
-		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP));
-		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP));
+		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
+		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
+		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
 		tappeti.put("porcini_carpet", arr(df, ogp, ogs, fo));
 		tappeti.put("chanterelle_carpet", arr(bf, ogp, ogs, dappled));
 		tappeti.put("cremino_carpet", arr(fo, bf));
@@ -755,4 +757,80 @@ public final class Natura2 {
 		return fatto;
 	}
 
+
+	// ---------------- massi dell'uliveto: forme diverse dai massi tondi della taiga ----------------
+
+	private static BlockState pietra(RandomSource r) {
+		int k = r.nextInt(20);
+		if (k < 8) return Blocks.ANDESITE.defaultBlockState();
+		if (k < 13) return Blocks.STONE.defaultBlockState();
+		if (k < 16) return Blocks.COBBLESTONE.defaultBlockState();
+		if (k < 18) return Blocks.CALCITE.defaultBlockState();
+		return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+	}
+
+	private static BlockState gradino(RandomSource r, boolean lastra) {
+		Block b = lastra ? (r.nextInt(3) == 0 ? Blocks.COBBLESTONE_SLAB : Blocks.ANDESITE_SLAB)
+			: (r.nextInt(3) == 0 ? Blocks.COBBLESTONE_STAIRS : Blocks.ANDESITE_STAIRS);
+		BlockState s = b.defaultBlockState();
+		if (!lastra) s = s.setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r));
+		return s;
+	}
+
+	/** Mette un blocco solo dove c'è aria, erba o piante (non rompe alberi né altro). */
+	private static void metti(WorldGenLevel l, BlockPos p, BlockState s) {
+		BlockState c = l.getBlockState(p);
+		if (c.isAir() || c.canBeReplaced() || c.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || erboso(c) || c.is(Blocks.COARSE_DIRT) || c.is(Blocks.STONE))
+			l.setBlock(p, s, 2);
+	}
+
+	private static boolean massi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos base = suoloVero(l, o);
+		BlockState sotto = l.getBlockState(base);
+		if (!(erboso(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;
+		if (!l.getBlockState(base.above()).isAir() && !l.getBlockState(base.above()).canBeReplaced()) return false;
+		int forma = r.nextInt(4);
+		switch (forma) {
+			case 0 -> { // lastra piatta allungata, mezza interrata
+				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+				int lun = 3 + r.nextInt(3), lar = 2 + r.nextInt(2);
+				for (int i = 0; i < lun; i++) for (int j = 0; j < lar; j++) {
+					BlockPos q = base.relative(d, i).relative(d.getClockWise(), j);
+					boolean bordo = i == 0 || i == lun - 1 || j == lar - 1;
+					metti(l, q, pietra(r));
+					if (!bordo || r.nextInt(3) == 0) metti(l, q.above(), bordo ? gradino(r, true) : pietra(r));
+					else if (r.nextBoolean()) metti(l, q.above(), gradino(r, true));
+				}
+			}
+			case 1 -> { // pietra in piedi, un po' storta
+				int h = 2 + r.nextInt(3);
+				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+				BlockPos q = base;
+				metti(l, q, pietra(r));
+				for (int y = 1; y <= h; y++) {
+					q = q.above();
+					if (y == h - 1 && r.nextBoolean()) q = q.relative(d);
+					metti(l, q, y == h ? gradino(r, false) : pietra(r));
+					if (y == 1 && r.nextBoolean()) metti(l, q.relative(d.getOpposite()), pietra(r));
+				}
+				if (r.nextBoolean()) metti(l, base.relative(d.getClockWise()).above(), gradino(r, true));
+			}
+			case 2 -> { // mucchio di pietre piccole
+				int n = 4 + r.nextInt(4);
+				for (int i = 0; i < n; i++) {
+					BlockPos q = suoloVero(l, base.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2)).above();
+					int k = r.nextInt(3);
+					metti(l, q, k == 0 ? pietra(r) : gradino(r, k == 1));
+				}
+			}
+			default -> { // masso schiacciato e irregolare, affondato
+				double rx = 1.5 + r.nextDouble() * 1.5, rz = 1.2 + r.nextDouble() * 1.2, ry = 1.0 + r.nextDouble() * 0.8;
+				for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 2; y++) {
+					double d = (x * x) / (rx * rx) + (z * z) / (rz * rz) + (y * y) / (ry * ry);
+					if (d <= 1.0 - r.nextDouble() * 0.25) metti(l, base.offset(x, y, z), pietra(r));
+				}
+			}
+		}
+		return true;
+	}
 }

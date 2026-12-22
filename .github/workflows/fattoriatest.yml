@@ -56,4 +56,4 @@ jobs:
           EOF
           sed -i 's/^          //' $F $D/data/t/function/controlla.mcfunction $D/data/t/function/spia.mcfunction
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -E "_OK|VUOTO|RIMASTO|FINE|ERROR|Exception|Tried to load" /tmp/server.log | grep -v "echo" | sort | uniq -c | sort -rn | head -40
+          grep -E "\[Server\]|ERROR|Exception|Tried to load" /tmp/server.log | grep -v "echo" | sort | uniq -c | sort -rn | head -40

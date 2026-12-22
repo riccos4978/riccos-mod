@@ -239,8 +239,8 @@ public final class Natura3 {
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
 			l.scheduleTick(p, this, 40);
 			BlockState prima = s;
-			// raccoglie uova e piume cadute lì vicino
-			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(1.5, 0.5, 1.5))) {
+			// raccoglie uova e piume cadute lì vicino (le uova rotolano nel nido)
+			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(3.0, 1.0, 3.0))) {
 				ItemStack st = it.getItem();
 				TipoUovo t = TipoUovo.di(st);
 				while (!st.isEmpty()) {
@@ -258,7 +258,7 @@ public final class Natura3 {
 			for (Chicken c : l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(8, 3, 8), c -> !c.isBaby() && c.isAlive())) {
 				double dx = c.getX() - cx, dz = c.getZ() - cz;
 				double d = dx * dx + dz * dz;
-				if (d < 2.4 && Math.abs(c.getY() - p.getY()) < 1.0) {
+				if (d < 6.25 && Math.abs(c.getY() - p.getY()) < 1.5) {
 					seduta = true;
 					if (posto && c.eggTime < 1200 && c.eggTime > 1) {
 						c.eggTime = 1; // depone al prossimo tick: l'uovo cade nel nido e lo raccolgo al giro dopo

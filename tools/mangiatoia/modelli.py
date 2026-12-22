@@ -31,7 +31,8 @@ def abb_acqua():
 # ---------------- mangiatoia di legno ----------------
 ANG=15
 def man_corpo(legno):
-    A={'north':'#assi','south':'#assi','east':'#assi','west':'#assi','up':'#assi','down':'#assi'}
+    # niente facce a est e ovest: in fila sono interne, ai capi le copre la testata (se no si sovrappongono e sfarfallano)
+    A={'north':'#assi','south':'#assi','up':'#assi','down':'#assi'}
     return {'textures':{'assi':f'riccos:block/mangiatoia/{legno}_assi','particle':f'riccos:block/mangiatoia/{legno}_assi'},
      'elements':[el((0,5,5),(16,6,11),A),
         el((0,5,4),(16,12,5),A,rot={'angle':-ANG,'axis':'x','origin':[8,5,5]}),
@@ -41,7 +42,7 @@ def man_capo(legno,fine):
     px0,px1=(13.5,15.5) if fine else (0.5,2.5)
     A='#assi'; P='#palo'
     return {'textures':{'assi':f'riccos:block/mangiatoia/{legno}_assi','palo':f'riccos:block/mangiatoia/{legno}_palo','particle':f'riccos:block/mangiatoia/{legno}_assi'},
-     'elements':[el((x0,5,2.5),(x1,12,13.5),A),
+     'elements':[el((x0,5,2),(x1,12,14),A),
         el((px0,0,3),(px1,6,5),P), el((px0,0,11),(px1,6,13),P),
         el((px0+0.5,2,5),(px1-0.5,3,11),P)]}
 def man_cibo(tipo,q):

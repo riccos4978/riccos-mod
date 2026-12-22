@@ -48,11 +48,11 @@ for k in CIBI:
     for q in (1,2,3,4):
         m=M.man_cibo(k,q); m['textures']={'c':TEXC[k],'particle':TEXC[k]}; w(f'{A}/models/block/fattoria/mangiatoia_cibo_{k}_{q}.json',pulisci(m))
 # ---------------- mangiatoie nei legni ----------------
-LEGNI=["oak","spruce","birch","jungle","acacia","dark_oak","mangrove","cherry","pale_oak","bamboo","crimson","warped","poplar","willow","baobab","palm"]
+LEGNI=["oak","spruce","birch","jungle","acacia","dark_oak","mangrove","cherry","pale_oak","bamboo","crimson","warped","poplar","willow","baobab","palm","olive"]
 it=json.load(open(f'{A}/lang/it_it.json')); en=json.load(open(f'{A}/lang/en_us.json'))
 axe=json.load(open(f'{R}/data/minecraft/tags/block/mineable/axe.json'))
 for l in LEGNI:
-    ns='riccos' if l in ('willow','baobab','palm') else 'minecraft'
+    ns='riccos' if l in ('willow','baobab','palm','olive') else 'minecraft'
     palo={'crimson':'crimson_stem','warped':'warped_stem','bamboo':'bamboo_block'}.get(l,l+'_log')
     T={'assi':f'{ns}:block/{l}_planks','palo':f'{ns}:block/{palo}','particle':f'{ns}:block/{l}_planks'}
     pp={'corpo':M.man_corpo(l),'inizio':M.man_capo(l,0),'fine':M.man_capo(l,1)}
@@ -72,8 +72,8 @@ for l in LEGNI:
     plank=f'{ns}:{l}_planks'
     w(f'{D}/recipe/mangiatoia_{l}.json',{'type':'minecraft:crafting_shaped','category':'misc','group':'mangiatoia','pattern':['P P','PPP','S S'],'key':{'P':plank,'S':'minecraft:stick'},'result':{'id':f'riccos:mangiatoia_{l}','count':2}})
     w(f'{D}/advancement/recipes/misc/mangiatoia_{l}.json',{'parent':'minecraft:recipes/root','criteria':{'has_planks':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':plank}]}},'has_the_recipe':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':f'riccos:mangiatoia_{l}'}}},'requirements':[['has_planks','has_the_recipe']],'rewards':{'recipes':[f'riccos:mangiatoia_{l}']}})
-    legno_it=it[f'block.riccos.credenza_{l}'].split(' di ',1)[1]; legno_en=en[f'block.riccos.credenza_{l}'].rsplit(' ',1)[0]
-    it[f'block.riccos.mangiatoia_{l}']=f'Mangiatoia di {legno_it}'; en[f'block.riccos.mangiatoia_{l}']=f'{legno_en} Feeder'
+    _c=it[f'block.riccos.credenza_{l}']; legno_it=_c.split(' di ',1)[1] if ' di ' in _c else _c.split(' d\'',1)[1]; legno_en=en[f'block.riccos.credenza_{l}'].rsplit(' ',1)[0]
+    it[f'block.riccos.mangiatoia_{l}']=(f'Mangiatoia di {legno_it}' if ' di ' in _c else f"Mangiatoia d'{legno_it}"); en[f'block.riccos.mangiatoia_{l}']=f'{legno_en} Feeder'
     if f'riccos:mangiatoia_{l}' not in axe['values']: axe['values'].append(f'riccos:mangiatoia_{l}')
 it['container.riccos.mangiatoia']='Mangiatoia'; en['container.riccos.mangiatoia']='Feeder'
 it['block.riccos.abbeveratoio']='Abbeveratoio'; en.setdefault('block.riccos.abbeveratoio','Water Trough')

@@ -336,6 +336,7 @@ public class RiccosMod implements ModInitializer {
 
 		Salice.registra();
 		Palma.registra();
+		Olivo.registra();
 		Carbonizzato.registra();
 		Tela.registra();
 		Legna.registra();

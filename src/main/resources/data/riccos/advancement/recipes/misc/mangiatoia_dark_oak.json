@@ -14,7 +14,7 @@
   "has_the_recipe": {
    "trigger": "minecraft:recipe_unlocked",
    "conditions": {
-    "recipe": "riccos:mangiatoia_dark_oak"
+    "recipes": "riccos:mangiatoia_dark_oak"
    }
   }
  },

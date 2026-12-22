@@ -14,7 +14,7 @@
   "has_the_recipe": {
    "trigger": "minecraft:recipe_unlocked",
    "conditions": {
-    "recipe": "riccos:mangiatoia_cherry"
+    "recipes": "riccos:mangiatoia_cherry"
    }
   }
  },

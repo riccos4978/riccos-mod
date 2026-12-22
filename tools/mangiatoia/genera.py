@@ -71,7 +71,7 @@ for l in LEGNI:
     w(f'{D}/loot_table/blocks/mangiatoia_{l}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'riccos:mangiatoia_{l}'}],'condition':{'type':'minecraft:survives_explosion'}}]})
     plank=f'{ns}:{l}_planks'
     w(f'{D}/recipe/mangiatoia_{l}.json',{'type':'minecraft:crafting_shaped','category':'misc','group':'mangiatoia','pattern':['P P','PPP','S S'],'key':{'P':plank,'S':'minecraft:stick'},'result':{'id':f'riccos:mangiatoia_{l}','count':2}})
-    w(f'{D}/advancement/recipes/misc/mangiatoia_{l}.json',{'parent':'minecraft:recipes/root','criteria':{'has_planks':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':plank}]}},'has_the_recipe':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipe':f'riccos:mangiatoia_{l}'}}},'requirements':[['has_planks','has_the_recipe']],'rewards':{'recipes':[f'riccos:mangiatoia_{l}']}})
+    w(f'{D}/advancement/recipes/misc/mangiatoia_{l}.json',{'parent':'minecraft:recipes/root','criteria':{'has_planks':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':plank}]}},'has_the_recipe':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':f'riccos:mangiatoia_{l}'}}},'requirements':[['has_planks','has_the_recipe']],'rewards':{'recipes':[f'riccos:mangiatoia_{l}']}})
     legno_it=it[f'block.riccos.credenza_{l}'].split(' di ',1)[1]; legno_en=en[f'block.riccos.credenza_{l}'].rsplit(' ',1)[0]
     it[f'block.riccos.mangiatoia_{l}']=f'Mangiatoia di {legno_it}'; en[f'block.riccos.mangiatoia_{l}']=f'{legno_en} Feeder'
     if f'riccos:mangiatoia_{l}' not in axe['values']: axe['values'].append(f'riccos:mangiatoia_{l}')

@@ -19,7 +19,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -66,9 +65,9 @@ public class FicoRosa {
 		FRUTTO = Fiori.oggetto("prickly_pear_fruit", new Item(Fiori.ip("prickly_pear_fruit")
 			.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.35F).build(), Consumables.DEFAULT_FOOD)));
 		ROSA = Fiori.blocco("desert_rose", new AmethystClusterBlock(7.0F, 3.0F,
-			Fiori.pr("desert_rose", Blocks.AMETHYST_CLUSTER).lightLevel(s -> 0).sound(SoundType.CALCITE)));
+			Fiori.pr("desert_rose", Blocks.AMETHYST_CLUSTER).lightLevel(s -> 0)));
 		GERMOGLIO_ROSA = Fiori.blocco("desert_rose_bud", new AmethystClusterBlock(4.0F, 3.0F,
-			Fiori.pr("desert_rose_bud", Blocks.SMALL_AMETHYST_BUD).lightLevel(s -> 0).sound(SoundType.CALCITE)));
+			Fiori.pr("desert_rose_bud", Blocks.SMALL_AMETHYST_BUD).lightLevel(s -> 0)));
 		Item ir = Fiori.oggetto("desert_rose", new BlockItem(ROSA, Fiori.ip("desert_rose").useBlockDescriptionPrefix()));
 		Item ig = Fiori.oggetto("desert_rose_bud", new BlockItem(GERMOGLIO_ROSA, Fiori.ip("desert_rose_bud").useBlockDescriptionPrefix()));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {

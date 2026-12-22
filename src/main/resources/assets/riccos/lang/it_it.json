@@ -2258,5 +2258,9 @@
   "block.riccos.potted_baobab_sapling": "Alberello di baobab in vaso",
   "block.riccos.potted_palm_sapling": "Alberello di palma in vaso",
   "block.riccos.potted_olive_sapling": "Alberello d'ulivo in vaso",
-  "biome.riccos.olive_grove": "Uliveto"
+  "biome.riccos.olive_grove": "Uliveto",
+  "block.riccos.prickly_pear": "Fico d'India",
+  "item.riccos.prickly_pear_fruit": "Frutto di fico d'India",
+  "block.riccos.desert_rose": "Rosa del deserto",
+  "block.riccos.desert_rose_bud": "Germoglio di rosa del deserto"
 }

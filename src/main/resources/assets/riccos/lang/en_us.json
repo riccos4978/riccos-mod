@@ -2308,5 +2308,9 @@
   "block.riccos.potted_baobab_sapling": "Potted Baobab Sapling",
   "block.riccos.potted_palm_sapling": "Potted Palm Sapling",
   "block.riccos.potted_olive_sapling": "Potted Olive Sapling",
-  "biome.riccos.olive_grove": "Olive Grove"
+  "biome.riccos.olive_grove": "Olive Grove",
+  "block.riccos.prickly_pear": "Prickly Pear Cactus",
+  "item.riccos.prickly_pear_fruit": "Prickly Pear",
+  "block.riccos.desert_rose": "Desert Rose",
+  "block.riccos.desert_rose_bud": "Desert Rose Bud"
 }

@@ -56,7 +56,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Muschio colorato che si allarga col farina d'ossa, nido di gallina, neve dentro piante e recinzioni, fiori alti nei vasi decorati. */
 public final class Natura3 {
-	public static Block NEVE;
+	public static Block NEVE, NEVE_PIANTA;
 	public static BlockEntityType<NeveBE> NEVE_BE;
 
 	private Natura3() {
@@ -345,7 +345,7 @@ public final class Natura3 {
 			for (int i = 1; i < PIANTE.length; i++) if (s == PIANTE[i].defaultBlockState()) return i;
 			return 0;
 		}
-		private static final VoxelShape[] STRATI = new VoxelShape[9];
+		static final VoxelShape[] STRATI = new VoxelShape[9];
 
 		static {
 			for (int i = 0; i <= 8; i++) STRATI[i] = Block.box(0, 0, 0, 16, i * 2, 16);
@@ -432,14 +432,69 @@ public final class Natura3 {
 				l.setBlockAndUpdate(p, dentro(l, p));
 				return;
 			}
-			// neve dei mondi vecchi: se dentro c'è una pianta comune, passa allo stato senza blocco-entità
-			if (s.getValue(PIANTA) == 0 && l.getBlockEntity(p) instanceof NeveBE be) {
-				int k = indice(be.dentro);
-				if (k > 0) {
-					l.removeBlockEntity(p);
-					l.setBlock(p, s.setValue(PIANTA, k), 3);
-				}
+			// neve dei mondi vecchi: se dentro c'è una pianta comune, passa alla neve senza blocco-entità
+			int k = s.getValue(PIANTA) > 0 ? s.getValue(PIANTA) : l.getBlockEntity(p) instanceof NeveBE be ? indice(be.dentro) : 0;
+			if (k > 0) {
+				l.removeBlockEntity(p);
+				l.setBlock(p, NEVE_PIANTA.defaultBlockState().setValue(NevePianta.LAYERS, s.getValue(LAYERS)).setValue(NevePianta.PIANTA, k), 3);
 			}
+		}
+	}
+
+	/**
+	 * Neve con dentro una pianta comune (erba, felce, cespugli): la pianta sta nello stato del blocco,
+	 * quindi niente blocco-entità e il modello è fisso (costa come un blocco normale).
+	 */
+	public static class NevePianta extends Block {
+		public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
+		public static final IntegerProperty PIANTA = IntegerProperty.create("pianta", 1, 6);
+
+		public NevePianta(Properties p) {
+			super(p);
+			registerDefaultState(stateDefinition.any().setValue(LAYERS, 1).setValue(PIANTA, 1));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(LAYERS, PIANTA);
+		}
+
+		static BlockState pianta(BlockState s) {
+			return Neve.PIANTE[s.getValue(PIANTA)].defaultBlockState();
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return Neve.STRATI[s.getValue(LAYERS)];
+		}
+
+		@Override
+		protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+			return Neve.STRATI[s.getValue(LAYERS) - 1];
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
+			BlockState sotto = l.getBlockState(p.below());
+			return Block.isFaceFull(sotto.getCollisionShape(l, p.below()), Direction.UP) || sotto.is(BlockTags.LEAVES);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos np, BlockState n, RandomSource r) {
+			BlockState pianta = pianta(s);
+			if (pianta.updateShape(l, t, p, d, np, n, r).isAir()) return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, s.getValue(LAYERS));
+			if (d == Direction.DOWN && !s.canSurvive(l, p)) return pianta;
+			return s;
+		}
+
+		@Override
+		protected boolean isRandomlyTicking(BlockState s) {
+			return true;
+		}
+
+		@Override
+		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+			if (l.getBrightness(LightLayer.BLOCK, p) > 11) l.setBlockAndUpdate(p, pianta(s));
 		}
 	}
 
@@ -448,7 +503,7 @@ public final class Natura3 {
 		BlockState s = l.getBlockState(p);
 		if (!accettaNeve(s)) return false;
 		int k = Neve.indice(s);
-		if (k > 0) return l.setBlock(p, NEVE.defaultBlockState().setValue(Neve.LAYERS, strati).setValue(Neve.PIANTA, k), 3);
+		if (k > 0) return l.setBlock(p, NEVE_PIANTA.defaultBlockState().setValue(NevePianta.LAYERS, strati).setValue(NevePianta.PIANTA, k), 3);
 		l.setBlock(p, NEVE.defaultBlockState().setValue(Neve.LAYERS, strati), 3);
 		if (l.getBlockEntity(p) instanceof NeveBE be) {
 			be.dentro = s;
@@ -474,6 +529,8 @@ public final class Natura3 {
 		Identifier in = id("neve_dentro");
 		NEVE = Registry.register(BuiltInRegistries.BLOCK, in, new Neve(BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, in))));
 		NEVE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, in, new BlockEntityType<>(NeveBE::new, java.util.Set.of(NEVE)));
+		Identifier ip = id("neve_pianta");
+		NEVE_PIANTA = Registry.register(BuiltInRegistries.BLOCK, ip, new NevePianta(BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ip))));
 
 		UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
 			ItemStack st = pl.getItemInHand(h);
@@ -481,7 +538,7 @@ public final class Natura3 {
 			BlockState s = l.getBlockState(p);
 			// neve: sul blocco stesso, o sul terreno sotto una pianta
 			if (st.is(Items.SNOW)) {
-				if (s.is(NEVE)) {
+				if (s.is(NEVE) || s.is(NEVE_PIANTA)) {
 					int n = s.getValue(Neve.LAYERS);
 					if (n >= 8) return InteractionResult.PASS;
 					if (!l.isClientSide()) {
@@ -520,10 +577,11 @@ public final class Natura3 {
 
 		// rompendo la neve resta la pianta (come in Bedrock); rompendo il vaso esce anche il fiore
 		PlayerBlockBreakEvents.BEFORE.register((l, pl, p, s, be) -> {
-			if (s.is(NEVE) && !Neve.dentro(s, be).isAir()) {
+			BlockState in = s.is(NEVE_PIANTA) ? NevePianta.pianta(s) : s.is(NEVE) ? Neve.dentro(s, be) : null;
+			if (in != null && !in.isAir()) {
 				l.levelEvent(2001, p, Block.getId(s));
 				if (!pl.isCreative()) Block.popResource(l, p, new ItemStack(Items.SNOWBALL, s.getValue(Neve.LAYERS)));
-				l.setBlock(p, Neve.dentro(s, be), 3);
+				l.setBlock(p, in, 3);
 				return false;
 			}
 			return true;

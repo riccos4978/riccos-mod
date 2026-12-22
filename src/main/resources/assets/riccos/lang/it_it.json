@@ -2210,5 +2210,7 @@
   "block.riccos.mangiatoia_willow": "Mangiatoia di salice",
   "block.riccos.mangiatoia_baobab": "Mangiatoia di baobab",
   "block.riccos.mangiatoia_palm": "Mangiatoia di palma",
-  "container.riccos.mangiatoia": "Mangiatoia"
+  "container.riccos.mangiatoia": "Mangiatoia",
+  "block.riccos.neve_pianta": "Neve",
+  "item.riccos.neve_pianta": "Neve"
 }

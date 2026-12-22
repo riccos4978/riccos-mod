@@ -55,6 +55,12 @@ public class RiccosModClient implements ClientModInitializer {
 				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
 				: net.minecraft.world.level.GrassColor.getDefaultColor()) : 0xFFFFFFFF);
 		}, Natura3.NEVE);
+		BlockColorRegistry.register((state, level, pos, out) -> {
+			int k = state.getValue(Natura3.NevePianta.PIANTA);
+			out.add(k <= 3 ? 0xFF000000 | (level != null && pos != null
+				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
+				: net.minecraft.world.level.GrassColor.getDefaultColor()) : 0xFFFFFFFF);
+		}, Natura3.NEVE_PIANTA);
 		// pezzi del gruppetto: come i blocchi veri, solo gli steli di petali e fiori di campo (tinta 1) prendono il colore dell'erba
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			int tipo = state.getValue(Gruppetti.TIPO);

@@ -2260,5 +2260,7 @@
   "block.riccos.mangiatoia_willow": "Willow Feeder",
   "block.riccos.mangiatoia_baobab": "Baobab Feeder",
   "block.riccos.mangiatoia_palm": "Palm Feeder",
-  "container.riccos.mangiatoia": "Feeder"
+  "container.riccos.mangiatoia": "Feeder",
+  "block.riccos.neve_pianta": "Snow",
+  "item.riccos.neve_pianta": "Snow"
 }

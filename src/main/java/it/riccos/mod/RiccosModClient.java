@@ -48,6 +48,13 @@ public class RiccosModClient implements ClientModInitializer {
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			out.add(0xFF000000 | Calderoni.espandi(state.getValue(Calderoni.TINTA)));
 		}, Calderoni.COLORATO, Calderoni.POZIONE);
+		// neve con dentro erba, felce o cespuglio: la pianta (tinta 0) prende il colore dell'erba
+		BlockColorRegistry.register((state, level, pos, out) -> {
+			int k = state.getValue(Natura3.Neve.PIANTA);
+			out.add(k >= 1 && k <= 3 ? 0xFF000000 | (level != null && pos != null
+				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
+				: net.minecraft.world.level.GrassColor.getDefaultColor()) : 0xFFFFFFFF);
+		}, Natura3.NEVE);
 		// pezzi del gruppetto: come i blocchi veri, solo gli steli di petali e fiori di campo (tinta 1) prendono il colore dell'erba
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			int tipo = state.getValue(Gruppetti.TIPO);

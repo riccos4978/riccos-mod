@@ -53,12 +53,23 @@ public final class Natura2 {
 		return Identifier.fromNamespaceAndPath("riccos", n);
 	}
 
+	/** Cache dei blocchi per nome: la generazione li chiede di continuo, colonna per colonna. */
+	private static final java.util.Map<String, Block> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static Block cerca(String chiave) {
+		Block b = CACHE.get(chiave);
+		if (b != null) return b;
+		b = BuiltInRegistries.BLOCK.getValue(Identifier.parse(chiave));
+		if (b != Blocks.AIR) CACHE.put(chiave, b); // non salvo i blocchi non ancora registrati
+		return b;
+	}
+
 	static Block blocco(String n) {
-		return BuiltInRegistries.BLOCK.getValue(id(n));
+		return cerca("riccos:" + n);
 	}
 
 	static Block vanilla(String n) {
-		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(n));
+		return cerca("minecraft:" + n);
 	}
 
 	/** Sassi: da 1 a 4 sassolini sullo stesso blocco, come i petali. */
@@ -755,9 +766,9 @@ public final class Natura2 {
 
 	/** Usato dal mixin: quando nevica su un abete, le foglie in cima si innevano. */
 	public static void nevica(net.minecraft.server.level.ServerLevel l, BlockPos top) {
+		if (!l.isRaining() || !l.getBiome(top).value().coldEnoughToSnow(top, l.getSeaLevel())) return;
 		BlockPos p = top.below();
 		BlockState s = l.getBlockState(p);
-		if (!l.isRaining() || !l.getBiome(top).value().coldEnoughToSnow(top, l.getSeaLevel())) return;
 		if (s.is(Blocks.SPRUCE_LEAVES)) l.setBlockAndUpdate(p, abeteInnevato.withPropertiesOf(s));
 		// neve dentro piante, staccionate e sbarre (come in Bedrock)
 		if (Natura3.accettaNeve(l.getBlockState(top))) Natura3.innevaBlocco(l, top, 1);

@@ -41,7 +41,7 @@ public class NeveRenderer implements BlockEntityRenderer<Natura3.NeveBE, NeveRen
 	@Override
 	public void extractRenderState(Natura3.NeveBE be, Stato s, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay crumb) {
 		BlockEntityRenderState.extractBase(be, s, crumb);
-		s.vuoto = be.dentro.isAir();
+		s.vuoto = be.dentro.isAir() || be.getBlockState().getValue(Natura3.Neve.PIANTA) > 0;
 		if (s.vuoto) return;
 		resolver.update(s.modello, be.dentro, DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 		// come in Bedrock: la pianta resta dov'era, con lo stesso spostamento casuale di quando è fuori dalla neve

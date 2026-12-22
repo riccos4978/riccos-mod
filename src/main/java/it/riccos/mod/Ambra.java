@@ -62,8 +62,10 @@ public class Ambra {
 			super(p);
 		}
 
+		/** La cenere non si scioglie: niente tick casuali (la neve vanilla li usa solo per sciogliersi). */
 		@Override
-		protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
+		protected boolean isRandomlyTicking(BlockState s) {
+			return false;
 		}
 	}
 

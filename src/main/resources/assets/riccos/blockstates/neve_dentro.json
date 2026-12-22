@@ -1,28 +1,194 @@
 {
-  "variants": {
-    "layers=1": {
-      "model": "minecraft:block/snow_height2"
+ "multipart": [
+  {
+   "when": {
+    "layers": "1"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height2"
+   }
+  },
+  {
+   "when": {
+    "layers": "2"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height4"
+   }
+  },
+  {
+   "when": {
+    "layers": "3"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height6"
+   }
+  },
+  {
+   "when": {
+    "layers": "4"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height8"
+   }
+  },
+  {
+   "when": {
+    "layers": "5"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height10"
+   }
+  },
+  {
+   "when": {
+    "layers": "6"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height12"
+   }
+  },
+  {
+   "when": {
+    "layers": "7"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_height14"
+   }
+  },
+  {
+   "when": {
+    "layers": "8"
+   },
+   "apply": {
+    "model": "minecraft:block/snow_block"
+   }
+  },
+  {
+   "when": {
+    "pianta": "1"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/grass"
     },
-    "layers=2": {
-      "model": "minecraft:block/snow_height4"
+    {
+     "model": "minecraft:block/grass2"
     },
-    "layers=3": {
-      "model": "minecraft:block/snow_height6"
+    {
+     "model": "minecraft:block/grass3"
     },
-    "layers=4": {
-      "model": "minecraft:block/snow_height8"
-    },
-    "layers=5": {
-      "model": "minecraft:block/snow_height10"
-    },
-    "layers=6": {
-      "model": "minecraft:block/snow_height12"
-    },
-    "layers=7": {
-      "model": "minecraft:block/snow_height14"
-    },
-    "layers=8": {
-      "model": "minecraft:block/snow_block"
+    {
+     "model": "minecraft:block/grass4"
     }
+   ]
+  },
+  {
+   "when": {
+    "pianta": "2"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/fern"
+    },
+    {
+     "model": "minecraft:block/fern2"
+    },
+    {
+     "model": "minecraft:block/fern3"
+    },
+    {
+     "model": "minecraft:block/fern4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "pianta": "3"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/bush"
+    },
+    {
+     "model": "minecraft:block/bush1"
+    },
+    {
+     "model": "minecraft:block/bush2"
+    },
+    {
+     "model": "minecraft:block/bush3"
+    },
+    {
+     "model": "minecraft:block/bush4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "pianta": "4"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/dead_bush"
+    },
+    {
+     "model": "minecraft:block/dead_bush1"
+    },
+    {
+     "model": "minecraft:block/dead_bush2"
+    },
+    {
+     "model": "minecraft:block/dead_bush3"
+    },
+    {
+     "model": "minecraft:block/dead_bush4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "pianta": "5"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/short_dry_grass"
+    },
+    {
+     "model": "minecraft:block/short_dry_grass1"
+    },
+    {
+     "model": "minecraft:block/short_dry_grass2"
+    },
+    {
+     "model": "minecraft:block/short_dry_grass3"
+    },
+    {
+     "model": "minecraft:block/short_dry_grass4"
+    }
+   ]
+  },
+  {
+   "when": {
+    "pianta": "6"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/tall_dry_grass"
+    },
+    {
+     "model": "minecraft:block/tall_dry_grass1"
+    },
+    {
+     "model": "minecraft:block/tall_dry_grass2"
+    },
+    {
+     "model": "minecraft:block/tall_dry_grass3"
+    },
+    {
+     "model": "minecraft:block/tall_dry_grass4"
+    }
+   ]
   }
+ ]
 }

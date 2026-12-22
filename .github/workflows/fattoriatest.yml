@@ -1,0 +1,51 @@
+name: fattoriatest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server e locate
+        run: |
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          F=$D/data/t/function/prova.mcfunction
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          cat > $F <<'EOF'
+          forceload add 1990 1990 2030 2030
+          fill 1990 99 1990 2030 99 2030 minecraft:grass_block
+          fill 1990 100 1990 2030 110 2030 minecraft:air
+          fill 1989 100 1989 2031 101 1989 minecraft:oak_fence
+          fill 1989 100 2031 2031 101 2031 minecraft:oak_fence
+          fill 1989 100 1989 1989 101 2031 minecraft:oak_fence
+          fill 2031 100 1989 2031 101 2031 minecraft:oak_fence
+          setblock 2000 100 2000 riccos:mangiatoia_oak{Items:[{Slot:0b,id:"minecraft:wheat",count:10}]}
+          summon minecraft:cow 2004 100 2000 {Age:0,PersistenceRequired:1b}
+          summon minecraft:cow 2004 100 2002 {Age:0,PersistenceRequired:1b}
+          summon minecraft:cow 2003 100 1997 {Age:-24000,PersistenceRequired:1b}
+          setblock 2015 100 2015 riccos:nido_gallina
+          summon minecraft:chicken 2019 100 2015 {EggLayTime:1100,PersistenceRequired:1b}
+          schedule function t:controlla 700t
+          EOF
+          cat > $D/data/t/function/controlla.mcfunction <<'EOF'
+          execute store result score #w t run data get block 2000 100 2000 Items[0].count
+          tellraw @a [{"text":"GRANO_RIMASTO "},{"score":{"name":"#w","objective":"t"}}]
+          execute if score #w t matches ..9 run say MANG_OK
+          execute unless block 2000 100 2000 riccos:mangiatoia_oak[cibo=vuoto] run say STATO_OK
+          execute unless block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_OK
+          execute if block 2015 100 2015 riccos:nido_gallina[uovo_1=nessuno] run say NIDO_VUOTO
+          say FINE
+          stop
+          EOF
+          sed -i 's/^          //' $F $D/data/t/function/controlla.mcfunction
+          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -iE "OK|Placed|Failed|place|rovine|ALMENO|NON_TROVATO|FINE|ERROR|WARN|Exception|LootTable|porto|located|Could not|Failed" /tmp/server.log | grep -v "Ambiguity" | head -60

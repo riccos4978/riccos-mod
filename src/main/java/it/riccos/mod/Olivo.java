@@ -66,7 +66,6 @@ public final class Olivo {
 		public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel l, BiConsumer<BlockPos, BlockState> s, RandomSource r, int h, BlockPos pos, TreeFeature cfg) {
 			List<FoliagePlacer.FoliageAttachment> chiome = new ArrayList<>();
 			boolean vecchio = r.nextInt(5) < 2;
-			setDirtAt(l, s, r, pos.below(), cfg);
 			// radici che escono dal terreno attorno alla base
 			for (Direction d : Direction.Plane.HORIZONTAL) {
 				if (r.nextInt(3) == 0) continue;

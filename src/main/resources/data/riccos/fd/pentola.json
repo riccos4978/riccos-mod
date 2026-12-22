@@ -351,5 +351,38 @@
   "out": "riccos:creamy_pasta_with_ham",
   "n": 1,
   "tempo": 400
+ },
+ {
+  "ingr": [
+   "#c:foods/raw_chicken",
+   "#c:crops/carrot",
+   "#c:foods/leafy_green",
+   "#c:crops/potato"
+  ],
+  "out": "riccos:chicken_soup",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/tomato",
+   "#c:crops/onion",
+   "#c:crops/beetroot",
+   "#c:crops/potato"
+  ],
+  "out": "riccos:ratatouille",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/carrot",
+   "minecraft:brown_mushroom",
+   "#c:foods/pasta",
+   "#c:foods/leafy_green"
+  ],
+  "out": "riccos:vegetable_noodles",
+  "n": 1,
+  "tempo": 200
  }
 ]

@@ -116,9 +116,11 @@ public final class Cucina3 {
 		private static final VoxelShape FORMA = box(1, 0, 1, 15, 9, 15);
 		final int fame;
 		final float sat;
+		final String porzione;
 
-		public Banchetto(Properties p, float cosce, float sat) {
+		public Banchetto(Properties p, float cosce, float sat, String porzione) {
 			super(p);
+			this.porzione = porzione;
 			this.fame = Math.round(cosce * 2);
 			this.sat = sat;
 			registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(SERVINGS, 4));
@@ -137,6 +139,21 @@ public final class Cucina3 {
 		@Override
 		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
 			return FORMA;
+		}
+
+		/** Con la ciotola si prende una porzione (come Farmer's Delight). */
+		@Override
+		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+			int n = s.getValue(SERVINGS);
+			if (!st.is(Items.BOWL) || n <= 0) return super.useItemOn(st, s, level, pos, player, hand, hit);
+			if (!level.isClientSide()) {
+				ItemStack p = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", porzione)));
+				if (!player.isCreative()) st.shrink(1);
+				if (!player.getInventory().add(p)) Block.popResource(level, pos, p);
+				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.0F);
+				level.setBlock(pos, s.setValue(SERVINGS, n - 1), 3);
+			}
+			return InteractionResult.SUCCESS;
 		}
 
 		@Override
@@ -441,11 +458,11 @@ public final class Cucina3 {
 		indossabile("grembiule", net.minecraft.world.entity.EquipmentSlot.LEGS);
 
 		// piatti grandi a porzioni (in pentola, con la ciotola)
-		Object[][] feste = {{"pollo_arrosto", 3F, 7F}, {"prosciutto_miele", 3.5F, 8F}, {"zucca_ripiena", 3F, 7F}};
+		Object[][] feste = {{"pollo_arrosto", 3F, 7F, "roast_chicken"}, {"prosciutto_miele", 3.5F, 8F, "honey_glazed_ham"}, {"zucca_ripiena", 3F, 7F, "stuffed_pumpkin"}};
 		Item[] festeI = new Item[3];
 		for (int k = 0; k < 3; k++) {
 			String n = (String) feste[k][0];
-			Block b = blocco(n, new Banchetto(pr(n, Blocks.CAKE).noOcclusion(), (Float) feste[k][1], (Float) feste[k][2]));
+			Block b = blocco(n, new Banchetto(pr(n, Blocks.CAKE).noOcclusion(), (Float) feste[k][1], (Float) feste[k][2], (String) feste[k][3]));
 			festeI[k] = reg(n, new BlockItem(b, ip(n).stacksTo(1).useBlockDescriptionPrefix()));
 		}
 		var FUNGO = Cucina.di(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);

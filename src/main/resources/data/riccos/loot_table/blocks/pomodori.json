@@ -61,6 +61,26 @@
      }
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:pomodori",
+    "state": {
+     "age": "3"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:rotten_tomato",
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.08
+     }
+    }
+   ]
   }
  ],
  "random_sequence": "riccos:blocks/pomodori"

@@ -577,11 +577,11 @@ public final class Natura3 {
 
 		// rompendo la neve resta la pianta (come in Bedrock); rompendo il vaso esce anche il fiore
 		PlayerBlockBreakEvents.BEFORE.register((l, pl, p, s, be) -> {
-			BlockState in = s.is(NEVE_PIANTA) ? NevePianta.pianta(s) : s.is(NEVE) ? Neve.dentro(s, be) : null;
-			if (in != null && !in.isAir()) {
+			BlockState dentro = s.is(NEVE_PIANTA) ? NevePianta.pianta(s) : s.is(NEVE) ? Neve.dentro(s, be) : null;
+			if (dentro != null && !dentro.isAir()) {
 				l.levelEvent(2001, p, Block.getId(s));
 				if (!pl.isCreative()) Block.popResource(l, p, new ItemStack(Items.SNOWBALL, s.getValue(Neve.LAYERS)));
-				l.setBlock(p, in, 3);
+				l.setBlock(p, dentro, 3);
 				return false;
 			}
 			return true;

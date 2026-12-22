@@ -8,9 +8,9 @@
  },
  "riccos:acacia_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:acacia_soul_campfire": {
@@ -57,9 +57,9 @@
  },
  "riccos:baobab_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:baobab_soul_campfire": {
@@ -92,9 +92,9 @@
  },
  "riccos:birch_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:birch_soul_campfire": {
@@ -260,9 +260,9 @@
  },
  "riccos:cherry_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:cherry_soul_campfire": {
@@ -298,9 +298,9 @@
  },
  "riccos:dark_oak_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:dark_oak_soul_campfire": {
@@ -347,9 +347,9 @@
  },
  "riccos:jungle_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:jungle_soul_campfire": {
@@ -522,9 +522,9 @@
  },
  "riccos:mangrove_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:mangrove_soul_campfire": {
@@ -553,9 +553,9 @@
  },
  "riccos:oak_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:oak_sulfur_campfire": {
@@ -581,9 +581,9 @@
  },
  "riccos:pale_oak_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:pale_oak_soul_campfire": {
@@ -609,9 +609,9 @@
  },
  "riccos:palm_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:palm_soul_campfire": {
@@ -644,9 +644,9 @@
  },
  "riccos:poplar_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:poplar_soul_campfire": {
@@ -679,9 +679,9 @@
  },
  "riccos:spruce_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:spruce_soul_campfire": {
@@ -752,9 +752,9 @@
  },
  "riccos:willow_copper_campfire": {
   "color": [
-   120,
+   90,
    255,
-   120
+   110
   ]
  },
  "riccos:willow_soul_campfire": {
@@ -902,6 +902,76 @@
    255,
    240,
    215
+  ]
+ },
+ "minecraft:copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:exposed_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:weathered_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:oxidized_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:waxed_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:waxed_exposed_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:waxed_weathered_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:waxed_oxidized_copper_lantern": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:copper_torch": {
+  "color": [
+   90,
+   255,
+   110
+  ]
+ },
+ "minecraft:copper_wall_torch": {
+  "color": [
+   90,
+   255,
+   110
   ]
  }
 }

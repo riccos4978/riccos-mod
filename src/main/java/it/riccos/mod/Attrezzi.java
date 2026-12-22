@@ -39,6 +39,7 @@ public final class Attrezzi {
 
 	/** Cambio attrezzo acceso o spento (pulsante nell'inventario), salvato in config/riccos_cambio_attrezzo.txt. */
 	public static boolean attivo = true;
+	static long ultimoCambio;
 
 	static java.nio.file.Path file() {
 		return net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("riccos_cambio_attrezzo.txt");
@@ -105,7 +106,11 @@ public final class Attrezzi {
 					migliore = i;
 				}
 			}
-			if (migliore != sel) inv.setSelectedSlot(migliore);
+			// mezzo secondo fra un cambio e l'altro, così la mano non salta avanti e indietro
+			if (migliore != sel && System.currentTimeMillis() - ultimoCambio >= 500) {
+				inv.setSelectedSlot(migliore);
+				ultimoCambio = System.currentTimeMillis();
+			}
 			return InteractionResult.PASS;
 		});
 

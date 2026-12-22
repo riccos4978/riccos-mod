@@ -17,6 +17,21 @@ public class RiccosModClient implements ClientModInitializer {
 				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Sort A-Z")))
 				.build());
 		});
+		// pulsante nell'inventario per accendere e spegnere il cambio attrezzo automatico
+		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
+			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen inv)) return;
+			var a = (it.riccos.mod.mixin.ContainerScreenAccessor) inv;
+			java.util.function.Supplier<net.minecraft.network.chat.Component> testo = () -> net.minecraft.network.chat.Component.literal(Attrezzi.attivo ? "Auto ON" : "Auto OFF")
+				.withStyle(Attrezzi.attivo ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.GRAY);
+			net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(schermo).add(net.minecraft.client.gui.components.Button
+				.builder(testo.get(), b -> {
+					Attrezzi.cambia();
+					b.setMessage(testo.get());
+				})
+				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 52, a.riccos$alto() - 16, 52, 14)
+				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Auto tool swap: picks the right tool from your hotbar when you start breaking a block (hold Shift to skip)")))
+				.build());
+		});
 		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
 		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {

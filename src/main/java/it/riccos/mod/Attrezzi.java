@@ -37,6 +37,33 @@ public final class Attrezzi {
 		{{-4, 67, 0}, {0, 8, 0}, {16, 32, -8}, {-99, 63, 0}, {0, -75, -8}, {4, -32, -8}}       // eroe
 	};
 
+	/** Cambio attrezzo acceso o spento (pulsante nell'inventario), salvato in config/riccos_cambio_attrezzo.txt. */
+	public static boolean attivo = true;
+
+	static java.nio.file.Path file() {
+		return net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("riccos_cambio_attrezzo.txt");
+	}
+
+	public static void carica() {
+		try {
+			if (java.nio.file.Files.exists(file())) attivo = !java.nio.file.Files.readString(file()).trim().equals("false");
+		} catch (Exception e) {
+			attivo = true;
+		}
+	}
+
+	public static void cambia() {
+		attivo = !attivo;
+		try {
+			java.nio.file.Files.writeString(file(), Boolean.toString(attivo));
+		} catch (Exception ignored) {
+		}
+	}
+
+	static boolean uguale(Rotations r, float[] v) {
+		return Math.abs(r.x() - v[0]) < 0.5F && Math.abs(r.y() - v[1]) < 0.5F && Math.abs(r.z() - v[2]) < 0.5F;
+	}
+
 	static Rotations r(float[] v) {
 		return new Rotations(v[0], v[1], v[2]);
 	}
@@ -52,6 +79,7 @@ public final class Attrezzi {
 	}
 
 	public static void registra() {
+		carica();
 		// solo per i test: elenca le fonti di luce della mod (per le luci colorate)
 		if (System.getenv("RICCOS_LUCI") != null) net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(srv -> {
 			for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
@@ -64,7 +92,7 @@ public final class Attrezzi {
 		// quando cominci a rompere un blocco prende l'attrezzo migliore della hotbar (e non torna indietro);
 		// da accovacciati no, così si può usare apposta un altro attrezzo
 		AttackBlockCallback.EVENT.register((pl, l, h, pos, dir) -> {
-			if (!l.isClientSide() || pl.isCreative() || pl.isSpectator() || pl.isShiftKeyDown()) return InteractionResult.PASS;
+			if (!l.isClientSide() || pl.isCreative() || pl.isSpectator() || pl.isShiftKeyDown() || !attivo) return InteractionResult.PASS;
 			BlockState s = l.getBlockState(pos);
 			if (s.isAir() || s.getDestroySpeed(l, pos) <= 0) return InteractionResult.PASS; // si rompe subito o non si rompe: niente cambio
 			Inventory inv = pl.getInventory();
@@ -90,11 +118,11 @@ public final class Attrezzi {
 			if (!(e instanceof ArmorStand a) || a.isMarker() || h != InteractionHand.MAIN_HAND || !pl.isShiftKeyDown() || !pl.getItemInHand(h).isEmpty() || pl.isSpectator())
 				return InteractionResult.PASS;
 			if (!l.isClientSide()) {
-				int n = 0;
-				for (String t : a.getTags()) if (t.startsWith("riccos_posa_")) n = Integer.parseInt(t.substring(12));
-				a.removeTag("riccos_posa_" + n);
+				// la posa attuale è quella che combacia; se non combacia nessuna si riparte dalla prima
+				int n = -1;
+				for (int i = 0; i < POSE.length && n < 0; i++)
+					if (uguale(a.getRightArmPose(), POSE[i][3]) && uguale(a.getLeftArmPose(), POSE[i][2]) && uguale(a.getHeadPose(), POSE[i][0])) n = i;
 				n = (n + 1) % POSE.length;
-				a.addTag("riccos_posa_" + n);
 				float[][] p = POSE[n];
 				a.setHeadPose(r(p[0]));
 				a.setBodyPose(r(p[1]));

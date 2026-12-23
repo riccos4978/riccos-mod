@@ -59,7 +59,7 @@ public class Geodi {
 		}
 		java.util.List<net.minecraft.world.item.Item> frammenti = new java.util.ArrayList<>();
 		for (String g : GEMME) frammenti.add(Fiori.oggetto(g + "_shard", new net.minecraft.world.item.Item(Fiori.ip(g + "_shard")
-			.trimMaterial(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRIM_MATERIAL, Fiori.id(g)))))));   // finitura per armature
+			.trimMaterial(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRIM_MATERIAL, Fiori.id(g))))));   // finitura per armature
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> oggetti.forEach(out::accept));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> frammenti.forEach(out::accept));
 	}

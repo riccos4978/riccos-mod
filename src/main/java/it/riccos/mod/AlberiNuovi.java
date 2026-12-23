@@ -321,6 +321,25 @@ public final class AlberiNuovi {
 		aggiungi("palo_verde_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
 			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)));
 		aggiungi("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
+		// bosco delle anime nel Nether: il terreno diventa suolo e sabbia delle anime, poi crescono gli alberi
+		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "spirit_forest"));
+		Natura2.feature("suolo_anime", (l, r, o) -> {
+			int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
+			boolean fatto = false;
+			for (int dx = 0; dx < 16; dx++)
+				for (int dz = 0; dz < 16; dz++)
+					for (int y = 120; y > 8; y--) {
+						BlockPos p = new BlockPos(x0 + dx, y, z0 + dz);
+						if (!l.getBlockState(p).is(net.minecraft.world.level.block.Blocks.NETHERRACK) || !l.getBlockState(p.above()).isAir()) continue;
+						if (!l.getBiome(p.above()).is(boscoAnime)) continue;
+						l.setBlock(p, (r.nextInt(10) < 7 ? net.minecraft.world.level.block.Blocks.SOUL_SOIL : net.minecraft.world.level.block.Blocks.SOUL_SAND).defaultBlockState(), 2);
+						if (r.nextBoolean()) l.setBlock(p.below(), net.minecraft.world.level.block.Blocks.SOUL_SOIL.defaultBlockState(), 2);
+						fatto = true;
+					}
+			return fatto;
+		});
+		net.fabricmc.fabric.api.biome.v1.NetherBiomes.addNetherBiome(boscoAnime,
+			net.minecraft.world.level.biome.Climate.parameters(-0.35F, -0.35F, 0F, 0F, 0F, 0F, 0.05F));
 		// bosco dell'End sulle isole esterne
 		net.fabricmc.fabric.api.biome.v1.TheEndBiomes.addHighlandsBiome(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
 			Identifier.fromNamespaceAndPath("riccos", "void_forest")), 1.0);

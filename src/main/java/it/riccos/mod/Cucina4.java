@@ -24,7 +24,15 @@ public class Cucina4 {
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(OLIVE), Cucina.di(OLIVE), Cucina.di(OLIVE), Cucina.di(OLIVE)), bott, olio, 1, 200));
 		for (Cucina.RicettaPentola r : List.of(P.get(P.size() - 2), P.get(P.size() - 1))) Cucina.CONTENITORE.put(r.risultato(), r.contenitore());
 
+		// risotto ai porcini (pentola) e frullato di fragole (tagliere, torna la bottiglia)
+		Item risPor = Cucina2.piatto("risotto_porcini", 8, 9, Items.BOWL, 16);
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Cucina3.it("riso"), Cucina3.it("riso_cotto")), Cucina.di(Cucina3.it("porcini")), Cucina.di(Cucina3.it("porcini")), Cucina.di(Cucina3.it("cipolla"))), Items.BOWL, risPor, 1, 200));
+		Cucina.CONTENITORE.put(risPor, Items.BOWL);
+		Item frull = Cucina3.reg("frullato_fragole", new Item(Cucina3.ip("frullato_fragole").stacksTo(16)
+			.food(Cucina3.cibo(3, 4), net.minecraft.world.item.component.Consumables.DEFAULT_DRINK).usingConvertsTo(bott)));
+
 		var T = Cucina.TAGLIERE;
+		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(bott), Cucina.di(RiccosMod.FRAGOLE), Cucina.di(RiccosMod.FRAGOLE), Cucina.di(Items.MILK_BUCKET), Cucina.di(Items.SUGAR)), frull, 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BREAD), Cucina.di(pomodoro), Cucina.di(olio)), brus, 2));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(focaccia), Cucina.di(OLIVE), Cucina.di(OLIVE), Cucina.di(olio)), focOl, 1));
 		T.add(new Cucina.RicettaTagliere(List.of(Cucina.di(Items.BOWL), Cucina.di(lattuga), Cucina.di(pomodoro), Cucina.di(OLIVE), Cucina.di(olio)), insOl, 1));

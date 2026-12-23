@@ -136,7 +136,7 @@ public final class Costruzione {
 		if (n.matches("wild_.*|rich_soil.*|organic_compost|.*_mushroom_colony|.*(camomilla|clovers|flowering_vines|ferruginous_dirt|salgemma|fungo_mensola|foglie_secche|nido_gallina|_moss_block|_moss_carpet|_shrub|_coral|snowy_spruce_leaves|_pebbles|lavanda|stella_alpina|onion_flower|fiore_deserto|_orchid|yellow_cactus_flower|tifa|ninfea_fiorita|glicine|fiori_azzurri|fiori_viola|fiori_arancioni|fiori_magenta|fiori_rossi).*")) return "natura";
 		if (n.matches("(te|barattolo_fiori|fiore_secco)_.*|credenza_.*|.*_bag|skillet|rice_bale|canvas")) return "cucina";
 		if (FD.IDS.contains(n)) return "cucina";
-		if (n.matches(".*(marmellata|barattolo|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
+		if (n.matches(".*(marmellata|barattolo|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|frullato|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
 			+ "^sale$|mirtilli|fragole|olive|olio|cupcake|biscott).*")) return "cucina";
@@ -223,7 +223,7 @@ public final class Costruzione {
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
 		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",
-		"salsa_pomodoro|succo_.*|sidro_mele|cioccolata_calda|te_.*",
+		"salsa_pomodoro|succo_.*|frullato_.*|sidro_mele|cioccolata_calda|te_.*",
 		"zuppa.*|.*_soup|.*_stew|bone_broth|noodle_soup|risotto.*|riso_.*|.*rice.*|ratatouille|.*pasta.*|vegetable_noodles|dumplings|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*",
 		"pure_patate|mashed_potatoes|diced_potatoes.*|steak_and_potatoes|patata_ripiena|uovo_tegamino|frittata|omelette|bacon_and_eggs|grilled_salmon|roasted_mutton_chops|carne_secca|cabbage_rolls|.*_roll|kelp_roll.*|dog_food",
 		"bruschetta|focaccia|toast.*|pane_.*|panino_.*|.*sandwich.*|.*hamburger.*",

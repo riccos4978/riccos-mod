@@ -313,6 +313,24 @@ public final class AlberiNuovi {
 				}
 			return fatto;
 		});
+		// petali caduti: tappeti di fiori viola sotto le chiome delle jacarande
+		Natura2.feature("petali_jacaranda", (l, r, o) -> {
+			Block fiori = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "fiori_viola"));
+			Block foglie = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "jacaranda_leaves"));
+			boolean fatto = false;
+			for (int i = 0; i < 64; i++) {
+				BlockPos p = o.offset(r.nextInt(15) - 7, r.nextInt(7) - 3, r.nextInt(15) - 7);
+				if (!l.isEmptyBlock(p) || !l.getBlockState(p.below()).is(net.minecraft.tags.BlockTags.DIRT)) continue;
+				boolean sotto = false;
+				for (int y = 1; y < 10 && !sotto; y++) sotto = l.getBlockState(p.above(y)).is(foglie);
+				if (!sotto) continue;
+				l.setBlock(p, fiori.defaultBlockState().setValue(net.minecraft.world.level.block.FlowerBedBlock.AMOUNT, 1 + r.nextInt(4))
+					.setValue(net.minecraft.world.level.block.FlowerBedBlock.FACING, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r))
+					.setValue(Natura2.Sassi.VARIANTE, Gruppetti.varianteDi(p)), 2);
+				fatto = true;
+			}
+			return fatto;
+		});
 		// dove nascono
 		aggiungi("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
 			net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST));

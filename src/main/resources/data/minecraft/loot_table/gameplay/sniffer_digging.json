@@ -21,10 +21,6 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiori_viola"
-    },
-    {
-     "type": "minecraft:item",
      "name": "riccos:fiori_arancioni"
     }
    ],

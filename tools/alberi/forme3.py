@@ -133,3 +133,24 @@ def pagoda_storta(seed):    # pagoda col tronco che si piega: gli ombrelli si sp
 S2=[lambda:fungo_anime(51),lambda:salice_spettrale(54),lambda:fungo_doppio(55),lambda:salice_alto(56)]
 E2=[lambda:pagoda(62),lambda:pagoda_due(65),lambda:pagoda_alta(66),lambda:pagoda_storta(67)]
 NOMI2={'spirit':['fungo (approvato)','salice spettrale (approvato)','fungo doppio (nuovo)','salice alto (nuovo)'],'void':['pagoda (approvata)','pagoda bassa (nuova)','pagoda alta (nuova)','pagoda storta (nuova)']}
+def cap(v,t,r,rnd,pend=4,lmin=2,lmax=4):
+    for x in range(-r,r+1):
+        for z in range(-r,r+1):
+            d=(x*x+z*z)**0.5
+            if d<=r+0.4:
+                for y in range(1 if d>r-1 else 2): v.setdefault((t[0]+x,t[1]+1+y-(1 if d>r-1 else 0),t[2]+z),'leaves')
+    for k in range(pend):
+        a=k/pend*6.28+rnd.uniform(-0.3,0.3); x,z=t[0]+round(math.cos(a)*r),t[2]+round(math.sin(a)*r)
+        for y in range(rnd.randint(lmin,lmax)): v.setdefault((x,t[1]-1-y,z),'leaves')
+def fungo_piani(seed):      # gambo alto e curvo, un cappellino a metà e il cappello grande in cima
+    rnd=random.Random(seed); v={}
+    curva(v,[(0,0,0),(0,4,0),(1,7,0),(1,11,1)])
+    cap(v,(0,5,0),2,rnd,3,1,2); cap(v,(1,11,1),3,rnd,6,2,4); return v
+def fungo_piangente(seed):  # cappello a cupola da cui ricadono ciocche lunghe e rade, come il salice
+    rnd=random.Random(seed); v={}
+    curva(v,[(0,0,0),(0,3,0),(-1,6,0),(-1,9,-1)]); t=(-1,9,-1)
+    cap(v,t,3,rnd,0)
+    for a in range(9):
+        ang=a/9*6.28; x,z=t[0]+round(math.cos(ang)*3.3),t[2]+round(math.sin(ang)*3.3)
+        for y in range(rnd.randint(3,7)): v.setdefault((x,t[1]-y,z),'leaves')
+    return v

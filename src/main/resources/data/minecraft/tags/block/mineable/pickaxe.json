@@ -649,6 +649,7 @@
     "riccos:olivine_wall",
     "riccos:olivine_brick_stairs",
     "riccos:olivine_brick_slab",
-    "riccos:olivine_brick_wall"
+    "riccos:olivine_brick_wall",
+    "riccos:void_nylium"
   ]
 }

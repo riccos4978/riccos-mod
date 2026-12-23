@@ -163,6 +163,10 @@ public final class AlberiNuovi {
 	}
 
 	static void cappello(Forma f, int[] t, int r, int pendenti) {
+		cappello(f, t, r, pendenti, 2, 4);
+	}
+
+	static void cappello(Forma f, int[] t, int r, int pendenti, int lmin, int lmax) {
 		for (int x = -r; x <= r; x++)
 			for (int z = -r; z <= r; z++) {
 				double d = Math.sqrt(x * x + z * z);
@@ -173,36 +177,42 @@ public final class AlberiNuovi {
 		for (int k = 0; k < pendenti; k++) {
 			double a = f.u(0, 6.28);
 			int x = t[0] + (int) Math.round(Math.cos(a) * r), z = t[2] + (int) Math.round(Math.sin(a) * r);
-			int l = 2 + f.r.nextInt(3);
+			int l = lmin + f.r.nextInt(lmax - lmin + 1);
 			for (int y = 0; y < l; y++) f.foglia(x, t[1] - 1 - y, z);
 		}
 	}
 
 	static Forma anime(long s) {
 		Forma f = new Forma(s);
-		switch (f.r.nextInt(3)) {
+		switch (f.r.nextInt(4)) {
 			case 0 -> { // fungo delle anime: gambo curvo e cappello a cupola, con i filamenti che pendono
 				int[] t = {1, 8, 1};
 				f.curva(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {1, 5, 0}, t);
 				cappello(f, t, 3, 6);
 			}
-			case 1 -> { // salice spettrale: tronco piegato, chioma piccola, ciocche rade che pendono
-				int[] t = {2, 8, 1};
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {1, 6, 0}, t);
-				f.ciuffo(t, 2, 1, 0, 0.15, true);
-				for (int a = 0; a < 7; a++) {
-					double ang = a / 7.0 * 6.28 + 0.3;
-					int x = t[0] + (int) Math.round(Math.cos(ang) * 2.8), z = t[2] + (int) Math.round(Math.sin(ang) * 2.8);
-					int l = 3 + f.r.nextInt(4);
-					for (int y = 0; y < l; y++) f.foglia(x, t[1] - y, z);
-				}
-			}
-			default -> { // fungo doppio: due gambi dalla stessa base, due cappelli
+			case 1 -> { // fungo doppio: due gambi dalla stessa base, due cappelli
 				int[] a = {-2, 7, -1}, b = {2, 9, 1};
 				f.curva(new int[] {0, 0, 0}, new int[] {0, 2, 0}, new int[] {-1, 4, 0}, a);
 				f.curva(new int[] {0, 0, 0}, new int[] {1, 3, 0}, new int[] {2, 5, 1}, b);
 				cappello(f, a, 3, 4);
 				cappello(f, b, 2, 4);
+			}
+			case 2 -> { // fungo a due piani: cappellino a metà del gambo e cappello grande in cima
+				int[] t = {1, 11, 1};
+				f.curva(new int[] {0, 0, 0}, new int[] {0, 4, 0}, new int[] {1, 7, 0}, t);
+				cappello(f, new int[] {0, 5, 0}, 2, 3, 1, 2);
+				cappello(f, t, 3, 6, 2, 4);
+			}
+			default -> { // fungo piangente: dal cappello ricadono ciocche lunghe e rade
+				int[] t = {-1, 9, -1};
+				f.curva(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {-1, 6, 0}, t);
+				cappello(f, t, 3, 0);
+				for (int a = 0; a < 9; a++) {
+					double ang = a / 9.0 * 6.28;
+					int x = t[0] + (int) Math.round(Math.cos(ang) * 3.3), z = t[2] + (int) Math.round(Math.sin(ang) * 3.3);
+					int l = 3 + f.r.nextInt(5);
+					for (int y = 0; y < l; y++) f.foglia(x, t[1] - y, z);
+				}
 			}
 		}
 		return f;
@@ -277,6 +287,8 @@ public final class AlberiNuovi {
 	}
 
 	public static void registra() {
+		// terreno dell'End: pietra dell'End coperta da uno strato blu notte e viola, come il nylium del Nether
+		Fango.blocco("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
 		Natura2.feature("albero_jacaranda", (l, r, o) -> piazza(l, o, jacaranda(r.nextLong()), "jacaranda"));
 		Natura2.feature("albero_beech", (l, r, o) -> piazza(l, o, faggio(r.nextLong()), "beech"));
 		Natura2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, paloVerde(r.nextLong()), "palo_verde"));

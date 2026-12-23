@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/doppie/porphyry_slab_side",
+    "top": "riccos:block/pietre/porphyry",
+    "bottom": "riccos:block/pietre/porphyry"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:porphyry"
+  },
+  "result": {
+    "id": "riccos:porphyry_stairs",
+    "count": 4
+  }
+}

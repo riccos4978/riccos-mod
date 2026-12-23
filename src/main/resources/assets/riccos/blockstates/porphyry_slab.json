@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/pietre/porphyry_slab"
+    },
+    "type=top": {
+      "model": "riccos:block/pietre/porphyry_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/porphyry_slab_double"
+    }
+  }
+}

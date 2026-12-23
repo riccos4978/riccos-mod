@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/pietre/olivine",
+    "side": "riccos:block/pietre/olivine",
+    "top": "riccos:block/pietre/olivine"
+  }
+}

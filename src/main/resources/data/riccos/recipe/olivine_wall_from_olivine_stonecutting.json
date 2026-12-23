@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:olivine",
+  "result": {
+    "id": "riccos:olivine_wall",
+    "count": 1
+  }
+}

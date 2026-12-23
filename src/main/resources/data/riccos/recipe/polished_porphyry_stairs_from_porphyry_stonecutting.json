@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:porphyry",
+  "result": {
+    "id": "riccos:polished_porphyry_stairs",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:olivine_bricks",
+  "result": {
+    "id": "riccos:olivine_brick_slab",
+    "count": 2
+  }
+}

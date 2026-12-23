@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/pietre/olivine_slab"
+    },
+    "type=top": {
+      "model": "riccos:block/pietre/olivine_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/olivine_slab_double"
+    }
+  }
+}

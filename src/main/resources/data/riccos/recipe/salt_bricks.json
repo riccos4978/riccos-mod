@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "riccos:polished_salt"
+  },
+  "result": {
+    "id": "riccos:salt_bricks",
+    "count": 4
+  }
+}

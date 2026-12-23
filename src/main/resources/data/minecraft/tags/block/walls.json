@@ -150,6 +150,13 @@
     "riccos:polished_jade_wall",
     "riccos:jade_brick_wall",
     "riccos:polished_lapis_wall",
-    "riccos:lapis_brick_wall"
+    "riccos:lapis_brick_wall",
+    "riccos:polished_salt_wall",
+    "riccos:salt_brick_wall",
+    "riccos:porphyry_wall",
+    "riccos:polished_porphyry_wall",
+    "riccos:porphyry_brick_wall",
+    "riccos:olivine_wall",
+    "riccos:olivine_brick_wall"
   ]
 }

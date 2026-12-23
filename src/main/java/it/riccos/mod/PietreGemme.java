@@ -24,6 +24,28 @@ public class PietreGemme {
 		set("polished_lapis", "polished_lapis", Blocks.LAPIS_BLOCK);
 		set("lapis_brick", "lapis_bricks", Blocks.LAPIS_BLOCK);
 		Fango.blocco("lapis_pillar", RotatedPillarBlock::new, Blocks.LAPIS_BLOCK);
+		// sale (il grezzo con scale/lastra/muretto è già in Natura), porfido e olivina
+		set("polished_salt", "polished_salt", Blocks.CALCITE);
+		set("salt_brick", "salt_bricks", Blocks.CALCITE);
+		Fango.blocco("salt_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
+		set("porphyry", "porphyry", Blocks.GRANITE);
+		set("polished_porphyry", "polished_porphyry", Blocks.GRANITE);
+		set("porphyry_brick", "porphyry_bricks", Blocks.GRANITE);
+		Fango.blocco("porphyry_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		set("olivine", "olivine", Blocks.GRANITE);
+		set("olivine_brick", "olivine_bricks", Blocks.GRANITE);
+		Fango.blocco("olivine_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		var orePasso = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
+		// porfido sotto deserti e badlands (come il porfido egiziano)
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
+				.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)),
+			orePasso, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("ore_porphyry")));
+		// olivina sotto giungle e coste rocciose (come le spiagge verdi delle Hawaii)
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_JUNGLE)
+				.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE)),
+			orePasso, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("ore_olivine")));
 		// giada: ammassi nell'ardesia profonda, più frequenti sotto le montagne
 		var tutti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld();
 		var monti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_MOUNTAIN);

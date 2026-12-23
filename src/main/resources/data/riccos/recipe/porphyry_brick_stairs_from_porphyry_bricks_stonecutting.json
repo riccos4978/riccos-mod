@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:porphyry_bricks",
+  "result": {
+    "id": "riccos:porphyry_brick_stairs",
+    "count": 1
+  }
+}

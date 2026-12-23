@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "riccos:olivine"
+  },
+  "result": {
+    "id": "riccos:olivine_slab",
+    "count": 6
+  }
+}

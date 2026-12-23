@@ -11,20 +11,6 @@
  },
  {
   "ingr": [
-   "minecraft:brown_mushroom",
-   "minecraft:red_mushroom",
-   "#c:crops/rice",
-   [
-    "minecraft:carrot",
-    "minecraft:potato"
-   ]
-  ],
-  "out": "riccos:mushroom_rice",
-  "n": 1,
-  "tempo": 200
- },
- {
-  "ingr": [
    "minecraft:glow_berries",
    "#c:drinks/milk",
    "#c:eggs",

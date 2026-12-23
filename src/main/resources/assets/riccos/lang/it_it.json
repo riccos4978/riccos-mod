@@ -588,7 +588,6 @@
   "item.riccos.ratatouille": "Ratatouille",
   "item.riccos.squid_ink_pasta": "Spaghetti al nero di seppia",
   "item.riccos.grilled_salmon": "Salmone grigliato",
-  "item.riccos.mushroom_rice": "Riso ai funghi",
   "item.riccos.roast_chicken": "Piatto di pollo arrosto",
   "item.riccos.stuffed_pumpkin": "Ciotola di zucca ripiena",
   "item.riccos.honey_glazed_ham": "Piatto di prosciutto glassato al miele",
@@ -2564,5 +2563,6 @@
   "biome.riccos.jacaranda_grove": "Foresta di jacaranda",
   "biome.riccos.beech_forest": "Faggeta",
   "biome.riccos.void_forest": "Bosco dell'End",
-  "biome.riccos.spirit_forest": "Bosco delle anime"
+  "biome.riccos.spirit_forest": "Bosco delle anime",
+  "biome.riccos.palo_verde_scrub": "Macchia di palo verde"
 }

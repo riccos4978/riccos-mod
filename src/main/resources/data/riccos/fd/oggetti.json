@@ -422,17 +422,6 @@
   }
  },
  {
-  "id": "mushroom_rice",
-  "kind": "item",
-  "food": {
-   "n": 12,
-   "s": 0.8,
-   "always": false,
-   "eff": []
-  },
-  "resto": "minecraft:bowl"
- },
- {
   "id": "mutton_chops",
   "kind": "item",
   "food": {

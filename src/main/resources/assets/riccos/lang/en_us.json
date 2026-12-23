@@ -590,7 +590,6 @@
   "item.riccos.ratatouille": "Ratatouille",
   "item.riccos.squid_ink_pasta": "Squid Ink Pasta",
   "item.riccos.grilled_salmon": "Grilled Salmon",
-  "item.riccos.mushroom_rice": "Mushroom Rice",
   "item.riccos.roast_chicken": "Plate of Roast Chicken",
   "item.riccos.stuffed_pumpkin": "Bowl of Stuffed Pumpkin",
   "item.riccos.honey_glazed_ham": "Plate of Honey Glazed Ham",
@@ -2614,5 +2613,6 @@
   "biome.riccos.jacaranda_grove": "Jacaranda Grove",
   "biome.riccos.beech_forest": "Beech Forest",
   "biome.riccos.void_forest": "Void Forest",
-  "biome.riccos.spirit_forest": "Spirit Forest"
+  "biome.riccos.spirit_forest": "Spirit Forest",
+  "biome.riccos.palo_verde_scrub": "Palo Verde Scrub"
 }

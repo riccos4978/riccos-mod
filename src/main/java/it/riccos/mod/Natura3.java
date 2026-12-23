@@ -177,7 +177,7 @@ public final class Natura3 {
 
 		@Override
 		protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
-			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
+			return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP) || l.getBlockState(p.below()).is(Blocks.HOPPER);
 		}
 
 		@Override
@@ -239,6 +239,17 @@ public final class Natura3 {
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
 			l.scheduleTick(p, this, 40);
 			BlockState prima = s;
+			// una tramoggia sotto il nido si prende le uova e le piume
+			if (l.getBlockEntity(p.below()) instanceof net.minecraft.world.level.block.entity.HopperBlockEntity tr) {
+				for (int i = UOVO.length - 1; i >= 0; i--) {
+					TipoUovo t = s.getValue(UOVO[i]);
+					if (t == TipoUovo.NESSUNO) continue;
+					ItemStack resto = net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, tr, new ItemStack(t.item()), Direction.UP);
+					if (resto.isEmpty()) s = s.setValue(UOVO[i], TipoUovo.NESSUNO);
+				}
+				while (s.getValue(PIUME) > 0 && net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, tr, new ItemStack(Items.FEATHER), Direction.UP).isEmpty())
+					s = s.setValue(PIUME, s.getValue(PIUME) - 1);
+			}
 			// raccoglie uova e piume cadute lì vicino (le uova rotolano nel nido)
 			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(3.0, 1.0, 3.0))) {
 				ItemStack st = it.getItem();

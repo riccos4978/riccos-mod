@@ -23,6 +23,8 @@ public class BiomiTB implements TerraBlenderApi {
 
 	public static final ResourceKey<Biome> FAGGETA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "beech_forest"));
 
+	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "palo_verde_scrub"));
+
 	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
 
 	@Override
@@ -34,6 +36,8 @@ public class BiomiTB implements TerraBlenderApi {
 		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "campi"), 2, JACARANDA, false));
 		// metà delle foreste diventa faggeta
 		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)));
+		// metà dei deserti diventa macchia di palo verde
+		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)));
 		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "prateria"), 2, PRATERIA_TRIFOGLI, true));
 	}
 

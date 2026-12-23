@@ -172,6 +172,7 @@ public final class Natura2 {
 		feature("funghi_tronchi", Natura2::funghi);
 		feature("sassi_sparsi", Natura2::sassi);
 		feature("massi_mediterranei", Natura2::massi);
+		feature("massi_comuni", Natura2::massiComuni);
 		feature("terra_ferruginosa", Natura2::ferruginosa);
 		feature("tronchi_cavi", Natura2::tronchiCavi);
 		feature("coralli_nuovi", Natura2::coralli);
@@ -226,8 +227,14 @@ public final class Natura2 {
 		aggiungi("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		aggiungi("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		// ulivi: per ora sparsi nelle pianure e un po' più fitti sull'altopiano della savana (niente bioma loro)
-		aggiungi("olive_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
 		aggiungi("olive_altopiano", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU));
+		// massi in tutti i biomi di terra (non in mare, fiumi, spiagge, deserti, badlands, funghi e uliveto, che ha i suoi)
+		aggiungi("massi_comuni", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
+			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_RIVER).negate())
+			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BEACH).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS).negate())
+			.and(BiomeSelectors.excludeByKey(Biomes.DESERT, Biomes.MUSHROOM_FIELDS, Biomes.STONY_SHORE, Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS, Biomes.ICE_SPIKES))
+			.and(BiomeSelectors.excludeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("olive_grove")),
+				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("palo_verde_scrub")))));
 		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
@@ -760,18 +767,23 @@ public final class Natura2 {
 
 	// ---------------- massi dell'uliveto: forme diverse dai massi tondi della taiga ----------------
 
+	/** Le pietre dei massi: solo pietrisco, pietra e andesite. */
 	private static BlockState pietra(RandomSource r) {
-		int k = r.nextInt(20);
-		if (k < 8) return Blocks.ANDESITE.defaultBlockState();
-		if (k < 13) return Blocks.STONE.defaultBlockState();
-		if (k < 16) return Blocks.COBBLESTONE.defaultBlockState();
-		if (k < 18) return Blocks.CALCITE.defaultBlockState();
-		return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+		int k = r.nextInt(3);
+		return (k == 0 ? Blocks.COBBLESTONE : k == 1 ? Blocks.STONE : Blocks.ANDESITE).defaultBlockState();
+	}
+
+	/** Sopra i massi, ogni tanto, un tappeto di muschio. */
+	private static void muschio(WorldGenLevel l, java.util.Set<BlockPos> messi, RandomSource r, float prob) {
+		for (BlockPos p : messi)
+			if (!messi.contains(p.above()) && l.getBlockState(p).isSolid() && l.getBlockState(p.above()).isAir() && r.nextFloat() < prob)
+				l.setBlock(p.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
 	}
 
 	private static BlockState gradino(RandomSource r, boolean lastra) {
-		Block b = lastra ? (r.nextInt(3) == 0 ? Blocks.COBBLESTONE_SLAB : Blocks.ANDESITE_SLAB)
-			: (r.nextInt(3) == 0 ? Blocks.COBBLESTONE_STAIRS : Blocks.ANDESITE_STAIRS);
+		int k = r.nextInt(3);
+		Block b = lastra ? (k == 0 ? Blocks.COBBLESTONE_SLAB : k == 1 ? Blocks.STONE_SLAB : Blocks.ANDESITE_SLAB)
+			: (k == 0 ? Blocks.COBBLESTONE_STAIRS : k == 1 ? Blocks.STONE_STAIRS : Blocks.ANDESITE_STAIRS);
 		BlockState s = b.defaultBlockState();
 		if (!lastra) s = s.setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r));
 		return s;
@@ -789,6 +801,8 @@ public final class Natura2 {
 		BlockState sotto = l.getBlockState(base);
 		if (!(erboso(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;
 		if (!l.getBlockState(base.above()).isAir() && !l.getBlockState(base.above()).canBeReplaced()) return false;
+		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
+		java.util.function.BiConsumer<BlockPos, BlockState> mt = (p, st) -> { metti(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
 		int forma = r.nextInt(4);
 		switch (forma) {
 			case 0 -> { // lastra piatta allungata, mezza interrata
@@ -797,40 +811,99 @@ public final class Natura2 {
 				for (int i = 0; i < lun; i++) for (int j = 0; j < lar; j++) {
 					BlockPos q = base.relative(d, i).relative(d.getClockWise(), j);
 					boolean bordo = i == 0 || i == lun - 1 || j == lar - 1;
-					metti(l, q, pietra(r));
-					if (!bordo || r.nextInt(3) == 0) metti(l, q.above(), bordo ? gradino(r, true) : pietra(r));
-					else if (r.nextBoolean()) metti(l, q.above(), gradino(r, true));
+					mt.accept(q, pietra(r));
+					if (!bordo || r.nextInt(3) == 0) mt.accept(q.above(), bordo ? gradino(r, true) : pietra(r));
+					else if (r.nextBoolean()) mt.accept(q.above(), gradino(r, true));
 				}
 			}
 			case 1 -> { // pietra in piedi, un po' storta
 				int h = 2 + r.nextInt(3);
 				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 				BlockPos q = base;
-				metti(l, q, pietra(r));
+				mt.accept(q, pietra(r));
 				for (int y = 1; y <= h; y++) {
 					q = q.above();
 					if (y == h - 1 && r.nextBoolean()) q = q.relative(d);
-					metti(l, q, y == h ? gradino(r, false) : pietra(r));
-					if (y == 1 && r.nextBoolean()) metti(l, q.relative(d.getOpposite()), pietra(r));
+					mt.accept(q, y == h ? gradino(r, false) : pietra(r));
+					if (y == 1 && r.nextBoolean()) mt.accept(q.relative(d.getOpposite()), pietra(r));
 				}
-				if (r.nextBoolean()) metti(l, base.relative(d.getClockWise()).above(), gradino(r, true));
+				if (r.nextBoolean()) mt.accept(base.relative(d.getClockWise()).above(), gradino(r, true));
 			}
 			case 2 -> { // mucchio di pietre piccole
 				int n = 4 + r.nextInt(4);
 				for (int i = 0; i < n; i++) {
 					BlockPos q = suoloVero(l, base.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2)).above();
 					int k = r.nextInt(3);
-					metti(l, q, k == 0 ? pietra(r) : gradino(r, k == 1));
+					mt.accept(q, k == 0 ? pietra(r) : gradino(r, k == 1));
 				}
 			}
-			default -> { // masso schiacciato e irregolare, affondato
+			default -> { // masso schiacciato e irregolare, affondato (qualche volta col muschio sopra)
 				double rx = 1.5 + r.nextDouble() * 1.5, rz = 1.2 + r.nextDouble() * 1.2, ry = 1.0 + r.nextDouble() * 0.8;
 				for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 2; y++) {
 					double d = (x * x) / (rx * rx) + (z * z) / (rz * rz) + (y * y) / (ry * ry);
-					if (d <= 1.0 - r.nextDouble() * 0.25) metti(l, base.offset(x, y, z), pietra(r));
+					if (d <= 1.0 - r.nextDouble() * 0.25) mt.accept(base.offset(x, y, z), pietra(r));
 				}
 			}
 		}
+		muschio(l, messi, r, 0.25F);
+		return true;
+	}
+
+	// ---------------- massi di tutti i biomi: formazioni diverse da quelle dell'uliveto ----------------
+
+	private static boolean massiComuni(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos base = suoloVero(l, o);
+		BlockState sotto = l.getBlockState(base);
+		if (!(erboso(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.PODZOL))) return false;
+		if (!l.getBlockState(base.above()).isAir() && !l.getBlockState(base.above()).canBeReplaced()) return false;
+		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
+		java.util.function.BiConsumer<BlockPos, BlockState> m = (p, st) -> { metti(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
+		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+		switch (r.nextInt(5)) {
+			case 0 -> { // dente: una punta alta e storta, coi fianchi a gradoni
+				int h = 3 + r.nextInt(3);
+				for (int y = 0; y <= h; y++) {
+					int raggio = y < 2 ? 1 : 0;
+					BlockPos c = base.above(y).relative(d, y / 3);
+					for (int x = -raggio; x <= raggio; x++) for (int z = -raggio; z <= raggio; z++)
+						if (Math.abs(x) + Math.abs(z) <= raggio && (raggio == 0 || r.nextInt(4) > 0)) m.accept(c.offset(x, 0, z), pietra(r));
+					if (y == h) m.accept(c.above(), gradino(r, false));
+				}
+			}
+			case 1 -> { // masso spaccato: due metà con una fessura in mezzo
+				Direction lato = d.getClockWise();
+				for (int k = -1; k <= 1; k += 2)
+					for (int i = -1; i <= 1; i++) for (int y = 0; y <= 1 + r.nextInt(2); y++) {
+						BlockPos q = base.relative(lato, k * 2).relative(d, i).above(y);
+						if (y == 0 || i == 0 || r.nextBoolean()) m.accept(q, pietra(r));
+					}
+			}
+			case 2 -> { // lastre inclinate appoggiate l'una all'altra, come carte cadute
+				for (int i = 0; i < 3 + r.nextInt(2); i++) {
+					BlockPos q = base.relative(d, i);
+					m.accept(q, pietra(r));
+					m.accept(q.above(), pietra(r));
+					if (i % 2 == 0) m.accept(q.above(2), gradino(r, true));
+				}
+			}
+			case 3 -> { // cumulo tondo e basso, coi bordi a gradini
+				for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
+					int dd = x * x + z * z;
+					if (dd > 5) continue;
+					BlockPos q = suoloVero(l, base.offset(x, 0, z));
+					if (dd <= 2) { m.accept(q.above(), pietra(r)); if (dd == 0) m.accept(q.above(2), pietra(r)); }
+					else if (r.nextInt(3) > 0) m.accept(q.above(), gradino(r, r.nextBoolean()));
+				}
+			}
+			default -> { // piccolo arco naturale
+				Direction lato = d.getClockWise();
+				for (int y = 0; y <= 2; y++) { m.accept(base.relative(lato, -1).above(y), pietra(r)); m.accept(base.relative(lato, 1).above(y), pietra(r)); }
+				m.accept(base.above(3), pietra(r));
+				m.accept(base.relative(lato, -1).above(3), gradino(r, true));
+				m.accept(base.relative(lato, 1).above(3), gradino(r, true));
+			}
+		}
+		muschio(l, messi, r, 0.35F);
 		return true;
 	}
 }

@@ -355,6 +355,7 @@ public class RiccosMod implements ModInitializer {
 		Olivo.registra();
 		FicoRosa.registra();
 		Geodi.registra();
+		GeodiForme.registra();
 		Carbonizzato.registra();
 		Tela.registra();
 		Legna.registra();

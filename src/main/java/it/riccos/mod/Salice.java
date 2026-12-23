@@ -104,9 +104,11 @@ public final class Salice {
 		((FabricBlockEntityType) BlockEntityTypes.SHELF).addValidBlock(shelf);
 
 		FireBlock fuoco = (FireBlock) Blocks.FIRE;
-		for (Block b : List.of(log, wood, slog, swood)) fuoco.setFlammable(b, 5, 5);
-		fuoco.setFlammable(planks, 5, 20);
-		fuoco.setFlammable(leaves, 30, 60);
+		// i legni delle anime e dell'End non bruciano, come cremisi e distorto
+		boolean brucia = !w.equals("spirit") && !w.equals("void");
+		if (brucia) for (Block b : List.of(log, wood, slog, swood)) fuoco.setFlammable(b, 5, 5);
+		if (brucia) fuoco.setFlammable(planks, 5, 20);
+		if (brucia) fuoco.setFlammable(leaves, 30, 60);
 		// ulivo: anche le foglie con le olive, come l'azalea fiorita
 		if (w.equals("olive")) fuoco.setFlammable(blocco("fruiting_olive_leaves", p -> new FoglieUlivo(true, 0.01F, part, p), come(Blocks.OAK_LEAVES), NATURA), 30, 60);
 		if (tralci) fuoco.setFlammable(TRALCI, 15, 100);

@@ -241,6 +241,19 @@ public final class Fiori {
 	public static final String[] TAPPETI = {"fiori_azzurri", "fiori_viola", "fiori_arancioni", "fiori_magenta", "fiori_rossi"};
 
 	public static void registra() {
+		// farina d'ossa sui fiori piccoli vanilla: ne fanno cadere uno uguale, come i fiori della mod
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
+			var st = pl.getItemInHand(h);
+			if (!st.is(net.minecraft.world.item.Items.BONE_MEAL)) return net.minecraft.world.InteractionResult.PASS;
+			BlockState s = l.getBlockState(hit.getBlockPos());
+			if (!(s.getBlock() instanceof FlowerBlock) || s.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock) return net.minecraft.world.InteractionResult.PASS;
+			if (!l.isClientSide()) {
+				Block.popResource(l, hit.getBlockPos(), new net.minecraft.world.item.ItemStack(s.getBlock()));
+				l.levelEvent(1505, hit.getBlockPos(), 15);
+				if (!pl.isCreative()) st.shrink(1);
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
 		Block lav = blocco("lavanda", new FioreBonemeal(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
 		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
 		// lavanda alta: fiore di due blocchi, col farina d'ossa ne fa cadere un'altra (come i fiori alti vanilla)

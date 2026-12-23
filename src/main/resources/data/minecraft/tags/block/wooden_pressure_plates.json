@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_pressure_plate",
-  "riccos:olive_pressure_plate",
-  "riccos:palm_pressure_plate",
-  "riccos:baobab_pressure_plate",
-  "riccos:charcoal_pressure_plate"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_pressure_plate",
+    "riccos:olive_pressure_plate",
+    "riccos:jacaranda_pressure_plate",
+    "riccos:beech_pressure_plate",
+    "riccos:palo_verde_pressure_plate",
+    "riccos:spirit_pressure_plate",
+    "riccos:void_pressure_plate",
+    "riccos:palm_pressure_plate",
+    "riccos:baobab_pressure_plate",
+    "riccos:charcoal_pressure_plate"
+  ]
 }

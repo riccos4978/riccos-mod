@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_trapdoor",
-  "riccos:olive_trapdoor",
-  "riccos:palm_trapdoor",
-  "riccos:baobab_trapdoor",
-  "riccos:charcoal_trapdoor"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_trapdoor",
+    "riccos:olive_trapdoor",
+    "riccos:jacaranda_trapdoor",
+    "riccos:beech_trapdoor",
+    "riccos:palo_verde_trapdoor",
+    "riccos:spirit_trapdoor",
+    "riccos:void_trapdoor",
+    "riccos:palm_trapdoor",
+    "riccos:baobab_trapdoor",
+    "riccos:charcoal_trapdoor"
+  ]
 }

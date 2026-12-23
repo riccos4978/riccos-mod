@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_door",
-  "riccos:olive_door",
-  "riccos:palm_door",
-  "riccos:baobab_door",
-  "riccos:charcoal_door"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_door",
+    "riccos:olive_door",
+    "riccos:jacaranda_door",
+    "riccos:beech_door",
+    "riccos:palo_verde_door",
+    "riccos:spirit_door",
+    "riccos:void_door",
+    "riccos:palm_door",
+    "riccos:baobab_door",
+    "riccos:charcoal_door"
+  ]
 }

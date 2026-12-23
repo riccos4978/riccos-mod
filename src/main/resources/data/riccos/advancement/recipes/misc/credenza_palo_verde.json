@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:credenza_palo_verde"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:palo_verde_slab"
+     }
+    ]
+   }
+  },
+  "has_item_1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:palo_verde_trapdoor"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0",
+   "has_item_1"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:credenza_palo_verde"
+  ]
+ }
+}

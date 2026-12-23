@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/void_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/void_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/void_slab_top"
+  }
+ }
+}

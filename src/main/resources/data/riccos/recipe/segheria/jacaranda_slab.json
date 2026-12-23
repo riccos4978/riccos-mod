@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:jacaranda_planks",
+ "result": {
+  "id": "riccos:jacaranda_slab",
+  "count": 2
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#riccos:void_logs",
+  "#riccos:void_logs",
+  "#riccos:void_logs"
+ ],
+ "result": {
+  "id": "riccos:void_stump",
+  "count": 4
+ }
+}

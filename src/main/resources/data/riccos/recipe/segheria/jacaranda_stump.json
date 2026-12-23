@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#riccos:jacaranda_logs",
+ "result": {
+  "id": "riccos:jacaranda_stump",
+  "count": 1
+ }
+}

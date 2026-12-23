@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_shelf",
-  "riccos:olive_shelf",
-  "riccos:palm_shelf",
-  "riccos:baobab_shelf",
-  "riccos:charcoal_shelf"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_shelf",
+    "riccos:olive_shelf",
+    "riccos:jacaranda_shelf",
+    "riccos:beech_shelf",
+    "riccos:palo_verde_shelf",
+    "riccos:spirit_shelf",
+    "riccos:void_shelf",
+    "riccos:palm_shelf",
+    "riccos:baobab_shelf",
+    "riccos:charcoal_shelf"
+  ]
 }

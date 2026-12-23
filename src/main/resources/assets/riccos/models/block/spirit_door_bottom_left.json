@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_bottom_left",
+ "textures": {
+  "bottom": "riccos:block/spirit_door_bottom",
+  "top": "riccos:block/spirit_door_top"
+ }
+}

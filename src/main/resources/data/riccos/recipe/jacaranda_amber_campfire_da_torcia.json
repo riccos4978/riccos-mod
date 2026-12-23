@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "amber_campfires",
+ "ingredients": [
+  "riccos:jacaranda_campfire",
+  "riccos:amber_torch"
+ ],
+ "result": {
+  "id": "riccos:jacaranda_amber_campfire"
+ }
+}

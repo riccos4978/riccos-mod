@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "riccos:palo_verde_slab"
+  },
+  "result": {
+    "id": "riccos:carved_palo_verde",
+    "count": 1
+  }
+}

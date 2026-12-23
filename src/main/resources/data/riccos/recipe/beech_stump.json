@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#riccos:beech_logs",
+  "#riccos:beech_logs",
+  "#riccos:beech_logs"
+ ],
+ "result": {
+  "id": "riccos:beech_stump",
+  "count": 4
+ }
+}

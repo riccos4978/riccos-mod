@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "riccos:beech_slab"
+  },
+  "result": {
+    "id": "riccos:carved_beech",
+    "count": 1
+  }
+}

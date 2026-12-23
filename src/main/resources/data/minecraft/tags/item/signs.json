@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_sign",
-  "riccos:olive_sign",
-  "riccos:palm_sign",
-  "riccos:baobab_sign",
-  "riccos:charcoal_sign"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_sign",
+    "riccos:olive_sign",
+    "riccos:jacaranda_sign",
+    "riccos:beech_sign",
+    "riccos:palo_verde_sign",
+    "riccos:spirit_sign",
+    "riccos:void_sign",
+    "riccos:palm_sign",
+    "riccos:baobab_sign",
+    "riccos:charcoal_sign"
+  ]
 }

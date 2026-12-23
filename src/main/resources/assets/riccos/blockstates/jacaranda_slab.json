@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/jacaranda_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/jacaranda_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/jacaranda_slab_top"
+  }
+ }
+}

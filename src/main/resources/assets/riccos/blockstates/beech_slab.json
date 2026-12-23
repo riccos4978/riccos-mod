@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/beech_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/beech_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/beech_slab_top"
+  }
+ }
+}

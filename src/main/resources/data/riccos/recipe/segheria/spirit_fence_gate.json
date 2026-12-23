@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:spirit_planks",
+ "result": {
+  "id": "riccos:spirit_fence_gate",
+  "count": 1
+ }
+}

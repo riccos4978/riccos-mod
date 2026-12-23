@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_fence",
-  "riccos:olive_fence",
-  "riccos:palm_fence",
-  "riccos:baobab_fence",
-  "riccos:charcoal_fence"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_fence",
+    "riccos:olive_fence",
+    "riccos:jacaranda_fence",
+    "riccos:beech_fence",
+    "riccos:palo_verde_fence",
+    "riccos:spirit_fence",
+    "riccos:void_fence",
+    "riccos:palm_fence",
+    "riccos:baobab_fence",
+    "riccos:charcoal_fence"
+  ]
 }

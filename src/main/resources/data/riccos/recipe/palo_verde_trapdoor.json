@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "group": "wooden_trapdoor",
+ "key": {
+  "#": "riccos:palo_verde_planks"
+ },
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "result": {
+  "count": 2,
+  "id": "riccos:palo_verde_trapdoor"
+ }
+}

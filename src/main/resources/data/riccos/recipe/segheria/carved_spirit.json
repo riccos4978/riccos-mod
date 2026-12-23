@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:spirit_planks",
+  "result": {
+    "id": "riccos:carved_spirit",
+    "count": 1
+  }
+}

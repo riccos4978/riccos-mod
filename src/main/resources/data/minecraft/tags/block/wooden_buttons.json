@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_button",
-  "riccos:olive_button",
-  "riccos:palm_button",
-  "riccos:baobab_button",
-  "riccos:charcoal_button"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_button",
+    "riccos:olive_button",
+    "riccos:jacaranda_button",
+    "riccos:beech_button",
+    "riccos:palo_verde_button",
+    "riccos:spirit_button",
+    "riccos:void_button",
+    "riccos:palm_button",
+    "riccos:baobab_button",
+    "riccos:charcoal_button"
+  ]
 }

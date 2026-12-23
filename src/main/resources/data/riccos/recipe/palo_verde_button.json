@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "group": "wooden_button",
+ "ingredients": [
+  "riccos:palo_verde_planks"
+ ],
+ "result": {
+  "id": "riccos:palo_verde_button"
+ }
+}

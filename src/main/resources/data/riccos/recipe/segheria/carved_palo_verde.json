@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:palo_verde_planks",
+  "result": {
+    "id": "riccos:carved_palo_verde",
+    "count": 1
+  }
+}

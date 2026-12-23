@@ -1,9 +1,14 @@
 {
- "replace": false,
- "values": [
-  "#riccos:willow_logs",
-  "#riccos:olive_logs",
-  "#riccos:palm_logs",
-  "#riccos:baobab_logs"
- ]
+  "replace": false,
+  "values": [
+    "#riccos:willow_logs",
+    "#riccos:olive_logs",
+    "#riccos:jacaranda_logs",
+    "#riccos:beech_logs",
+    "#riccos:palo_verde_logs",
+    "#riccos:spirit_logs",
+    "#riccos:void_logs",
+    "#riccos:palm_logs",
+    "#riccos:baobab_logs"
+  ]
 }

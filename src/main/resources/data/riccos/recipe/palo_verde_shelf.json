@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "group": "shelf",
+ "key": {
+  "#": "riccos:stripped_palo_verde_log"
+ },
+ "pattern": [
+  "###",
+  "   ",
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:palo_verde_shelf"
+ }
+}

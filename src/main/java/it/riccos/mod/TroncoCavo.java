@@ -25,7 +25,7 @@ public final class TroncoCavo {
 		{"jungle_log", "minecraft:jungle_log"}, {"acacia_log", "minecraft:acacia_log"}, {"dark_oak_log", "minecraft:dark_oak_log"},
 		{"mangrove_log", "minecraft:mangrove_log"}, {"cherry_log", "minecraft:cherry_log"}, {"pale_oak_log", "minecraft:pale_oak_log"},
 		{"crimson_stem", "minecraft:crimson_stem"}, {"warped_stem", "minecraft:warped_stem"}, {"bamboo_block", "minecraft:bamboo_block"},
-		{"willow_log", "riccos:willow_log"}, {"baobab_log", "riccos:baobab_log"}, {"palm_log", "riccos:palm_log"}, {"olive_log", "riccos:olive_log"}, {"poplar_log", "minecraft:poplar_log"}};
+		{"willow_log", "riccos:willow_log"}, {"baobab_log", "riccos:baobab_log"}, {"palm_log", "riccos:palm_log"}, {"olive_log", "riccos:olive_log"}, {"jacaranda_log", "riccos:jacaranda_log"}, {"beech_log", "riccos:beech_log"}, {"palo_verde_log", "riccos:palo_verde_log"}, {"spirit_log", "riccos:spirit_log"}, {"void_log", "riccos:void_log"}, {"poplar_log", "minecraft:poplar_log"}};
 	public static BlockEntityType<TroncoCavoBlockEntity> BE;
 	private static final List<Item> TAB = new ArrayList<>();
 

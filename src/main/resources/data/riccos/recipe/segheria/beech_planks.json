@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#riccos:beech_logs",
+ "result": {
+  "id": "riccos:beech_planks",
+  "count": 4
+ }
+}

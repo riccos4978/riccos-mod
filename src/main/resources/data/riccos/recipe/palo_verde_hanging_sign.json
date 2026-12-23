@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "group": "wooden_hanging_sign",
+ "key": {
+  "#": "riccos:stripped_palo_verde_log",
+  "X": "minecraft:iron_chain"
+ },
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:palo_verde_hanging_sign"
+ }
+}

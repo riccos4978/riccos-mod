@@ -1,9 +1,14 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_sapling",
-  "riccos:olive_sapling",
-  "riccos:palm_sapling",
-  "riccos:baobab_sapling"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_sapling",
+    "riccos:olive_sapling",
+    "riccos:jacaranda_sapling",
+    "riccos:beech_sapling",
+    "riccos:palo_verde_sapling",
+    "riccos:spirit_sapling",
+    "riccos:void_sapling",
+    "riccos:palm_sapling",
+    "riccos:baobab_sapling"
+  ]
 }

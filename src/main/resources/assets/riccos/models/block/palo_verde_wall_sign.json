@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_wall_sign",
+ "textures": {
+  "all": "riccos:block/palo_verde_sign",
+  "particle": "riccos:block/palo_verde_planks"
+ }
+}

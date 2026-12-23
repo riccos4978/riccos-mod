@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:beech_planks",
+ "result": {
+  "id": "riccos:beech_trapdoor",
+  "count": 1
+ }
+}

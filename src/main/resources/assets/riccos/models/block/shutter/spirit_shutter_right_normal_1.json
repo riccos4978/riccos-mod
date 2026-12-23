@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/shutter/template_shutter_right_normal_1",
+ "textures": {
+  "base": "riccos:block/shutter/spirit_shutter",
+  "particle": "riccos:block/spirit_planks"
+ }
+}

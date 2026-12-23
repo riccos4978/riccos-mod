@@ -27,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Tronchetti di legna (cataste fino a 4), ceppi spezzati e segheria per il legno. */
 public final class Legna {
-	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "crimson", "warped", "willow", "baobab", "palm", "olive", "charcoal"};
+	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void", "charcoal"};
 	public static Block SEGHERIA;
 	public static net.minecraft.world.inventory.MenuType<SegheriaMenu> SEGHERIA_MENU;
 	public static net.minecraft.world.entity.EntityType<Sedile> SEDILE;
@@ -164,7 +164,7 @@ public final class Legna {
 			Registry.register(BuiltInRegistries.ITEM, id(cp), new BlockItem(ce, ip(cp).useBlockDescriptionPrefix()));
 		}
 		// falò di salice e pioppo (Nemo's Campfires, MIT): normale, delle anime, di rame
-		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive"})
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void"})
 			for (String v : new String[] {"", "soul_", "copper_"}) {
 				if (l.equals("oak") && !v.equals("copper_")) continue;
 				String n = l + "_" + v + "campfire";

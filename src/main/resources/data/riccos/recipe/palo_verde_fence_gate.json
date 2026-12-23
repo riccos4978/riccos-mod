@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "group": "wooden_fence_gate",
+ "key": {
+  "#": "minecraft:stick",
+  "W": "riccos:palo_verde_planks"
+ },
+ "pattern": [
+  "#W#",
+  "#W#"
+ ],
+ "result": {
+  "id": "riccos:palo_verde_fence_gate"
+ }
+}

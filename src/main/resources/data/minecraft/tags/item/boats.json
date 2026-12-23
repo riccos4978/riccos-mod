@@ -1,9 +1,12 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_boat",
-  "riccos:olive_boat",
-  "riccos:palm_boat",
-  "riccos:baobab_boat"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_boat",
+    "riccos:olive_boat",
+    "riccos:jacaranda_boat",
+    "riccos:beech_boat",
+    "riccos:palo_verde_boat",
+    "riccos:palm_boat",
+    "riccos:baobab_boat"
+  ]
 }

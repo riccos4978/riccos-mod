@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#riccos:jacaranda_logs",
+  "#riccos:jacaranda_logs",
+  "#riccos:jacaranda_logs"
+ ],
+ "result": {
+  "id": "riccos:jacaranda_stump",
+  "count": 4
+ }
+}

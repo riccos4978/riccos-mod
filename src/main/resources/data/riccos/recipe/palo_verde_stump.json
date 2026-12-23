@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#riccos:palo_verde_logs",
+  "#riccos:palo_verde_logs",
+  "#riccos:palo_verde_logs"
+ ],
+ "result": {
+  "id": "riccos:palo_verde_stump",
+  "count": 4
+ }
+}

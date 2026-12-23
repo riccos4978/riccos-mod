@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "group": "wooden_pressure_plate",
+ "key": {
+  "#": "riccos:void_planks"
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "id": "riccos:void_pressure_plate"
+ }
+}

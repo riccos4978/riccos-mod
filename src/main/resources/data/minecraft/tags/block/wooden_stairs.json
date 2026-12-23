@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_stairs",
-  "riccos:olive_stairs",
-  "riccos:palm_stairs",
-  "riccos:baobab_stairs",
-  "riccos:charcoal_stairs"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_stairs",
+    "riccos:olive_stairs",
+    "riccos:jacaranda_stairs",
+    "riccos:beech_stairs",
+    "riccos:palo_verde_stairs",
+    "riccos:spirit_stairs",
+    "riccos:void_stairs",
+    "riccos:palm_stairs",
+    "riccos:baobab_stairs",
+    "riccos:charcoal_stairs"
+  ]
 }

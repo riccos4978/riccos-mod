@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/palo_verde_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/palo_verde_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/palo_verde_slab_top"
+  }
+ }
+}

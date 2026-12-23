@@ -1,11 +1,16 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_fence_gate",
-  "riccos:olive_fence_gate",
-  "riccos:palm_fence_gate",
-  "riccos:baobab_fence_gate",
-  "riccos:charcoal_fence_gate",
-  "riccos:rope_fence_gate"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_fence_gate",
+    "riccos:olive_fence_gate",
+    "riccos:jacaranda_fence_gate",
+    "riccos:beech_fence_gate",
+    "riccos:palo_verde_fence_gate",
+    "riccos:spirit_fence_gate",
+    "riccos:void_fence_gate",
+    "riccos:palm_fence_gate",
+    "riccos:baobab_fence_gate",
+    "riccos:charcoal_fence_gate",
+    "riccos:rope_fence_gate"
+  ]
 }

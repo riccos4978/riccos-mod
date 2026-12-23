@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_slab",
-  "riccos:olive_slab",
-  "riccos:palm_slab",
-  "riccos:baobab_slab",
-  "riccos:charcoal_slab"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_slab",
+    "riccos:olive_slab",
+    "riccos:jacaranda_slab",
+    "riccos:beech_slab",
+    "riccos:palo_verde_slab",
+    "riccos:spirit_slab",
+    "riccos:void_slab",
+    "riccos:palm_slab",
+    "riccos:baobab_slab",
+    "riccos:charcoal_slab"
+  ]
 }

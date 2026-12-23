@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:void_planks",
+ "result": {
+  "id": "riccos:void_button",
+  "count": 1
+ }
+}

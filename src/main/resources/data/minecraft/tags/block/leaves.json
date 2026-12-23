@@ -1,11 +1,16 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_leaves",
-  "riccos:olive_leaves",
-  "riccos:fruiting_olive_leaves",
-  "riccos:palm_leaves",
-  "riccos:baobab_leaves",
-  "riccos:snowy_spruce_leaves"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_leaves",
+    "riccos:olive_leaves",
+    "riccos:jacaranda_leaves",
+    "riccos:beech_leaves",
+    "riccos:palo_verde_leaves",
+    "riccos:spirit_leaves",
+    "riccos:void_leaves",
+    "riccos:fruiting_olive_leaves",
+    "riccos:palm_leaves",
+    "riccos:baobab_leaves",
+    "riccos:snowy_spruce_leaves"
+  ]
 }

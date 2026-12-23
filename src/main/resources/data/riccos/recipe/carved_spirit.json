@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "riccos:spirit_slab"
+  },
+  "result": {
+    "id": "riccos:carved_spirit",
+    "count": 1
+  }
+}

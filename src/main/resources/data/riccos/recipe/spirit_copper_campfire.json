@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "copper_campfires",
+  "key": {
+    "#": "minecraft:copper_ingot",
+    "L": "#riccos:spirit_logs",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " S ",
+    "S#S",
+    "LLL"
+  ],
+  "result": {
+    "id": "riccos:spirit_copper_campfire"
+  }
+}

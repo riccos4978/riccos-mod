@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "assi": "riccos:block/spirit_planks",
+  "palo": "riccos:block/spirit_log",
+  "particle": "riccos:block/spirit_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    5,
+    12.5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#palo"
+    },
+    "south": {
+     "texture": "#palo"
+    },
+    "east": {
+     "texture": "#palo"
+    },
+    "west": {
+     "texture": "#palo"
+    },
+    "up": {
+     "texture": "#palo"
+    },
+    "down": {
+     "texture": "#palo"
+    }
+   }
+  }
+ ]
+}

@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_hanging_sign",
-  "riccos:olive_hanging_sign",
-  "riccos:palm_hanging_sign",
-  "riccos:baobab_hanging_sign",
-  "riccos:charcoal_hanging_sign"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_hanging_sign",
+    "riccos:olive_hanging_sign",
+    "riccos:jacaranda_hanging_sign",
+    "riccos:beech_hanging_sign",
+    "riccos:palo_verde_hanging_sign",
+    "riccos:spirit_hanging_sign",
+    "riccos:void_hanging_sign",
+    "riccos:palm_hanging_sign",
+    "riccos:baobab_hanging_sign",
+    "riccos:charcoal_hanging_sign"
+  ]
 }

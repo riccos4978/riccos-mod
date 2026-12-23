@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "riccos:block/spirit_log_top",
+  "side": "riccos:block/spirit_log"
+ }
+}

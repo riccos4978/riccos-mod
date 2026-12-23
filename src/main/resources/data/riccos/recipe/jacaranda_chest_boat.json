@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "chest_boat",
+ "ingredients": [
+  "minecraft:chest",
+  "riccos:jacaranda_boat"
+ ],
+ "result": {
+  "id": "riccos:jacaranda_chest_boat"
+ }
+}

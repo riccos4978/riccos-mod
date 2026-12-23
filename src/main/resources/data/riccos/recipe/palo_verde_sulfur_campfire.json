@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "sulfur_campfires",
+ "ingredients": [
+  "riccos:palo_verde_campfire",
+  "minecraft:sulfur_spike"
+ ],
+ "result": {
+  "id": "riccos:palo_verde_sulfur_campfire"
+ }
+}

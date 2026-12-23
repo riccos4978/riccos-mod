@@ -1,10 +1,15 @@
 {
- "replace": false,
- "values": [
-  "riccos:willow_planks",
-  "riccos:olive_planks",
-  "riccos:palm_planks",
-  "riccos:baobab_planks",
-  "riccos:charcoal_planks"
- ]
+  "replace": false,
+  "values": [
+    "riccos:willow_planks",
+    "riccos:olive_planks",
+    "riccos:jacaranda_planks",
+    "riccos:beech_planks",
+    "riccos:palo_verde_planks",
+    "riccos:spirit_planks",
+    "riccos:void_planks",
+    "riccos:palm_planks",
+    "riccos:baobab_planks",
+    "riccos:charcoal_planks"
+  ]
 }

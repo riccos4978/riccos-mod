@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/spirit_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/spirit_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/spirit_slab_top"
+  }
+ }
+}

@@ -67,7 +67,7 @@ public class RiccosMod implements ModInitializer {
 	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
 	public static Item CORNICE_LUMINOSA_ITEM;
-	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus", "fragole"};
+	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus", "fragole", "fichi"};
 	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose", "fragole"};
@@ -386,6 +386,7 @@ public class RiccosMod implements ModInitializer {
 		Sale.registra();
 		Miele.registra();
 		Cucina3.registra();
+		Cucina4.registra();
 		FD.registra();
 		FD2.registra();
 		FD3.registra();

@@ -2274,5 +2274,17 @@
   "item.riccos.pane_marmellata_fragole": "Pane con marmellata di fragole",
   "item.riccos.marmellata_fragole_1": "Marmellata di fragole (1/4)",
   "item.riccos.marmellata_fragole_2": "Marmellata di fragole (2/4)",
-  "item.riccos.marmellata_fragole_3": "Marmellata di fragole (3/4)"
+  "item.riccos.marmellata_fragole_3": "Marmellata di fragole (3/4)",
+  "item.riccos.marmellata_fichi": "Marmellata di fichi d'India",
+  "block.riccos.marmellata_fichi": "Marmellata di fichi d'India",
+  "item.riccos.pane_marmellata_fichi": "Pane con marmellata di fichi d'India",
+  "item.riccos.marmellata_fichi_1": "Marmellata di fichi d'India (1/4)",
+  "item.riccos.marmellata_fichi_2": "Marmellata di fichi d'India (2/4)",
+  "item.riccos.marmellata_fichi_3": "Marmellata di fichi d'India (3/4)",
+  "item.riccos.olive": "Olive",
+  "item.riccos.olive_in_salamoia": "Olive in salamoia",
+  "item.riccos.olio_oliva": "Olio d'oliva",
+  "item.riccos.focaccia_olive": "Focaccia alle olive",
+  "item.riccos.insalata_olive": "Insalata con le olive",
+  "item.riccos.fragole_con_panna": "Fragole con panna"
 }

@@ -80,6 +80,7 @@ public final class Salice {
 		Block shelf = blocco(w + "_shelf", ShelfBlock::new, come(Blocks.OAK_SHELF), COSTRUZIONE);
 		var part = net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle);
 		Block leaves = blocco(w + "_leaves", w.equals("palm") ? p -> new Palma.Foglie(0.01F, part, p)
+			: w.equals("olive") ? p -> new FoglieUlivo(false, 0.01F, part, p)
 			: p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
@@ -104,7 +105,7 @@ public final class Salice {
 		fuoco.setFlammable(planks, 5, 20);
 		fuoco.setFlammable(leaves, 30, 60);
 		// ulivo: anche le foglie con le olive, come l'azalea fiorita
-		if (w.equals("olive")) fuoco.setFlammable(blocco("fruiting_olive_leaves", p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA), 30, 60);
+		if (w.equals("olive")) fuoco.setFlammable(blocco("fruiting_olive_leaves", p -> new FoglieUlivo(true, 0.01F, part, p), come(Blocks.OAK_LEAVES), NATURA), 30, 60);
 		if (tralci) fuoco.setFlammable(TRALCI, 15, 100);
 
 	}

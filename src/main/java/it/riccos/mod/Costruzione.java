@@ -139,7 +139,7 @@ public final class Costruzione {
 		if (n.matches(".*(marmellata|barattolo|cassa|crate|sacco_riso|pentola|tagliere|fornello|credenza|bottiglia|salsa|succo|sidro|cioccolata|^te_|fiore_secco|"
 			+ "panino|pane_|zuppa|risotto|riso|pomodor|cipoll|lattug|farina|impasto|focaccia|formaggio|frittata|uovo|insalata|involt|spiedino|macedonia|bruschetta|"
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
-			+ "^sale$|mirtilli|fragole|cupcake|biscott).*")) return "cucina";
+			+ "^sale$|mirtilli|fragole|olive|olio|cupcake|biscott).*")) return "cucina";
 		// blocchi da costruzione colorati (e la loro base senza colore) nella scheda dei colorati
 		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return "colorati";
 		return "costruzione";

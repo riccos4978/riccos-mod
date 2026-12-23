@@ -1,0 +1,220 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m101"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m102"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m103"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "1",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m104"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m201"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m202"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m203"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m204"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m211"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m212"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m213"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "2",
+    "m2": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m214"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m301"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m302"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m303"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m1": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m304"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m311"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m312"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m313"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m2": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m314"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "1"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m321"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "2"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m322"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "3"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m323"
+   }
+  },
+  {
+   "when": {
+    "barattoli": "3",
+    "m3": "4"
+   },
+   "apply": {
+    "model": "riccos:block/marmellata_fichi_m324"
+   }
+  }
+ ]
+}

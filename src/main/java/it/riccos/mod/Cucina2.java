@@ -147,11 +147,11 @@ public final class Cucina2 {
 		return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)));
 	}
 
-	private static Item.Properties ip(String n) {
+	static Item.Properties ip(String n) {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
 	}
 
-	private static Item reg(String n, Item i) {
+	static Item reg(String n, Item i) {
 		Item it = Registry.register(BuiltInRegistries.ITEM, id(n), i);
 		TAB.add(it);
 		return it;

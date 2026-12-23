@@ -2324,5 +2324,17 @@
   "item.riccos.pane_marmellata_fragole": "Bread with Strawberry Jam",
   "item.riccos.marmellata_fragole_1": "Strawberry Jam (1/4)",
   "item.riccos.marmellata_fragole_2": "Strawberry Jam (2/4)",
-  "item.riccos.marmellata_fragole_3": "Strawberry Jam (3/4)"
+  "item.riccos.marmellata_fragole_3": "Strawberry Jam (3/4)",
+  "item.riccos.marmellata_fichi": "Prickly Pear Jam",
+  "block.riccos.marmellata_fichi": "Prickly Pear Jam",
+  "item.riccos.pane_marmellata_fichi": "Bread with Prickly Pear Jam",
+  "item.riccos.marmellata_fichi_1": "Prickly Pear Jam (1/4)",
+  "item.riccos.marmellata_fichi_2": "Prickly Pear Jam (2/4)",
+  "item.riccos.marmellata_fichi_3": "Prickly Pear Jam (3/4)",
+  "item.riccos.olive": "Olives",
+  "item.riccos.olive_in_salamoia": "Pickled Olives",
+  "item.riccos.olio_oliva": "Olive Oil",
+  "item.riccos.focaccia_olive": "Olive Focaccia",
+  "item.riccos.insalata_olive": "Olive Salad",
+  "item.riccos.fragole_con_panna": "Strawberries and Cream"
 }

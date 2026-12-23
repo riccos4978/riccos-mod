@@ -2564,5 +2564,8 @@
   "biome.riccos.beech_forest": "Faggeta",
   "biome.riccos.void_forest": "Bosco dell'End",
   "biome.riccos.spirit_forest": "Bosco delle anime",
-  "biome.riccos.palo_verde_scrub": "Macchia di palo verde"
+  "biome.riccos.palo_verde_scrub": "Macchia di palo verde",
+  "trim_material.riccos.rose_quartz": "Materiale: quarzo rosa",
+  "trim_material.riccos.citrine": "Materiale: citrino",
+  "trim_material.riccos.sapphire": "Materiale: zaffiro"
 }

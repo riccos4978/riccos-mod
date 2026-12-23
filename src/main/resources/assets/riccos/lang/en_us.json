@@ -2614,5 +2614,8 @@
   "biome.riccos.beech_forest": "Beech Forest",
   "biome.riccos.void_forest": "Void Forest",
   "biome.riccos.spirit_forest": "Spirit Forest",
-  "biome.riccos.palo_verde_scrub": "Palo Verde Scrub"
+  "biome.riccos.palo_verde_scrub": "Palo Verde Scrub",
+  "trim_material.riccos.rose_quartz": "Rose Quartz Material",
+  "trim_material.riccos.citrine": "Citrine Material",
+  "trim_material.riccos.sapphire": "Sapphire Material"
 }

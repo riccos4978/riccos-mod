@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:jade"
+  },
+  "result": {
+    "id": "riccos:jade_stairs",
+    "count": 4
+  }
+}

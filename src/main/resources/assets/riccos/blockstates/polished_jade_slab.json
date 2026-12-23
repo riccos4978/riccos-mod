@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/pietre/polished_jade_slab"
+    },
+    "type=top": {
+      "model": "riccos:block/pietre/polished_jade_slab_top"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/polished_jade_slab_double"
+    }
+  }
+}

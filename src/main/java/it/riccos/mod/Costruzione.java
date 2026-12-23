@@ -149,7 +149,7 @@ public final class Costruzione {
 	static final String[] GRUPPI_COSTRUZIONE = {
 		// pietre nell'ordine di vanilla (granito, diorite, andesite), poi le pietre di grotta e del deserto
 		"granite_brick.*|diorite_brick.*|andesite_brick.*",
-		"dripstone_(stairs|slab|wall)|polished_dripstone.*|dripstone_brick.*",
+		"dripstone_(stairs|slab|wall)|polished_dripstone.*|dripstone_brick.*|jade|jade_(stairs|slab|wall)|polished_jade.*|jade_brick.*|polished_lapis.*|lapis_brick.*",
 		"sandstone_brick.*|red_sandstone_brick.*",
 		"basalt_brick.*",
 		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
@@ -161,7 +161,7 @@ public final class Costruzione {
 		"amber_(block|stairs|slab|wall)|amber_brick.*", "amber_glass|amber_glass_pane",
 		"gridded_glass|gridded_glass_pane|tinted_glass_pane|tinted_gridded_glass|tinted_gridded_glass_pane",
 		// colonne nell'ordine delle pietre vanilla
-		"stone_pillar|granite_pillar|diorite_pillar|andesite_pillar|deepslate_pillar|tuff_pillar|dripstone_pillar|sandstone_pillar|red_sandstone_pillar|mud_pillar|ferruginous_mud_pillar|prismarine_pillar|blackstone_pillar|end_stone_pillar|cinnabar_pillar|sulfur_pillar",
+		"stone_pillar|granite_pillar|diorite_pillar|andesite_pillar|deepslate_pillar|tuff_pillar|dripstone_pillar|sandstone_pillar|red_sandstone_pillar|mud_pillar|ferruginous_mud_pillar|prismarine_pillar|blackstone_pillar|end_stone_pillar|cinnabar_pillar|sulfur_pillar|jade_pillar|lapis_pillar",
 		// scale, lastre e muretti che mancavano in vanilla, nell'ordine dei materiali vanilla
 		"(stone|smooth_stone)_(stairs|slab|wall)|polished_(granite|diorite|andesite)_wall|deepslate_(stairs|slab|wall)|(cut_|smooth_)?(red_)?sandstone_(stairs|slab|wall)|(prismarine_brick|dark_prismarine)_wall|netherrack_(stairs|slab|wall)|end_stone_(stairs|slab|wall)|purpur_wall|(smooth_)?quartz(_brick)?_(stairs|slab|wall)|cut_copper_wall|exposed_cut_copper_wall|weathered_cut_copper_wall|oxidized_cut_copper_wall|waxed_cut_copper_wall|waxed_exposed_cut_copper_wall|waxed_weathered_cut_copper_wall|waxed_oxidized_cut_copper_wall|packed_mud_(stairs|slab|wall)|salt_(stairs|slab|wall)|thatch_(stairs|slab|wall)",
 		".*_(stairs|slab|wall)",

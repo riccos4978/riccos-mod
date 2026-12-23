@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:jade",
+  "result": {
+    "id": "riccos:polished_jade_slab",
+    "count": 2
+  }
+}

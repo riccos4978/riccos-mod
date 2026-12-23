@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:lapis_bricks",
+  "result": {
+    "id": "riccos:lapis_brick_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "riccos:polished_jade"
+  },
+  "result": {
+    "id": "riccos:polished_jade_slab",
+    "count": 6
+  }
+}

@@ -145,6 +145,11 @@
     "riccos:weathered_cut_copper_wall",
     "riccos:waxed_weathered_cut_copper_wall",
     "riccos:oxidized_cut_copper_wall",
-    "riccos:waxed_oxidized_cut_copper_wall"
+    "riccos:waxed_oxidized_cut_copper_wall",
+    "riccos:jade_wall",
+    "riccos:polished_jade_wall",
+    "riccos:jade_brick_wall",
+    "riccos:polished_lapis_wall",
+    "riccos:lapis_brick_wall"
   ]
 }

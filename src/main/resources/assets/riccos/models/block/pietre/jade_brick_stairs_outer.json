@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "riccos:block/pietre/jade_bricks",
+    "side": "riccos:block/pietre/jade_bricks",
+    "top": "riccos:block/pietre/jade_bricks"
+  }
+}

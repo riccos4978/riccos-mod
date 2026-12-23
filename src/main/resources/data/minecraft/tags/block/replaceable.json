@@ -2,6 +2,8 @@
  "replace": false,
  "values": [
   "riccos:flowering_vines",
-  "riccos:clovers"
+  "riccos:clovers",
+  "riccos:void_grass",
+  "riccos:end_lichen"
  ]
 }

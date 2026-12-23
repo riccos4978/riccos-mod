@@ -1,47 +1,49 @@
 {
- "attributes": {
-  "minecraft:gameplay/natural_mob_spawns": {
-   "argument": {
-    "spawn_costs": {},
-    "spawns_by_category": {
-     "monster": [
-      {
-       "type": "minecraft:enderman",
-       "count": 4,
-       "weight": 10
-      }
-     ]
-    }
-   },
-   "modifier": "overlay"
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "minecraft:enderman",
+              "count": 4,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#1a1430",
+    "minecraft:visual/sky_color": "#000000"
   },
-  "minecraft:visual/fog_color": "#1a1430",
-  "minecraft:visual/sky_color": "#000000"
- },
- "carvers": [],
- "downfall": 0.5,
- "effects": {
-  "water_color": "#3f76e4"
- },
- "features": [
-  [],
-  [],
-  [
-   "riccos:nylium_end"
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "riccos:nylium_end"
+    ],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:chorus_plant",
+      "riccos:alberi_end",
+      "riccos:piante_end",
+      "riccos:liane_end"
+    ]
   ],
-  [],
-  [
-   "minecraft:end_gateway_return"
-  ],
-  [],
-  [],
-  [],
-  [],
-  [
-   "minecraft:chorus_plant",
-   "riccos:alberi_end"
-  ]
- ],
- "has_precipitation": false,
- "temperature": 0.5
+  "has_precipitation": false,
+  "temperature": 0.5
 }

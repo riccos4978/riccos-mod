@@ -3,6 +3,8 @@
  "values": [
   "riccos:flowering_vines",
   "riccos:rope",
-  "riccos:tomatoes_on_rope"
+  "riccos:tomatoes_on_rope",
+  "riccos:void_vines",
+  "riccos:void_vines_plant"
  ]
 }

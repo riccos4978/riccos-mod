@@ -2567,5 +2567,12 @@
   "biome.riccos.palo_verde_scrub": "Macchia di palo verde",
   "trim_material.riccos.rose_quartz": "Materiale: quarzo rosa",
   "trim_material.riccos.citrine": "Materiale: citrino",
-  "trim_material.riccos.sapphire": "Materiale: zaffiro"
+  "trim_material.riccos.sapphire": "Materiale: zaffiro",
+  "block.riccos.void_grass": "Erba del vuoto",
+  "block.riccos.starry_moss_carpet": "Muschio stellato",
+  "block.riccos.end_bellflower": "Campanula dell'End",
+  "block.riccos.void_eye": "Occhio del vuoto",
+  "block.riccos.void_vines": "Liane del vuoto",
+  "block.riccos.void_vines_plant": "Liane del vuoto",
+  "block.riccos.end_lichen": "Lichene della pietra"
 }

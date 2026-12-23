@@ -2617,5 +2617,12 @@
   "biome.riccos.palo_verde_scrub": "Palo Verde Scrub",
   "trim_material.riccos.rose_quartz": "Rose Quartz Material",
   "trim_material.riccos.citrine": "Citrine Material",
-  "trim_material.riccos.sapphire": "Sapphire Material"
+  "trim_material.riccos.sapphire": "Sapphire Material",
+  "block.riccos.void_grass": "Void Grass",
+  "block.riccos.starry_moss_carpet": "Starry Moss Carpet",
+  "block.riccos.end_bellflower": "End Bellflower",
+  "block.riccos.void_eye": "Void Eye",
+  "block.riccos.void_vines": "Void Vines",
+  "block.riccos.void_vines_plant": "Void Vines",
+  "block.riccos.end_lichen": "End Lichen"
 }

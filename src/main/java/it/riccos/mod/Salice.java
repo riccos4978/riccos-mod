@@ -88,7 +88,10 @@ public final class Salice {
 		Block sapling = blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {
 			@Override
 			protected boolean mayPlaceOn(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos pos) {
-				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND));
+				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND))
+					|| (w.equals("spirit") && (s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND)))
+					|| (w.equals("void") && s.is(Blocks.END_STONE))
+					|| (w.equals("palo_verde") && s.is(net.minecraft.tags.BlockTags.SAND));
 			}
 		}, come(Blocks.OAK_SAPLING), NATURA);
 		Fiori.blocco("potted_" + w + "_sapling", new net.minecraft.world.level.block.FlowerPotBlock(sapling, Fiori.pr("potted_" + w + "_sapling", Blocks.POTTED_OAK_SAPLING)));

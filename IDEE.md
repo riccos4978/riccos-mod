@@ -6,3 +6,4 @@
 - Massi anche negli altri biomi (come nell'uliveto).
 - Mediterraneo: vite, agrumi, frantoio, cipresso.
 - Tramoggia sotto il nido.
+- Bioma dell'End: un terreno nuovo, pietra dell'End con sopra uno strato scuro (come il nylium del Nether).

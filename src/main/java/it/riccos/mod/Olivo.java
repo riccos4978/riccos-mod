@@ -41,7 +41,7 @@ public final class Olivo {
 	}
 
 	static BlockState legno() {
-		return BuiltInRegistries.BLOCK.getValue(id("olive_wood")).defaultBlockState();
+		return BuiltInRegistries.BLOCK.getValue(id("olive_log")).defaultBlockState();   // solo tronchi, niente blocchi di legno
 	}
 
 	public static class Tronco extends TrunkPlacer {

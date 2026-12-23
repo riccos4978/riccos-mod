@@ -114,8 +114,10 @@ public class GeodiForme {
 		Rumore n = new Rumore(r);
 		int[] alto = {8};
 		Forma f = scegli(r, n, alto);
-		Block gem = b(gemma + "_block"), bud = b("budding_" + gemma);
-		Block[] fasi = {b("small_" + gemma + "_bud"), b("medium_" + gemma + "_bud"), b("large_" + gemma + "_bud"), b(gemma + "_cluster")};
+		boolean ame = gemma.equals("amethyst");
+		Block gem = ame ? Blocks.AMETHYST_BLOCK : b(gemma + "_block"), bud = ame ? Blocks.BUDDING_AMETHYST : b("budding_" + gemma);
+		Block[] fasi = ame ? new Block[]{Blocks.SMALL_AMETHYST_BUD, Blocks.MEDIUM_AMETHYST_BUD, Blocks.LARGE_AMETHYST_BUD, Blocks.AMETHYST_CLUSTER}
+			: new Block[]{b("small_" + gemma + "_bud"), b("medium_" + gemma + "_bud"), b("large_" + gemma + "_bud"), b(gemma + "_cluster")};
 		int R = 15, H = Math.min(18, alto[0] + 5);
 		java.util.List<BlockPos> pareti = new java.util.ArrayList<>();
 		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++) {
@@ -149,6 +151,14 @@ public class GeodiForme {
 
 	public static void registra() {
 		for (String g : Geodi.GEMME) Natura2.feature("geode_" + g, (l, r, o) -> genera(g, l, r, o));
+		// il geode d'ametista vanilla viene sostituito da quello con le forme nuove, in tutti i biomi
+		Natura2.feature("geode_amethyst", (l, r, o) -> genera("amethyst", l, r, o));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(Fiori.id("via_geode_vanilla")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(), ctx -> ctx.getGenerationSettings().removeFeature(
+				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("amethyst_geode"))));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("geode_amethyst")));
 		aggiungi("rose_quartz", net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.CHERRY_GROVE, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST);
 		aggiungi("citrine", net.minecraft.world.level.biome.Biomes.DESERT, net.minecraft.world.level.biome.Biomes.BADLANDS, net.minecraft.world.level.biome.Biomes.ERODED_BADLANDS, net.minecraft.world.level.biome.Biomes.WOODED_BADLANDS);
 		aggiungi("sapphire", net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS, net.minecraft.world.level.biome.Biomes.ICE_SPIKES, net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA,

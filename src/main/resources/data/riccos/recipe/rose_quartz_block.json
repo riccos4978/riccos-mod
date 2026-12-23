@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "riccos:rose_quartz_shard"
+ },
+ "result": {
+  "id": "riccos:rose_quartz_block",
+  "count": 1
+ }
+}

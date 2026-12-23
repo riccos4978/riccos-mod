@@ -2326,5 +2326,8 @@
   "block.riccos.lapis_brick_stairs": "Scale di mattoni di lapislazzuli",
   "block.riccos.lapis_brick_slab": "Lastra di mattoni di lapislazzuli",
   "block.riccos.lapis_brick_wall": "Muretto di mattoni di lapislazzuli",
-  "block.riccos.lapis_pillar": "Colonna di lapislazzuli"
+  "block.riccos.lapis_pillar": "Colonna di lapislazzuli",
+  "item.riccos.rose_quartz_shard": "Frammento di quarzo rosa",
+  "item.riccos.citrine_shard": "Frammento di citrino",
+  "item.riccos.sapphire_shard": "Frammento di zaffiro"
 }

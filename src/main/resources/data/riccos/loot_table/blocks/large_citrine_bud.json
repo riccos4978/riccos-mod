@@ -10,7 +10,10 @@
     }
    ],
    "condition": {
-    "type": "minecraft:survives_explosion"
+    "type": "minecraft:any_of",
+    "terms": [
+     "minecraft:tool/can_silk_touch"
+    ]
    }
   }
  ]

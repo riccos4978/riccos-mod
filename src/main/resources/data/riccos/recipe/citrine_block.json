@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "riccos:citrine_shard"
+ },
+ "result": {
+  "id": "riccos:citrine_block",
+  "count": 1
+ }
+}

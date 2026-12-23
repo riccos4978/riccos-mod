@@ -2376,5 +2376,8 @@
   "block.riccos.lapis_brick_stairs": "Lapis Brick Stairs",
   "block.riccos.lapis_brick_slab": "Lapis Brick Slab",
   "block.riccos.lapis_brick_wall": "Lapis Brick Wall",
-  "block.riccos.lapis_pillar": "Lapis Pillar"
+  "block.riccos.lapis_pillar": "Lapis Pillar",
+  "item.riccos.rose_quartz_shard": "Rose Quartz Shard",
+  "item.riccos.citrine_shard": "Citrine Shard",
+  "item.riccos.sapphire_shard": "Sapphire Shard"
 }

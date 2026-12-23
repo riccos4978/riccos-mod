@@ -2610,5 +2610,8 @@
   "block.riccos.potted_palo_verde_sapling": "Potted Palo Verde Sapling",
   "block.riccos.potted_spirit_sapling": "Potted Spirit Sapling",
   "block.riccos.potted_void_sapling": "Potted Void Sapling",
-  "block.riccos.void_nylium": "End Nylium"
+  "block.riccos.void_nylium": "End Nylium",
+  "biome.riccos.jacaranda_grove": "Jacaranda Grove",
+  "biome.riccos.beech_forest": "Beech Forest",
+  "biome.riccos.void_forest": "Void Forest"
 }

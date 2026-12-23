@@ -19,6 +19,10 @@ public class BiomiTB implements TerraBlenderApi {
 
 	public static final ResourceKey<Biome> PRATERIA_TRIFOGLI = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "clover_meadow"));
 
+	public static final ResourceKey<Biome> JACARANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "jacaranda_grove"));
+
+	public static final ResourceKey<Biome> FAGGETA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "beech_forest"));
+
 	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
 
 	@Override
@@ -26,19 +30,26 @@ public class BiomiTB implements TerraBlenderApi {
 		Regions.register(new RegioneUliveto(Identifier.fromNamespaceAndPath("riccos", "uliveto"), 2));
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli
 		// (le pianure sono grandi e comuni, quindi lo diventano anche questi due biomi)
-		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "campi"), 2, CAMPI_LAVANDA, false));
+		// le pianure di lavanda diventano foreste di jacaranda con la lavanda a chiazze
+		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "campi"), 2, JACARANDA, false));
+		// metà delle foreste diventa faggeta
+		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)));
 		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "prateria"), 2, PRATERIA_TRIFOGLI, true));
 	}
 
 	/** Una regione uguale al mondo vanilla, dove al posto delle pianure c'è il nostro bioma. */
 	static class Regione extends Region {
 		final ResourceKey<Biome> bioma;
-		final boolean ancheIPrati;
+		final java.util.Set<ResourceKey<Biome>> sorgenti;
 
 		Regione(Identifier id, int peso, ResourceKey<Biome> bioma, boolean ancheIPrati) {
+			this(id, peso, bioma, ancheIPrati ? java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW) : java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
+		}
+
+		Regione(Identifier id, int peso, ResourceKey<Biome> bioma, java.util.Set<ResourceKey<Biome>> sorgenti) {
 			super(id, RegionType.OVERWORLD, peso);
 			this.bioma = bioma;
-			this.ancheIPrati = ancheIPrati;
+			this.sorgenti = sorgenti;
 		}
 
 		@Override
@@ -50,7 +61,7 @@ public class BiomiTB implements TerraBlenderApi {
 			for (var coppia : vanilla) {
 				var p = coppia.getFirst();
 				var b = coppia.getSecond();
-				boolean pianura = b.equals(Biomes.PLAINS) || b.equals(Biomes.SUNFLOWER_PLAINS) || (ancheIPrati && b.equals(Biomes.MEADOW));
+				boolean pianura = sorgenti.contains(b);
 				if (!pianura) { mapper.accept(coppia); continue; }
 				long min = p.weirdness().min(), max = p.weirdness().max(), meta = (min + max) / 2;
 				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),

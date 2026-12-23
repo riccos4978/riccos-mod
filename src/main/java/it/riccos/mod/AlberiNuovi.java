@@ -294,5 +294,40 @@ public final class AlberiNuovi {
 		Natura2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, paloVerde(r.nextLong()), "palo_verde"));
 		Natura2.feature("albero_spirit", (l, r, o) -> piazza(l, o, anime(r.nextLong()), "spirit"));
 		Natura2.feature("albero_void", (l, r, o) -> piazza(l, o, pagoda(r.nextLong()), "void"));
+		// strato di nylium dell'End: una chiazza irregolare sulla pietra dell'End scoperta
+		Natura2.feature("nylium_end", (l, r, o) -> {
+			Block ny = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "void_nylium"));
+			int rag = 4 + r.nextInt(4);
+			boolean fatto = false;
+			for (int x = -rag; x <= rag; x++)
+				for (int z = -rag; z <= rag; z++) {
+					if (x * x + z * z > rag * rag + r.nextInt(rag + 1)) continue;
+					for (int y = 5; y >= -6; y--) {
+						BlockPos p = o.offset(x, y, z);
+						if (l.getBlockState(p).is(net.minecraft.world.level.block.Blocks.END_STONE) && l.getBlockState(p.above()).isAir()) {
+							l.setBlock(p, ny.defaultBlockState(), 2);
+							fatto = true;
+							break;
+						}
+					}
+				}
+			return fatto;
+		});
+		// dove nascono
+		aggiungi("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
+			net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST));
+		aggiungi("faggi_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST,
+			net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST));
+		aggiungi("palo_verde_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
+			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)));
+		aggiungi("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
+		// bosco dell'End sulle isole esterne
+		net.fabricmc.fabric.api.biome.v1.TheEndBiomes.addHighlandsBiome(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
+			Identifier.fromNamespaceAndPath("riccos", "void_forest")), 1.0);
+	}
+
+	static void aggiungi(String n, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(sel, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("riccos", n)));
 	}
 }

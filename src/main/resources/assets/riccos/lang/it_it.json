@@ -2560,5 +2560,8 @@
   "block.riccos.potted_palo_verde_sapling": "Alberello di palo verde in vaso",
   "block.riccos.potted_spirit_sapling": "Alberello delle anime in vaso",
   "block.riccos.potted_void_sapling": "Alberello dell'End in vaso",
-  "block.riccos.void_nylium": "Nylium dell'End"
+  "block.riccos.void_nylium": "Nylium dell'End",
+  "biome.riccos.jacaranda_grove": "Foresta di jacaranda",
+  "biome.riccos.beech_forest": "Faggeta",
+  "biome.riccos.void_forest": "Bosco dell'End"
 }

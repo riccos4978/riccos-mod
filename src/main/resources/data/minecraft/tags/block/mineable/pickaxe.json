@@ -578,6 +578,24 @@
     "riccos:dead_light_blue_coral_block",
     "riccos:dead_orange_coral_block",
     "riccos:desert_rose",
-    "riccos:desert_rose_bud"
+    "riccos:desert_rose_bud",
+    "riccos:rose_quartz_block",
+    "riccos:budding_rose_quartz",
+    "riccos:small_rose_quartz_bud",
+    "riccos:medium_rose_quartz_bud",
+    "riccos:large_rose_quartz_bud",
+    "riccos:rose_quartz_cluster",
+    "riccos:citrine_block",
+    "riccos:budding_citrine",
+    "riccos:small_citrine_bud",
+    "riccos:medium_citrine_bud",
+    "riccos:large_citrine_bud",
+    "riccos:citrine_cluster",
+    "riccos:sapphire_block",
+    "riccos:budding_sapphire",
+    "riccos:small_sapphire_bud",
+    "riccos:medium_sapphire_bud",
+    "riccos:large_sapphire_bud",
+    "riccos:sapphire_cluster"
   ]
 }

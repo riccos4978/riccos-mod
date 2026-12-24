@@ -119,6 +119,8 @@ public class GeodeShapes {
 		Block[] fasi = ame ? new Block[]{Blocks.SMALL_AMETHYST_BUD, Blocks.MEDIUM_AMETHYST_BUD, Blocks.LARGE_AMETHYST_BUD, Blocks.AMETHYST_CLUSTER}
 			: new Block[]{b("small_" + gemma + "_bud"), b("medium_" + gemma + "_bud"), b("large_" + gemma + "_bud"), b(gemma + "_cluster")};
 		int R = 15, H = Math.min(18, alto[0] + 5);
+		// i geodi sono alti fino a 18 blocchi: se toccherebbero la bedrock non si fanno
+		if (o.getY() - H <= l.getMinY() + 5) return false;
 		// nelle grotte allagate niente geode: l'acqua entrerebbe nel guscio e lo riempirebbe a metà
 		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++)
 			if (f.d(x, y, z) < 3 && !l.getFluidState(o.offset(x, y, z)).isEmpty()) return false;

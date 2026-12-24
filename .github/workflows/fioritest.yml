@@ -1,0 +1,44 @@
+name: fioritest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server e locate
+        run: |
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          F=$D/data/t/function/prova.mcfunction
+          printf 'scoreboard objectives add t dummy\nschedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          cat > $F <<'EOF'
+          forceload add 1990 1990 2030 2030
+          fill 1990 99 1990 2030 99 2030 minecraft:grass_block
+          fill 1990 100 1990 2030 110 2030 minecraft:air
+          fill 1990 100 1990 2030 100 2030 minecraft:short_grass
+          place feature riccos:fiori_pianura 2000 100 2000
+          place feature riccos:fiori_pianura 2020 100 2020
+          place feature riccos:fiori_faggeta 2000 100 2020
+          execute store result score #a t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:mallow
+          execute store result score #b t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:mullein
+          execute store result score #c t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:aster
+          execute store result score #d t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:foxglove
+          execute store result score #e t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:columbine
+          execute store result score #f t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:bells_of_ireland
+          tellraw @a [{"text":"FIORI "},{"score":{"name":"#a","objective":"t"}},{"text":" "},{"score":{"name":"#b","objective":"t"}},{"text":" "},{"score":{"name":"#c","objective":"t"}},{"text":" "},{"score":{"name":"#d","objective":"t"}},{"text":" "},{"score":{"name":"#e","objective":"t"}},{"text":" "},{"score":{"name":"#f","objective":"t"}}]
+          setblock 2000 100 2000 riccos:mallow
+          say FINE
+          stop
+          EOF
+          sed -i 's/^          //' $F
+          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -E "\[Server\]|FIORI|ERROR|Exception|Unknown" /tmp/server.log | sort | uniq -c | sort -rn | head -40

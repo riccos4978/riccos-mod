@@ -123,7 +123,7 @@ public final class Costruzione {
 
 	static String categoria(String n) {
 		// prima le eccezioni: cibi con nomi da albero, luci, piante e cristalli con nomi da legno o da pietra
-		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit")) return "cucina";
+		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit|frutto_baobab|succo_baobab")) return "cucina";
 		if (n.matches(".*campfire|candelabro.*|lampadario.*|teschio_candela|(amber|sulfur)_(torch|lantern)")) return "luci";
 		if (n.matches("void_nylium|void_grass|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen|soul_grass|tall_soul_grass|barnacles|prickly_pear|desert_rose.*|ocotillo|agave|flowering_agave|ciclamino|cisto|iris|rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard")) return "natura";
 		if (n.matches(".*_shutter|cancello_largo_.*|.*(jacaranda|beech|palo_verde|spirit|void).*")) return "legna";
@@ -242,7 +242,7 @@ public final class Costruzione {
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
-		"sale|farina|impasto.*|pomodoro|rotten_tomato|cipolla|lattuga|riso|riso_cotto|mirtilli|fragole|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
+		"sale|farina|impasto.*|frutto_baobab|pomodoro|rotten_tomato|cipolla|lattuga|riso|riso_cotto|mirtilli|fragole|fetta_formaggio|forma_formaggio|straw|tree_bark|raw_pasta|pie_crust|milk_bottle",
 		"(cooked_)?(bacon|chicken_cuts|cod_slice|salmon_slice|mutton_chops)|ham|smoked_ham|minced_beef|beef_patty|pumpkin_slice|bread_slice|fiore_secco_.*",
 		"cassa_.*|.*crate.*|sacco_riso|.*_bag|rice_bale",
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",

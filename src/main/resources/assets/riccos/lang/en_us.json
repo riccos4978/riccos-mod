@@ -2640,5 +2640,7 @@
   "block.riccos.potted_ciclamino": "Potted Cyclamen",
   "block.riccos.potted_iris": "Potted Iris",
   "block.riccos.potted_agave": "Potted Agave",
-  "block.riccos.palo_verde_flowering_leaves": "Flowering Palo Verde Leaves"
+  "block.riccos.palo_verde_flowering_leaves": "Flowering Palo Verde Leaves",
+  "block.riccos.frutto_baobab": "Baobab Fruit",
+  "item.riccos.succo_baobab": "Baobab Juice"
 }

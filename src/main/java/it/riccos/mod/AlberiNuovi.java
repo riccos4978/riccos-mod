@@ -329,6 +329,12 @@ public final class AlberiNuovi {
 			else if (dist.containsKey(p) && libero(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))
 				l.setBlock(p, (e.getValue() == 'G' ? fiorite : foglie).defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
+		if (largo) {   // qualche frutto appeso sotto la cupola
+			Block frutto = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "frutto_baobab"));
+			for (var e : m.entrySet())
+				if (e.getValue() == 'F' && f.r.nextInt(12) == 0 && l.getBlockState(e.getKey()).is(foglie) && l.isEmptyBlock(e.getKey().below()))
+					l.setBlock(e.getKey().below(), frutto.defaultBlockState(), 3);
+		}
 		return true;
 	}
 

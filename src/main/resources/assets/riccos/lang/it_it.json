@@ -2590,5 +2590,7 @@
   "block.riccos.potted_ciclamino": "Ciclamino in vaso",
   "block.riccos.potted_iris": "Iris in vaso",
   "block.riccos.potted_agave": "Agave in vaso",
-  "block.riccos.palo_verde_flowering_leaves": "Foglie fiorite di palo verde"
+  "block.riccos.palo_verde_flowering_leaves": "Foglie fiorite di palo verde",
+  "block.riccos.frutto_baobab": "Frutto del baobab",
+  "item.riccos.succo_baobab": "Succo di baobab"
 }

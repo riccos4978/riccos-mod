@@ -32,6 +32,9 @@
   },
   "tipo=10": {
    "model": "riccos:block/bottiglia/milk_bottle"
+  },
+  "tipo=12": {
+   "model": "riccos:block/bottiglia/succo_baobab"
   }
  }
 }

@@ -57,6 +57,43 @@ public final class Cucina3 {
 	static final List<Item> TAB = new ArrayList<>();
 	public static Block PENTOLA_POI_DUMMY;
 
+	/** Frutto del baobab: pende sotto le foglie del baobab; se le foglie sopra spariscono, cade. */
+	public static class FruttoBaobab extends Block {
+		static final net.minecraft.world.phys.shapes.VoxelShape FORMA = Block.box(5, 2, 5, 11, 16, 11);
+
+		public FruttoBaobab(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		static boolean foglia(net.minecraft.world.level.block.state.BlockState s) {
+			return s.is(BuiltInRegistries.BLOCK.getValue(id("baobab_leaves")));
+		}
+
+		@Override
+		protected boolean canSurvive(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos p) {
+			return foglia(l.getBlockState(p.above()));
+		}
+
+		@Override
+		protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.LevelReader l,
+				net.minecraft.world.level.ScheduledTickAccess t, net.minecraft.core.BlockPos p, net.minecraft.core.Direction d, net.minecraft.core.BlockPos q,
+				net.minecraft.world.level.block.state.BlockState qs, net.minecraft.util.RandomSource r) {
+			return d == net.minecraft.core.Direction.UP && !canSurvive(s, l, p) ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : s;
+		}
+
+		@Override
+		protected net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter g,
+				net.minecraft.core.BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+			return FORMA;
+		}
+
+		@Override
+		protected net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter g,
+				net.minecraft.core.BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+			return net.minecraft.world.phys.shapes.Shapes.empty();
+		}
+	}
+
 	static Item.Properties ip(String n) {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
 	}
@@ -381,6 +418,10 @@ public final class Cucina3 {
 		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F, bott);
 		Item sFra = bevanda("succo_fragole", 1.5F, 1.5F, bott);
 		Item sCar = bevanda("succo_carota", 1.5F, 1.5F, bott);
+		// frutto del baobab (si mangia anche crudo; si rimette appeso sotto le foglie del baobab) e il suo succo
+		Block fruttoB = blocco("frutto_baobab", new FruttoBaobab(pr("frutto_baobab", net.minecraft.world.level.block.Blocks.COCOA).noCollision()));
+		Item fruttoI = reg("frutto_baobab", new net.minecraft.world.item.BlockItem(fruttoB, ip("frutto_baobab").food(cibo(1.5F, 1.5F)).useBlockDescriptionPrefix()));
+		Item sBao = bevanda("succo_baobab", 2, 2, bott);
 		Item vetro = bott;
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.MELON_SLICE), Cucina.di(Items.SUGAR)), vetro, sAng, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.APPLE), Cucina.di(Items.APPLE), Cucina.di(Items.SUGAR)), vetro, sMel, 1, 200));
@@ -389,6 +430,7 @@ public final class Cucina3 {
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(mirtilli), Cucina.di(Items.SUGAR)), vetro, sMir, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(fragole), Cucina.di(fragole), Cucina.di(fragole), Cucina.di(Items.SUGAR)), vetro, sFra, 1, 200));
 		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.CARROT), Cucina.di(Items.SUGAR)), vetro, sCar, 1, 200));
+		P.add(new Cucina.RicettaPentola(List.of(Cucina.di(fruttoI), Cucina.di(fruttoI), Cucina.di(fruttoI), Cucina.di(Items.SUGAR)), vetro, sBao, 1, 200));
 
 		// panini al tagliere: 2 pani + fetta di formaggio + carne cotta -> 2
 		var T = Cucina.TAGLIERE;

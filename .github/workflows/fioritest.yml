@@ -53,4 +53,4 @@ jobs:
           EOF
           sed -i 's/^          //' $F
           RICCOS_FIORI=1 timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
-          grep -E "Server\]|MACCHIA|  NO |ERROR|Exception|Unknown|place" /tmp/server.log | head -60
+          grep -E "Server\]|MACCHIA|  NO |  SI |ERROR|Exception|Unknown|place" /tmp/server.log | head -60

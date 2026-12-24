@@ -166,7 +166,10 @@ public final class NewFlowers {
 			if (f instanceof net.minecraft.world.level.block.DoublePlantBlock) {
 				if (!l.isEmptyBlock(p.above())) continue;
 				net.minecraft.world.level.block.DoublePlantBlock.placeAt(l, f.defaultBlockState(), p, 2);
-			} else l.setBlock(p, f.defaultBlockState(), 2);
+			} else {
+				boolean ok = l.setBlock(p, f.defaultBlockState(), 2);
+				if (debug) System.out.println("  SI " + p + " ok=" + ok + " ora=" + l.getBlockState(p));
+			}
 			fatto = true;
 		}
 		return fatto;

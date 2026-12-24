@@ -117,12 +117,38 @@ public final class NewTrees {
 	static Forma drawnShape(String woodSet, long s) {
 		Forma f = new Forma(s);
 		var l = forme(woodSet);
-		for (var e : l.get(f.r.nextInt(l.size())).entrySet()) {
+		Map<BlockPos, String> scelta = l.get(f.r.nextInt(l.size()));
+		if (woodSet.equals("beech")) scelta = faggioGrande(scelta, f.r);
+		for (var e : scelta.entrySet()) {
 			BlockPos p = e.getKey(); String t = e.getValue();
 			if (t.startsWith("L")) f.log(p.getX(), p.getY(), p.getZ(), t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
 			else f.v.putIfAbsent(p, t.charAt(0));
 		}
 		return f;
+	}
+
+	/**
+	 * Faggio più imponente: il tronco si allunga di 2 blocchi (tutto quello dal terzo strato in su sale di 2)
+	 * e la chioma si infittisce, con foglie in più attaccate di lato e sotto a quelle disegnate.
+	 */
+	static Map<BlockPos, String> faggioGrande(Map<BlockPos, String> forma, Random r) {
+		Map<BlockPos, String> m = new HashMap<>();
+		for (var e : forma.entrySet()) {
+			BlockPos p = e.getKey();
+			if (p.getY() >= 2) m.put(p.above(2), e.getValue()); else m.put(p, e.getValue());
+			if (p.getY() == 2 && e.getValue().equals("Ly")) { m.put(p, "Ly"); m.put(p.above(), "Ly"); }
+		}
+		java.util.List<BlockPos> foglie = new java.util.ArrayList<>();
+		for (var e : m.entrySet()) if (e.getValue().equals("F")) foglie.add(e.getKey());
+		int minimo = Integer.MAX_VALUE;
+		for (BlockPos q : foglie) minimo = Math.min(minimo, q.getY());
+		for (BlockPos q : foglie)
+			for (Direction d : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN}) {
+				BlockPos v = q.relative(d);
+				if (m.containsKey(v) || v.getY() < minimo || r.nextFloat() >= 0.35F) continue;
+				m.put(v, "F");
+			}
+		return m;
 	}
 
 	// ---------------- forme ----------------

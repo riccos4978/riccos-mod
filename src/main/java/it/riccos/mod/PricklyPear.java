@@ -35,7 +35,7 @@ public class PricklyPear {
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos p) {
-			return s.is(BlockTags.SAND) || s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GRASS_BLOCK);
+			return s.is(BlockTags.SAND) || s.is(BlockTags.TERRACOTTA) || s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GRASS_BLOCK);
 		}
 
 		@Override
@@ -74,10 +74,10 @@ public class PricklyPear {
 			out.accept(PALA); out.accept(ig); out.accept(ir);
 		});
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> out.accept(FRUTTO));
-		// fichi d'India nel deserto e, più radi, nell'uliveto
+		// fichi d'India nelle badlands (mesa) e nella macchia di palo verde e, più radi, nell'uliveto
 		var uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("olive_grove"));
-		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT,
-				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("palo_verde_scrub"))),
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS).or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(
+				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("palo_verde_scrub")))),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("patch_prickly_pear")));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(uliveto),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("patch_prickly_pear_uliveto")));

@@ -183,7 +183,9 @@
    "riccos:faggeta_foglie_secche",
    "riccos:ciclamini_faggeta",
    "riccos:sottobosco_faggeta",
-   "riccos:tronchi_caduti_beech"
+   "riccos:tronchi_caduti_beech",
+   "riccos:massi_faggeta",
+   "riccos:sassi_faggeta"
   ],
   [
    "minecraft:freeze_top_layer"

@@ -186,6 +186,9 @@ public final class NewFlowers {
 		gruppo("fiori_prati_alti", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);
 		gruppo("garofani_monti", terra, new String[]{"wild_carnation"}, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW);
 		gruppo("fiori_foresta_fiorita", terra, new String[]{"lime_tulip", "blue_tulip", "green_gladiolus", "morning_glory"}, Biomes.FLOWER_FOREST);
+		// lavanda alta a ciuffi sotto le jacarande, insieme a quella bassa
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(b("jacaranda_grove")), GenerationStep.Decoration.VEGETAL_DECORATION,
+			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lavanda_alta_jacarande")));
 		gruppo("orchidee_verdi", terra, new String[]{"green_orchid"}, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
 		// lanterna delle anime: nel Nether non c'è "superficie", quindi cerca il pavimento della valle scendendo
 		Nature2.feature("lanterne_anime", (l, r, o) -> {

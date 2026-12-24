@@ -8,6 +8,10 @@
     "minecraft:plains",
     "minecraft:sunflower_plains",
     "minecraft:meadow",
-    "riccos:olive_grove"
+    "riccos:olive_grove",
+    "riccos:beech_forest",
+    "riccos:jacaranda_grove",
+    "riccos:clover_meadow",
+    "riccos:lavender_fields"
   ]
 }

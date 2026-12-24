@@ -151,26 +151,37 @@ public final class Building {
 	}
 
 	/** Gruppi di ogni scheda, nell'ordine in cui compaiono: in costruzione prima i blocchi colorati, poi quelli nuovi. */
+	/** Set di un materiale in ordine: grezzo, levigato, mattoni, cesellato, colonna; ogni blocco seguito da scale, lastra e muretto. */
+	static String set(String m, String grezzo) {
+		return String.join("|", grezzo, m + "_stairs", m + "_slab", m + "_wall",
+			"polished_" + m, "polished_" + m + "_stairs", "polished_" + m + "_slab", "polished_" + m + "_wall",
+			m + "_bricks", m + "_brick_stairs", m + "_brick_slab", m + "_brick_wall", "cracked_" + m + "_bricks", "chiseled_" + m + "(_bricks)?",
+			"smooth_" + m, "smooth_" + m + "_stairs", "smooth_" + m + "_slab", "smooth_" + m + "_wall", "cut_" + m + "_stairs", "cut_" + m + "_slab", "cut_" + m + "_wall",
+			m + "_pillar");
+	}
+
+	/**
+	 * Costruzione: un gruppo per materiale, come nella scheda dei colorati (prima tutte le pietre vanilla, poi quelle di grotta,
+	 * le gemme, il deserto, il Nether, il mare, il fango), e dentro ogni gruppo blocco, scale, lastra, muretto.
+	 */
 	static final String[] GRUPPI_COSTRUZIONE = {
-		// pietre nell'ordine di vanilla (granito, diorite, andesite), poi le pietre di grotta e del deserto
-		"granite_brick.*|diorite_brick.*|andesite_brick.*",
-		"dripstone_(stairs|slab|wall)|polished_dripstone.*|dripstone_brick.*|jade|jade_(stairs|slab|wall)|polished_jade.*|jade_brick.*|polished_lapis.*|lapis_brick.*|polished_salt.*|salt_brick.*|porphyry|porphyry_(stairs|slab|wall)|polished_porphyry.*|porphyry_brick.*|olivine|olivine_(stairs|slab|wall)|polished_olivine.*|olivine_brick.*|polished_amethyst.*|amethyst_brick.*|polished_citrine.*|citrine_brick.*|polished_rose_quartz.*|rose_quartz_brick.*|polished_sapphire.*|sapphire_brick.*",
-		"sandstone_brick.*|red_sandstone_brick.*",
-		"basalt_brick.*",
-		"(dark_prismarine_brick.*|polished_dark_prismarine.*|smooth_dark_prismarine.*)",
-		// fango e argilla
-		"polished_packed_mud.*|chiseled_mud_bricks",
-		"ferruginous_mud|packed_ferruginous_mud|ferruginous_mud_brick.*",
-		"clay_brick.*",
-		// ambra e vetri
-		"amber_(block|stairs|slab|wall)|polished_amber.*|amber_brick.*", "amber_glass|amber_glass_pane",
+		set("stone", "stone"), set("granite", "granite"), set("diorite", "diorite"), set("andesite", "andesite"),
+		set("deepslate", "deepslate"), set("tuff", "tuff"), set("dripstone", "dripstone"),
+		set("jade", "jade"), set("lapis", "lapis"), set("salt", "salt"), set("porphyry", "porphyry"), set("olivine", "olivine"),
+		set("amethyst", "amethyst"), set("citrine", "citrine"), set("rose_quartz", "rose_quartz"), set("sapphire", "sapphire"),
+		set("amber", "amber_block") + "|amber_glass|amber_glass_pane",
+		set("sandstone", "sandstone"), set("red_sandstone", "red_sandstone"),
+		set("netherrack", "netherrack"), set("basalt", "basalt"), set("blackstone", "blackstone"), set("cinnabar", "cinnabar"), set("sulfur", "sulfur"),
+		set("end_stone", "end_stone") + "|purpur_wall",
+		set("quartz", "quartz") + "|quartz_brick_(stairs|slab|wall)",
+		"prismarine_pillar|prismarine_brick_wall|" + set("dark_prismarine", "dark_prismarine"),
+		set("mud", "mud") + "|packed_mud_(stairs|slab|wall)|polished_packed_mud.*|chiseled_mud_bricks",
+		"ferruginous_mud|packed_ferruginous_mud|" + set("ferruginous_mud", "ferruginous_mud"),
+		set("clay", "clay"),
+		".*cut_copper_wall",
 		"gridded_glass|gridded_glass_pane|tinted_glass_pane|tinted_gridded_glass|tinted_gridded_glass_pane",
-		// colonne nell'ordine delle pietre vanilla
-		"stone_pillar|granite_pillar|diorite_pillar|andesite_pillar|deepslate_pillar|tuff_pillar|dripstone_pillar|sandstone_pillar|red_sandstone_pillar|mud_pillar|ferruginous_mud_pillar|prismarine_pillar|blackstone_pillar|end_stone_pillar|cinnabar_pillar|sulfur_pillar|jade_pillar|lapis_pillar|salt_pillar|porphyry_pillar|olivine_pillar|amethyst_pillar|amber_pillar",
-		// scale, lastre e muretti che mancavano in vanilla, nell'ordine dei materiali vanilla
-		"(stone|smooth_stone)_(stairs|slab|wall)|polished_(granite|diorite|andesite)_wall|deepslate_(stairs|slab|wall)|(cut_|smooth_)?(red_)?sandstone_(stairs|slab|wall)|(prismarine_brick|dark_prismarine)_wall|netherrack_(stairs|slab|wall)|end_stone_(stairs|slab|wall)|purpur_wall|(smooth_)?quartz(_brick)?_(stairs|slab|wall)|cut_copper_wall|exposed_cut_copper_wall|weathered_cut_copper_wall|oxidized_cut_copper_wall|waxed_cut_copper_wall|waxed_exposed_cut_copper_wall|waxed_weathered_cut_copper_wall|waxed_oxidized_cut_copper_wall|packed_mud_(stairs|slab|wall)|salt_(stairs|slab|wall)|thatch_(stairs|slab|wall)",
-		".*_(stairs|slab|wall)",
-		"sabuulum_slate|thatch.*|straw_bale"};
+		"thatch|thatch_stairs|thatch_slab|thatch_wall|straw_bale|sabuulum_slate",
+		".*_(stairs|slab|wall)"};
 	/** Scheda dei colorati: pannelli, tegole, terracotta, mattoni di terracotta, mattoni, mattoni di fango, cemento. */
 	static final String[] GRUPPI_COLORATI = {
 		"terracotta_panels|" + COLORATI.replace(".*", "terracotta_panels"),
@@ -204,35 +215,47 @@ public final class Building {
 		"charcoal_(?!stump).*",
 		"(stripped_)?hollow_.*",
 		"segheria", ".*_stump", "carved_.*", ".*_shutter", "cancello_largo_.*"};
+	/**
+	 * Natura, dal basso in alto: terra, erba e cespugli, fiori piccoli per colore, fiori a tappeto, fiori e piante alti,
+	 * piante del deserto, ortaggi selvatici, funghi, mare, Nether, End, gemme, poi cocco e falci.
+	 */
 	static final String[] GRUPPI_NATURA = {
-		"camomilla|lavanda|lavanda_alta|stella_alpina|onion_flower|yellow_orchid|pink_orchid|white_orchid|fiore_deserto_.*|yellow_cactus_flower|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
+		"rich_soil.*|organic_compost|ferruginous_dirt|salgemma|volcanic_ash|suspicious_dirt|suspicious_end_stone",
+		".*_shrub|.*_moss_block|.*_moss_carpet|foglie_secche_.*|.*_pebbles|nido_gallina",
+		// fiori piccoli per colore: bianchi, gialli, arancioni, rossi, rosa, viola, blu, verdi, neri
+		"camomilla|stella_alpina|white_orchid|fiore_deserto_bianco|onion_flower|pale_lily_of_the_valley|pale_bellflower|moonbloom"
+			+ "|yellow_orchid|yellow_cactus_flower|helenium|mullein|spurge|sea_daffodil"
+			+ "|calendula|fiore_deserto_arancio"
+			+ "|wild_carnation|rhododendron"
+			+ "|pink_orchid|fiore_deserto_rosa|ciclamino|cisto|mallow|rose_of_jericho"
+			+ "|lavanda|iris|aster|crocus|thistle|foxglove|morning_glory"
+			+ "|columbine|forget_me_not|borage|blue_tulip"
+			+ "|lime_tulip|green_gladiolus|green_orchid|bells_of_ireland"
+			+ "|black_iris|black_tulip|black_hollyhock",
 		"clovers|fiori_.*|flowering_vines",
+		"lavanda_alta|tifa|ninfea_fiorita|glicine.*|baccello_glicine",
+		"prickly_pear|desert_rose.*|agave|flowering_agave|aloe|ocotillo",
 		"wild_.*",
-		"rich_soil.*|organic_compost|ferruginous_dirt|salgemma",
 		// funghi: piccoli, tappeti, a mensola, colonie, blocchi giganti
 		"porcini|green_russula|saffron_milk_cap|chanterelle",
 		"red_mushroom_carpet|brown_mushroom_carpet|porcini_carpet|chanterelle_carpet|cremino_carpet|prugnolo_carpet",
 		"banded_shelf_fungus|golden_shelf_fungus|pale_shelf_mushroom|fungo_mensola.*",
 		"brown_mushroom_colony|red_mushroom_colony",
 		"porcini_block|green_russula_block|saffron_milk_cap_block|chanterelle_block",
-		"nido_gallina", "foglie_secche_.*", ".*_moss_block|.*_moss_carpet", ".*_shrub", ".*_pebbles",
-		"coconut|coconut_slice",
-		// coralli: prima i vivi poi i morti, per ognuno corallo, ventaglio, blocco
+		// mare: coralli vivi e morti (corallo, ventaglio, blocco), spugne, ricci, balani
 		"lime_coral|green_coral|turquoise_coral|light_blue_coral|orange_coral",
 		"lime_coral_fan|green_coral_fan|turquoise_coral_fan|light_blue_coral_fan|orange_coral_fan",
 		"lime_coral_block|green_coral_block|turquoise_coral_block|light_blue_coral_block|orange_coral_block",
 		"dead_lime_coral|dead_green_coral|dead_turquoise_coral|dead_light_blue_coral|dead_orange_coral",
 		"dead_lime_coral_fan|dead_green_coral_fan|dead_turquoise_coral_fan|dead_light_blue_coral_fan|dead_orange_coral_fan",
 		"dead_lime_coral_block|dead_green_coral_block|dead_turquoise_coral_block|dead_light_blue_coral_block|dead_orange_coral_block",
-		"ciclamino|cisto|iris|rhododendron",
-		"aloe|crocus|sea_daffodil|foxglove|wild_carnation|columbine|mallow|mullein|thistle|calendula|pale_bellflower|pale_lily_of_the_valley|black_iris|black_tulip|black_hollyhock|spurge|bells_of_ireland|lime_tulip|green_gladiolus|green_orchid|morning_glory|aster|forget_me_not|blue_tulip|borage|moonbloom|soul_lanternflower|helenium|rose_of_jericho",
-		"sea_urchin|.*_sea_sponge",
-		"prickly_pear|ocotillo|agave|flowering_agave|desert_rose.*",
-		"barnacles",
-		"soul_grass|tall_soul_grass",
+		".*_sea_sponge|sea_urchin|barnacles",
+		"soul_grass|tall_soul_grass|soul_lanternflower",
 		"void_nylium|void_grass|starry_moss_block|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen",
-		"rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard",
-		"suspicious_dirt|suspicious_end_stone|volcanic_ash",
+		"citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard",
+		"rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard",
+		"sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard",
+		"coconut|coconut_slice",
 		"falce_rame|falce_ferro|falce_oro|falce_diamante|falce_netherite"};
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello_paglia", "modello_corona|corona_.*",

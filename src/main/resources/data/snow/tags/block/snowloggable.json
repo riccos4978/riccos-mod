@@ -1,0 +1,269 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "riccos:agave",
+      "required": false
+    },
+    {
+      "id": "riccos:aloe",
+      "required": false
+    },
+    {
+      "id": "riccos:aster",
+      "required": false
+    },
+    {
+      "id": "riccos:bells_of_ireland",
+      "required": false
+    },
+    {
+      "id": "riccos:black_hollyhock",
+      "required": false
+    },
+    {
+      "id": "riccos:black_iris",
+      "required": false
+    },
+    {
+      "id": "riccos:black_tulip",
+      "required": false
+    },
+    {
+      "id": "riccos:blue_tulip",
+      "required": false
+    },
+    {
+      "id": "riccos:borage",
+      "required": false
+    },
+    {
+      "id": "riccos:calendula",
+      "required": false
+    },
+    {
+      "id": "riccos:chamomile",
+      "required": false
+    },
+    {
+      "id": "riccos:chanterelle",
+      "required": false
+    },
+    {
+      "id": "riccos:columbine",
+      "required": false
+    },
+    {
+      "id": "riccos:crocus",
+      "required": false
+    },
+    {
+      "id": "riccos:cyclamen",
+      "required": false
+    },
+    {
+      "id": "riccos:desert_rose",
+      "required": false
+    },
+    {
+      "id": "riccos:edelweiss",
+      "required": false
+    },
+    {
+      "id": "riccos:end_bellflower",
+      "required": false
+    },
+    {
+      "id": "riccos:flowering_agave",
+      "required": false
+    },
+    {
+      "id": "riccos:forget_me_not",
+      "required": false
+    },
+    {
+      "id": "riccos:foxglove",
+      "required": false
+    },
+    {
+      "id": "riccos:green_gladiolus",
+      "required": false
+    },
+    {
+      "id": "riccos:green_orchid",
+      "required": false
+    },
+    {
+      "id": "riccos:green_russula",
+      "required": false
+    },
+    {
+      "id": "riccos:helenium",
+      "required": false
+    },
+    {
+      "id": "riccos:iris",
+      "required": false
+    },
+    {
+      "id": "riccos:lavender",
+      "required": false
+    },
+    {
+      "id": "riccos:lime_tulip",
+      "required": false
+    },
+    {
+      "id": "riccos:mallow",
+      "required": false
+    },
+    {
+      "id": "riccos:moonbloom",
+      "required": false
+    },
+    {
+      "id": "riccos:morning_glory",
+      "required": false
+    },
+    {
+      "id": "riccos:mullein",
+      "required": false
+    },
+    {
+      "id": "riccos:onion_flower",
+      "required": false
+    },
+    {
+      "id": "riccos:orange_desert_flower",
+      "required": false
+    },
+    {
+      "id": "riccos:orange_shrub",
+      "required": false
+    },
+    {
+      "id": "riccos:pale_bellflower",
+      "required": false
+    },
+    {
+      "id": "riccos:pale_lily_of_the_valley",
+      "required": false
+    },
+    {
+      "id": "riccos:pink_desert_flower",
+      "required": false
+    },
+    {
+      "id": "riccos:pink_orchid",
+      "required": false
+    },
+    {
+      "id": "riccos:porcini",
+      "required": false
+    },
+    {
+      "id": "riccos:rhododendron",
+      "required": false
+    },
+    {
+      "id": "riccos:rockrose",
+      "required": false
+    },
+    {
+      "id": "riccos:rose_of_jericho",
+      "required": false
+    },
+    {
+      "id": "riccos:saffron_milk_cap",
+      "required": false
+    },
+    {
+      "id": "riccos:sea_daffodil",
+      "required": false
+    },
+    {
+      "id": "riccos:soul_grass",
+      "required": false
+    },
+    {
+      "id": "riccos:soul_lanternflower",
+      "required": false
+    },
+    {
+      "id": "riccos:spurge",
+      "required": false
+    },
+    {
+      "id": "riccos:thistle",
+      "required": false
+    },
+    {
+      "id": "riccos:void_eye",
+      "required": false
+    },
+    {
+      "id": "riccos:void_grass",
+      "required": false
+    },
+    {
+      "id": "riccos:white_desert_flower",
+      "required": false
+    },
+    {
+      "id": "riccos:white_orchid",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_beetroots",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_cabbages",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_carnation",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_carrots",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_lettuce_patch",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_onion_patch",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_onions",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_potatoes",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_tomato_patch",
+      "required": false
+    },
+    {
+      "id": "riccos:wild_tomatoes",
+      "required": false
+    },
+    {
+      "id": "riccos:yellow_cactus_flower",
+      "required": false
+    },
+    {
+      "id": "riccos:yellow_orchid",
+      "required": false
+    },
+    {
+      "id": "riccos:yellow_shrub",
+      "required": false
+    }
+  ]
+}

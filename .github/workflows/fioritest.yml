@@ -34,8 +34,20 @@ jobs:
           execute store result score #d t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:foxglove
           execute store result score #e t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:columbine
           execute store result score #f t run fill 1990 100 1990 2030 101 2030 minecraft:air replace riccos:bells_of_ireland
-          tellraw @a [{"text":"FIORI "},{"score":{"name":"#a","objective":"t"}},{"text":" "},{"score":{"name":"#b","objective":"t"}},{"text":" "},{"score":{"name":"#c","objective":"t"}},{"text":" "},{"score":{"name":"#d","objective":"t"}},{"text":" "},{"score":{"name":"#e","objective":"t"}},{"text":" "},{"score":{"name":"#f","objective":"t"}}]
+          execute if score #a t matches 1.. run say mallow_SI
+          execute unless score #a t matches 1.. run say mallow_NO
+          execute if score #b t matches 1.. run say mullein_SI
+          execute unless score #b t matches 1.. run say mullein_NO
+          execute if score #c t matches 1.. run say aster_SI
+          execute unless score #c t matches 1.. run say aster_NO
+          execute if score #d t matches 1.. run say foxglove_SI
+          execute unless score #d t matches 1.. run say foxglove_NO
+          execute if score #e t matches 1.. run say columbine_SI
+          execute unless score #e t matches 1.. run say columbine_NO
+          execute if score #f t matches 1.. run say bells_SI
+          execute unless score #f t matches 1.. run say bells_NO
           setblock 2000 100 2000 riccos:mallow
+          execute if block 2000 100 2000 riccos:mallow run say SETBLOCK_SI
           say FINE
           stop
           EOF

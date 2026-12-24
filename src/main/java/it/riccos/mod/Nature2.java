@@ -175,6 +175,12 @@ public final class Nature2 {
 		feature("massi_comuni", Nature2::massiComuni);
 		feature("terra_ferruginosa", Nature2::ferruginosa);
 		feature("tronchi_cavi", Nature2::tronchiCavi);
+		// sottobosco fitto delle foreste nuove: erba, felci, cespugli, erba alta e foglie secche per terra
+		feature("sottobosco_faggeta", (l, r, o) -> sottoboscoFitto(l, r, o, true));
+		feature("sottobosco_jacarande", (l, r, o) -> sottoboscoFitto(l, r, o, false));
+		// alberi caduti dei legni nuovi (poi tronchi_cavi ne svuota una parte, come per quelli vanilla)
+		for (String legno : new String[] {"beech", "jacaranda", "olive"})
+			feature("tronchi_caduti_" + legno, (l, r, o) -> troncoCaduto(l, r, o, registerBlock(legno + "_log")));
 		feature("coralli_nuovi", Nature2::coralli);
 		feature("foglie_verdi", Nature2::foglieVerdi);
 		feature("campo_lavanda_pieno", Nature2::campoLavanda);
@@ -527,6 +533,48 @@ public final class Nature2 {
 	}
 
 	/** Il 70% dei tronchi caduti diventa tronco cavo (stessa specie, stesso verso). */
+
+	/** Tanta erba bassa, felci, cespugli, qualche ciuffo d'erba alta e (in faggeta) tappeti di foglie secche, sotto e tra gli alberi. */
+	private static boolean sottoboscoFitto(WorldGenLevel l, RandomSource r, BlockPos o, boolean foglie) {
+		boolean fatto = false;
+		for (int i = 0; i < 48; i++) {
+			BlockPos p = o.offset(r.nextInt(15) - 7, r.nextInt(5) - 2, r.nextInt(15) - 7);
+			if (!l.isEmptyBlock(p) || !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK) && !l.getBlockState(p.below()).is(Blocks.PODZOL)) continue;
+			int t = r.nextInt(100);
+			if (foglie && t < 22) l.setBlock(p, Blocks.LEAF_LITTER.defaultBlockState()
+				.setValue(BlockStateProperties.SEGMENT_AMOUNT, 1 + r.nextInt(4))
+				.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)), 2);
+			else if (t < 60) l.setBlock(p, Blocks.SHORT_GRASS.defaultBlockState(), 2);
+			else if (t < 75) l.setBlock(p, Blocks.FERN.defaultBlockState(), 2);
+			else if (t < 87) l.setBlock(p, Blocks.BUSH.defaultBlockState(), 2);
+			else if (l.isEmptyBlock(p.above())) net.minecraft.world.level.block.DoublePlantBlock.placeAt(l,
+				(r.nextBoolean() ? Blocks.TALL_GRASS : Blocks.LARGE_FERN).defaultBlockState(), p, 2);
+			fatto = true;
+		}
+		return fatto;
+	}
+
+	/** Albero caduto: un tronco sdraiato di 4-6 blocchi appoggiato a terra, con un po' di muschio o funghi sopra. */
+	private static boolean troncoCaduto(WorldGenLevel l, RandomSource r, BlockPos o, Block log) {
+		BlockPos base = groundAt(l, o);
+		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+		int lun = 4 + r.nextInt(3);
+		java.util.List<BlockPos> posti = new java.util.ArrayList<>();
+		for (int i = 0; i < lun; i++) {
+			BlockPos q = base.relative(d, i);
+			BlockState qui = l.getBlockState(q), sotto = l.getBlockState(q.below());
+			if (!(qui.isAir() || qui.canBeReplaced()) || !sotto.isFaceSturdy(l, q.below(), Direction.UP) || sotto.is(BlockTags.LOGS) || sotto.is(BlockTags.LEAVES)) return false;
+			posti.add(q);
+		}
+		for (BlockPos q : posti) {
+			if (l.getBlockState(q.above()).getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock) l.setBlock(q.above(), Blocks.AIR.defaultBlockState(), 2);
+			l.setBlock(q, log.defaultBlockState().setValue(BlockStateProperties.AXIS, d.getAxis()), 2);
+			if (l.isEmptyBlock(q.above()) && r.nextInt(3) == 0)
+				l.setBlock(q.above(), (r.nextInt(3) == 0 ? Blocks.BROWN_MUSHROOM : Blocks.MOSS_CARPET).defaultBlockState(), 2);
+		}
+		return true;
+	}
+
 	private static boolean tronchiCavi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 		// niente tronchi cavi nei chunk con villaggi o altre strutture a jigsaw: lì i tronchi orizzontali sono travi delle case
@@ -561,6 +609,13 @@ public final class Nature2 {
 						if (!sotto.isAir() && !sotto.is(BlockTags.LOGS) && !sotto.is(BlockTags.LEAVES) && sotto.isFaceSturdy(l, q.below(), Direction.UP)) appoggiati++;
 					}
 					if (appoggiati * 4 < tronco.size() * 3) break;
+					// i tronchi sdraiati attaccati a un tronco in piedi sono radici o rami dell'albero (faggi, alberi nuovi): restano normali
+					boolean attaccato = false;
+					for (BlockPos q : tronco) for (Direction d : Direction.values()) {
+						BlockState v = l.getBlockState(q.relative(d));
+						if (v.is(s.getBlock()) && v.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y) attaccato = true;
+					}
+					if (attaccato) break;
 					long h = (inizio.asLong() * 0x9E3779B97F4A7C15L) ^ l.getSeed();
 					if (Math.floorMod(h >>> 17, 100) >= 70) break;
 					for (BlockPos q : tronco) {

@@ -192,7 +192,9 @@
    "riccos:campo_lavanda",
    "riccos:petali_jacaranda",
    "riccos:iris_jacarande",
-   "riccos:lavanda_jacarande"
+   "riccos:lavanda_jacarande",
+   "riccos:sottobosco_jacarande",
+   "riccos:tronchi_caduti_jacaranda"
   ],
   [
    "minecraft:freeze_top_layer"

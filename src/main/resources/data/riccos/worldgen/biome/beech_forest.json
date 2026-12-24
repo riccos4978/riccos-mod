@@ -181,7 +181,9 @@
    "minecraft:patch_sugar_cane",
    "minecraft:patch_firefly_bush_near_water",
    "riccos:faggeta_foglie_secche",
-   "riccos:ciclamini_faggeta"
+   "riccos:ciclamini_faggeta",
+   "riccos:sottobosco_faggeta",
+   "riccos:tronchi_caduti_beech"
   ],
   [
    "minecraft:freeze_top_layer"

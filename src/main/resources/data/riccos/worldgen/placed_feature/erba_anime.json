@@ -1,0 +1,12 @@
+{
+ "feature": "riccos:erba_anime",
+ "placement": [
+  {
+   "type": "minecraft:count_on_every_layer",
+   "count": 4
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

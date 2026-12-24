@@ -2574,5 +2574,8 @@
   "block.riccos.void_eye": "Occhio del vuoto",
   "block.riccos.void_vines": "Liane del vuoto",
   "block.riccos.void_vines_plant": "Liane del vuoto",
-  "block.riccos.end_lichen": "Lichene della pietra"
+  "block.riccos.end_lichen": "Lichene della pietra",
+  "block.riccos.soul_grass": "Erba delle anime",
+  "block.riccos.tall_soul_grass": "Erba delle anime alta",
+  "block.riccos.barnacles": "Balani"
 }

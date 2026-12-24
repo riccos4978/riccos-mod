@@ -2624,5 +2624,8 @@
   "block.riccos.void_eye": "Void Eye",
   "block.riccos.void_vines": "Void Vines",
   "block.riccos.void_vines_plant": "Void Vines",
-  "block.riccos.end_lichen": "End Lichen"
+  "block.riccos.end_lichen": "End Lichen",
+  "block.riccos.soul_grass": "Soul Grass",
+  "block.riccos.tall_soul_grass": "Tall Soul Grass",
+  "block.riccos.barnacles": "Barnacles"
 }

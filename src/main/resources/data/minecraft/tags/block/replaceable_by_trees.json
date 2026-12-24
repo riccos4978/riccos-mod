@@ -16,6 +16,8 @@
   "riccos:void_grass",
   "riccos:void_vines",
   "riccos:void_vines_plant",
-  "riccos:end_lichen"
+  "riccos:end_lichen",
+  "riccos:soul_grass",
+  "riccos:tall_soul_grass"
  ]
 }

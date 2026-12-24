@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:forget_me_not"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/forget_me_not"
+}

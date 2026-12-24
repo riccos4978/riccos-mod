@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "cyan_dye",
+ "ingredients": [
+  "riccos:soul_lanternflower"
+ ],
+ "result": {
+  "id": "minecraft:cyan_dye",
+  "count": 1
+ }
+}

@@ -125,7 +125,7 @@ public final class Building {
 		// prima le eccezioni: cibi con nomi da albero, luci, piante e cristalli con nomi da legno o da pietra
 		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit|frutto_baobab|succo_baobab|sea_urchin_roe|sea_urchin_pasta")) return "cucina";
 		if (n.matches(".*campfire|candelabro.*|lampadario.*|teschio_candela|(amber|sulfur)_(torch|lantern)")) return "luci";
-		if (n.matches("rhododendron|sea_urchin|.*_sea_sponge|void_nylium|void_grass|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen|soul_grass|tall_soul_grass|barnacles|prickly_pear|desert_rose.*|ocotillo|agave|flowering_agave|ciclamino|cisto|iris|rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard")) return "natura";
+		if (n.matches("aloe|crocus|sea_daffodil|foxglove|wild_carnation|columbine|mallow|mullein|thistle|echinacea|calendula|pale_bellflower|pale_lily_of_the_valley|black_iris|black_tulip|black_hollyhock|spurge|bells_of_ireland|lime_tulip|green_gladiolus|green_orchid|morning_glory|aster|forget_me_not|blue_tulip|borage|moonbloom|soul_lanternflower|rhododendron|sea_urchin|.*_sea_sponge|void_nylium|void_grass|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen|soul_grass|tall_soul_grass|barnacles|prickly_pear|desert_rose.*|ocotillo|agave|flowering_agave|ciclamino|cisto|iris|rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard")) return "natura";
 		if (n.matches(".*_shutter|cancello_largo_.*|.*(jacaranda|beech|palo_verde|spirit|void).*")) return "legna";
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
 		if (n.matches("cappello_cuoco|grembiule|credenza_.*")) return "cucina";
@@ -225,6 +225,7 @@ public final class Building {
 		"dead_lime_coral_fan|dead_green_coral_fan|dead_turquoise_coral_fan|dead_light_blue_coral_fan|dead_orange_coral_fan",
 		"dead_lime_coral_block|dead_green_coral_block|dead_turquoise_coral_block|dead_light_blue_coral_block|dead_orange_coral_block",
 		"ciclamino|cisto|iris|rhododendron",
+		"aloe|crocus|sea_daffodil|foxglove|wild_carnation|columbine|mallow|mullein|thistle|echinacea|calendula|pale_bellflower|pale_lily_of_the_valley|black_iris|black_tulip|black_hollyhock|spurge|bells_of_ireland|lime_tulip|green_gladiolus|green_orchid|morning_glory|aster|forget_me_not|blue_tulip|borage|moonbloom|soul_lanternflower",
 		"sea_urchin|.*_sea_sponge",
 		"prickly_pear|ocotillo|agave|flowering_agave|desert_rose.*",
 		"barnacles",

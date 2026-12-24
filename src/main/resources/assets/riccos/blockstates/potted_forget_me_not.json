@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "riccos:block/potted_forget_me_not"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_forget_me_not"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_forget_me_not"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_forget_me_not"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_forget_me_not"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_forget_me_not"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_forget_me_not"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_forget_me_not"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_forget_me_not"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_forget_me_not"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_forget_me_not"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_forget_me_not"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_forget_me_not"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_forget_me_not"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_forget_me_not"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_forget_me_not"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_forget_me_not"
+  }
+ }
+}

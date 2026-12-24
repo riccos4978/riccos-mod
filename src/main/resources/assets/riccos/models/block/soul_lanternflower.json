@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cross_emissive",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "cross": "riccos:block/soul_lanternflower",
+  "cross_emissive": "riccos:block/soul_lanternflower_emissive"
+ }
+}

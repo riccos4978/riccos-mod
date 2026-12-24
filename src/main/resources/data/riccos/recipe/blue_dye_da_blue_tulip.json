@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "blue_dye",
+ "ingredients": [
+  "riccos:blue_tulip"
+ ],
+ "result": {
+  "id": "minecraft:blue_dye",
+  "count": 1
+ }
+}

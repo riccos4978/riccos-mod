@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "riccos:block/potted_echinacea"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_echinacea"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_echinacea"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_echinacea"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_echinacea"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_echinacea"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_echinacea"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_echinacea"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_echinacea"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_echinacea"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_echinacea"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_echinacea"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_echinacea"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_echinacea"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_echinacea"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_echinacea"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_echinacea"
+  }
+ }
+}

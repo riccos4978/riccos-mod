@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "aperto=false": {
+   "model": "riccos:block/moonbloom"
+  },
+  "aperto=true": {
+   "model": "riccos:block/moonbloom_open"
+  }
+ }
+}

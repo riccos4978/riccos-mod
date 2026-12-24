@@ -10,19 +10,19 @@
    "required": false
   },
   {
-   "id": "riccos:panino_pollo_verdure",
+   "id": "riccos:chicken_veggie_sandwich",
    "required": false
   },
   {
-   "id": "riccos:panino_manzo_verdure",
+   "id": "riccos:beef_veggie_sandwich",
    "required": false
   },
   {
-   "id": "riccos:panino_maiale_verdure",
+   "id": "riccos:pork_veggie_sandwich",
    "required": false
   },
   {
-   "id": "riccos:panino_montone_verdure",
+   "id": "riccos:mutton_veggie_sandwich",
    "required": false
   },
   {
@@ -30,7 +30,7 @@
    "required": false
   },
   {
-   "id": "riccos:patata_ripiena",
+   "id": "riccos:stuffed_potato",
    "required": false
   },
   {

@@ -2,7 +2,7 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:cassa_carote"
+  "riccos:carrot_crate"
  ],
  "result": {
   "id": "minecraft:carrot",

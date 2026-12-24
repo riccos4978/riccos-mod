@@ -1,19 +1,19 @@
 {
  "replace": false,
  "values": [
-  "riccos:camomilla",
-  "riccos:lavanda",
-  "riccos:stella_alpina",
-  "riccos:fiore_deserto_rosa",
-  "riccos:fiore_deserto_arancio",
-  "riccos:fiore_deserto_bianco",
+  "riccos:chamomile",
+  "riccos:lavender",
+  "riccos:edelweiss",
+  "riccos:pink_desert_flower",
+  "riccos:orange_desert_flower",
+  "riccos:white_desert_flower",
   "riccos:yellow_orchid",
   "riccos:pink_orchid",
   "riccos:white_orchid",
   "riccos:end_bellflower",
   "riccos:void_eye",
-  "riccos:ciclamino",
-  "riccos:cisto",
+  "riccos:cyclamen",
+  "riccos:rockrose",
   "riccos:iris"
  ]
 }

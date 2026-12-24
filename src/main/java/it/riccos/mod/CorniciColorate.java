@@ -36,7 +36,7 @@ public final class CorniciColorate {
 
 	/** Colore (1..16) di un colorante, 0 se non lo è. */
 	static int colore(Item it) {
-		String p = BuiltInRegistries.ITEM.getKey(it).getPath();
+		String p = it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(it));
 		if (!p.endsWith("_dye")) return 0;
 		for (DyeColor d : DyeColor.values()) if (p.equals(d.getSerializedName() + "_dye")) return d.getId() + 1;
 		return 0;

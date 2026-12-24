@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:libro_coccio_crudo",
+ "ingredient": "riccos:raw_book_sherd",
  "result": {
-  "id": "riccos:libro_pottery_sherd"
+  "id": "riccos:book_pottery_sherd"
  },
  "experience": 0.1,
  "cookingtime": 100

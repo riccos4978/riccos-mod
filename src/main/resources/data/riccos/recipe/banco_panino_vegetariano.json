@@ -5,13 +5,13 @@
  "ingredients": [
   "minecraft:bread",
   "minecraft:bread",
-  "riccos:fetta_formaggio",
-  "riccos:fetta_formaggio",
-  "riccos:lattuga",
-  "riccos:pomodoro"
+  "riccos:cheese_slice",
+  "riccos:cheese_slice",
+  "riccos:lettuce",
+  "riccos:tomato"
  ],
  "result": {
-  "id": "riccos:panino_vegetariano",
+  "id": "riccos:veggie_sandwich",
   "count": 2
  }
 }

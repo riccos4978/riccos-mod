@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:spore_blossom_pottery_sherd",
+  "minecraft:clay_ball"
+ ],
+ "result": {
+  "id": "riccos:raw_spore_blossom_sherd",
+  "count": 1
+ }
+}

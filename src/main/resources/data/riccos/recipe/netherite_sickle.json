@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "minecraft:netherite_upgrade_smithing_template",
+ "base": "riccos:diamond_sickle",
+ "addition": "minecraft:netherite_ingot",
+ "result": {
+  "id": "riccos:netherite_sickle"
+ }
+}

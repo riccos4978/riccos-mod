@@ -5,14 +5,14 @@
  "ingredients": [
   "minecraft:bread",
   [
-   "riccos:marmellata_chorus",
-   "riccos:marmellata_chorus_3",
-   "riccos:marmellata_chorus_2",
-   "riccos:marmellata_chorus_1"
+   "riccos:chorus_fruit_jam",
+   "riccos:chorus_fruit_jam_3",
+   "riccos:chorus_fruit_jam_2",
+   "riccos:chorus_fruit_jam_1"
   ]
  ],
  "result": {
-  "id": "riccos:pane_marmellata_chorus",
+  "id": "riccos:chorus_fruit_jam_bread",
   "count": 1
  }
 }

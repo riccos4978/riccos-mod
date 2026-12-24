@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "riccos:cheese_wheel",
+    "state": {
+     "fette": "4"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:cheese_wheel"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

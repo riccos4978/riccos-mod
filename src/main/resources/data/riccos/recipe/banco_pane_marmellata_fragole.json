@@ -5,14 +5,14 @@
  "ingredients": [
   "minecraft:bread",
   [
-   "riccos:marmellata_fragole",
-   "riccos:marmellata_fragole_3",
-   "riccos:marmellata_fragole_2",
-   "riccos:marmellata_fragole_1"
+   "riccos:strawberry_jam",
+   "riccos:strawberry_jam_3",
+   "riccos:strawberry_jam_2",
+   "riccos:strawberry_jam_1"
   ]
  ],
  "result": {
-  "id": "riccos:pane_marmellata_fragole",
+  "id": "riccos:strawberry_jam_bread",
   "count": 1
  }
 }

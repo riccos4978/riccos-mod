@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:emerald_pottery_sherd",
+  "minecraft:clay_ball"
+ ],
+ "result": {
+  "id": "riccos:raw_emerald_sherd",
+  "count": 1
+ }
+}

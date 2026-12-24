@@ -2,7 +2,7 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "M": "riccos:barattolo_miele"
+  "M": "riccos:honey_jar"
  },
  "pattern": [
   "MM",

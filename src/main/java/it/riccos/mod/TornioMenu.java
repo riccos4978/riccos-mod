@@ -64,7 +64,8 @@ public class TornioMenu extends ItemCombinerMenu {
 	/** "red" per riccos:vaso_red, null se non è un vaso colorato. */
 	static String coloreDelVaso(Item item) {
 		var id = BuiltInRegistries.ITEM.getKey(item);
-		return id.getNamespace().equals("riccos") && id.getPath().startsWith("vaso_") && !id.getPath().startsWith("vaso_fiori_") ? id.getPath().substring(5) : null;
+		String p = Nomi.percorso(id);
+		return id.getNamespace().equals("riccos") && p.startsWith("vaso_") && !p.startsWith("vaso_fiori_") ? p.substring(5) : null;
 	}
 
 	/** "red" per minecraft:red_dye, null se non è un colorante. */
@@ -93,7 +94,7 @@ public class TornioMenu extends ItemCombinerMenu {
 		if (eVasoFiori(vaso.getItem())) {
 			if (facce || col.isEmpty()) return ItemStack.EMPTY;
 			Item fiori = col.is(Items.CLAY_BALL) ? Items.FLOWER_POT
-				: BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vaso_fiori_" + coloreDelColorante(col.getItem())));
+				: BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id("vaso_fiori_" + coloreDelColorante(col.getItem())));
 			if (fiori == null || fiori == Items.AIR || fiori == vaso.getItem()) return ItemStack.EMPTY;
 			return new ItemStack(fiori);
 		}
@@ -103,7 +104,7 @@ public class TornioMenu extends ItemCombinerMenu {
 		if (col.is(Items.CLAY_BALL)) {
 			dest = Items.DECORATED_POT;
 		} else if (!col.isEmpty()) {
-			Item colorato = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vaso_" + coloreDelColorante(col.getItem())));
+			Item colorato = BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id("vaso_" + coloreDelColorante(col.getItem())));
 			if (colorato == null || colorato == Items.AIR) return ItemStack.EMPTY;
 			dest = colorato;
 		}
@@ -147,7 +148,7 @@ public class TornioMenu extends ItemCombinerMenu {
 				}
 			}
 			if (cocci == 4 && diversi.size() == 4) {
-				var adv = sp.level().getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "vasaio/quattro_facce"));
+				var adv = sp.level().getServer().getAdvancements().get(it.riccos.mod.Nomi.id("vasaio/quattro_facce"));
 				if (adv != null) sp.getAdvancements().award(adv, "fatto");
 			}
 		}

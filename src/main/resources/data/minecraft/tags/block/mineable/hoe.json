@@ -7,7 +7,7 @@
   "riccos:thatch_wall",
   "riccos:clovers",
   "riccos:salt_sack",
-  "riccos:sacco_riso",
+  "riccos:rice_sack",
   "riccos:straw_bale",
   "riccos:rice_bale",
   "riccos:red_moss_block",
@@ -17,7 +17,7 @@
   "riccos:orange_moss_carpet",
   "riccos:yellow_moss_carpet",
   "riccos:snowy_spruce_leaves",
-  "riccos:nido_gallina",
+  "riccos:chicken_nest",
   "riccos:starry_moss_carpet"
  ]
 }

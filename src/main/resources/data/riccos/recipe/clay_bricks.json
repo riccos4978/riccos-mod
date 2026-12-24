@@ -2,7 +2,7 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "riccos:mattone_crudo"
+  "#": "riccos:unfired_brick"
  },
  "pattern": [
   "##",

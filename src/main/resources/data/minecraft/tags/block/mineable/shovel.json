@@ -5,15 +5,15 @@
   "riccos:rich_soil",
   "riccos:rich_soil_farmland",
   "riccos:organic_compost",
-  "riccos:vaso_agricolo_crudo",
-  "riccos:fioriera_crudo",
+  "riccos:raw_farm_pot",
+  "riccos:raw_planter",
   "riccos:clay_bricks",
   "riccos:clay_brick_stairs",
   "riccos:clay_brick_slab",
   "riccos:clay_brick_wall",
-  "riccos:neve_dentro",
+  "riccos:snow_cover",
   "riccos:volcanic_ash",
   "riccos:suspicious_dirt",
-  "riccos:neve_pianta"
+  "riccos:snowy_plant"
  ]
 }

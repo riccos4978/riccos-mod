@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:arms_up_pottery_sherd",
+  "minecraft:clay_ball"
+ ],
+ "result": {
+  "id": "riccos:raw_arms_up_sherd",
+  "count": 1
+ }
+}

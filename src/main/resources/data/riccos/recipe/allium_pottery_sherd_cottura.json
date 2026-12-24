@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:allium_coccio_crudo",
+ "ingredient": "riccos:raw_allium_sherd",
  "result": {
   "id": "riccos:allium_pottery_sherd"
  },

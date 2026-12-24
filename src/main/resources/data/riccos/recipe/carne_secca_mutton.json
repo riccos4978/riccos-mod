@@ -5,6 +5,6 @@
  "experience": 0.35,
  "ingredient": "minecraft:cooked_mutton",
  "result": {
-  "id": "riccos:carne_secca"
+  "id": "riccos:jerky"
  }
 }

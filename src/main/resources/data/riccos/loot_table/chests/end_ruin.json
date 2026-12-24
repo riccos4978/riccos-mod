@@ -114,7 +114,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:carne_secca",
+     "name": "riccos:jerky",
      "weight": 8,
      "modifier": {
       "type": "minecraft:set_count",

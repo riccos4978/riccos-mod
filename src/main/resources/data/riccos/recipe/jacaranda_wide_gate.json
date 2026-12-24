@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "riccos:jacaranda_fence_gate"
+ },
+ "result": {
+  "id": "riccos:jacaranda_wide_gate",
+  "count": 1
+ }
+}

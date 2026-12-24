@@ -101,17 +101,17 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_deserto_rosa",
+     "name": "riccos:pink_desert_flower",
      "weight": 4
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_deserto_arancio",
+     "name": "riccos:orange_desert_flower",
      "weight": 4
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_deserto_bianco",
+     "name": "riccos:white_desert_flower",
      "weight": 4
     }
    ]

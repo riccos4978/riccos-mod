@@ -37,11 +37,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "riccos:corona_pottery_sherd"
+          "name": "riccos:crown_pottery_sherd"
         },
         {
           "type": "minecraft:item",
-          "name": "riccos:sole_pottery_sherd"
+          "name": "riccos:sun_pottery_sherd"
         },
         {
           "type": "minecraft:item",

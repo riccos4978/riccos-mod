@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:vaso_agricolo_crudo",
+ "ingredient": "riccos:raw_farm_pot",
  "result": {
-  "id": "riccos:vaso_agricolo"
+  "id": "riccos:farm_pot"
  },
  "experience": 0.3,
  "cookingtime": 100

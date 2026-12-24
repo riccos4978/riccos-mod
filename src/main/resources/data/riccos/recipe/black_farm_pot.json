@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "vaso_agricolo_colore",
+ "ingredients": [
+  "riccos:farm_pot",
+  "minecraft:black_dye"
+ ],
+ "result": {
+  "id": "riccos:black_farm_pot"
+ }
+}

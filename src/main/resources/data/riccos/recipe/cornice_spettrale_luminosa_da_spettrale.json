@@ -2,11 +2,11 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:cornice_spettrale",
+  "riccos:spectral_frame",
   "minecraft:glow_ink_sac"
  ],
  "result": {
-  "id": "riccos:cornice_spettrale_luminosa",
+  "id": "riccos:glowing_spectral_frame",
   "count": 1
  }
 }

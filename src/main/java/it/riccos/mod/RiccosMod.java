@@ -60,7 +60,7 @@ public class RiccosMod implements ModInitializer {
 	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_VARIE;
 	public static LibroCottura COTTURA_TUTTO;
 	public static final ResourceKey<net.minecraft.world.item.crafting.RecipePropertySet> COTTURA_INPUT =
-		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, Identifier.fromNamespaceAndPath("riccos", "cottura_input"));
+		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, it.riccos.mod.Nomi.id("cottura_input"));
 	public static Block TORNIO;
 	public static net.minecraft.world.inventory.MenuType<TornioMenu> TORNIO_MENU;
 	public static EntityType<CorniceSpettrale> CORNICE;
@@ -102,7 +102,7 @@ public class RiccosMod implements ModInitializer {
 	}
 
 	private static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+		return Nomi.id(path);
 	}
 
 	@Override
@@ -344,7 +344,7 @@ public class RiccosMod implements ModInitializer {
 		for (String c : COCCI) sorgenti.add(id(c + "_pottery_sherd"));
 		for (Identifier src : sorgenti) {
 			Item coccio = BuiltInRegistries.ITEM.getValue(src);
-			String nome = src.getPath().replace("_pottery_sherd", "");
+			String nome = Nomi.percorso(src).replace("_pottery_sherd", "");
 			Identifier cid = id(nome + "_coccio_crudo");
 			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new CoccioCrudo(new Item.Properties().setId(ik(cid)), coccio)));
 		}

@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:smeraldo_coccio_crudo",
+ "ingredient": "riccos:raw_emerald_sherd",
  "result": {
-  "id": "riccos:smeraldo_pottery_sherd"
+  "id": "riccos:emerald_pottery_sherd"
  },
  "experience": 0.1,
  "cookingtime": 100

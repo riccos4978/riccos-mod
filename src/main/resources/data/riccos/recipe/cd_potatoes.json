@@ -13,7 +13,7 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:cassa_patate"
+  "riccos:potato_crate"
  ],
  "result": {
   "count": 9,

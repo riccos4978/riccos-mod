@@ -3,7 +3,7 @@
  "values": [
   "#c:foods/dough/wheat",
   {
-   "id": "riccos:impasto",
+   "id": "riccos:dough",
    "required": false
   }
  ]

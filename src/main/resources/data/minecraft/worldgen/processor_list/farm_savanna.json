@@ -23,7 +23,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": "riccos:pomodori"
+     "output_state": "riccos:tomato_plant"
     },
     {
      "input_predicate": {
@@ -34,7 +34,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": "riccos:cipolle"
+     "output_state": "riccos:onions"
     },
     {
      "input_predicate": {
@@ -45,7 +45,7 @@
      "location_predicate": {
       "predicate_type": "minecraft:always_true"
      },
-     "output_state": "riccos:lattughe"
+     "output_state": "riccos:lettuces"
     }
    ]
   }

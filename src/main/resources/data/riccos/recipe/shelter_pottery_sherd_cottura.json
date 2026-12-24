@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:shelter_coccio_crudo",
+ "ingredient": "riccos:raw_shelter_sherd",
  "result": {
   "id": "minecraft:shelter_pottery_sherd"
  },

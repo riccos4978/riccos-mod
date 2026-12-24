@@ -76,7 +76,7 @@
    255
   ]
  },
- "riccos:barattolo_lucciole": {
+ "riccos:firefly_jar": {
   "color": [
    200,
    255,
@@ -132,119 +132,119 @@
    80
   ]
  },
- "riccos:candelabro": {
+ "riccos:candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_black": {
+ "riccos:black_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_blue": {
+ "riccos:blue_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_brown": {
+ "riccos:brown_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_cyan": {
+ "riccos:cyan_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_gray": {
+ "riccos:gray_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_green": {
+ "riccos:green_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_light_blue": {
+ "riccos:light_blue_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_light_gray": {
+ "riccos:light_gray_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_lime": {
+ "riccos:lime_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_magenta": {
+ "riccos:magenta_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_orange": {
+ "riccos:orange_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_pink": {
+ "riccos:pink_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_purple": {
+ "riccos:purple_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_red": {
+ "riccos:red_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_white": {
+ "riccos:white_candelabra": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:candelabro_yellow": {
+ "riccos:yellow_candelabra": {
   "color": [
    255,
    190,
@@ -279,7 +279,7 @@
    255
   ]
  },
- "riccos:crostata_bacche_luminose": {
+ "riccos:glow_berry_tart": {
   "hex": "c0ff1f"
  },
  "riccos:cyan_froglight": {
@@ -317,14 +317,14 @@
    255
   ]
  },
- "riccos:fornello": {
+ "riccos:stove": {
   "color": [
    255,
    170,
    80
   ]
  },
- "riccos:forno_vasaio": {
+ "riccos:kiln": {
   "color": [
    255,
    170,
@@ -366,119 +366,119 @@
    255
   ]
  },
- "riccos:lampadario": {
+ "riccos:chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_black": {
+ "riccos:black_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_blue": {
+ "riccos:blue_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_brown": {
+ "riccos:brown_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_cyan": {
+ "riccos:cyan_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_gray": {
+ "riccos:gray_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_green": {
+ "riccos:green_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_light_blue": {
+ "riccos:light_blue_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_light_gray": {
+ "riccos:light_gray_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_lime": {
+ "riccos:lime_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_magenta": {
+ "riccos:magenta_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_orange": {
+ "riccos:orange_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_pink": {
+ "riccos:pink_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_purple": {
+ "riccos:purple_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_red": {
+ "riccos:red_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_white": {
+ "riccos:white_chandelier": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:lampadario_yellow": {
+ "riccos:yellow_chandelier": {
   "color": [
    255,
    190,
@@ -541,7 +541,7 @@
    255
   ]
  },
- "riccos:marmellata_bacche_luminose": {
+ "riccos:glow_berry_jam": {
   "hex": "c0ff1f"
  },
  "riccos:oak_amber_campfire": {
@@ -719,21 +719,21 @@
    255
   ]
  },
- "riccos:teschio_candela": {
+ "riccos:skull_candle": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:teschio_candela_muro": {
+ "riccos:skull_candle_wall": {
   "color": [
    255,
    190,
    110
   ]
  },
- "riccos:torta_bacche_luminose": {
+ "riccos:glow_berry_cake": {
   "hex": "c0ff1f"
  },
  "riccos:white_froglight": {

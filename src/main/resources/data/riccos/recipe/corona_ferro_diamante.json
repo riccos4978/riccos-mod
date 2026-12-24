@@ -1,10 +1,10 @@
 {
  "type": "minecraft:smithing_transform",
- "template": "riccos:modello_corona",
+ "template": "riccos:crown_model",
  "base": "minecraft:iron_helmet",
  "addition": "minecraft:diamond",
  "result": {
-  "id": "riccos:corona_ferro",
+  "id": "riccos:iron_crown",
   "components": {
    "minecraft:custom_model_data": {
     "strings": [

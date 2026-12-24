@@ -4,13 +4,13 @@
  "group": "riccos_tagliere",
  "ingredients": [
   "minecraft:bowl",
-  "riccos:pomodoro",
-  "riccos:pomodoro",
-  "riccos:cipolla",
-  "riccos:sale"
+  "riccos:tomato",
+  "riccos:tomato",
+  "riccos:onion",
+  "riccos:salt"
  ],
  "result": {
-  "id": "riccos:insalata_pomodoro",
+  "id": "riccos:tomato_salad",
   "count": 1
  }
 }

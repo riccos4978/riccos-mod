@@ -4,7 +4,7 @@
  "ingredients": [
   "riccos:cod_slice",
   "riccos:cod_slice",
-  "riccos:riso_cotto"
+  "riccos:cooked_rice"
  ],
  "result": {
   "count": 2,

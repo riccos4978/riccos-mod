@@ -17,6 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SpecialModelRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$vaso(WritableRegistry<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> reg, CallbackInfo ci) {
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "vaso"), VasoItemRenderer.Unbaked.MAP_CODEC);
+		Registry.register(reg, it.riccos.mod.Nomi.id("vaso"), VasoItemRenderer.Unbaked.MAP_CODEC);
 	}
 }

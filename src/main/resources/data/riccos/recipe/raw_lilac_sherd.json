@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:lilac_pottery_sherd",
+  "minecraft:clay_ball"
+ ],
+ "result": {
+  "id": "riccos:raw_lilac_sherd",
+  "count": 1
+ }
+}

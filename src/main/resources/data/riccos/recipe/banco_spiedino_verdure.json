@@ -5,15 +5,15 @@
  "ingredients": [
   "minecraft:stick",
   "minecraft:stick",
-  "riccos:pomodoro",
-  "riccos:cipolla",
+  "riccos:tomato",
+  "riccos:onion",
   [
    "minecraft:red_mushroom",
    "minecraft:brown_mushroom"
   ]
  ],
  "result": {
-  "id": "riccos:spiedino_verdure",
+  "id": "riccos:vegetable_skewer",
   "count": 2
  }
 }

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "minecraft:acacia_fence_gate"
+ },
+ "result": {
+  "id": "riccos:acacia_wide_gate",
+  "count": 1
+ }
+}

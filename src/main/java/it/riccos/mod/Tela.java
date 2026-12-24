@@ -33,7 +33,7 @@ public final class Tela {
 	}
 
 	private static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	private static BlockBehaviour.Properties props(String nome, Block base) {

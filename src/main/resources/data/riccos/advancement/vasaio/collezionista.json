@@ -6,7 +6,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:corona_pottery_sherd"
+      "items": "riccos:crown_pottery_sherd"
      }
     ]
    }
@@ -16,7 +16,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:sole_pottery_sherd"
+      "items": "riccos:sun_pottery_sherd"
      }
     ]
    }
@@ -26,7 +26,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:girasole_pottery_sherd"
+      "items": "riccos:sunflower_pottery_sherd"
      }
     ]
    }
@@ -46,7 +46,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:zucca_pottery_sherd"
+      "items": "riccos:pumpkin_pottery_sherd"
      }
     ]
    }
@@ -66,7 +66,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:fiore_di_spora_pottery_sherd"
+      "items": "riccos:spore_blossom_pottery_sherd"
      }
     ]
    }
@@ -76,7 +76,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:lilla_pottery_sherd"
+      "items": "riccos:lilac_pottery_sherd"
      }
     ]
    }
@@ -86,7 +86,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:campana_pottery_sherd"
+      "items": "riccos:bell_pottery_sherd"
      }
     ]
    }
@@ -96,7 +96,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:ancora_pottery_sherd"
+      "items": "riccos:anchor_pottery_sherd"
      }
     ]
    }
@@ -106,7 +106,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:stella_pottery_sherd"
+      "items": "riccos:star_pottery_sherd"
      }
     ]
    }
@@ -116,7 +116,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:chiave_pottery_sherd"
+      "items": "riccos:key_pottery_sherd"
      }
     ]
    }
@@ -126,7 +126,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:smeraldo_pottery_sherd"
+      "items": "riccos:emerald_pottery_sherd"
      }
     ]
    }
@@ -136,7 +136,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:rana_pottery_sherd"
+      "items": "riccos:frog_pottery_sherd"
      }
     ]
    }
@@ -146,7 +146,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:conchiglia_pottery_sherd"
+      "items": "riccos:shell_pottery_sherd"
      }
     ]
    }
@@ -156,7 +156,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:anfora_pottery_sherd"
+      "items": "riccos:amphora_pottery_sherd"
      }
     ]
    }
@@ -166,7 +166,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:bussola_pottery_sherd"
+      "items": "riccos:compass_pottery_sherd"
      }
     ]
    }
@@ -176,7 +176,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:lanterna_pottery_sherd"
+      "items": "riccos:lantern_pottery_sherd"
      }
     ]
    }
@@ -186,7 +186,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:vette_pottery_sherd"
+      "items": "riccos:peaks_pottery_sherd"
      }
     ]
    }
@@ -196,7 +196,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:libro_pottery_sherd"
+      "items": "riccos:book_pottery_sherd"
      }
     ]
    }
@@ -206,7 +206,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:scudo_pottery_sherd"
+      "items": "riccos:shield_pottery_sherd"
      }
     ]
    }
@@ -216,7 +216,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:occhio_pottery_sherd"
+      "items": "riccos:eye_pottery_sherd"
      }
     ]
    }
@@ -240,7 +240,7 @@
    "translate": "advancements.riccos.vasaio.collezionista.description"
   },
   "icon": {
-   "id": "riccos:corona_pottery_sherd"
+   "id": "riccos:crown_pottery_sherd"
   },
   "frame": "challenge"
  },

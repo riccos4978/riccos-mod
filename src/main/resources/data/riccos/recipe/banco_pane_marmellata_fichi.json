@@ -5,14 +5,14 @@
  "ingredients": [
   "minecraft:bread",
   [
-   "riccos:marmellata_fichi",
-   "riccos:marmellata_fichi_3",
-   "riccos:marmellata_fichi_2",
-   "riccos:marmellata_fichi_1"
+   "riccos:prickly_pear_jam",
+   "riccos:prickly_pear_jam_3",
+   "riccos:prickly_pear_jam_2",
+   "riccos:prickly_pear_jam_1"
   ]
  ],
  "result": {
-  "id": "riccos:pane_marmellata_fichi",
+  "id": "riccos:prickly_pear_jam_bread",
   "count": 1
  }
 }

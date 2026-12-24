@@ -1,0 +1,54 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:blueberry_tart"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:blueberry_jam"
+     }
+    ]
+   }
+  },
+  "has_item_1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:sugar"
+     }
+    ]
+   }
+  },
+  "has_item_2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#minecraft:eggs"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0",
+   "has_item_1",
+   "has_item_2"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:blueberry_tart"
+  ]
+ }
+}

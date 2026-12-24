@@ -46,7 +46,7 @@ public abstract class DecoratedPotRendererMixin {
 
 	@Unique
 	private static Identifier riccos$tex(String nome) {
-		return Identifier.fromNamespaceAndPath("riccos", "entity/decorated_pot/" + VasoRender.colore + "/" + nome);
+		return it.riccos.mod.Nomi.id("entity/decorated_pot/" + VasoRender.colore + "/" + nome);
 	}
 
 	@Unique

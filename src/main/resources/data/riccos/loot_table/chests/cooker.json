@@ -11,7 +11,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:lattuga",
+     "name": "riccos:lettuce",
      "weight": 1,
      "modifier": {
       "count": {
@@ -24,7 +24,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:pomodoro",
+     "name": "riccos:tomato",
      "weight": 1,
      "modifier": {
       "count": {
@@ -37,7 +37,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:cipolla",
+     "name": "riccos:onion",
      "weight": 1,
      "modifier": {
       "count": {

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:iron_helmet",
+ "result": {
+  "id": "riccos:iron_crown"
+ }
+}

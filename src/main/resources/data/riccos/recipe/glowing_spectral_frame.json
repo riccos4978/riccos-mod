@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glow_item_frame",
+  "minecraft:phantom_membrane"
+ ],
+ "result": {
+  "id": "riccos:glowing_spectral_frame",
+  "count": 1
+ }
+}

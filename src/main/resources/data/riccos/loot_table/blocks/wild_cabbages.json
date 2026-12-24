@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:lattuga",
+     "name": "riccos:lettuce",
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -23,7 +23,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:semi_lattuga",
+     "name": "riccos:lettuce_seeds",
      "modifier": {
       "type": "minecraft:set_count",
       "count": {

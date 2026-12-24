@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:anfora_coccio_crudo",
+ "ingredient": "riccos:raw_amphora_sherd",
  "result": {
-  "id": "riccos:anfora_pottery_sherd"
+  "id": "riccos:amphora_pottery_sherd"
  },
  "experience": 0.1,
  "cookingtime": 100

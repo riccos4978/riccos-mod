@@ -23,8 +23,8 @@ public final class Sale {
 	static ResourceKey<PoiType> SPARSO, SACCO;
 
 	static ResourceKey<PoiType> poi(String n, String blocco) {
-		ResourceKey<PoiType> k = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.fromNamespaceAndPath("riccos", n));
-		Block b = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", blocco));
+		ResourceKey<PoiType> k = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, it.riccos.mod.Nomi.id(n));
+		Block b = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id(blocco));
 		Set<BlockState> stati = Set.copyOf(b.getStateDefinition().getPossibleStates());
 		Holder<PoiType> h = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, k, new PoiType(stati, 0, 1));
 		PoiTypes.registerBlockStates(h, stati);

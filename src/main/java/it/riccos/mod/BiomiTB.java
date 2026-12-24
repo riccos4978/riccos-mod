@@ -15,30 +15,30 @@ import terrablender.api.TerraBlenderApi;
  * se TerraBlender non c'è, la mod funziona lo stesso, senza i biomi nuovi.
  */
 public class BiomiTB implements TerraBlenderApi {
-	public static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "lavender_fields"));
+	public static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("lavender_fields"));
 
-	public static final ResourceKey<Biome> PRATERIA_TRIFOGLI = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "clover_meadow"));
+	public static final ResourceKey<Biome> PRATERIA_TRIFOGLI = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("clover_meadow"));
 
-	public static final ResourceKey<Biome> JACARANDA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "jacaranda_grove"));
+	public static final ResourceKey<Biome> JACARANDA = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("jacaranda_grove"));
 
-	public static final ResourceKey<Biome> FAGGETA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "beech_forest"));
+	public static final ResourceKey<Biome> FAGGETA = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("beech_forest"));
 
-	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "palo_verde_scrub"));
+	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("palo_verde_scrub"));
 
-	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
+	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("olive_grove"));
 
 	@Override
 	public void onTerraBlenderInitialized() {
-		Regions.register(new RegioneUliveto(Identifier.fromNamespaceAndPath("riccos", "uliveto"), 2));
+		Regions.register(new RegioneUliveto(it.riccos.mod.Nomi.id("uliveto"), 2));
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli
 		// (le pianure sono grandi e comuni, quindi lo diventano anche questi due biomi)
 		// le pianure di lavanda diventano foreste di jacaranda con la lavanda a chiazze
-		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "campi"), 2, JACARANDA, false).intero());
+		Regions.register(new Regione(it.riccos.mod.Nomi.id("campi"), 2, JACARANDA, false).intero());
 		// nella sua regione tutta la foresta diventa faggeta: grande come una foresta vera
-		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero());
+		Regions.register(new Regione(it.riccos.mod.Nomi.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero());
 		// nella sua regione tutto il deserto diventa macchia di palo verde
-		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
-		Regions.register(new Regione(Identifier.fromNamespaceAndPath("riccos", "prateria"), 2, PRATERIA_TRIFOGLI, true));
+		Regions.register(new Regione(it.riccos.mod.Nomi.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
+		Regions.register(new Regione(it.riccos.mod.Nomi.id("prateria"), 2, PRATERIA_TRIFOGLI, true));
 	}
 
 	/** Una regione uguale al mondo vanilla, dove al posto delle pianure c'è il nostro bioma. */

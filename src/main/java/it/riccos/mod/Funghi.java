@@ -47,7 +47,7 @@ public final class Funghi {
 
 		@Override
 		public void performBonemeal(net.minecraft.server.level.ServerLevel l, net.minecraft.util.RandomSource r, BlockPos p, BlockState s, net.minecraft.world.level.block.BonemealSource src) {
-			String tipo = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+			String tipo = it.riccos.mod.Nomi.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()));
 			l.removeBlock(p, false);
 			if (!gigante(l, p, tipo, r)) l.setBlock(p, s, 3);
 		}
@@ -86,7 +86,7 @@ public final class Funghi {
 
 	/** Prova a far crescere il fungo gigante di quel tipo; se non c'è spazio non fa niente e restituisce false. */
 	public static boolean gigante(net.minecraft.world.level.LevelAccessor l, BlockPos base, String tipo, net.minecraft.util.RandomSource r) {
-		Block cap = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", tipo + "_block"));
+		Block cap = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id(tipo + "_block"));
 		if (cap == Blocks.AIR) return false;
 		var gambo = new java.util.ArrayList<BlockPos>();
 		var cappello = new java.util.ArrayList<BlockPos>();

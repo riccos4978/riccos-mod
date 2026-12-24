@@ -5,14 +5,14 @@
  "ingredients": [
   "minecraft:bread",
   [
-   "riccos:marmellata_zucca",
-   "riccos:marmellata_zucca_3",
-   "riccos:marmellata_zucca_2",
-   "riccos:marmellata_zucca_1"
+   "riccos:pumpkin_jam",
+   "riccos:pumpkin_jam_3",
+   "riccos:pumpkin_jam_2",
+   "riccos:pumpkin_jam_1"
   ]
  ],
  "result": {
-  "id": "riccos:pane_marmellata_zucca",
+  "id": "riccos:pumpkin_jam_bread",
   "count": 1
  }
 }

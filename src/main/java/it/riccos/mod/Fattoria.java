@@ -50,7 +50,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Fattoria: falci, abbeveratoio, mangiatoia, paglia sciolta e cancello largo. */
 public class Fattoria {
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	// ======================= falce =======================
@@ -595,7 +595,7 @@ public class Fattoria {
 			if (vicini.isEmpty()) return;
 			int mosse = 0;
 			for (Animal a : vicini) {
-				boolean cavallo = CAVALLI.contains(BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).getPath());
+				boolean cavallo = CAVALLI.contains(it.riccos.mod.Nomi.percorso(BuiltInRegistries.ENTITY_TYPE.getKey(a.getType())));
 				// galline: con i semi le uova arrivano circa al doppio della velocità
 				if (a instanceof Chicken g && !g.isBaby() && t == CiboM.SEMI) g.eggTime = Math.max(1, g.eggTime - 80);
 				// i piccoli mangiano ogni tanto, non a ogni giro (se no svuotano la mangiatoia)

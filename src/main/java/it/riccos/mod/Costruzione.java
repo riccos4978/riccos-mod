@@ -68,7 +68,7 @@ public final class Costruzione {
 		@Override
 		protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 			if (stack.is(ItemTags.DECORATED_POT_SHERDS)) {
-				String p = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+				String p = it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(stack.getItem()));
 				if (p.endsWith("_pottery_sherd")) {
 					String n = p.substring(0, p.length() - "_pottery_sherd".length());
 					for (Coccio c : Coccio.values())
@@ -104,7 +104,7 @@ public final class Costruzione {
 	}
 
 	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, List<Item> tab) {
-		Identifier i = Identifier.fromNamespaceAndPath("riccos", nome);
+		Identifier i = it.riccos.mod.Nomi.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
 		tab.add(Registry.register(BuiltInRegistries.ITEM, i,
 			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
@@ -311,15 +311,15 @@ public final class Costruzione {
 		java.util.Set<String> nascosti = java.util.Set.of("snowy_spruce_leaves", "barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
 		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "cornice_spettrale"}, {"luci", "amber_lantern"}};
 		for (String[] sc : schede) {
-			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),
+			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, it.riccos.mod.Nomi.id(sc[0]),
 				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
 					.title(net.minecraft.network.chat.Component.translatable("itemGroup.riccos." + sc[0]))
-					.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", sc[1]))))
+					.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id(sc[1]))))
 					.displayItems((params, out) -> {
 						java.util.List<Item> lista = new java.util.ArrayList<>();
 						for (Item i : BuiltInRegistries.ITEM) {
 							Identifier k = BuiltInRegistries.ITEM.getKey(i);
-							String n = k.getPath();
+							String n = Nomi.percorso(k);
 							if (!k.getNamespace().equals("riccos") || nascosti.contains(n) || n.contains("popsicle") || n.contains("selvatic") || n.matches(".*_[123]$")) continue;
 							if (categoria(n).equals(sc[0])) lista.add(i);
 						}
@@ -335,9 +335,9 @@ public final class Costruzione {
 						};
 						boolean forme = true;
 						// ordine: gruppo, poi l'ordine delle voci scritte nel gruppo, poi materiale/forma/colore (mai alfabetico puro)
-						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
-							.thenComparingInt(i -> posto(g, BuiltInRegistries.ITEM.getKey(i).getPath()))
-							.thenComparing(i -> forme ? chiave(BuiltInRegistries.ITEM.getKey(i).getPath()) : BuiltInRegistries.ITEM.getKey(i).getPath()));
+						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(i))))
+							.thenComparingInt(i -> posto(g, it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(i))))
+							.thenComparing(i -> forme ? chiave(it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(i))) : it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(i))));
 						lista.forEach(out::accept);
 					}).build());
 		}
@@ -347,7 +347,7 @@ public final class Costruzione {
 	public static void compostabili() {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
 			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "baobab_leaves", "baobab_sapling", "palm_leaves", "palm_sapling", "olive_leaves", "fruiting_olive_leaves", "olive_sapling", "void_nylium", "jacaranda_leaves", "jacaranda_sapling", "beech_leaves", "beech_sapling", "palo_verde_leaves", "palo_verde_sapling", "spirit_leaves", "spirit_sapling", "void_leaves", "void_sapling", "coconut", "coconut_slice", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
-				ctx.modify(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", n)),
+				ctx.modify(BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id(n)),
 					b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 						new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW)));
 		});
@@ -366,12 +366,12 @@ public final class Costruzione {
 		blocco("clovers", Trifogli::new, di(Blocks.PINK_PETALS), NAT);
 		blocco("flowering_vines", RampicantiFioriti::new, di(Blocks.VINE), NAT);
 		FireBlock fuoco = (FireBlock) Blocks.FIRE;
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch")), 60, 20);
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_stairs")), 60, 20);
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_slab")), 60, 20);
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "thatch_wall")), 60, 20);
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "flowering_vines")), 15, 100);
-		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "clovers")), 60, 100);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("thatch")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("thatch_stairs")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("thatch_slab")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("thatch_wall")), 60, 20);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("flowering_vines")), 15, 100);
+		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("clovers")), 60, 100);
 		compostabili();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> {
 			out.getDisplayStacks().removeIf(st -> st.is(net.minecraft.world.item.Items.HONEY_BOTTLE));

@@ -3,12 +3,12 @@
  "category": "misc",
  "group": "riccos_tagliere",
  "ingredients": [
-  "riccos:farina",
-  "riccos:farina",
+  "riccos:flour",
+  "riccos:flour",
   "minecraft:water_bucket"
  ],
  "result": {
-  "id": "riccos:impasto",
+  "id": "riccos:dough",
   "count": 3
  }
 }

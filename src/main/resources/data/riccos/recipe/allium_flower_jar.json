@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "F": "riccos:dried_allium",
+  "J": "riccos:empty_jar"
+ },
+ "pattern": [
+  "FFF",
+  "FJF",
+  "FFF"
+ ],
+ "result": {
+  "id": "riccos:allium_flower_jar",
+  "count": 1
+ }
+}

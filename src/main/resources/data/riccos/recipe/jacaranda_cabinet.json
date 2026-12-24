@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "S": "riccos:jacaranda_slab",
+  "T": "riccos:jacaranda_trapdoor"
+ },
+ "pattern": [
+  "SSS",
+  "T T",
+  "SSS"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:jacaranda_cabinet"
+ }
+}

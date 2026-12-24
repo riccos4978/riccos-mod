@@ -1,7 +1,7 @@
 {
  "type": "minecraft:smelting",
  "category": "misc",
- "ingredient": "riccos:vaso_crudo",
+ "ingredient": "riccos:raw_vase",
  "result": {
   "id": "minecraft:decorated_pot"
  },

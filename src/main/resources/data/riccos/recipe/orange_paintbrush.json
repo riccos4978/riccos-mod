@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "minecraft:orange_dye"
+ ],
+ "result": {
+  "id": "riccos:orange_paintbrush"
+ }
+}

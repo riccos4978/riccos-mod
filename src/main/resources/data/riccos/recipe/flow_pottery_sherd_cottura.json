@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:flow_coccio_crudo",
+ "ingredient": "riccos:raw_flow_sherd",
  "result": {
   "id": "minecraft:flow_pottery_sherd"
  },

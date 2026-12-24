@@ -7,11 +7,11 @@
   "minecraft:baked_potato",
   "minecraft:baked_potato",
   "minecraft:baked_potato",
-  "riccos:fetta_formaggio",
+  "riccos:cheese_slice",
   "minecraft:cooked_beef"
  ],
  "result": {
-  "id": "riccos:patata_ripiena",
+  "id": "riccos:stuffed_potato",
   "count": 4
  }
 }

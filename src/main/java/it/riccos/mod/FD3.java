@@ -65,7 +65,7 @@ public final class FD3 {
 	}
 
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	static BlockBehaviour.Properties bp(String n, Block base) {

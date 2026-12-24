@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "minecraft:lime_dye"
+ ],
+ "result": {
+  "id": "riccos:lime_paintbrush"
+ }
+}

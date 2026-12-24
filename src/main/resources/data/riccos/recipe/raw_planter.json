@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "M": "riccos:unfired_brick"
+ },
+ "pattern": [
+  "M M",
+  "MMM"
+ ],
+ "result": {
+  "id": "riccos:raw_planter"
+ }
+}

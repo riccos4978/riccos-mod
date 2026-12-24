@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:bussola_coccio_crudo",
+ "ingredient": "riccos:raw_compass_sherd",
  "result": {
-  "id": "riccos:bussola_pottery_sherd"
+  "id": "riccos:compass_pottery_sherd"
  },
  "experience": 0.1,
  "cookingtime": 100

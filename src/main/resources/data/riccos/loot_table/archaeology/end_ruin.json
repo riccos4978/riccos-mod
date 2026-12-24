@@ -54,17 +54,17 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:occhio_pottery_sherd",
+     "name": "riccos:eye_pottery_sherd",
      "weight": 4
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:libro_pottery_sherd",
+     "name": "riccos:book_pottery_sherd",
      "weight": 4
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:scudo_pottery_sherd",
+     "name": "riccos:shield_pottery_sherd",
      "weight": 4
     }
    ]

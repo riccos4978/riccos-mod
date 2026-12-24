@@ -1,9 +1,9 @@
 {
  "replace": false,
  "values": [
-  "riccos:pomodori",
-  "riccos:cipolle",
-  "riccos:lattughe",
+  "riccos:tomato_plant",
+  "riccos:onions",
+  "riccos:lettuces",
   "riccos:tomatoes_on_rope"
  ]
 }

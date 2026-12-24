@@ -1,7 +1,7 @@
 {
  "type": "minecraft:simple_block",
  "to_place": {
-  "id": "riccos:riso_pianta",
+  "id": "riccos:rice_plant",
   "properties": {
    "age": "3"
   }

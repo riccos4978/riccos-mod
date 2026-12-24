@@ -5,14 +5,14 @@
  "ingredients": [
   "minecraft:bread",
   [
-   "riccos:marmellata_mirtilli",
-   "riccos:marmellata_mirtilli_3",
-   "riccos:marmellata_mirtilli_2",
-   "riccos:marmellata_mirtilli_1"
+   "riccos:blueberry_jam",
+   "riccos:blueberry_jam_3",
+   "riccos:blueberry_jam_2",
+   "riccos:blueberry_jam_1"
   ]
  ],
  "result": {
-  "id": "riccos:pane_marmellata_mirtilli",
+  "id": "riccos:blueberry_jam_bread",
   "count": 1
  }
 }

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:netherite_helmet",
+ "result": {
+  "id": "riccos:netherite_crown"
+ }
+}

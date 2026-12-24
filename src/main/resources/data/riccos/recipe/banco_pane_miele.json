@@ -4,10 +4,10 @@
  "group": "riccos_tagliere",
  "ingredients": [
   "minecraft:bread",
-  "riccos:barattolo_miele"
+  "riccos:honey_jar"
  ],
  "result": {
-  "id": "riccos:pane_miele",
+  "id": "riccos:honey_bread",
   "count": 1
  }
 }

@@ -1,9 +1,9 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:fioriera_crudo",
+ "ingredient": "riccos:raw_planter",
  "result": {
-  "id": "riccos:fioriera"
+  "id": "riccos:planter"
  },
  "experience": 0.3,
  "cookingtime": 100

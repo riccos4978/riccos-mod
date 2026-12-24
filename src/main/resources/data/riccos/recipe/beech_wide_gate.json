@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "riccos:beech_fence_gate"
+ },
+ "result": {
+  "id": "riccos:beech_wide_gate",
+  "count": 1
+ }
+}

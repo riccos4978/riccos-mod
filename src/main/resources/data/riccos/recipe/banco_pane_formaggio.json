@@ -4,10 +4,10 @@
  "group": "riccos_tagliere",
  "ingredients": [
   "minecraft:bread",
-  "riccos:fetta_formaggio"
+  "riccos:cheese_slice"
  ],
  "result": {
-  "id": "riccos:pane_formaggio",
+  "id": "riccos:cheese_bread",
   "count": 1
  }
 }

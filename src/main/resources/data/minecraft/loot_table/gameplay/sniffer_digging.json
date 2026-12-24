@@ -13,15 +13,15 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:ninfea_fiorita"
+     "name": "riccos:flowering_lily_pad"
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:baccello_glicine"
+     "name": "riccos:wisteria_pod"
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiori_arancioni"
+     "name": "riccos:orange_flowers"
     }
    ],
    "rolls": 1

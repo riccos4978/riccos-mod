@@ -5,6 +5,6 @@
  "experience": 0.1,
  "ingredient": "minecraft:poppy",
  "result": {
-  "id": "riccos:fiore_secco_papavero"
+  "id": "riccos:dried_poppy"
  }
 }

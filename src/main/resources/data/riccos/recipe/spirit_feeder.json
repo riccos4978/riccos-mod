@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "mangiatoia",
+ "pattern": [
+  "P P",
+  "PPP",
+  "S S"
+ ],
+ "key": {
+  "P": "riccos:spirit_planks",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "riccos:spirit_feeder",
+  "count": 2
+ }
+}

@@ -3,11 +3,11 @@
  "category": "misc",
  "group": "riccos_tagliere",
  "ingredients": [
-  "riccos:impasto",
-  "riccos:sale"
+  "riccos:dough",
+  "riccos:salt"
  ],
  "result": {
-  "id": "riccos:impasto_salato",
+  "id": "riccos:salted_dough",
   "count": 1
  }
 }

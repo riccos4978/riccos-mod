@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:vaso_fiori_crudo",
+ "ingredient": "riccos:raw_flower_pot",
  "result": {
   "id": "minecraft:flower_pot"
  },

@@ -2,10 +2,10 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:barattolo_fiori_papavero"
+  "riccos:poppy_flower_jar"
  ],
  "result": {
-  "id": "riccos:fiore_secco_papavero",
+  "id": "riccos:dried_poppy",
   "count": 8
  }
 }

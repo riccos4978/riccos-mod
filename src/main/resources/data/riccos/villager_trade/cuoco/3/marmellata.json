@@ -1,11 +1,11 @@
 {
  "gives": {
-  "id": "riccos:marmellata_bacche"
+  "id": "riccos:sweet_berry_jam"
  },
  "given_item_modifier": [
   {
    "type": "minecraft:set_item",
-   "item": "riccos:marmellata_mirtilli",
+   "item": "riccos:blueberry_jam",
    "condition": {
     "chance": 0.5,
     "type": "minecraft:random_chance"
@@ -13,7 +13,7 @@
   },
   {
    "type": "minecraft:set_item",
-   "item": "riccos:marmellata_bacche_luminose",
+   "item": "riccos:glow_berry_jam",
    "condition": {
     "chance": 0.3333333333333333,
     "type": "minecraft:random_chance"
@@ -21,7 +21,7 @@
   },
   {
    "type": "minecraft:set_item",
-   "item": "riccos:marmellata_mele",
+   "item": "riccos:apple_jam",
    "condition": {
     "chance": 0.25,
     "type": "minecraft:random_chance"
@@ -29,7 +29,7 @@
   },
   {
    "type": "minecraft:set_item",
-   "item": "riccos:marmellata_zucca",
+   "item": "riccos:pumpkin_jam",
    "condition": {
     "chance": 0.2,
     "type": "minecraft:random_chance"
@@ -37,7 +37,7 @@
   },
   {
    "type": "minecraft:set_item",
-   "item": "riccos:marmellata_chorus",
+   "item": "riccos:chorus_fruit_jam",
    "condition": {
     "chance": 0.16666666666666666,
     "type": "minecraft:random_chance"

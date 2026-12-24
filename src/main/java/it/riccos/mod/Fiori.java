@@ -210,7 +210,7 @@ public final class Fiori {
 	}
 
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	static BlockBehaviour.Properties pr(String n, Block base) {
@@ -285,7 +285,7 @@ public final class Fiori {
 		Block cactusGiallo = blocco("yellow_cactus_flower", new net.minecraft.world.level.block.CactusFlowerBlock(pr("yellow_cactus_flower", Blocks.CACTUS_FLOWER)));
 		oggetto("yellow_cactus_flower", new BlockItem(cactusGiallo, ip("yellow_cactus_flower").useBlockDescriptionPrefix()));
 		for (Block f : vasabili) {
-			String n = "potted_" + BuiltInRegistries.BLOCK.getKey(f).getPath();
+			String n = "potted_" + it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(f));
 			blocco(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
 		}
 		for (String t : TAPPETI) {
@@ -303,7 +303,7 @@ public final class Fiori {
 		genera("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
 		genera("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
 		genera("patch_fiori_magenta", Biomes.MEADOW);
-		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "olive_grove"));
+		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, it.riccos.mod.Nomi.id("olive_grove"));
 		genera("patch_fiori_rossi", Biomes.FOREST, uliveto);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),

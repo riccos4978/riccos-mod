@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:scrape_coccio_crudo",
+ "ingredient": "riccos:raw_scrape_sherd",
  "result": {
   "id": "minecraft:scrape_pottery_sherd"
  },

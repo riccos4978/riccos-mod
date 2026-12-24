@@ -4,8 +4,8 @@
  "group": "riccos_tagliere",
  "ingredients": [
   "minecraft:bread",
-  "riccos:pomodoro",
-  "riccos:cipolla"
+  "riccos:tomato",
+  "riccos:onion"
  ],
  "result": {
   "id": "riccos:bruschetta",

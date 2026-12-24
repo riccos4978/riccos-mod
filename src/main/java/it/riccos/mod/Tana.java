@@ -41,8 +41,8 @@ public class Tana extends Structure {
 	}
 
 	public static void registra() {
-		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "tana"), () -> CODEC);
-		PEZZO = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, Identifier.fromNamespaceAndPath("riccos", "tana"), (StructurePieceType) Pezzo::new);
+		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, it.riccos.mod.Nomi.id("tana"), () -> CODEC);
+		PEZZO = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, it.riccos.mod.Nomi.id("tana"), (StructurePieceType) Pezzo::new);
 	}
 
 	@Override
@@ -57,7 +57,7 @@ public class Tana extends Structure {
 		RandomSource r = c.random();
 		String nome = tane.get(r.nextInt(tane.size()));
 		Rotation rot = Rotation.getRandom(r);
-		var tpl = c.structureTemplateManager().get(Identifier.fromNamespaceAndPath("riccos", "tane/" + nome));
+		var tpl = c.structureTemplateManager().get(it.riccos.mod.Nomi.id("tane/" + nome));
 		if (tpl.isEmpty()) return Optional.empty();
 		var dim = tpl.get().getSize();
 		// provo qualche colonna del chunk: serve terreno piatto e asciutto

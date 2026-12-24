@@ -6,15 +6,15 @@
    "required": false
   },
   {
-   "id": "riccos:sidro_mele",
+   "id": "riccos:apple_cider",
    "required": false
   },
   {
-   "id": "riccos:succo_anguria",
+   "id": "riccos:melon_juice",
    "required": false
   },
   {
-   "id": "riccos:cioccolata_calda",
+   "id": "riccos:hot_chocolate",
    "required": false
   }
  ]

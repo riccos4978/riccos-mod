@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:daisy_flower_jar",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:daisy_flower_jar",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:daisy_flower_jar",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

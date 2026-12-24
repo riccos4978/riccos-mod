@@ -35,14 +35,14 @@ public final class Legna {
 	/** Legno: tronchi e assi, gli unici oggetti che la segheria accetta (e che il tagliapietre rifiuta). */
 	public static boolean legno(net.minecraft.world.item.ItemStack st) {
 		return st.is(net.minecraft.tags.ItemTags.LOGS) || st.is(net.minecraft.tags.ItemTags.PLANKS)
-			|| BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().startsWith("charcoal_log");
+			|| it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(st.getItem())).startsWith("charcoal_log");
 	}
 
 	private Legna() {
 	}
 
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	static BlockBehaviour.Properties bp(String n, Block base) {

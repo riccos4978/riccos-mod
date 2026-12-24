@@ -15,7 +15,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:pomodoro",
+     "name": "riccos:tomato",
      "modifier": {
       "count": {
        "type": "minecraft:uniform",

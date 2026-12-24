@@ -5,11 +5,11 @@
  "ingredients": [
   "minecraft:bread",
   "minecraft:bread",
-  "riccos:fetta_formaggio",
+  "riccos:cheese_slice",
   "minecraft:cooked_porkchop"
  ],
  "result": {
-  "id": "riccos:panino_maiale",
+  "id": "riccos:pork_sandwich",
   "count": 2
  }
 }

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "minecraft:pale_oak_fence_gate"
+ },
+ "result": {
+  "id": "riccos:pale_oak_wide_gate",
+  "count": 1
+ }
+}

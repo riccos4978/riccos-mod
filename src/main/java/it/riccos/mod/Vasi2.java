@@ -56,7 +56,7 @@ public final class Vasi2 {
 	}
 
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	/** Un vaso che contiene piante: agricolo (1 coltura) o fioriera (3 fiori). */

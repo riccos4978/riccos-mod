@@ -35,7 +35,7 @@ public class RiccosModClient implements ClientModInitializer {
 		// foglie del baobab: grigie nella texture, prendono il verde delle foglie del bioma come le querce
 		BlockColorRegistry.register((state, level, pos, out) -> out.add(0xFF000000 | (level != null && pos != null
 			? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos) : net.minecraft.world.level.FoliageColor.FOLIAGE_DEFAULT)),
-			net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "baobab_leaves")));
+			net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("baobab_leaves")));
 		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
 		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {

@@ -6,8 +6,8 @@
    "conditions": {
     "item": {
      "items": [
-      "riccos:corona_pottery_sherd",
-      "riccos:smeraldo_pottery_sherd"
+      "riccos:crown_pottery_sherd",
+      "riccos:emerald_pottery_sherd"
      ]
     }
    }
@@ -21,7 +21,7 @@
    "translate": "advancements.riccos.vasaio.vasaio_maestro.description"
   },
   "icon": {
-   "id": "riccos:smeraldo_pottery_sherd"
+   "id": "riccos:emerald_pottery_sherd"
   },
   "frame": "goal"
  },

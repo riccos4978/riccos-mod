@@ -22,19 +22,19 @@ public abstract class EntityRenderersMixin {
 		// due oggetti diversi: il registro non accetta lo stesso valore due volte
 		EntityRendererProvider<CorniceSpettrale> normale = ctx -> new CorniceSpettraleRenderer(ctx);
 		EntityRendererProvider<CorniceSpettrale> luminosa = ctx -> new CorniceSpettraleRenderer(ctx);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale"), normale);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "cornice_spettrale_luminosa"), luminosa);
+		Registry.register(reg, it.riccos.mod.Nomi.id("cornice_spettrale"), normale);
+		Registry.register(reg, it.riccos.mod.Nomi.id("cornice_spettrale_luminosa"), luminosa);
 		for (String w : it.riccos.mod.Barche.LEGNI) {
-			ModelLayerLocation b = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "boat/" + w), "main");
-			ModelLayerLocation c = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "chest_boat/" + w), "main");
+			ModelLayerLocation b = new ModelLayerLocation(it.riccos.mod.Nomi.id("boat/" + w), "main");
+			ModelLayerLocation c = new ModelLayerLocation(it.riccos.mod.Nomi.id("chest_boat/" + w), "main");
 			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barca = ctx -> new BoatRenderer(ctx, b);
 			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
-			Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", w + "_boat"), barca);
-			Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", w + "_chest_boat"), barcaBaule);
+			Registry.register(reg, it.riccos.mod.Nomi.id(w + "_boat"), barca);
+			Registry.register(reg, it.riccos.mod.Nomi.id(w + "_chest_boat"), barcaBaule);
 		}
 		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.ManichinoRenderer::new;
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "manichino"), manichino);
+		Registry.register(reg, it.riccos.mod.Nomi.id("manichino"), manichino);
 		EntityRendererProvider<it.riccos.mod.Legna.Sedile> sedile = net.minecraft.client.renderer.entity.NoopRenderer::new;
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "sedile"), sedile);
+		Registry.register(reg, it.riccos.mod.Nomi.id("sedile"), sedile);
 	}
 }

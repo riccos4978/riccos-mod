@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " M ",
+  "SES",
+  "WWW"
+ ],
+ "key": {
+  "M": "riccos:chorus_fruit_jam",
+  "S": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "W": "minecraft:wheat"
+ },
+ "result": {
+  "id": "riccos:chorus_fruit_tart",
+  "count": 1
+ }
+}

@@ -3,7 +3,7 @@
  "category": "food",
  "cookingtime": 600,
  "experience": 0.35,
- "ingredient": "riccos:impasto_salato",
+ "ingredient": "riccos:salted_dough",
  "result": {
   "id": "riccos:focaccia"
  }

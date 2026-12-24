@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#S#",
+  "###"
+ ],
+ "key": {
+  "#": "riccos:rice",
+  "S": "minecraft:string"
+ },
+ "result": {
+  "id": "riccos:rice_sack"
+ }
+}

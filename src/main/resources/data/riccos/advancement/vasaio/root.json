@@ -5,7 +5,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:tornio"
+      "items": "riccos:pottery_wheel"
      }
     ]
    }
@@ -15,7 +15,7 @@
    "conditions": {
     "items": [
      {
-      "items": "riccos:forno_vasaio"
+      "items": "riccos:kiln"
      }
     ]
    }
@@ -29,7 +29,7 @@
    "translate": "advancements.riccos.vasaio.root.description"
   },
   "icon": {
-   "id": "riccos:tornio"
+   "id": "riccos:pottery_wheel"
   },
   "frame": "task",
   "background": "riccos:gui/advancements/backgrounds/vasaio",

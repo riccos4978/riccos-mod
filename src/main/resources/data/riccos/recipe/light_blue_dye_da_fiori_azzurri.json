@@ -3,7 +3,7 @@
  "category": "misc",
  "group": "light_blue_dye",
  "ingredients": [
-  "riccos:fiori_azzurri"
+  "riccos:light_blue_flowers"
  ],
  "result": {
   "id": "minecraft:light_blue_dye",

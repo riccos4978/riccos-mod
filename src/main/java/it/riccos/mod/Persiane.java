@@ -259,7 +259,7 @@ public final class Persiane {
 	}
 
 	static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	public static final List<Item> TAB = new ArrayList<>();

@@ -46,7 +46,7 @@ public final class Natura {
 		@Override
 		public boolean place(WorldGenLevel level, ChunkGenerator gen, RandomSource r, BlockPos pos) {
 			if (!level.isEmptyBlock(pos)) return false;
-			Block v = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "flowering_vines"));
+			Block v = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("flowering_vines"));
 			for (Direction d : Direction.Plane.HORIZONTAL) {
 				BlockPos n = pos.relative(d);
 				BlockState ns = level.getBlockState(n);
@@ -66,33 +66,33 @@ public final class Natura {
 	}
 
 	private static ResourceKey<PlacedFeature> pf(String n) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("riccos", n));
+		return ResourceKey.create(Registries.PLACED_FEATURE, it.riccos.mod.Nomi.id(n));
 	}
 
 	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, java.util.List<Item> tab) {
-		Identifier i = Identifier.fromNamespaceAndPath("riccos", nome);
+		Identifier i = it.riccos.mod.Nomi.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
 		tab.add(Registry.register(BuiltInRegistries.ITEM, i, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
 		return b;
 	}
 
 	public static void registra() {
-		Identifier ci = Identifier.fromNamespaceAndPath("riccos", "camomilla");
+		Identifier ci = it.riccos.mod.Nomi.id("camomilla");
 		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new Fiori.FioreBonemeal(MobEffects.REGENERATION, 5,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OXEYE_DAISY).setId(ResourceKey.create(Registries.BLOCK, ci))));
 		Item camI = Registry.register(BuiltInRegistries.ITEM, ci, new BlockItem(cam, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ci)).useBlockDescriptionPrefix()));
-		Identifier si = Identifier.fromNamespaceAndPath("riccos", "salgemma");
+		Identifier si = it.riccos.mod.Nomi.id("salgemma");
 		Block sal = Registry.register(BuiltInRegistries.BLOCK, si, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE)
 			.strength(1.5F).requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, si))));
 		Item salI = Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(sal, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).useBlockDescriptionPrefix()));
-		Identifier sa = Identifier.fromNamespaceAndPath("riccos", "sale");
+		Identifier sa = it.riccos.mod.Nomi.id("sale");
 		// il sale si piazza come la resina: a terra, sui muri e sul soffitto
-		Identifier ss = Identifier.fromNamespaceAndPath("riccos", "sale_sparso");
+		Identifier ss = it.riccos.mod.Nomi.id("sale_sparso");
 		Block sparso = Registry.register(BuiltInRegistries.BLOCK, ss, new net.minecraft.world.level.block.MultifaceBlock(
 			BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_CLUMP).setId(ResourceKey.create(Registries.BLOCK, ss))));
 		Item sale = Registry.register(BuiltInRegistries.ITEM, sa, new BlockItem(sparso, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, sa)).useItemDescriptionPrefix()));
 		// camomilla nel vaso (anche nei vasi colorati)
-		Identifier pc = Identifier.fromNamespaceAndPath("riccos", "potted_camomilla");
+		Identifier pc = it.riccos.mod.Nomi.id("potted_camomilla");
 		Registry.register(BuiltInRegistries.BLOCK, pc, new net.minecraft.world.level.block.FlowerPotBlock(cam,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY).setId(ResourceKey.create(Registries.BLOCK, pc))));
 		// blocco di sale (scale, lastre, muretti) e sacco di sale
@@ -111,10 +111,10 @@ public final class Natura {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(camI, b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 			new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW))));
 
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "rampicanti"), Rampicanti.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, it.riccos.mod.Nomi.id("rampicanti"), Rampicanti.CODEC);
 
 		if (Config.camomillaNelMondo)
-			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "olive_grove"))),
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, it.riccos.mod.Nomi.id("olive_grove"))),
 				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_camomilla"));
 		if (Config.saleNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),

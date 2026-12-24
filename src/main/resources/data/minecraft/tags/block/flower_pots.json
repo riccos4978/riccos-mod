@@ -1,10 +1,10 @@
 {
  "values": [
-  "riccos:potted_lavanda",
-  "riccos:potted_stella_alpina",
-  "riccos:potted_fiore_deserto_rosa",
-  "riccos:potted_fiore_deserto_arancio",
-  "riccos:potted_fiore_deserto_bianco",
+  "riccos:potted_lavender",
+  "riccos:potted_edelweiss",
+  "riccos:potted_pink_desert_flower",
+  "riccos:potted_orange_desert_flower",
+  "riccos:potted_white_desert_flower",
   "riccos:potted_yellow_orchid",
   "riccos:potted_pink_orchid",
   "riccos:potted_white_orchid",
@@ -19,7 +19,7 @@
   "riccos:potted_void_sapling",
   "riccos:potted_end_bellflower",
   "riccos:potted_void_eye",
-  "riccos:potted_ciclamino",
+  "riccos:potted_cyclamen",
   "riccos:potted_iris",
   "riccos:potted_agave"
  ]

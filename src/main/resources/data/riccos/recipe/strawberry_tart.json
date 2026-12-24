@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " M ",
+  "SES",
+  "WWW"
+ ],
+ "key": {
+  "M": "riccos:strawberry_jam",
+  "S": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "W": "minecraft:wheat"
+ },
+ "result": {
+  "id": "riccos:strawberry_tart",
+  "count": 1
+ }
+}

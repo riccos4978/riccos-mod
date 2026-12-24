@@ -4,13 +4,13 @@
  "group": "riccos_tagliere",
  "ingredients": [
   "minecraft:bowl",
-  "riccos:fetta_formaggio",
-  "riccos:fetta_formaggio",
+  "riccos:cheese_slice",
+  "riccos:cheese_slice",
   "minecraft:apple",
   "minecraft:sweet_berries"
  ],
  "result": {
-  "id": "riccos:piatto_formaggi",
+  "id": "riccos:cheese_platter",
   "count": 1
  }
 }

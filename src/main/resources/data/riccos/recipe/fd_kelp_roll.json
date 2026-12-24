@@ -3,7 +3,7 @@
  "category": "misc",
  "key": {
   "#": "minecraft:dried_kelp",
-  "R": "riccos:riso_cotto",
+  "R": "riccos:cooked_rice",
   "X": "#c:foods/vegetable"
  },
  "pattern": [

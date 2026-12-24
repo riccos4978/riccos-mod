@@ -31,7 +31,7 @@ public final class Carbonizzato {
 	}
 
 	private static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, Block base, boolean item) {

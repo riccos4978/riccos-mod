@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AXA",
+  "BEB",
+  "CCC"
+ ],
+ "key": {
+  "A": "minecraft:milk_bucket",
+  "X": "riccos:blueberries",
+  "B": "minecraft:sugar",
+  "E": "#minecraft:eggs",
+  "C": "minecraft:wheat"
+ },
+ "result": {
+  "id": "riccos:blueberry_cake",
+  "count": 1
+ }
+}

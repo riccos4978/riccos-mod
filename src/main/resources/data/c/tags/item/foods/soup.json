@@ -6,7 +6,7 @@
    "required": false
   },
   {
-   "id": "riccos:manzo_umido",
+   "id": "riccos:braised_beef",
    "required": false
   },
   {
@@ -18,11 +18,11 @@
    "required": false
   },
   {
-   "id": "riccos:zuppa_pesce",
+   "id": "riccos:fish_soup",
    "required": false
   },
   {
-   "id": "riccos:zuppa_zucca",
+   "id": "riccos:pumpkin_soup",
    "required": false
   },
   {

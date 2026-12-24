@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:pomodoro",
+     "name": "riccos:tomato",
      "modifier": {
       "type": "minecraft:set_count",
       "count": {
@@ -23,7 +23,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:semi_pomodoro",
+     "name": "riccos:tomato_seeds",
      "modifier": {
       "type": "minecraft:set_count",
       "count": {

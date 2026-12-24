@@ -1,0 +1,64 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:st_georges_mushroom_carpet",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:st_georges_mushroom_carpet",
+        "state": {
+         "flower_amount": "1"
+        }
+       },
+       "count": 1
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:st_georges_mushroom_carpet",
+        "state": {
+         "flower_amount": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:st_georges_mushroom_carpet",
+        "state": {
+         "flower_amount": "3"
+        }
+       },
+       "count": 3
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:st_georges_mushroom_carpet",
+        "state": {
+         "flower_amount": "4"
+        }
+       },
+       "count": 4
+      },
+      {
+       "type": "minecraft:explosion_decay"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "random_sequence": "riccos:blocks/prugnolo_carpet"
+}

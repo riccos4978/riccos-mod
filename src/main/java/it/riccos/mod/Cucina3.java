@@ -51,7 +51,7 @@ public final class Cucina3 {
 	}
 
 	static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	static final List<Item> TAB = new ArrayList<>();
@@ -184,7 +184,7 @@ public final class Cucina3 {
 			int n = s.getValue(SERVINGS);
 			if (!st.is(Items.BOWL) || n <= 0) return super.useItemOn(st, s, level, pos, player, hand, hit);
 			if (!level.isClientSide()) {
-				ItemStack p = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", porzione)));
+				ItemStack p = new ItemStack(BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id(porzione)));
 				if (!player.isCreative()) st.shrink(1);
 				if (!player.getInventory().add(p)) Block.popResource(level, pos, p);
 				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.0F);
@@ -492,8 +492,8 @@ public final class Cucina3 {
 					.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(List.of(new net.minecraft.world.effect.MobEffectInstance(ea), new net.minecraft.world.effect.MobEffectInstance(eb))))
 					.build());
 				st.set(DataComponents.ITEM_NAME, Component.translatable("item.riccos.te_misto.con",
-					Component.translatable("fiore.riccos." + BuiltInRegistries.ITEM.getKey(fa).getPath()),
-					Component.translatable("fiore.riccos." + BuiltInRegistries.ITEM.getKey(fb).getPath())));
+					Component.translatable("fiore.riccos." + it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(fa))),
+					Component.translatable("fiore.riccos." + it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(fb)))));
 				return st;
 			});
 		}

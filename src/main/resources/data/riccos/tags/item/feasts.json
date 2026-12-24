@@ -2,11 +2,11 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:pollo_arrosto",
+   "id": "riccos:roasted_chicken",
    "required": false
   },
   {
-   "id": "riccos:zucca_ripiena",
+   "id": "riccos:filled_pumpkin",
    "required": false
   },
   {
@@ -14,7 +14,7 @@
    "required": false
   },
   {
-   "id": "riccos:prosciutto_miele",
+   "id": "riccos:honey_ham",
    "required": false
   },
   {

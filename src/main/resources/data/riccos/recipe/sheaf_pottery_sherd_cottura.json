@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:sheaf_coccio_crudo",
+ "ingredient": "riccos:raw_sheaf_sherd",
  "result": {
   "id": "minecraft:sheaf_pottery_sherd"
  },

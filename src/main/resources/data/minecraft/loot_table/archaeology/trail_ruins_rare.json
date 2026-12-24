@@ -53,7 +53,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:girasole_pottery_sherd"
+     "name": "riccos:sunflower_pottery_sherd"
     },
     {
      "type": "minecraft:item",
@@ -61,7 +61,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:zucca_pottery_sherd"
+     "name": "riccos:pumpkin_pottery_sherd"
     },
     {
      "type": "minecraft:item",
@@ -69,15 +69,15 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_di_spora_pottery_sherd"
+     "name": "riccos:spore_blossom_pottery_sherd"
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:lilla_pottery_sherd"
+     "name": "riccos:lilac_pottery_sherd"
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:campana_pottery_sherd"
+     "name": "riccos:bell_pottery_sherd"
     }
    ],
    "rolls": 1

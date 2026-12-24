@@ -21,7 +21,9 @@
   "LeafLitterBlockMixin",
   "DecoratedPotBlockMixin",
   "PaintingAccessor",
-  "BeardifierMixin"
+  "BeardifierMixin",
+  "RegistroMixin",
+  "RegistroPredefinitoMixin"
  ],
  "injectors": {
   "defaultRequire": 1

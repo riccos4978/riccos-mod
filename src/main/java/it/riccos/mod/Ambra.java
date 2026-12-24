@@ -38,7 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Ambra e zolfo: blocchi d'ambra, vetro ambrato, torce, lanterne e falò colorati; cenere vulcanica dei delta di basalto. */
 public class Ambra {
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	public static SimpleParticleType FIAMMA_ZOLFO;

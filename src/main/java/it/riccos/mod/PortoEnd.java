@@ -24,7 +24,7 @@ public class PortoEnd extends Structure {
 	}
 
 	public static void registra() {
-		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath("riccos", "end_harbor"), () -> CODEC);
+		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, it.riccos.mod.Nomi.id("end_harbor"), () -> CODEC);
 	}
 
 	private static int altezza(GenerationContext ctx, int x, int z) {

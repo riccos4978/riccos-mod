@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "riccos:lettuce"
+ },
+ "result": {
+  "id": "riccos:lettuce_crate"
+ }
+}

@@ -3,7 +3,7 @@
  "category": "misc",
  "group": "brown_dye",
  "ingredients": [
-  "riccos:tifa"
+  "riccos:cattail"
  ],
  "result": {
   "id": "minecraft:brown_dye",

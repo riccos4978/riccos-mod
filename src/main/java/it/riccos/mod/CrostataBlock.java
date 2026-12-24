@@ -59,7 +59,7 @@ public class CrostataBlock extends Block {
 		if (!level.isClientSide()) {
 			player.awardStat(Stats.EAT_CAKE_SLICE);
 			player.getFoodData().eat(3, 0.3F);
-			if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath().contains("chorus"))
+			if (it.riccos.mod.Nomi.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this)).contains("chorus"))
 				new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(Config.raggioChorus, true).apply(level, net.minecraft.world.item.ItemStack.EMPTY, player);
 			level.gameEvent(player, GameEvent.EAT, pos);
 			int pezzi = state.getValue(PEZZI);

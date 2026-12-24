@@ -1,0 +1,49 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:green_dry_leaves",
+     "modifier": [
+      {
+       "count": 2,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:green_dry_leaves",
+        "state": {
+         "segment_amount": "2"
+        }
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": 3,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:green_dry_leaves",
+        "state": {
+         "segment_amount": "3"
+        }
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": 4,
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:green_dry_leaves",
+        "state": {
+         "segment_amount": "4"
+        }
+       },
+       "type": "minecraft:set_count"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

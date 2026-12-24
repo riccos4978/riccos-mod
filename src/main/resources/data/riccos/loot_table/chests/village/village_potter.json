@@ -10,7 +10,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:mattone_crudo",
+     "name": "riccos:unfired_brick",
      "weight": 10,
      "modifier": {
       "count": {
@@ -84,22 +84,22 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_crudo",
+     "name": "riccos:raw_vase",
      "weight": 6
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_crudo",
+     "name": "riccos:raw_farm_pot",
      "weight": 6
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_crudo",
+     "name": "riccos:raw_flower_pot",
      "weight": 6
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_crudo",
+     "name": "riccos:raw_planter",
      "weight": 6
     },
     {
@@ -109,7 +109,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo",
+     "name": "riccos:farm_pot",
      "weight": 4
     },
     {
@@ -119,327 +119,327 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera",
+     "name": "riccos:planter",
      "weight": 4
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_white",
+     "name": "riccos:white_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_white",
+     "name": "riccos:white_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_white",
+     "name": "riccos:white_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_white",
+     "name": "riccos:white_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_orange",
+     "name": "riccos:orange_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_orange",
+     "name": "riccos:orange_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_orange",
+     "name": "riccos:orange_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_orange",
+     "name": "riccos:orange_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_magenta",
+     "name": "riccos:magenta_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_magenta",
+     "name": "riccos:magenta_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_magenta",
+     "name": "riccos:magenta_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_magenta",
+     "name": "riccos:magenta_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_light_blue",
+     "name": "riccos:light_blue_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_light_blue",
+     "name": "riccos:light_blue_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_light_blue",
+     "name": "riccos:light_blue_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_light_blue",
+     "name": "riccos:light_blue_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_yellow",
+     "name": "riccos:yellow_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_yellow",
+     "name": "riccos:yellow_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_yellow",
+     "name": "riccos:yellow_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_yellow",
+     "name": "riccos:yellow_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_lime",
+     "name": "riccos:lime_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_lime",
+     "name": "riccos:lime_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_lime",
+     "name": "riccos:lime_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_lime",
+     "name": "riccos:lime_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_pink",
+     "name": "riccos:pink_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_pink",
+     "name": "riccos:pink_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_pink",
+     "name": "riccos:pink_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_pink",
+     "name": "riccos:pink_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_gray",
+     "name": "riccos:gray_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_gray",
+     "name": "riccos:gray_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_gray",
+     "name": "riccos:gray_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_gray",
+     "name": "riccos:gray_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_light_gray",
+     "name": "riccos:light_gray_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_light_gray",
+     "name": "riccos:light_gray_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_light_gray",
+     "name": "riccos:light_gray_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_light_gray",
+     "name": "riccos:light_gray_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_cyan",
+     "name": "riccos:cyan_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_cyan",
+     "name": "riccos:cyan_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_cyan",
+     "name": "riccos:cyan_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_cyan",
+     "name": "riccos:cyan_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_purple",
+     "name": "riccos:purple_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_purple",
+     "name": "riccos:purple_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_purple",
+     "name": "riccos:purple_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_purple",
+     "name": "riccos:purple_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_blue",
+     "name": "riccos:blue_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_blue",
+     "name": "riccos:blue_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_blue",
+     "name": "riccos:blue_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_blue",
+     "name": "riccos:blue_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_brown",
+     "name": "riccos:brown_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_brown",
+     "name": "riccos:brown_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_brown",
+     "name": "riccos:brown_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_brown",
+     "name": "riccos:brown_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_green",
+     "name": "riccos:green_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_green",
+     "name": "riccos:green_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_green",
+     "name": "riccos:green_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_green",
+     "name": "riccos:green_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_red",
+     "name": "riccos:red_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_red",
+     "name": "riccos:red_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_red",
+     "name": "riccos:red_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_red",
+     "name": "riccos:red_planter",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_black",
+     "name": "riccos:black_vase",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_agricolo_black",
+     "name": "riccos:black_farm_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:vaso_fiori_black",
+     "name": "riccos:black_flower_pot",
      "weight": 1
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fioriera_black",
+     "name": "riccos:black_planter",
      "weight": 1
     }
    ]
@@ -463,122 +463,122 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:ancora_pottery_sherd",
+     "name": "riccos:anchor_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:campana_pottery_sherd",
+     "name": "riccos:bell_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:chiave_pottery_sherd",
+     "name": "riccos:key_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:corona_pottery_sherd",
+     "name": "riccos:crown_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_di_spora_pottery_sherd",
+     "name": "riccos:spore_blossom_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:girasole_pottery_sherd",
+     "name": "riccos:sunflower_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:lilla_pottery_sherd",
+     "name": "riccos:lilac_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:smeraldo_pottery_sherd",
+     "name": "riccos:emerald_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:sole_pottery_sherd",
+     "name": "riccos:sun_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:stella_pottery_sherd",
+     "name": "riccos:star_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:zucca_pottery_sherd",
+     "name": "riccos:pumpkin_pottery_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:acacia_coccio_crudo",
+     "name": "riccos:raw_acacia_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:allium_coccio_crudo",
+     "name": "riccos:raw_allium_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:ancora_coccio_crudo",
+     "name": "riccos:raw_anchor_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:campana_coccio_crudo",
+     "name": "riccos:raw_bell_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:chiave_coccio_crudo",
+     "name": "riccos:raw_key_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:corona_coccio_crudo",
+     "name": "riccos:raw_crown_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:fiore_di_spora_coccio_crudo",
+     "name": "riccos:raw_spore_blossom_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:girasole_coccio_crudo",
+     "name": "riccos:raw_sunflower_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:lilla_coccio_crudo",
+     "name": "riccos:raw_lilac_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:smeraldo_coccio_crudo",
+     "name": "riccos:raw_emerald_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:sole_coccio_crudo",
+     "name": "riccos:raw_sun_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:stella_coccio_crudo",
+     "name": "riccos:raw_star_sherd",
      "weight": 2
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:zucca_coccio_crudo",
+     "name": "riccos:raw_pumpkin_sherd",
      "weight": 2
     }
    ]

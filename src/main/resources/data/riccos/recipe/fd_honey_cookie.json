@@ -2,7 +2,7 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:barattolo_miele",
+  "riccos:honey_jar",
   "#c:crops/wheat",
   "#c:crops/wheat"
  ],

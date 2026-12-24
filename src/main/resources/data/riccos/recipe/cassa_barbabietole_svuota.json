@@ -2,7 +2,7 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:cassa_barbabietole"
+  "riccos:beetroot_crate"
  ],
  "result": {
   "id": "minecraft:beetroot",

@@ -2,11 +2,11 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:riso",
+   "id": "riccos:rice",
    "required": false
   },
   {
-   "id": "riccos:riso",
+   "id": "riccos:rice",
    "required": false
   }
  ]

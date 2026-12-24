@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:chorus_coccio_crudo",
+ "ingredient": "riccos:raw_chorus_sherd",
  "result": {
   "id": "riccos:chorus_pottery_sherd"
  },

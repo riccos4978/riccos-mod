@@ -1,14 +1,14 @@
 {
  "replace": false,
  "values": [
-  "riccos:camomilla",
-  "riccos:tifa",
-  "riccos:fiori_azzurri",
-  "riccos:fiori_viola",
-  "riccos:fiori_arancioni",
-  "riccos:fiori_magenta",
-  "riccos:fiori_rossi",
-  "riccos:glicine",
+  "riccos:chamomile",
+  "riccos:cattail",
+  "riccos:light_blue_flowers",
+  "riccos:purple_flowers",
+  "riccos:orange_flowers",
+  "riccos:magenta_flowers",
+  "riccos:red_flowers",
+  "riccos:wisteria",
   "riccos:ocotillo"
  ]
 }

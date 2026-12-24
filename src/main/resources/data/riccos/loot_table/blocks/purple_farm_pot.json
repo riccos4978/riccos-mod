@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:purple_farm_pot"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:dirt"
+    }
+   ],
+   "condition": {
+    "term": {
+     "type": "minecraft:match_block",
+     "blocks": "riccos:purple_farm_pot",
+     "state": {
+      "terra": "0"
+     }
+    },
+    "type": "minecraft:inverted"
+   }
+  }
+ ]
+}

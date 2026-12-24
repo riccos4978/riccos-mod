@@ -11,7 +11,7 @@
      "children": [
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_white",
+       "name": "riccos:white_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -22,7 +22,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_orange",
+       "name": "riccos:orange_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -33,7 +33,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_magenta",
+       "name": "riccos:magenta_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -44,7 +44,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_light_blue",
+       "name": "riccos:light_blue_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -55,7 +55,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_yellow",
+       "name": "riccos:yellow_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -66,7 +66,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_lime",
+       "name": "riccos:lime_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -77,7 +77,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_pink",
+       "name": "riccos:pink_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -88,7 +88,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_gray",
+       "name": "riccos:gray_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -99,7 +99,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_light_gray",
+       "name": "riccos:light_gray_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -110,7 +110,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_cyan",
+       "name": "riccos:cyan_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -121,7 +121,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_purple",
+       "name": "riccos:purple_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -132,7 +132,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_blue",
+       "name": "riccos:blue_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -143,7 +143,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_brown",
+       "name": "riccos:brown_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -154,7 +154,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_green",
+       "name": "riccos:green_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -165,7 +165,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_red",
+       "name": "riccos:red_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",
@@ -176,7 +176,7 @@
       },
       {
        "type": "minecraft:item",
-       "name": "riccos:vaso_fiori_black",
+       "name": "riccos:black_flower_pot",
        "condition": {
         "type": "minecraft:match_block",
         "blocks": "minecraft:potted_red_tulip",

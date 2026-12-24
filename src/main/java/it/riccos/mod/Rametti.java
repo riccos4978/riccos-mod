@@ -114,7 +114,7 @@ public final class Rametti {
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS, net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS,
 				net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.SAVANNA, net.minecraft.world.level.biome.Biomes.SAVANNA_PLATEAU,
 				net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.world.level.biome.Biomes.WINDSWEPT_HILLS, net.minecraft.world.level.biome.Biomes.RIVER),
-			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "rametti_radi")));
+			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, it.riccos.mod.Nomi.id("rametti_radi")));
 	}
 
 	private static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos o) {

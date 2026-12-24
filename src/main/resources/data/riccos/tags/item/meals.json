@@ -14,11 +14,11 @@
    "required": false
   },
   {
-   "id": "riccos:insalata_mista",
+   "id": "riccos:mixed_salad",
    "required": false
   },
   {
-   "id": "riccos:riso_cotto",
+   "id": "riccos:cooked_rice",
    "required": false
   },
   {
@@ -26,7 +26,7 @@
    "required": false
   },
   {
-   "id": "riccos:manzo_umido",
+   "id": "riccos:braised_beef",
    "required": false
   },
   {
@@ -34,7 +34,7 @@
    "required": false
   },
   {
-   "id": "riccos:zuppa_pesce",
+   "id": "riccos:fish_soup",
    "required": false
   },
   {
@@ -46,7 +46,7 @@
    "required": false
   },
   {
-   "id": "riccos:zuppa_zucca",
+   "id": "riccos:pumpkin_soup",
    "required": false
   },
   {
@@ -74,7 +74,7 @@
    "required": false
   },
   {
-   "id": "riccos:polpette_salsa",
+   "id": "riccos:meatballs_in_sauce",
    "required": false
   },
   {

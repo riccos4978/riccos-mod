@@ -20,12 +20,12 @@ public abstract class MenuScreensMixin {
 	private static void riccos$schermate(WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> reg, CallbackInfo ci) {
 		MenuScreens.ScreenConstructor<FornoMenu, FornoScreen> forno = FornoScreen::new;
 		MenuScreens.ScreenConstructor<TornioMenu, TornioScreen> tornio = TornioScreen::new;
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "forno_vasaio"), forno);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "tornio"), tornio);
+		Registry.register(reg, it.riccos.mod.Nomi.id("forno_vasaio"), forno);
+		Registry.register(reg, it.riccos.mod.Nomi.id("tornio"), tornio);
 		MenuScreens.ScreenConstructor<it.riccos.mod.Cucina.PentolaMenu, it.riccos.mod.CucinaScreens.Pentola> pentola = it.riccos.mod.CucinaScreens.Pentola::new;
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "pentola"), pentola);
+		Registry.register(reg, it.riccos.mod.Nomi.id("pentola"), pentola);
 		@SuppressWarnings({"rawtypes", "unchecked"})
 		MenuScreens.ScreenConstructor segheria = (m, inv, t) -> new net.minecraft.client.gui.screens.inventory.StonecutterScreen((net.minecraft.world.inventory.StonecutterMenu) m, inv, t);
-		Registry.register(reg, Identifier.fromNamespaceAndPath("riccos", "segheria"), segheria);
+		Registry.register(reg, it.riccos.mod.Nomi.id("segheria"), segheria);
 	}
 }

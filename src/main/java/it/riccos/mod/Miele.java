@@ -19,7 +19,7 @@ public final class Miele {
 	}
 
 	public static Item vuoto() {
-		return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("riccos", "barattolo_vuoto"));
+		return BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id("barattolo_vuoto"));
 	}
 
 	/** Svuota l'alveare: col fumo del falò le api restano calme, sennò si arrabbiano. */
@@ -69,7 +69,7 @@ public final class Miele {
 	}
 
 	public static void registra() {
-		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Identifier.fromNamespaceAndPath("riccos", "raccogli_miele"), RaccogliMiele.CODEC);
-		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Identifier.fromNamespaceAndPath("riccos", "blocca_alveare"), BloccaAlveare.CODEC);
+		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, it.riccos.mod.Nomi.id("raccogli_miele"), RaccogliMiele.CODEC);
+		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, it.riccos.mod.Nomi.id("blocca_alveare"), BloccaAlveare.CODEC);
 	}
 }

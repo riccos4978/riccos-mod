@@ -2,50 +2,50 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:credenza_oak",
+   "id": "riccos:oak_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_spruce",
+   "id": "riccos:spruce_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_birch",
+   "id": "riccos:birch_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_jungle",
+   "id": "riccos:jungle_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_acacia",
+   "id": "riccos:acacia_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_dark_oak",
+   "id": "riccos:dark_oak_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_mangrove",
+   "id": "riccos:mangrove_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_cherry",
+   "id": "riccos:cherry_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_bamboo",
+   "id": "riccos:bamboo_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_crimson",
+   "id": "riccos:crimson_cabinet",
    "required": false
   },
   {
-   "id": "riccos:credenza_warped",
+   "id": "riccos:warped_cabinet",
    "required": false
   },
-  "riccos:credenza_pale_oak",
-  "riccos:credenza_poplar"
+  "riccos:pale_oak_cabinet",
+  "riccos:poplar_cabinet"
  ]
 }

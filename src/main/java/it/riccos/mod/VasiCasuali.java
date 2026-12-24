@@ -40,17 +40,17 @@ public class VasiCasuali implements StructureProcessor {
 	}
 
 	public static void registra() {
-		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, Identifier.fromNamespaceAndPath("riccos", "vasi_casuali"), CODEC);
+		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, it.riccos.mod.Nomi.id("vasi_casuali"), CODEC);
 	}
 
 	static Block b(String ns, String path) {
-		return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ns, path));
+		return BuiltInRegistries.BLOCK.getValue(ns.equals("riccos") ? Nomi.id(path) : Identifier.fromNamespaceAndPath(ns, path));
 	}
 
 	/** Famiglia del vaso: 0 decorato, 1 agricolo, 2 fioriera, 3 da fiori; -1 se non è un vaso. */
 	static int famiglia(Block blocco) {
 		Identifier id = BuiltInRegistries.BLOCK.getKey(blocco);
-		String p = id.getPath();
+		String p = Nomi.percorso(id);
 		if (blocco == Blocks.DECORATED_POT || blocco == Blocks.FLOWER_POT) return blocco == Blocks.FLOWER_POT ? 3 : 0;
 		if (!id.getNamespace().equals("riccos")) return -1;
 		if (p.equals("vaso_crudo")) return 0;
@@ -62,7 +62,7 @@ public class VasiCasuali implements StructureProcessor {
 	}
 
 	static boolean crudo(Block blocco) {
-		return BuiltInRegistries.BLOCK.getKey(blocco).getPath().endsWith("_crudo");
+		return it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(blocco)).endsWith("_crudo");
 	}
 
 	@Override

@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:skull_coccio_crudo",
+ "ingredient": "riccos:raw_skull_sherd",
  "result": {
   "id": "minecraft:skull_pottery_sherd"
  },

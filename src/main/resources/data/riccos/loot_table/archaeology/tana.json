@@ -96,12 +96,12 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:semi_pomodoro",
+     "name": "riccos:tomato_seeds",
      "weight": 3
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:semi_lattuga",
+     "name": "riccos:lettuce_seeds",
      "weight": 3
     },
     {

@@ -64,7 +64,7 @@ public final class Decorazioni {
 	}
 
 	static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
@@ -160,13 +160,13 @@ public final class Decorazioni {
 		}
 
 		static int indice(ItemStack st) {
-			String k = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+			String k = Nomi.testo(BuiltInRegistries.ITEM.getKey(st.getItem()));
 			for (int i = 1; i < PIANTE.length; i++) if (PIANTE[i].equals(k)) return i;
 			return 0;
 		}
 
 		static ItemStack oggetto(int i) {
-			return i == 0 ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(PIANTE[i])));
+			return i == 0 ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.parse(PIANTE[i])));
 		}
 
 		@Override

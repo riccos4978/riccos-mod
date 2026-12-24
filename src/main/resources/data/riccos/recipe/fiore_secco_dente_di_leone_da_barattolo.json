@@ -2,10 +2,10 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:barattolo_fiori_dente_di_leone"
+  "riccos:dandelion_flower_jar"
  ],
  "result": {
-  "id": "riccos:fiore_secco_dente_di_leone",
+  "id": "riccos:dried_dandelion",
   "count": 8
  }
 }

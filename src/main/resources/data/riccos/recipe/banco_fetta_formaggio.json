@@ -3,10 +3,10 @@
  "category": "misc",
  "group": "riccos_tagliere",
  "ingredients": [
-  "riccos:forma_formaggio"
+  "riccos:cheese_wheel"
  ],
  "result": {
-  "id": "riccos:fetta_formaggio",
+  "id": "riccos:cheese_slice",
   "count": 4
  }
 }

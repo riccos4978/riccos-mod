@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "fioriera_colore",
+ "ingredients": [
+  "riccos:planter",
+  "minecraft:pink_dye"
+ ],
+ "result": {
+  "id": "riccos:pink_planter"
+ }
+}

@@ -2,15 +2,15 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:lattuga",
+   "id": "riccos:lettuce",
    "required": false
   },
   {
-   "id": "riccos:riso",
+   "id": "riccos:rice",
    "required": false
   },
   {
-   "id": "riccos:pomodoro",
+   "id": "riccos:tomato",
    "required": false
   }
  ]

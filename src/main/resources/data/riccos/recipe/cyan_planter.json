@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "fioriera_colore",
+ "ingredients": [
+  "riccos:planter",
+  "minecraft:cyan_dye"
+ ],
+ "result": {
+  "id": "riccos:cyan_planter"
+ }
+}

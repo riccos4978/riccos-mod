@@ -11,8 +11,8 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 /** Manichino con il modello a giocatore e la texture del Target Dummy di Nekoma's Fixed Minecraft (MIT).
  * Usa uno stato "umanoide" e non quello del giocatore, altrimenti il gioco lo disegna con la skin di Steve. */
 public class ManichinoRenderer extends LivingEntityRenderer<ArmorStand, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
-	public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("riccos", "manichino"), "main");
-	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("riccos", "textures/entity/manichino.png");
+	public static final ModelLayerLocation LAYER = new ModelLayerLocation(it.riccos.mod.Nomi.id("manichino"), "main");
+	private static final Identifier TEXTURE = it.riccos.mod.Nomi.id("textures/entity/manichino.png");
 
 	public ManichinoRenderer(EntityRendererProvider.Context ctx) {
 		super(ctx, new HumanoidModel<>(ctx.bakeLayer(LAYER)), 0.0F);

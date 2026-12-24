@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:howl_coccio_crudo",
+ "ingredient": "riccos:raw_howl_sherd",
  "result": {
   "id": "minecraft:howl_pottery_sherd"
  },

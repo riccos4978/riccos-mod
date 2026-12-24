@@ -1,7 +1,7 @@
 {
  "type": "riccos:cottura",
  "category": "misc",
- "ingredient": "riccos:mourner_coccio_crudo",
+ "ingredient": "riccos:raw_mourner_sherd",
  "result": {
   "id": "minecraft:mourner_pottery_sherd"
  },

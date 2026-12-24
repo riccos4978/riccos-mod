@@ -3,8 +3,8 @@
  "category": "misc",
  "cookingtime": 600,
  "experience": 0.1,
- "ingredient": "riccos:camomilla",
+ "ingredient": "riccos:chamomile",
  "result": {
-  "id": "riccos:fiore_secco_camomilla"
+  "id": "riccos:dried_chamomile"
  }
 }

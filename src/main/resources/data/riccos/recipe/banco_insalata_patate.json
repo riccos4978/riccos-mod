@@ -6,12 +6,12 @@
   "minecraft:bowl",
   "minecraft:baked_potato",
   "minecraft:baked_potato",
-  "riccos:cipolla",
-  "riccos:lattuga",
-  "riccos:sale"
+  "riccos:onion",
+  "riccos:lettuce",
+  "riccos:salt"
  ],
  "result": {
-  "id": "riccos:insalata_patate",
+  "id": "riccos:warm_potato_salad",
   "count": 1
  }
 }

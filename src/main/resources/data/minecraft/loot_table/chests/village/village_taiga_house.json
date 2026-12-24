@@ -126,7 +126,7 @@
     },
     {
      "type": "minecraft:item",
-     "name": "riccos:mirtilli",
+     "name": "riccos:blueberries",
      "weight": 8,
      "modifier": {
       "type": "minecraft:set_count",

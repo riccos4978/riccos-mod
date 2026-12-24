@@ -9,10 +9,10 @@
    "minecraft:cooked_salmon",
    "minecraft:cooked_cod"
   ],
-  "riccos:pomodoro"
+  "riccos:tomato"
  ],
  "result": {
-  "id": "riccos:spiedino_pesce",
+  "id": "riccos:fish_skewer",
   "count": 2
  }
 }

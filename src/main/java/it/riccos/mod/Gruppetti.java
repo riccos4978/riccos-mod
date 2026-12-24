@@ -71,7 +71,7 @@ public final class Gruppetti {
 	}
 
 	static int tipo(BlockState s) {
-		String id = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+		String id = Nomi.testo(BuiltInRegistries.BLOCK.getKey(s.getBlock()));
 		for (int i = 0; i < SpicchiTipi.TIPI.length; i++) if (SpicchiTipi.TIPI[i].equals(id)) return i;
 		return -1;
 	}

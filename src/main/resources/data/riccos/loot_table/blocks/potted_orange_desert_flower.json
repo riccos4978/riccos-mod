@@ -1,0 +1,211 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "riccos:white_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "1"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:orange_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "2"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:magenta_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "3"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:light_blue_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "4"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:yellow_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "5"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:lime_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "6"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:pink_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "7"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:gray_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "8"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:light_gray_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "9"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:cyan_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "10"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:purple_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "11"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:blue_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "12"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:brown_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "13"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:green_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "14"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:red_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "15"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:black_flower_pot",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:potted_orange_desert_flower",
+        "state": {
+         "colore": "16"
+        }
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "minecraft:flower_pot"
+      }
+     ]
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:orange_desert_flower"
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "random_sequence": "riccos:blocks/potted_fiore_deserto_arancio"
+}

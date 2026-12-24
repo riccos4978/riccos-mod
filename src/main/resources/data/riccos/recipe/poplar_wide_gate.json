@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GG"
+ ],
+ "key": {
+  "G": "minecraft:poplar_fence_gate"
+ },
+ "result": {
+  "id": "riccos:poplar_wide_gate",
+  "count": 1
+ }
+}

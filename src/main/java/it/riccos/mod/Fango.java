@@ -34,7 +34,7 @@ public final class Fango {
 	}
 
 	static Identifier id(String n) {
-		return Identifier.fromNamespaceAndPath("riccos", n);
+		return it.riccos.mod.Nomi.id(n);
 	}
 
 	static Block blocco(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
@@ -187,7 +187,7 @@ public final class Fango {
 		Map<String, Map<String, Block>> fam = new HashMap<>();
 		for (Block b : BuiltInRegistries.BLOCK) {
 			Identifier k = BuiltInRegistries.BLOCK.getKey(b);
-			String n = k.getPath();
+			String n = Nomi.percorso(k);
 			for (String c : COLORI) {
 				String resto = null;
 				if (n.startsWith(c + "_")) resto = n.substring(c.length() + 1);
@@ -212,7 +212,7 @@ public final class Fango {
 			// il blocco base senza colore (terracotta, mattoni, mattoni di fango, candela, vaso_agricolo...)
 			String nomeBase = resto.endsWith("#") ? resto.substring(0, resto.length() - 1) : resto;
 			for (String ns : new String[] {"minecraft", "riccos"}) {
-				Block b = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ns, nomeBase));
+				Block b = BuiltInRegistries.BLOCK.getValue(ns.equals("riccos") ? Nomi.id(nomeBase) : Identifier.fromNamespaceAndPath(ns, nomeBase));
 				if (b != null && b != Blocks.AIR && !FAMIGLIA.containsKey(b)) FAMIGLIA.put(b, resto);
 			}
 		}
@@ -239,7 +239,7 @@ public final class Fango {
 	/** Il colore di un pennello: nostro (riccos:pennello_rosso...) o di Nekoma (nekomasfixed:red_dyed_brush). */
 	static String colorePennello(Item it) {
 		Identifier k = BuiltInRegistries.ITEM.getKey(it);
-		if (k.getNamespace().equals("riccos") && k.getPath().startsWith("pennello_")) return k.getPath().substring("pennello_".length());
+		if (k.getNamespace().equals("riccos") && Nomi.percorso(k).startsWith("pennello_")) return Nomi.percorso(k).substring("pennello_".length());
 		if (k.getNamespace().equals("nekomasfixed") && k.getPath().endsWith("_dyed_brush")) return k.getPath().substring(0, k.getPath().length() - "_dyed_brush".length());
 		return null;
 	}

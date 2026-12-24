@@ -2,10 +2,10 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "riccos:barattolo_fiori_camomilla"
+  "riccos:chamomile_flower_jar"
  ],
  "result": {
-  "id": "riccos:fiore_secco_camomilla",
+  "id": "riccos:dried_chamomile",
   "count": 8
  }
 }

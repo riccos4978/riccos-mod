@@ -3,7 +3,7 @@
  "category": "misc",
  "group": "orange_dye",
  "ingredients": [
-  "riccos:fiori_arancioni"
+  "riccos:orange_flowers"
  ],
  "result": {
   "id": "minecraft:orange_dye",

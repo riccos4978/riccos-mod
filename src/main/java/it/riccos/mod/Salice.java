@@ -36,7 +36,7 @@ public final class Salice {
 	}
 
 	private static Identifier id(String s) {
-		return Identifier.fromNamespaceAndPath("riccos", s);
+		return it.riccos.mod.Nomi.id(s);
 	}
 
 	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, List<Item> tab) {
@@ -92,7 +92,7 @@ public final class Salice {
 			protected boolean mayPlaceOn(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos pos) {
 				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND))
 					|| (w.equals("spirit") && (s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND)))
-					|| (w.equals("void") && (s.is(Blocks.END_STONE) || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals("void_nylium")))
+					|| (w.equals("void") && (s.is(Blocks.END_STONE) || it.riccos.mod.Nomi.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock())).equals("void_nylium")))
 					|| (w.equals("palo_verde") && s.is(net.minecraft.tags.BlockTags.SAND));
 			}
 		}, come(Blocks.OAK_SAPLING), NATURA);

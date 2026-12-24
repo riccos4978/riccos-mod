@@ -1,6 +1,6 @@
 {
  "gives": {
-  "id": "riccos:panino_manzo_verdure"
+  "id": "riccos:beef_veggie_sandwich"
  },
  "max_uses": 12,
  "reputation_discount": 0.05,

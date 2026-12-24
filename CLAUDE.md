@@ -18,3 +18,9 @@ Riccardo vuole che ogni texture nuova segua la guida "How to texture like Minecr
 
 ## Installazione
 - Non sostituire mai il jar con il gioco aperto: provoca l'errore "invalid LOC header". Controlla l'ora di `logs/latest.log`: se finisce con "Stopping worker threads", il gioco è chiuso.
+
+## Nomi
+- Gli ID della mod sono in inglese, con l'ordine di Minecraft (`red_vase`, non `vase_red`). Le cose nuove si chiamano direttamente in inglese.
+- I vecchi ID italiani sono in `data/riccos/nomi_vecchi.json`: `Names.id(...)` li traduce quando la mod registra o cerca qualcosa, e `RegistryMixin` fa trovare i blocchi ai mondi salvati prima. Non togliere voci da quella tabella, o i mondi vecchi perdono i blocchi.
+- Il codice che riconosce gli oggetti dal nome usa `Names.percorso(...)`, che restituisce il nome di prima: le regole scritte con i nomi italiani (schede creative, tornio, vasi) continuano a funzionare.
+- Classi e funzioni principali sono in inglese; i commenti restano in italiano.

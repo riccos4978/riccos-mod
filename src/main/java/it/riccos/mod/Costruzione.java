@@ -115,13 +115,18 @@ public final class Costruzione {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
-	/** Sei schede: costruzione, legna, natura, cucina, ceramica, decorazioni. */
+	/** Otto schede: costruzione, colorati, legna, natura, cucina, ceramica, decorazioni, luci e fuochi. */
 	static Block FERRUGINOSA;
 	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_.*";
 
 	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
 
 	static String categoria(String n) {
+		// prima le eccezioni: cibi con nomi da albero, luci, piante e cristalli con nomi da legno o da pietra
+		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit")) return "cucina";
+		if (n.matches(".*campfire|candelabro.*|lampadario.*|teschio_candela|(amber|sulfur)_(torch|lantern)")) return "luci";
+		if (n.matches("void_nylium|void_grass|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen|soul_grass|tall_soul_grass|barnacles|prickly_pear|desert_rose.*|rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard")) return "natura";
+		if (n.matches(".*_shutter|cancello_largo_.*|.*(jacaranda|beech|palo_verde|spirit|void).*")) return "legna";
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
 		if (n.matches("cappello_cuoco|grembiule|credenza_.*")) return "cucina";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
@@ -198,7 +203,7 @@ public final class Costruzione {
 		"void_(leaves|sapling)",
 		"charcoal_(?!stump).*",
 		"(stripped_)?hollow_.*",
-		"segheria", ".*_stump", "carved_.*"};
+		"segheria", ".*_stump", "carved_.*", ".*_shutter", "cancello_largo_.*"};
 	static final String[] GRUPPI_NATURA = {
 		"camomilla|lavanda|lavanda_alta|stella_alpina|onion_flower|yellow_orchid|pink_orchid|white_orchid|fiore_deserto_.*|yellow_cactus_flower|tifa|ninfea_fiorita|baccello_glicine|glicine.*",
 		"clovers|fiori_.*|flowering_vines",
@@ -219,6 +224,11 @@ public final class Costruzione {
 		"dead_lime_coral|dead_green_coral|dead_turquoise_coral|dead_light_blue_coral|dead_orange_coral",
 		"dead_lime_coral_fan|dead_green_coral_fan|dead_turquoise_coral_fan|dead_light_blue_coral_fan|dead_orange_coral_fan",
 		"dead_lime_coral_block|dead_green_coral_block|dead_turquoise_coral_block|dead_light_blue_coral_block|dead_orange_coral_block",
+		"prickly_pear|desert_rose.*",
+		"barnacles",
+		"soul_grass|tall_soul_grass",
+		"void_nylium|void_grass|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen",
+		"rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard",
 		"suspicious_dirt|suspicious_end_stone|volcanic_ash",
 		"falce_rame|falce_ferro|falce_oro|falce_diamante|falce_netherite"};
 	static final String[] GRUPPI_DECORAZIONI = {
@@ -226,6 +236,8 @@ public final class Costruzione {
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
 		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio", "mangiatoia_.*", "cancello_largo_.*",
 		COLORATI.replace(".*", "item_frame"), COLORATI.replace(".*", "glow_item_frame")};
+	/** Luci e fuochi: candelabri e lampadari, torce e lanterne, poi i falò legno per legno. */
+	static final String[] GRUPPI_LUCI = {"candelabro.*", "lampadario.*", "teschio_candela", "amber_torch|sulfur_torch|amber_lantern|sulfur_lantern", ".*campfire"};
 	/** Ordine della scheda cucina: attrezzi, ingredienti, scorte, barattoli, bevande, piatti, panini, dolci. */
 	static final String[] GRUPPI_CUCINA = {
 		"flint_knife|wooden_knife|stone_knife|copper_knife|iron_knife|golden_knife|diamond_knife|netherite_knife|cutting_board|tagliere|skillet|pentola|fornello|credenza_.*|ricettario|cappello_cuoco|grembiule",
@@ -296,7 +308,7 @@ public final class Costruzione {
 
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("snowy_spruce_leaves", "barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
-		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "candelabro"}};
+		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "cornice_spettrale"}, {"luci", "amber_lantern"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("riccos", sc[0]),
 				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
@@ -315,6 +327,7 @@ public final class Costruzione {
 							case "natura" -> GRUPPI_NATURA;
 							case "legna" -> GRUPPI_LEGNA;
 							case "decorazioni" -> GRUPPI_DECORAZIONI;
+							case "luci" -> GRUPPI_LUCI;
 							case "costruzione" -> GRUPPI_COSTRUZIONE;
 							case "colorati" -> GRUPPI_COLORATI;
 							default -> GRUPPI_CERAMICA;

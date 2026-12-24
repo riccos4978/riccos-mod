@@ -2627,5 +2627,6 @@
   "block.riccos.end_lichen": "End Lichen",
   "block.riccos.soul_grass": "Soul Grass",
   "block.riccos.tall_soul_grass": "Tall Soul Grass",
-  "block.riccos.barnacles": "Barnacles"
+  "block.riccos.barnacles": "Barnacles",
+  "itemGroup.riccos.luci": "riccos: lights and fires"
 }

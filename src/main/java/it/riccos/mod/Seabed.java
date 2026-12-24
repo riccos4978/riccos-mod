@@ -63,7 +63,7 @@ public final class Seabed {
 		protected void entityInside(BlockState s, Level level, BlockPos pos, Entity e, InsideBlockEffectApplier fx, boolean primo) {
 			if (!(level instanceof ServerLevel sl) || !(e instanceof LivingEntity le)) return;
 			// come il cespuglio di bacche: punge solo se ti muovi, e non punge i pesci
-			if (le.getKnownMovement().horizontalDistanceSqr() < 1.0E-5 || e.getType().is(net.minecraft.tags.EntityTypeTags.AQUATIC)) return;
+			if (le.getKnownMovement().horizontalDistanceSqr() < 1.0E-5 || e.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.AQUATIC)) return;
 			e.hurtServer(sl, sl.damageSources().sweetBerryBush(), 1.0F);
 		}
 	}

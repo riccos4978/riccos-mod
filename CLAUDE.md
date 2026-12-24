@@ -17,7 +17,8 @@ Riccardo vuole che ogni texture nuova segua la guida "How to texture like Minecr
 - Lo script con la rampa e la funzione di ombreggiatura è in `tools/mano/guida.py`, e la funzione `ombreggia` è in `tools/mano/ombreggia_fico.py`.
 
 ## Installazione
-- Non sostituire mai il jar con il gioco aperto: provoca l'errore "invalid LOC header". Controlla l'ora di `logs/latest.log`: se finisce con "Stopping worker threads", il gioco è chiuso.
+- Dopo ogni build il jar va **sempre installato subito**, anche con Minecraft aperto: Riccardo chiude il gioco da solo. Non aspettare che lo chiuda e non chiedere conferma.
+- Se il gioco era aperto, basta dirgli in una riga di riavviarlo (con il jar cambiato a gioco aperto può comparire "invalid LOC header" finché non lo riavvia).
 
 ## Nomi
 - Gli ID della mod sono in inglese, con l'ordine di Minecraft (`red_vase`, non `vase_red`). Le cose nuove si chiamano direttamente in inglese.

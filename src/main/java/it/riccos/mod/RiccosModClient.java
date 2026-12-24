@@ -32,6 +32,10 @@ public class RiccosModClient implements ClientModInitializer {
 				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Auto tool swap: picks the right tool from your hotbar when you start breaking a block (hold Shift to skip)")))
 				.build());
 		});
+		// foglie del baobab: grigie nella texture, prendono il verde delle foglie del bioma come le querce
+		BlockColorRegistry.register((state, level, pos, out) -> out.add(0xFF000000 | (level != null && pos != null
+			? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos) : net.minecraft.world.level.FoliageColor.FOLIAGE_DEFAULT)),
+			net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "baobab_leaves")));
 		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
 		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {

@@ -298,7 +298,13 @@ public final class AlberiNuovi {
 			if (giro % 2 == 1 && a != Direction.Axis.Y) a = a == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
 			ax.put(q, a);
 		}
-		for (var e : m.entrySet()) if (e.getValue() == 'L' && !libero(l, e.getKey()) && !e.getKey().equals(o)) return false;
+		boolean largo = legno.equals("baobab");
+		for (var e : m.entrySet()) {
+			if (e.getValue() != 'L' || e.getKey().equals(o) || libero(l, e.getKey())) continue;
+			BlockState c = l.getBlockState(e.getKey());
+			if (largo && e.getKey().getY() <= o.getY() + 2 && (c.is(net.minecraft.tags.BlockTags.DIRT) || c.is(net.minecraft.tags.BlockTags.SAND) || c.is(net.minecraft.tags.BlockTags.TERRACOTTA))) continue;
+			return false;
+		}
 		// distanza delle foglie dal tronco, come le foglie vanilla: oltre 6 non le metto (cadrebbero)
 		Map<BlockPos, Integer> dist = new HashMap<>();
 		ArrayDeque<BlockPos> coda = new ArrayDeque<>();
@@ -314,7 +320,12 @@ public final class AlberiNuovi {
 		}
 		for (var e : m.entrySet()) {
 			BlockPos p = e.getKey();
-			if (e.getValue() == 'L') l.setBlock(p, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ax.get(p)), 3);
+			if (e.getValue() == 'L') {
+				l.setBlock(p, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ax.get(p)), 3);
+				// radici: sotto la base del baobab il tronco scende finché trova terra (niente tronco sospeso sui pendii)
+				if (largo && p.getY() == o.getY())
+					for (int k = 1; k <= 5 && libero(l, p.below(k)); k++) l.setBlock(p.below(k), log.defaultBlockState(), 3);
+			}
 			else if (dist.containsKey(p) && libero(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))
 				l.setBlock(p, (e.getValue() == 'G' ? fiorite : foglie).defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
@@ -332,6 +343,7 @@ public final class AlberiNuovi {
 		Fiori.oggetto("palo_verde_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Fiori.ip("palo_verde_flowering_leaves").useBlockDescriptionPrefix()));
 		((net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE).setFlammable(fiorite, 30, 60);
 		// le forme sono quelle disegnate e approvate (anteprime in tools/alberi)
+		Natura2.feature("albero_baobab", (l, r, o) -> piazza(l, o, disegnata("baobab", r.nextLong()), "baobab"));
 		Natura2.feature("albero_jacaranda", (l, r, o) -> piazza(l, o, disegnata("jacaranda", r.nextLong()), "jacaranda"));
 		Natura2.feature("albero_beech", (l, r, o) -> piazza(l, o, disegnata("beech", r.nextLong()), "beech"));
 		Natura2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, disegnata("palo_verde", r.nextLong()), "palo_verde"));

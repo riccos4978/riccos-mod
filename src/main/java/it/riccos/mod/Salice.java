@@ -83,7 +83,9 @@ public final class Salice {
 			: w.equals("olive") ? p -> new FoglieUlivo(false, 0.01F, part, p)
 			: p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
-		TreeGrower grower = new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
+		// il baobab nasce solo da quattro alberelli messi a quadrato (come la quercia scura)
+		TreeGrower grower = w.equals("baobab") ? new TreeGrower(WeightedList.of(), WeightedList.of(albero), WeightedList.of(), albero)
+			: new TreeGrower(WeightedList.of(albero), WeightedList.of(), WeightedList.of(albero), albero);
 		boolean sabbia = w.equals("palm");
 		Block sapling = blocco(w + "_sapling", p -> new SaplingBlock(grower, p) {
 			@Override

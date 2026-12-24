@@ -1,17 +1,18 @@
 {
-  "replace": false,
-  "values": [
-    {
-      "id": "riccos:lavender_fields",
-      "required": false
-    },
-    {
-      "id": "riccos:clover_meadow",
-      "required": false
-    },
-    "riccos:olive_grove",
-    "riccos:jacaranda_grove",
-    "riccos:beech_forest",
-    "riccos:palo_verde_scrub"
-  ]
+ "replace": false,
+ "values": [
+  {
+   "id": "riccos:lavender_fields",
+   "required": false
+  },
+  {
+   "id": "riccos:clover_meadow",
+   "required": false
+  },
+  "riccos:olive_grove",
+  "riccos:jacaranda_grove",
+  "riccos:beech_forest",
+  "riccos:palo_verde_scrub",
+  "riccos:crystal_caves"
+ ]
 }

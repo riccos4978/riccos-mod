@@ -124,6 +124,14 @@ public class GeodeShapes {
 		// nelle grotte allagate niente geode: l'acqua entrerebbe nel guscio e lo riempirebbe a metà
 		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++)
 			if (f.d(x, y, z) < 3 && !l.getFluidState(o.offset(x, y, z)).isEmpty()) return false;
+		// prima si guarda quanta parte del geode cade dentro una grotta
+		int celle = 0, inGrotta = 0;
+		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++)
+			if (f.d(x, y, z) < 3) { celle++; if (l.getBlockState(o.offset(x, y, z)).isAir()) inGrotta++; }
+		// se è quasi tutto nel vuoto verrebbe una palla appesa nella grotta: meglio non farlo
+		if (celle == 0 || inGrotta > celle * 0.55) return false;
+		// ogni blocco messo, con quello che c'era prima, per poter togliere i pezzetti staccati
+		java.util.Map<BlockPos, BlockState> messi = new java.util.HashMap<>();
 		java.util.List<BlockPos> pareti = new java.util.ArrayList<>();
 		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++) {
 			double d = f.d(x, y, z);
@@ -131,16 +139,38 @@ public class GeodeShapes {
 			BlockPos p = o.offset(x, y, z);
 			BlockState c = l.getBlockState(p);
 			if (c.is(BlockTags.FEATURES_CANNOT_REPLACE)) continue;
-			boolean grotta = c.isAir() || !c.getFluidState().isEmpty();
+			boolean grotta = c.isAir();
+			// dove la grotta taglia il geode si lascia aperto, ma il fondo si chiude: niente buchi sotto il geode
+			boolean fondo = grotta && y < 0 && d < 2 && !l.getBlockState(p.below()).isAir();
 			if (d < 0) { if (!grotta) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2); }
-			else if (d < 1) { if (!grotta) { l.setBlock(p, (r.nextFloat() < 0.083F ? bud : gem).defaultBlockState(), 2); pareti.add(p); } }
-			else if (!c.isAir() && c.getFluidState().isEmpty()) l.setBlock(p, (d < 2 ? Blocks.CALCITE : Blocks.SMOOTH_BASALT).defaultBlockState(), 2);
+			else if (!grotta || fondo) {
+				BlockState n2 = (d < 1 ? (r.nextFloat() < 0.083F ? bud : gem) : d < 2 ? Blocks.CALCITE : Blocks.SMOOTH_BASALT).defaultBlockState();
+				l.setBlock(p, n2, 2); messi.put(p.immutable(), c);
+				if (d < 1) pareti.add(p.immutable());
+			}
 		}
-		// cristalli sulle pareti di gemma verso il vuoto
+		// pezzetti staccati (pilastri di basalto, blocchi di gemma appesi): si tiene solo il pezzo più grande del guscio
+		java.util.Set<BlockPos> visti = new java.util.HashSet<>();
+		java.util.List<java.util.List<BlockPos>> pezzi = new java.util.ArrayList<>();
+		for (BlockPos s0 : messi.keySet()) {
+			if (!visti.add(s0)) continue;
+			java.util.List<BlockPos> pezzo = new java.util.ArrayList<>();
+			java.util.ArrayDeque<BlockPos> coda = new java.util.ArrayDeque<>(java.util.List.of(s0));
+			while (!coda.isEmpty()) {
+				BlockPos q = coda.poll(); pezzo.add(q);
+				for (Direction dd : Direction.values()) { BlockPos v = q.relative(dd); if (messi.containsKey(v) && visti.add(v)) coda.add(v); }
+			}
+			pezzi.add(pezzo);
+		}
+		pezzi.sort((x1, x2) -> x2.size() - x1.size());
+		for (int i = 1; i < pezzi.size(); i++)
+			for (BlockPos q : pezzi.get(i)) { l.setBlock(q, messi.get(q), 2); pareti.remove(q); }
+		// cristalli solo verso l'interno del geode, non sulle pareti della grotta
 		for (BlockPos p : pareti)
 			for (Direction d : Direction.values()) {
 				BlockPos q = p.relative(d);
-				if (l.getBlockState(q).isAir() && r.nextFloat() < 0.18F) {
+				int qx = q.getX() - o.getX(), qy = q.getY() - o.getY(), qz = q.getZ() - o.getZ();
+				if (l.getBlockState(q).isAir() && f.d(qx, qy, qz) < 0 && r.nextFloat() < 0.18F) {
 					Block fase = fasi[r.nextInt(4)];
 					l.setBlock(q, fase.defaultBlockState().setValue(AmethystClusterBlock.FACING, d), 2);
 				}
@@ -149,21 +179,12 @@ public class GeodeShapes {
 	}
 
 
-	/** Il cristallo del geode dipende dal bioma che c'è in superficie sopra di lui. */
-	static String gemmaDi(WorldGenLevel l, BlockPos o) {
-		int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, o.getX(), o.getZ());
-		var b = l.getBiome(new BlockPos(o.getX(), y, o.getZ()));
-		if (b.is(net.minecraft.world.level.biome.Biomes.MEADOW) || b.is(net.minecraft.world.level.biome.Biomes.CHERRY_GROVE) || b.is(net.minecraft.world.level.biome.Biomes.FLOWER_FOREST)) return "rose_quartz";
-		if (b.is(net.minecraft.world.level.biome.Biomes.DESERT) || b.is(net.minecraft.tags.BiomeTags.IS_BADLANDS)) return "citrine";
-		if (b.is(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.ICE_SPIKES) || b.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)
-			|| b.is(net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES) || b.is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS) || b.is(net.minecraft.world.level.biome.Biomes.FROZEN_OCEAN)
-			|| b.is(net.minecraft.world.level.biome.Biomes.DEEP_FROZEN_OCEAN) || b.is(net.minecraft.world.level.biome.Biomes.COLD_OCEAN) || b.is(net.minecraft.world.level.biome.Biomes.DEEP_COLD_OCEAN)) return "sapphire";
-		return "amethyst";
-	}
+	/** Il cristallo del geode è a caso, una possibilità su quattro per ogni gemma, in tutti i biomi. */
+	static final String[] TUTTE = {"amethyst", "rose_quartz", "citrine", "sapphire"};
 
 	public static void register() {
 		// il geode d'ametista vanilla viene sostituito da quello con le forme nuove, con la stessa frequenza
-		Nature2.feature("geode_amethyst", (l, r, o) -> generateGeode(gemmaDi(l, o), l, r, o));
+		Nature2.feature("geode_amethyst", (l, r, o) -> generateGeode(TUTTE[r.nextInt(TUTTE.length)], l, r, o));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(Flowers.id("via_geode_vanilla")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(), ctx -> ctx.getGenerationSettings().removeFeature(
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("amethyst_geode"))));

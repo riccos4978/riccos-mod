@@ -255,8 +255,8 @@ public final class NewTrees {
 			BlockPos p = e.getKey();
 			if (e.getValue() == 'L') {
 				l.setBlock(p, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ax.get(p)), 3);
-				// radici: sotto la base del baobab il tronco scende finché trova terra (niente tronco sospeso sui pendii)
-				if (largo && p.getY() == o.getY())
+				// radici: sotto la base il tronco scende finché trova terra (niente tronco sospeso sui pendii, vale per tutti gli alberi)
+				if (p.getY() == o.getY() && ax.get(p) == Direction.Axis.Y)
 					for (int k = 1; k <= 5 && isFree(l, p.below(k)); k++) l.setBlock(p.below(k), log.defaultBlockState(), 3);
 			}
 			else if (dist.containsKey(p) && isFree(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))

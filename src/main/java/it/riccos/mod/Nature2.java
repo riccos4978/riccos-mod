@@ -181,17 +181,20 @@ public final class Nature2 {
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 		addTo("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
+		// le foreste nuove della mod: funghi a mensola sui tronchi, funghi per terra e tappeti di funghi
+		ResourceKey<Biome> faggeta = ResourceKey.create(Registries.BIOME, Names.id("beech_forest"));
+		ResourceKey<Biome> jacarande = ResourceKey.create(Registries.BIOME, Names.id("jacaranda_grove"));
 		addTo("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
+			BiomeSelectors.includeByKey(faggeta, jacarande, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
 				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN));
 		// funghi nuovi per terra: piccoli a gruppetti, tappeti e, raramente, giganti
 		var df = Biomes.DARK_FOREST; var bf = Biomes.BIRCH_FOREST; var ogb = Biomes.OLD_GROWTH_BIRCH_FOREST; var fo = Biomes.FOREST;
 		var tai = Biomes.TAIGA; var ogp = Biomes.OLD_GROWTH_PINE_TAIGA; var ogs = Biomes.OLD_GROWTH_SPRUCE_TAIGA;
 		java.util.Map<String, ResourceKey<Biome>[]> dove = new java.util.LinkedHashMap<>();
-		dove.put("porcini", arr(df, ogp, ogs, fo));
-		dove.put("green_russula", arr(bf, ogb, fo, Biomes.SWAMP, Biomes.MANGROVE_SWAMP));
+		dove.put("porcini", arr(df, ogp, ogs, fo, faggeta));
+		dove.put("green_russula", arr(bf, ogb, fo, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, jacarande));
 		dove.put("saffron_milk_cap", arr(tai, ogp, Biomes.SNOWY_TAIGA));
-		dove.put("chanterelle", arr(bf, ogp, ogs, dappled));
+		dove.put("chanterelle", arr(bf, ogp, ogs, dappled, faggeta));
 		for (var e : dove.entrySet()) {
 			String t = e.getKey();
 			feature("funghi_" + t, (l, r, o) -> piccoli(l, r, o, registerBlock(t)));
@@ -204,11 +207,11 @@ public final class Nature2 {
 		}
 		java.util.Map<String, ResourceKey<Biome>[]> tappeti = new java.util.LinkedHashMap<>();
 		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("olive_grove"));
-		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
-		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
-		tappeti.put("porcini_carpet", arr(df, ogp, ogs, fo));
+		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto, jacarande));
+		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto, jacarande, faggeta));
+		tappeti.put("porcini_carpet", arr(df, ogp, ogs, fo, faggeta));
 		tappeti.put("chanterelle_carpet", arr(bf, ogp, ogs, dappled));
-		tappeti.put("cremino_carpet", arr(fo, bf));
+		tappeti.put("cremino_carpet", arr(fo, bf, faggeta));
 		tappeti.put("prugnolo_carpet", arr(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.PLAINS));
 		for (var e : tappeti.entrySet()) {
 			String t = e.getKey();
@@ -227,7 +230,6 @@ public final class Nature2 {
 		addTo("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		addTo("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		// ulivi: per ora sparsi nelle pianure e un po' più fitti sull'altopiano della savana (niente bioma loro)
-		addTo("olive_altopiano", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU));
 		// massi in tutti i biomi di terra (non in mare, fiumi, spiagge, deserti, badlands, funghi e uliveto, che ha i suoi)
 		addTo("massi_comuni", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
 			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_RIVER).negate())
@@ -341,13 +343,14 @@ public final class Nature2 {
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 		long seme = l.getSeed();
 		boolean fatto = false;
-		boolean ciliegi = l.getBiome(new BlockPos(x0 + 8, o.getY() + 64, z0 + 8)).is(Biomes.CHERRY_GROVE);
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
 				BlockPos p = groundAt(l, new BlockPos(x0 + dx, 0, z0 + dz));
 				if (!rightTool(l, p)) continue;
 				BlockState qui = l.getBlockState(p);
 				if (!isGrassy(l.getBlockState(p.below()))) continue;
+				// si guarda il bioma colonna per colonna: ai bordi tra pioppi e ciliegi i colori dei pioppi non devono finire tra i ciliegi
+				boolean ciliegi = l.getBiome(p).is(Biomes.CHERRY_GROVE);
 				String c = coloreFoglie(l, p);
 				if (ciliegi && !"pink".equals(c)) continue;
 				if (c == null) c = COLORI_PIOPPO[(int) (chiazza(p.getX() + 17, p.getZ() + 17, seme * 31) * 2.999F)];
@@ -364,9 +367,9 @@ public final class Nature2 {
 				}
 			}
 		// chiazze di terra brulla (1-2 per chunk)
-		if (!ciliegi) for (int k = 1 + r.nextInt(2); k > 0; k--) {
+		for (int k = 1 + r.nextInt(2); k > 0; k--) {
 			BlockPos centro = groundAt(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
-			if (!rightTool(l, centro)) continue;
+			if (!l.getBiome(centro).is(DAPPLED)) continue;   // terra brulla solo tra i pioppi
 			double rx = 1.5 + r.nextDouble() * 2, rz = 1.5 + r.nextDouble() * 2;
 			for (int dx = -4; dx <= 4; dx++)
 				for (int dz = -4; dz <= 4; dz++) {
@@ -376,9 +379,9 @@ public final class Nature2 {
 				}
 		}
 		// grande macchia di muschio colorato, circa in un chunk su due
-		if (!ciliegi && r.nextInt(6) == 0) {
+		if (r.nextInt(6) == 0) {
 			BlockPos centro = groundAt(l, new BlockPos(x0 + 4 + r.nextInt(8), 0, z0 + 4 + r.nextInt(8)));
-			if (!rightTool(l, centro)) return fatto;
+			if (!l.getBiome(centro).is(DAPPLED)) return fatto;   // muschio colorato solo tra i pioppi
 			String c = coloreFoglie(l, centro);
 			if (c == null || c.equals("pink")) c = COLORI_PIOPPO[r.nextInt(3)];
 			Block muschio = registerBlock(c + "_moss_block"), tappeto = registerBlock(c + "_moss_carpet");
@@ -389,7 +392,7 @@ public final class Nature2 {
 					double d = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
 					if (d > 1 + r.nextFloat() * 0.35) continue; // bordo frastagliato
 					BlockPos p = groundAt(l, centro.offset(dx, 0, dz));
-					if (!rightTool(l, p)) continue;
+					if (!l.getBiome(p).is(DAPPLED)) continue;
 					BlockState sotto = l.getBlockState(p.below());
 					if (!isGrassy(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
 					BlockState qui = l.getBlockState(p);

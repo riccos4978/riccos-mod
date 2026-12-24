@@ -25,6 +25,8 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 
 	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, Names.id("palo_verde_scrub"));
 
+	public static final ResourceKey<Biome> CAVERNE_CRISTALLI = ResourceKey.create(Registries.BIOME, Names.id("crystal_caves"));
+
 	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Names.id("olive_grove"));
 
 	@Override
@@ -39,6 +41,8 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		// nella sua regione tutto il deserto diventa macchia di palo verde
 		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
 		Regions.register(new Regione(Names.id("prateria"), 2, PRATERIA_TRIFOGLI, true));
+		// sotto terra: in una regione metà delle caverne di gocciolatoi diventa caverne di cristallo
+		Regions.register(new Regione(Names.id("cristalli"), 2, CAVERNE_CRISTALLI, java.util.Set.of(Biomes.DRIPSTONE_CAVES)));
 	}
 
 	/** Una regione uguale al mondo vanilla, dove al posto delle pianure c'è il nostro bioma. */

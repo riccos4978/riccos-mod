@@ -1,22 +1,17 @@
 package it.riccos.mod;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.GenerationStep;
 
 /**
- * Grotte dei cristalli: in un tratto di grotta le pareti si coprono a chiazze del blocco di una gemma
+ * Caverne di cristallo (un bioma sotterraneo, come le caverne di gocciolatoi): nella grotta le pareti si coprono a chiazze del blocco di una gemma
  * (quarzo rosa, citrino o zaffiro) e dai blocchi spuntano germogli e grappoli, anche dal soffitto.
  */
 public final class CrystalCaves {
@@ -40,9 +35,13 @@ public final class CrystalCaves {
 	static boolean grotta(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos c = aria(l, o);
 		if (c == null) return false;
-		String g = Geodes.GEMME[r.nextInt(Geodes.GEMME.length)];
-		Block pieno = blocco(g + "_block");
-		Block[] germogli = {blocco("small_" + g + "_bud"), blocco("medium_" + g + "_bud"), blocco("large_" + g + "_bud"), blocco(g + "_cluster")};
+		// una gemma per chiazza, scelta tra le quattro (ametista compresa)
+		String g = GeodeShapes.TUTTE[r.nextInt(GeodeShapes.TUTTE.length)];
+		boolean ame = g.equals("amethyst");
+		Block pieno = ame ? net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK : blocco(g + "_block");
+		Block[] germogli = ame ? new Block[]{net.minecraft.world.level.block.Blocks.SMALL_AMETHYST_BUD, net.minecraft.world.level.block.Blocks.MEDIUM_AMETHYST_BUD,
+			net.minecraft.world.level.block.Blocks.LARGE_AMETHYST_BUD, net.minecraft.world.level.block.Blocks.AMETHYST_CLUSTER}
+			: new Block[]{blocco("small_" + g + "_bud"), blocco("medium_" + g + "_bud"), blocco("large_" + g + "_bud"), blocco(g + "_cluster")};
 		boolean fatto = false;
 		// qualche chiazza di grandezza diversa, non una sfera perfetta
 		int chiazze = 3 + r.nextInt(4);
@@ -75,8 +74,7 @@ public final class CrystalCaves {
 	}
 
 	public static void register() {
-		Nature2.feature("grotta_cristalli", CrystalCaves::grotta);
-		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION,
-			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("grotta_cristalli")));
+		// solo nel bioma delle caverne di cristallo (TerraBlenderBiomes), non più sparsi in tutte le grotte
+		Nature2.feature("caverna_cristalli", CrystalCaves::grotta);
 	}
 }

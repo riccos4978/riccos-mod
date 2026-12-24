@@ -1,9 +1,9 @@
 {
- "feature": "riccos:grotta_cristalli",
+ "feature": "riccos:caverna_cristalli",
  "placement": [
   {
-   "type": "minecraft:rarity_filter",
-   "chance": 28
+   "type": "minecraft:count",
+   "count": 20
   },
   {
    "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
    "height": {
     "type": "minecraft:uniform",
     "min_inclusive": {
-     "absolute": -48
+     "above_bottom": 10
     },
     "max_inclusive": {
-     "absolute": 40
+     "absolute": 60
     }
    }
   },

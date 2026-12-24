@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:polished_amethyst",
+  "result": {
+    "id": "riccos:amethyst_brick_wall",
+    "count": 1
+  }
+}

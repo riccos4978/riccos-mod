@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:rose_quartz_brick_wall_from_rose_quartz_bricks_stonecutting"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:rose_quartz_bricks"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:rose_quartz_brick_wall_from_rose_quartz_bricks_stonecutting"
+  ]
+ }
+}

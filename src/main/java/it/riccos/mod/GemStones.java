@@ -35,6 +35,17 @@ public class GemStones {
 		set("olivine", "olivine", Blocks.GRANITE);
 		set("olivine_brick", "olivine_bricks", Blocks.GRANITE);
 		Mud.registerBlock("olivine_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		set("polished_olivine", "polished_olivine", Blocks.GRANITE);
+		// ametista (il viola che il purpur non dà) e le altre gemme dei geodi; ambra levigata e colonna
+		set("polished_amethyst", "polished_amethyst", Blocks.AMETHYST_BLOCK);
+		set("amethyst_brick", "amethyst_bricks", Blocks.AMETHYST_BLOCK);
+		Mud.registerBlock("amethyst_pillar", RotatedPillarBlock::new, Blocks.AMETHYST_BLOCK);
+		for (String g : new String[] {"citrine", "rose_quartz", "sapphire"}) {
+			set("polished_" + g, "polished_" + g, Blocks.AMETHYST_BLOCK);
+			set(g + "_brick", g + "_bricks", Blocks.AMETHYST_BLOCK);
+		}
+		set("polished_amber", "polished_amber", Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_pillar", RotatedPillarBlock::new, Blocks.RESIN_BRICKS);
 		var orePasso = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
 		// porfido sotto deserti e badlands (come il porfido egiziano)
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(

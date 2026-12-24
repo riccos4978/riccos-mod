@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:polished_amethyst",
+  "result": {
+    "id": "riccos:polished_amethyst_slab",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:polished_amber",
+  "result": {
+    "id": "riccos:polished_amber_slab",
+    "count": 2
+  }
+}

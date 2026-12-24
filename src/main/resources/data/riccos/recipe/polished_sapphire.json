@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "riccos:sapphire_block"
+  },
+  "result": {
+    "id": "riccos:polished_sapphire",
+    "count": 4
+  }
+}

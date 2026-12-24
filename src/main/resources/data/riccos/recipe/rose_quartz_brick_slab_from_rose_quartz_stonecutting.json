@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:rose_quartz_block",
+  "result": {
+    "id": "riccos:rose_quartz_brick_slab",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "riccos:rose_quartz_bricks"
+  },
+  "result": {
+    "id": "riccos:rose_quartz_brick_stairs",
+    "count": 4
+  }
+}

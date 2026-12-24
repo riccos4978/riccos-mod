@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:citrine_block",
+  "result": {
+    "id": "riccos:citrine_bricks",
+    "count": 1
+  }
+}

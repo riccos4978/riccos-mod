@@ -81,7 +81,6 @@ public final class NewFlowers {
 		new Fiore("mallow", MobEffects.REGENERATION, 5, Blocks.ALLIUM),
 		new Fiore("mullein", MobEffects.FIRE_RESISTANCE, 4, Blocks.ALLIUM),
 		new Fiore("thistle", MobEffects.RESISTANCE, 4, Blocks.ALLIUM),
-		new Fiore("echinacea", MobEffects.ABSORPTION, 6, Blocks.ALLIUM),
 		new Fiore("calendula", MobEffects.SATURATION, 0.35F, Blocks.POPPY),
 		// colori che mancavano
 		new Fiore("pale_bellflower", MobEffects.SLOW_FALLING, 5, Blocks.ALLIUM),

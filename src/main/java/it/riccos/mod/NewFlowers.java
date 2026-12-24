@@ -108,6 +108,9 @@ public final class NewFlowers {
 	public static void register() {
 		for (Fiore f : FIORI)
 			conVaso(f.nome(), Flowers.registerBlock(f.nome(), new Flowers.FioreBonemeal(f.effetto(), f.secondi(), Flowers.pr(f.nome(), f.base()))));
+		conVaso("helenium", Flowers.registerBlock("helenium", new Flowers.FioreBonemeal(MobEffects.FIRE_RESISTANCE, 4, Flowers.pr("helenium", Blocks.ALLIUM))));
+		// rosa di Gerico: pianta secca del deserto, sta anche sulla sabbia
+		conVaso("rose_of_jericho", Flowers.registerBlock("rose_of_jericho", new Flowers.FioreDeserto(MobEffects.REGENERATION, 6, Flowers.pr("rose_of_jericho", Blocks.DEAD_BUSH))));
 		conVaso("moonbloom", Flowers.registerBlock("moonbloom", new MoonbloomBlock(MobEffects.NIGHT_VISION, 6,
 			Flowers.pr("moonbloom", Blocks.ALLIUM).lightLevel(s -> s.getValue(MoonbloomBlock.APERTO) ? 5 : 0))));
 		conVaso("soul_lanternflower", Flowers.registerBlock("soul_lanternflower", new SoulLanternflowerBlock(MobEffects.FIRE_RESISTANCE, 6,

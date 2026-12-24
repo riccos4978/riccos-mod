@@ -11,7 +11,12 @@ public class Kitchen4 {
 	public static void register() {
 		OLIVE = Kitchen2.dish("olive", 1, 0.6F, null, 64);
 		Item barattolo = Kitchen3.it("barattolo_vuoto"), bott = Kitchen3.it("bottiglia_allungata");
-		Item salamoia = Kitchen2.dish("olive_in_salamoia", 5, 6, barattolo, 16);
+		// olive in salamoia: si mangiano come prima, e si possono anche piazzare a terra come i barattoli di miele (fino a 3 per blocco)
+		Item[] tieniS = new Item[1];
+		net.minecraft.world.level.block.Block salB = Flowers.registerBlock("olive_in_salamoia", new JarBlock(
+			Flowers.pr("olive_in_salamoia", net.minecraft.world.level.block.Blocks.DECORATED_POT).noOcclusion().instabreak(), () -> tieniS[0]));
+		Item salamoia = tieniS[0] = Kitchen2.reg("olive_in_salamoia", new net.minecraft.world.item.BlockItem(salB, Kitchen2.ip("olive_in_salamoia").stacksTo(16)
+			.food(Kitchen2.food(5, 6), net.minecraft.world.item.component.Consumables.DEFAULT_FOOD).usingConvertsTo(barattolo).useItemDescriptionPrefix()));
 		Item olio = Kitchen2.reg("olio_oliva", new Item(Kitchen2.ip("olio_oliva").stacksTo(16).craftRemainder(bott)));
 		Item focOl = Kitchen2.dish("focaccia_olive", 8, 8, null, 16);
 		Item insOl = Kitchen2.dish("insalata_olive", 7, 7, Items.BOWL, 16);

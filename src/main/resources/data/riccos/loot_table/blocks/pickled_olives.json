@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:pickled_olives",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:pickled_olives",
+        "state": {
+         "barattoli": "2"
+        }
+       },
+       "count": 2
+      },
+      {
+       "type": "minecraft:set_count",
+       "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "riccos:pickled_olives",
+        "state": {
+         "barattoli": "3"
+        }
+       },
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

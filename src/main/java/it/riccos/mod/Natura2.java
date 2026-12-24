@@ -776,7 +776,7 @@ public final class Natura2 {
 	/** Sopra i massi, ogni tanto, un tappeto di muschio. */
 	private static void muschio(WorldGenLevel l, java.util.Set<BlockPos> messi, RandomSource r, float prob) {
 		for (BlockPos p : messi)
-			if (!messi.contains(p.above()) && l.getBlockState(p).isSolid() && l.getBlockState(p.above()).isAir() && r.nextFloat() < prob)
+			if (!messi.contains(p.above()) && l.getBlockState(p).isCollisionShapeFullBlock(l, p) && l.getBlockState(p.above()).isAir() && r.nextFloat() < prob)
 				l.setBlock(p.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
 	}
 
@@ -817,7 +817,7 @@ public final class Natura2 {
 				}
 			}
 			case 1 -> { // pietra in piedi, un po' storta
-				int h = 2 + r.nextInt(3);
+				int h = 2 + r.nextInt(2);   // al massimo 3 blocchi fuori terra
 				Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 				BlockPos q = base;
 				mt.accept(q, pietra(r));
@@ -859,12 +859,12 @@ public final class Natura2 {
 		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
 		java.util.function.BiConsumer<BlockPos, BlockState> m = (p, st) -> { metti(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-		switch (r.nextInt(5)) {
+		switch (r.nextInt(4)) {
 			case 0 -> { // dente: una punta alta e storta, coi fianchi a gradoni
-				int h = 3 + r.nextInt(3);
+				int h = 2;   // al massimo 3 blocchi fuori terra, col gradino in cima
 				for (int y = 0; y <= h; y++) {
 					int raggio = y < 2 ? 1 : 0;
-					BlockPos c = base.above(y).relative(d, y / 3);
+					BlockPos c = base.above(y).relative(d, y / 2);
 					for (int x = -raggio; x <= raggio; x++) for (int z = -raggio; z <= raggio; z++)
 						if (Math.abs(x) + Math.abs(z) <= raggio && (raggio == 0 || r.nextInt(4) > 0)) m.accept(c.offset(x, 0, z), pietra(r));
 					if (y == h) m.accept(c.above(), gradino(r, false));
@@ -886,7 +886,7 @@ public final class Natura2 {
 					if (i % 2 == 0) m.accept(q.above(2), gradino(r, true));
 				}
 			}
-			case 3 -> { // cumulo tondo e basso, coi bordi a gradini
+			default -> { // cumulo tondo e basso, coi bordi a gradini
 				for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
 					int dd = x * x + z * z;
 					if (dd > 5) continue;
@@ -894,13 +894,6 @@ public final class Natura2 {
 					if (dd <= 2) { m.accept(q.above(), pietra(r)); if (dd == 0) m.accept(q.above(2), pietra(r)); }
 					else if (r.nextInt(3) > 0) m.accept(q.above(), gradino(r, r.nextBoolean()));
 				}
-			}
-			default -> { // piccolo arco naturale
-				Direction lato = d.getClockWise();
-				for (int y = 0; y <= 2; y++) { m.accept(base.relative(lato, -1).above(y), pietra(r)); m.accept(base.relative(lato, 1).above(y), pietra(r)); }
-				m.accept(base.above(3), pietra(r));
-				m.accept(base.relative(lato, -1).above(3), gradino(r, true));
-				m.accept(base.relative(lato, 1).above(3), gradino(r, true));
 			}
 		}
 		muschio(l, messi, r, 0.35F);

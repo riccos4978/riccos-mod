@@ -134,6 +134,8 @@ public final class EndPlants {
 		registerWithItem("void_grass", erba);
 		Block muschio = Flowers.registerBlock("starry_moss_carpet", new CarpetBlock(Flowers.pr("starry_moss_carpet", Blocks.MOSS_CARPET)));
 		registerWithItem("starry_moss_carpet", muschio);
+		Block bloccoMuschio = Flowers.registerBlock("starry_moss_block", new Block(Flowers.pr("starry_moss_block", Blocks.MOSS_BLOCK)));
+		registerWithItem("starry_moss_block", bloccoMuschio);
 		// la campanula fa una luce bassissima
 		Block camp = Flowers.registerBlock("end_bellflower", new Fiore(MobEffects.SLOW_FALLING, 5, Flowers.pr("end_bellflower", Blocks.CORNFLOWER).lightLevel(s -> 3)));
 		registerWithItem("end_bellflower", camp);
@@ -201,6 +203,30 @@ public final class EndPlants {
 			}
 			return fatto;
 		});
+		// chiazze di muschio stellato sul nylium del bosco del vuoto, col tappeto sopra qua e là
+		Nature2.feature("muschio_end", (l, r, o) -> {
+			boolean fatto = false;
+			int rad = 2 + r.nextInt(3);
+			for (int dx = -rad; dx <= rad; dx++)
+				for (int dz = -rad; dz <= rad; dz++) {
+					if (dx * dx + dz * dz > rad * rad + r.nextInt(3)) continue;   // bordo frastagliato
+					for (int dy = 4; dy >= -4; dy--) {
+						BlockPos p = o.offset(dx, dy, dz);
+						if (!l.getBlockState(p).is(NYLIUM()) || !l.getBlockState(p.above()).canBeReplaced()) continue;
+						l.setBlock(p, bloccoMuschio.defaultBlockState(), 2);
+						BlockPos su = p.above();
+						if (l.getBlockState(su).is(erba)) l.setBlock(su, Blocks.AIR.defaultBlockState(), 2);
+						if (l.isEmptyBlock(su) && r.nextInt(4) == 0) l.setBlock(su, muschio.defaultBlockState(), 2);
+						fatto = true;
+						break;
+					}
+				}
+			return fatto;
+		});
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("void_forest"))),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("muschio_end")));
 		var fine = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
 			net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("void_forest")));
 		NewTrees.addTo("lichene_end", fine);

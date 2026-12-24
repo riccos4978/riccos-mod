@@ -89,6 +89,22 @@ public class EndRuins extends Structure {
 					} else vuoto = false; // un blocco della rovina regge quello che c'è sopra
 				}
 			}
+		// la rovina (tenda compresa) deve appoggiare sul terreno: sotto ogni colonna della rovina, fino al pavimento della tenda,
+		// il vuoto si riempie di end stone finché non si arriva al terreno
+		int pavimento = bb.minY() + 3;
+		for (int x = Math.max(bb.minX(), chunk.minX()); x <= Math.min(bb.maxX(), chunk.maxX()); x++)
+			for (int z = Math.max(bb.minZ(), chunk.minZ()); z <= Math.min(bb.maxZ(), chunk.maxZ()); z++) {
+				int basso = Integer.MIN_VALUE;
+				for (int y = bb.minY(); y <= pavimento && basso == Integer.MIN_VALUE; y++)
+					if (!l.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) basso = y;
+				if (basso == Integer.MIN_VALUE) continue;
+				// solo se il terreno c'è entro 12 blocchi: sul bordo dell'isola niente colonne nel vuoto
+				int terra = Integer.MIN_VALUE;
+				for (int y = basso - 1; y > basso - 13 && terra == Integer.MIN_VALUE; y--)
+					if (!l.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) terra = y;
+				if (terra == Integer.MIN_VALUE) continue;
+				for (int y = basso - 1; y > terra; y--) l.setBlock(new net.minecraft.core.BlockPos(x, y, z), END.defaultBlockState(), 2);
+			}
 	}
 
 	@Override

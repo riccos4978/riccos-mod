@@ -142,10 +142,32 @@ public final class NewFlowers {
 	static void gruppo(String nome, java.util.function.Predicate<BlockState> suolo, String[] fiori, ResourceKey<Biome>... biomi) {
 		Nature2.feature(nome, (l, r, o) -> {
 			Block f = blocco(fiori[r.nextInt(fiori.length)]);
-			return Vegetation.scatter(l, r, o, 8, suolo, () -> f);
+			return macchia(l, r, o, suolo, f);
 		});
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(biomi), GenerationStep.Decoration.VEGETAL_DECORATION,
 			ResourceKey.create(Registries.PLACED_FEATURE, Names.id(nome)));
+	}
+
+	/**
+	 * Una macchia di fiori come quelle vanilla: 24 tentativi in un quadrato di 9 blocchi. Il fiore prende anche il posto
+	 * dell'erba bassa, della felce e dell'erba secca (prima saltava quei punti, e nei prati non nasceva quasi mai).
+	 */
+	static boolean macchia(net.minecraft.world.level.WorldGenLevel l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos o,
+			java.util.function.Predicate<BlockState> suolo, Block f) {
+		boolean fatto = false;
+		for (int i = 0; i < 24; i++) {
+			net.minecraft.core.BlockPos p = o.offset(r.nextInt(9) - 4, r.nextInt(5) - 2, r.nextInt(9) - 4);
+			BlockState qui = l.getBlockState(p);
+			boolean libero = qui.isAir() || qui.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS) || qui.is(net.minecraft.world.level.block.Blocks.FERN)
+				|| qui.is(net.minecraft.world.level.block.Blocks.SHORT_DRY_GRASS);
+			if (!libero || !suolo.test(l.getBlockState(p.below()))) continue;
+			if (f instanceof net.minecraft.world.level.block.DoublePlantBlock) {
+				if (!l.isEmptyBlock(p.above())) continue;
+				net.minecraft.world.level.block.DoublePlantBlock.placeAt(l, f.defaultBlockState(), p, 2);
+			} else l.setBlock(p, f.defaultBlockState(), 2);
+			fatto = true;
+		}
+		return fatto;
 	}
 
 	/** Dove nascono i fiori nuovi: pochi per bioma, così ogni posto ha i suoi. */

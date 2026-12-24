@@ -186,13 +186,14 @@ public final class Nature2 {
 		ResourceKey<Biome> jacarande = ResourceKey.create(Registries.BIOME, Names.id("jacaranda_grove"));
 		addTo("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(faggeta, jacarande, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
-				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN));
+				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN,
+				Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
 		// funghi nuovi per terra: piccoli a gruppetti, tappeti e, raramente, giganti
 		var df = Biomes.DARK_FOREST; var bf = Biomes.BIRCH_FOREST; var ogb = Biomes.OLD_GROWTH_BIRCH_FOREST; var fo = Biomes.FOREST;
 		var tai = Biomes.TAIGA; var ogp = Biomes.OLD_GROWTH_PINE_TAIGA; var ogs = Biomes.OLD_GROWTH_SPRUCE_TAIGA;
 		java.util.Map<String, ResourceKey<Biome>[]> dove = new java.util.LinkedHashMap<>();
 		dove.put("porcini", arr(df, ogp, ogs, fo, faggeta));
-		dove.put("green_russula", arr(bf, ogb, fo, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, jacarande));
+		dove.put("green_russula", arr(bf, ogb, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, jacarande));   // non nella foresta normale
 		dove.put("saffron_milk_cap", arr(tai, ogp, Biomes.SNOWY_TAIGA));
 		dove.put("chanterelle", arr(bf, ogp, ogs, dappled, faggeta));
 		for (var e : dove.entrySet()) {
@@ -680,10 +681,13 @@ public final class Nature2 {
 				while (giri++ < 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).is(BlockTags.LEAVES))) p = p.below();
 				BlockState s = l.getBlockState(p);
 				Block fungo = s.is(Blocks.BIRCH_LOG) ? registerBlock("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? registerBlock("fungo_mensola")
-					: s.is(Blocks.OAK_LOG) ? registerBlock("banded_shelf_fungus") : s.is(Blocks.JUNGLE_LOG) ? registerBlock("golden_shelf_fungus") : s.is(Blocks.PALE_OAK_LOG) ? registerBlock("pale_shelf_mushroom") : null;
+					: s.is(Blocks.OAK_LOG) ? registerBlock("banded_shelf_fungus") : s.is(Blocks.JUNGLE_LOG) ? registerBlock("golden_shelf_fungus") : s.is(Blocks.PALE_OAK_LOG) ? registerBlock("pale_shelf_mushroom")
+					// faggi (le mensole scure tipiche delle faggete) e abeti delle taighe (quelle a bande)
+					: s.is(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Names.id("beech_log"))) ? registerBlock("fungo_mensola")
+					: s.is(Blocks.SPRUCE_LOG) ? registerBlock("banded_shelf_fungus") : null;
 				if (fungo == null || s.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y) continue;
 				// sulle querce e nella giungla gli alberi sono tantissimi: lì solo un tronco ogni tanto
-				if ((s.is(Blocks.OAK_LOG) || s.is(Blocks.JUNGLE_LOG)) && r.nextInt(4) != 0) continue;
+				if ((s.is(Blocks.OAK_LOG) || s.is(Blocks.JUNGLE_LOG) || s.is(Blocks.SPRUCE_LOG)) && r.nextInt(4) != 0) continue;
 				BlockPos base = p;
 				while (l.getBlockState(base.below()).is(s.getBlock())) base = base.below();
 				int altezza = p.getY() - base.getY() + 1;

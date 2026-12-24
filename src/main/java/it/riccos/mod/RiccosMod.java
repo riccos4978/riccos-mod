@@ -360,6 +360,7 @@ public class RiccosMod implements ModInitializer {
 		AlberiNuovi.registra();
 		PianteEnd.registra();
 		AnimeBalani.registra();
+		Vegetazione.registra();
 		ArmaturaLuminosa.registra();
 		Carbonizzato.registra();
 		Tela.registra();

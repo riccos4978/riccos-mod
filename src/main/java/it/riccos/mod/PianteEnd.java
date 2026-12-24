@@ -139,6 +139,9 @@ public final class PianteEnd {
 		conOggetto("end_bellflower", camp);
 		Block occhio = Fiori.blocco("void_eye", new Fiore(MobEffects.NIGHT_VISION, 5, Fiori.pr("void_eye", Blocks.ALLIUM)));
 		conOggetto("void_eye", occhio);
+		// in vaso, come gli altri fiori (il colore del vaso lo aggiunge il mixin dei vasi)
+		Fiori.blocco("potted_end_bellflower", new net.minecraft.world.level.block.FlowerPotBlock(camp, Fiori.pr("potted_end_bellflower", Blocks.POTTED_POPPY).lightLevel(s -> 3)));
+		Fiori.blocco("potted_void_eye", new net.minecraft.world.level.block.FlowerPotBlock(occhio, Fiori.pr("potted_void_eye", Blocks.POTTED_POPPY)));
 		// liane: la punta ha il grappolo di perline e fa un po' più luce del corpo
 		TESTA = Fiori.blocco("void_vines", new LianaTesta(Fiori.pr("void_vines", Blocks.WEEPING_VINES).lightLevel(s -> 4)));
 		CORPO = Fiori.blocco("void_vines_plant", new LianaCorpo(Fiori.pr("void_vines_plant", Blocks.WEEPING_VINES_PLANT).lightLevel(s -> 2)));

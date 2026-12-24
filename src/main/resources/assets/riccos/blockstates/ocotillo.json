@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "riccos:block/ocotillo_sotto"
+  },
+  "half=upper": {
+   "model": "riccos:block/ocotillo_sopra"
+  }
+ }
+}

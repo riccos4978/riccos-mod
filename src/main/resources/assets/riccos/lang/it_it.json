@@ -2578,5 +2578,16 @@
   "block.riccos.soul_grass": "Erba delle anime",
   "block.riccos.tall_soul_grass": "Erba delle anime alta",
   "block.riccos.barnacles": "Balani",
-  "itemGroup.riccos.luci": "riccos: luci e fuochi"
+  "itemGroup.riccos.luci": "riccos: luci e fuochi",
+  "block.riccos.potted_end_bellflower": "Campanula dell'End in vaso",
+  "block.riccos.potted_void_eye": "Occhio del vuoto in vaso",
+  "block.riccos.ocotillo": "Ocotillo",
+  "block.riccos.agave": "Agave",
+  "block.riccos.flowering_agave": "Agave fiorita",
+  "block.riccos.ciclamino": "Ciclamino",
+  "block.riccos.cisto": "Cisto",
+  "block.riccos.iris": "Iris",
+  "block.riccos.potted_ciclamino": "Ciclamino in vaso",
+  "block.riccos.potted_iris": "Iris in vaso",
+  "block.riccos.potted_agave": "Agave in vaso"
 }

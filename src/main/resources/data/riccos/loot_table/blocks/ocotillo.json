@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "condition": {"type": "minecraft:match_block", "blocks": "riccos:ocotillo", "state": {"half": "lower"}}, "name": "riccos:ocotillo"}], "rolls": 1}], "random_sequence": "riccos:blocks/ocotillo"}

@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "riccos:block/potted_end_bellflower"
+  },
+  "colore=1": {
+   "model": "riccos:block/vasi_fiori/white/potted_end_bellflower"
+  },
+  "colore=2": {
+   "model": "riccos:block/vasi_fiori/orange/potted_end_bellflower"
+  },
+  "colore=3": {
+   "model": "riccos:block/vasi_fiori/magenta/potted_end_bellflower"
+  },
+  "colore=4": {
+   "model": "riccos:block/vasi_fiori/light_blue/potted_end_bellflower"
+  },
+  "colore=5": {
+   "model": "riccos:block/vasi_fiori/yellow/potted_end_bellflower"
+  },
+  "colore=6": {
+   "model": "riccos:block/vasi_fiori/lime/potted_end_bellflower"
+  },
+  "colore=7": {
+   "model": "riccos:block/vasi_fiori/pink/potted_end_bellflower"
+  },
+  "colore=8": {
+   "model": "riccos:block/vasi_fiori/gray/potted_end_bellflower"
+  },
+  "colore=9": {
+   "model": "riccos:block/vasi_fiori/light_gray/potted_end_bellflower"
+  },
+  "colore=10": {
+   "model": "riccos:block/vasi_fiori/cyan/potted_end_bellflower"
+  },
+  "colore=11": {
+   "model": "riccos:block/vasi_fiori/purple/potted_end_bellflower"
+  },
+  "colore=12": {
+   "model": "riccos:block/vasi_fiori/blue/potted_end_bellflower"
+  },
+  "colore=13": {
+   "model": "riccos:block/vasi_fiori/brown/potted_end_bellflower"
+  },
+  "colore=14": {
+   "model": "riccos:block/vasi_fiori/green/potted_end_bellflower"
+  },
+  "colore=15": {
+   "model": "riccos:block/vasi_fiori/red/potted_end_bellflower"
+  },
+  "colore=16": {
+   "model": "riccos:block/vasi_fiori/black/potted_end_bellflower"
+  }
+ }
+}

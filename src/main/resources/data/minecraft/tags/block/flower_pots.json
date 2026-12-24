@@ -1,21 +1,26 @@
 {
-  "values": [
-    "riccos:potted_lavanda",
-    "riccos:potted_stella_alpina",
-    "riccos:potted_fiore_deserto_rosa",
-    "riccos:potted_fiore_deserto_arancio",
-    "riccos:potted_fiore_deserto_bianco",
-    "riccos:potted_yellow_orchid",
-    "riccos:potted_pink_orchid",
-    "riccos:potted_white_orchid",
-    "riccos:potted_willow_sapling",
-    "riccos:potted_baobab_sapling",
-    "riccos:potted_palm_sapling",
-    "riccos:potted_olive_sapling",
-    "riccos:potted_jacaranda_sapling",
-    "riccos:potted_beech_sapling",
-    "riccos:potted_palo_verde_sapling",
-    "riccos:potted_spirit_sapling",
-    "riccos:potted_void_sapling"
-  ]
+ "values": [
+  "riccos:potted_lavanda",
+  "riccos:potted_stella_alpina",
+  "riccos:potted_fiore_deserto_rosa",
+  "riccos:potted_fiore_deserto_arancio",
+  "riccos:potted_fiore_deserto_bianco",
+  "riccos:potted_yellow_orchid",
+  "riccos:potted_pink_orchid",
+  "riccos:potted_white_orchid",
+  "riccos:potted_willow_sapling",
+  "riccos:potted_baobab_sapling",
+  "riccos:potted_palm_sapling",
+  "riccos:potted_olive_sapling",
+  "riccos:potted_jacaranda_sapling",
+  "riccos:potted_beech_sapling",
+  "riccos:potted_palo_verde_sapling",
+  "riccos:potted_spirit_sapling",
+  "riccos:potted_void_sapling",
+  "riccos:potted_end_bellflower",
+  "riccos:potted_void_eye",
+  "riccos:potted_ciclamino",
+  "riccos:potted_iris",
+  "riccos:potted_agave"
+ ]
 }

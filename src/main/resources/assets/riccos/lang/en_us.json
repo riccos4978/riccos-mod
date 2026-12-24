@@ -2628,5 +2628,16 @@
   "block.riccos.soul_grass": "Soul Grass",
   "block.riccos.tall_soul_grass": "Tall Soul Grass",
   "block.riccos.barnacles": "Barnacles",
-  "itemGroup.riccos.luci": "riccos: lights and fires"
+  "itemGroup.riccos.luci": "riccos: lights and fires",
+  "block.riccos.potted_end_bellflower": "Potted End Bellflower",
+  "block.riccos.potted_void_eye": "Potted Void Eye",
+  "block.riccos.ocotillo": "Ocotillo",
+  "block.riccos.agave": "Agave",
+  "block.riccos.flowering_agave": "Flowering Agave",
+  "block.riccos.ciclamino": "Cyclamen",
+  "block.riccos.cisto": "Rockrose",
+  "block.riccos.iris": "Iris",
+  "block.riccos.potted_ciclamino": "Potted Cyclamen",
+  "block.riccos.potted_iris": "Potted Iris",
+  "block.riccos.potted_agave": "Potted Agave"
 }

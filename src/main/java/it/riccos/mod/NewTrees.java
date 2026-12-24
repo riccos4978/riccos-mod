@@ -151,6 +151,36 @@ public final class NewTrees {
 		return m;
 	}
 
+	/**
+	 * Faggio gigante: uno dei faggi disegnati (già allungato e infittito) ingrandito di una volta e mezza attorno al tronco.
+	 * Il tronco 2x2 diventa 3x3, la chioma più larga e più alta; ogni blocco nuovo copia quello del disegno più vicino.
+	 */
+	static Forma faggioGigante(long s) {
+		Forma f = new Forma(s);
+		var l = forme("beech");
+		Map<BlockPos, String> base = faggioGrande(l.get(f.r.nextInt(l.size())), f.r);
+		int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
+		for (BlockPos p : base.keySet()) {
+			minX = Math.min(minX, p.getX()); maxX = Math.max(maxX, p.getX()); minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY());
+			minZ = Math.min(minZ, p.getZ()); maxZ = Math.max(maxZ, p.getZ());
+		}
+		// centro del tronco: la media dei tronchi in piedi del primo strato
+		double cx = 0, cz = 0; int n = 0;
+		for (var e : base.entrySet()) if (e.getKey().getY() == 1 && e.getValue().equals("Ly")) { cx += e.getKey().getX(); cz += e.getKey().getZ(); n++; }
+		if (n > 0) { cx /= n; cz /= n; }
+		double k = 1.5;
+		for (int x = (int) Math.floor((minX - cx) * k + cx) - 1; x <= (int) Math.ceil((maxX - cx) * k + cx) + 1; x++)
+			for (int z = (int) Math.floor((minZ - cz) * k + cz) - 1; z <= (int) Math.ceil((maxZ - cz) * k + cz) + 1; z++)
+				for (int y = minY; y <= (int) Math.ceil(maxY * k) + 1; y++) {
+					BlockPos src = new BlockPos((int) Math.floor((x - cx) / k + cx + 0.5), y <= 0 ? y : (int) Math.floor(y / k + 0.5), (int) Math.floor((z - cz) / k + cz + 0.5));
+					String t = base.get(src);
+					if (t == null) continue;
+					if (t.startsWith("L")) f.log(x, y, z, t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
+					else f.v.putIfAbsent(new BlockPos(x, y, z), t.charAt(0));
+				}
+		return f;
+	}
+
 	// ---------------- forme ----------------
 
 
@@ -310,7 +340,9 @@ public final class NewTrees {
 		// le forme sono quelle disegnate e approvate (anteprime in tools/alberi)
 		Nature2.feature("albero_baobab", (l, r, o) -> placeShape(l, o, drawnShape("baobab", r.nextLong()), "baobab"));
 		Nature2.feature("albero_jacaranda", (l, r, o) -> placeShape(l, o, drawnShape("jacaranda", r.nextLong()), "jacaranda"));
-		Nature2.feature("albero_beech", (l, r, o) -> placeShape(l, o, drawnShape("beech", r.nextLong()), "beech"));
+		// faggio gigante col tronco 3x3: uno su 8 nella faggeta, molto raro dagli arboscelli (uno su 40)
+		Nature2.feature("albero_beech", (l, r, o) -> placeShape(l, o, r.nextInt(40) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
+		Nature2.feature("faggio_bosco", (l, r, o) -> placeShape(l, o, r.nextInt(8) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
 		Nature2.feature("albero_palo_verde", (l, r, o) -> placeShape(l, o, drawnShape("palo_verde", r.nextLong()), "palo_verde"));
 		Nature2.feature("albero_spirit", (l, r, o) -> placeShape(l, o, anime(r.nextLong()), "spirit"));
 		Nature2.feature("albero_void", (l, r, o) -> placeShape(l, o, pagoda(r.nextLong()), "void"));

@@ -102,6 +102,14 @@ public final class EndPlants {
 			return 1 + r.nextInt(2);
 		}
 
+		/** Lucciole viola: scintille che salgono piano attorno alla punta delle liane, più spesso di notte. */
+		@Override
+		public void animateTick(BlockState s, net.minecraft.world.level.Level l, BlockPos p, RandomSource r) {
+			if (r.nextInt(l.isDarkOutside() ? 6 : 14) != 0) return;
+			l.addParticle(net.minecraft.core.particles.ParticleTypes.WITCH, p.getX() + 0.5 + (r.nextDouble() - 0.5) * 2.5,
+				p.getY() - r.nextDouble() * 1.5, p.getZ() + 0.5 + (r.nextDouble() - 0.5) * 2.5, 0, 0.02, 0);
+		}
+
 		@Override
 		protected boolean canGrowInto(BlockState s) {
 			return s.isAir();

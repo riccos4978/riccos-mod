@@ -178,6 +178,44 @@ public final class Nature2 {
 		// sottobosco fitto delle foreste nuove: erba, felci, cespugli, erba alta e foglie secche per terra
 		feature("sottobosco_faggeta", (l, r, o) -> sottoboscoFitto(l, r, o, true));
 		feature("sottobosco_jacarande", (l, r, o) -> sottoboscoFitto(l, r, o, false));
+		// chiazze di muschio vanilla per terra nella faggeta, col tappeto di muschio qua e là
+		feature("muschio_faggeta", (l, r, o) -> {
+			boolean fatto = false;
+			int rag = 2 + r.nextInt(3);
+			for (int dx = -rag; dx <= rag; dx++)
+				for (int dz = -rag; dz <= rag; dz++) {
+					if (dx * dx + dz * dz > rag * rag + r.nextInt(3)) continue;
+					BlockPos p = groundAt(l, o.offset(dx, 0, dz)).below();
+					if (!l.getBlockState(p).is(Blocks.GRASS_BLOCK)) continue;
+					l.setBlock(p, Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+					BlockPos su = p.above();
+					BlockState qui = l.getBlockState(su);
+					if ((qui.isAir() || qui.is(Blocks.SHORT_GRASS)) && r.nextInt(3) == 0) l.setBlock(su, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+					fatto = true;
+				}
+			return fatto;
+		});
+		// macchia di palo verde: massi di arenaria rossa e terracotta, e cactus alti 3-5 blocchi
+		feature("rocce_rosse", (l, r, o) -> {
+			BlockPos c = groundAt(l, o);
+			if (!l.getBlockState(c.below()).is(BlockTags.SAND)) return false;
+			int rag = 1 + r.nextInt(2);
+			Block[] pietre = {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.TERRACOTTA, Blocks.ORANGE_TERRACOTTA, Blocks.RED_TERRACOTTA, Blocks.GRANITE};
+			for (int x = -rag; x <= rag; x++)
+				for (int y = -1; y <= rag; y++)
+					for (int z = -rag; z <= rag; z++)
+						if (x * x + y * y * 1.6 + z * z <= rag * rag + 0.6 + r.nextFloat())
+							l.setBlock(c.offset(x, y, z), pietre[r.nextInt(pietre.length)].defaultBlockState(), 2);
+			return true;
+		});
+		feature("cactus_alti", (l, r, o) -> {
+			BlockPos c = groundAt(l, o);
+			if (!l.getBlockState(c.below()).is(BlockTags.SAND) || !l.isEmptyBlock(c)) return false;
+			for (Direction d : Direction.Plane.HORIZONTAL) if (!l.isEmptyBlock(c.relative(d))) return false;
+			int h = 3 + r.nextInt(3);
+			for (int i = 0; i < h; i++) { if (!l.isEmptyBlock(c.above(i))) break; l.setBlock(c.above(i), Blocks.CACTUS.defaultBlockState(), 2); }
+			return true;
+		});
 		// alberi caduti dei legni nuovi (poi tronchi_cavi ne svuota una parte, come per quelli vanilla)
 		for (String legno : new String[] {"beech", "jacaranda", "olive"})
 			feature("tronchi_caduti_" + legno, (l, r, o) -> troncoCaduto(l, r, o, registerBlock(legno + "_log")));

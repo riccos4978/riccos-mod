@@ -155,12 +155,14 @@ public final class NewFlowers {
 	static boolean macchia(net.minecraft.world.level.WorldGenLevel l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos o,
 			java.util.function.Predicate<BlockState> suolo, Block f) {
 		boolean fatto = false;
+		boolean debug = System.getenv("RICCOS_FIORI") != null;
+		if (debug) System.out.println("MACCHIA " + f + " a " + o + " sotto=" + l.getBlockState(o.below()) + " qui=" + l.getBlockState(o));
 		for (int i = 0; i < 24; i++) {
 			net.minecraft.core.BlockPos p = o.offset(r.nextInt(9) - 4, r.nextInt(5) - 2, r.nextInt(9) - 4);
 			BlockState qui = l.getBlockState(p);
 			boolean libero = qui.isAir() || qui.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS) || qui.is(net.minecraft.world.level.block.Blocks.FERN)
 				|| qui.is(net.minecraft.world.level.block.Blocks.SHORT_DRY_GRASS);
-			if (!libero || !suolo.test(l.getBlockState(p.below()))) continue;
+			if (!libero || !suolo.test(l.getBlockState(p.below()))) { if (debug && i < 4) System.out.println("  NO " + p + " qui=" + qui + " sotto=" + l.getBlockState(p.below())); continue; }
 			if (f instanceof net.minecraft.world.level.block.DoublePlantBlock) {
 				if (!l.isEmptyBlock(p.above())) continue;
 				net.minecraft.world.level.block.DoublePlantBlock.placeAt(l, f.defaultBlockState(), p, 2);

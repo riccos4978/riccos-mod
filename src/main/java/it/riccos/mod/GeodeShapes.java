@@ -111,6 +111,9 @@ public class GeodeShapes {
 	static Block b(String n) { return BuiltInRegistries.BLOCK.getValue(Flowers.id(n)); }
 
 	static boolean generateGeode(String gemma, WorldGenLevel l, RandomSource r, BlockPos o) {
+		// il geode (fino a 18 blocchi dal centro con il guscio) deve stare nei chunk vicini: si parte dal centro del chunk,
+		// altrimenti il gioco rifiuta i blocchi messi troppo lontano e il guscio resta bucato
+		o = new BlockPos((o.getX() & ~15) + 8, o.getY(), (o.getZ() & ~15) + 8);
 		Rumore n = new Rumore(r);
 		int[] alto = {8};
 		Forma f = scegli(r, n, alto);

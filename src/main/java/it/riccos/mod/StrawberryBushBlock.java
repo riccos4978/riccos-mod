@@ -42,7 +42,7 @@ public class StrawberryBushBlock extends VegetationBlock implements Bonemealable
 	protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return s.getValue(AGE) == 0 ? PICCOLA : GRANDE; }
 
 	@Override
-	protected boolean mayPlaceOn(BlockState s, BlockGetter g, BlockPos p) { return s.is(BlockTags.DIRT) || s.is(net.minecraft.world.level.block.Blocks.FARMLAND); }
+	protected boolean mayPlaceOn(BlockState s, BlockGetter g, BlockPos p) { return s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(net.minecraft.world.level.block.Blocks.FARMLAND); }
 
 	@Override
 	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) { return new ItemStack(RiccosMod.FRAGOLE); }

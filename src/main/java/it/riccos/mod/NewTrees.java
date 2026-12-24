@@ -235,7 +235,7 @@ public final class NewTrees {
 		for (var e : m.entrySet()) {
 			if (e.getValue() != 'L' || e.getKey().equals(o) || isFree(l, e.getKey())) continue;
 			BlockState c = l.getBlockState(e.getKey());
-			if (largo && e.getKey().getY() <= o.getY() + 2 && (c.is(net.minecraft.tags.BlockTags.DIRT) || c.is(net.minecraft.tags.BlockTags.SAND) || c.is(net.minecraft.tags.BlockTags.TERRACOTTA))) continue;
+			if (largo && e.getKey().getY() <= o.getY() + 2 && (c.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD) || c.is(net.minecraft.tags.BlockTags.SAND) || c.is(net.minecraft.tags.BlockTags.TERRACOTTA))) continue;
 			return false;
 		}
 		// distanza delle foglie dal tronco, come le foglie vanilla: oltre 6 non le metto (cadrebbero)
@@ -314,7 +314,7 @@ public final class NewTrees {
 			boolean fatto = false;
 			for (int i = 0; i < 64; i++) {
 				BlockPos p = o.offset(r.nextInt(15) - 7, r.nextInt(7) - 3, r.nextInt(15) - 7);
-				if (!l.isEmptyBlock(p) || !l.getBlockState(p.below()).is(net.minecraft.tags.BlockTags.DIRT)) continue;
+				if (!l.isEmptyBlock(p) || !l.getBlockState(p.below()).is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD)) continue;
 				boolean sotto = false;
 				for (int y = 1; y < 10 && !sotto; y++) sotto = l.getBlockState(p.above(y)).is(foglie);
 				if (!sotto) continue;

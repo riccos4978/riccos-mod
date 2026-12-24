@@ -25,7 +25,7 @@ public final class Vegetation {
 	}
 
 	static boolean deserto(BlockState s) {
-		return s.is(BlockTags.SAND) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.COARSE_DIRT) || s.is(BlockTags.DIRT);
+		return s.is(BlockTags.SAND) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.COARSE_DIRT) || s.is(BlockTags.SUBSTRATE_OVERWORLD);
 	}
 
 	/** Ocotillo: alto due blocchi, sulla sabbia e sulla terra della macchia. */
@@ -125,10 +125,10 @@ public final class Vegetation {
 		vaso("rhododendron", rododendro);
 
 		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(6) == 0 ? AGAVE_FIORITA : AGAVE));
-		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.DIRT), () -> ciclamino));
-		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.DIRT), () -> cisto));
-		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.DIRT), () -> iris));
-		Nature2.feature("rododendri_monti", (l, r, o) -> scatter(l, r, o, 12, s -> s.is(BlockTags.DIRT), () -> rododendro));
+		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> ciclamino));
+		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> cisto));
+		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> iris));
+		Nature2.feature("rododendri_monti", (l, r, o) -> scatter(l, r, o, 12, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> rododendro));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.MEADOW,
 				net.minecraft.world.level.biome.Biomes.WINDSWEPT_HILLS, net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST),

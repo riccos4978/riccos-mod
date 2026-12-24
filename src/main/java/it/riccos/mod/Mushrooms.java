@@ -32,7 +32,7 @@ public final class Mushrooms {
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter g, BlockPos p) {
-			return s.is(BlockTags.DIRT) || s.is(Blocks.MYCELIUM) || s.is(Blocks.PODZOL) || s.is(Blocks.MOSS_BLOCK) || s.isFaceSturdy(g, p, net.minecraft.core.Direction.UP);
+			return s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.MYCELIUM) || s.is(Blocks.PODZOL) || s.is(Blocks.MOSS_BLOCK) || s.isFaceSturdy(g, p, net.minecraft.core.Direction.UP);
 		}
 
 		@Override

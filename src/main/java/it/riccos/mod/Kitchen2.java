@@ -81,7 +81,7 @@ public final class Kitchen2 {
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos p) {
-			return s.is(BlockTags.DIRT) || s.is(Blocks.FARMLAND) || s.is(Blocks.MUD);
+			return s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.FARMLAND) || s.is(Blocks.MUD);
 		}
 
 		@Override

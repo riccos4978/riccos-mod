@@ -120,7 +120,7 @@ public final class Twigs {
 	private static boolean placeShape(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
 		BlockState sotto = l.getBlockState(p.below());
-		if (!(sotto.is(net.minecraft.tags.BlockTags.DIRT) || sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL))) return false;
+		if (!(sotto.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD) || sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL))) return false;
 		if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) return false;
 		int n = r.nextFloat() < 0.6F ? 1 : r.nextFloat() < 0.7F ? 2 : 3;
 		l.setBlock(p, RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)).setValue(Blocco.N, n).setValue(Blocco.VARIANTE, r.nextInt(5)), 2);

@@ -289,7 +289,7 @@ public final class Nature2 {
 	}
 
 	private static boolean isGrassy(BlockState s) {
-		return s.is(BlockTags.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL);
+		return s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL);
 	}
 
 	static final String[] COLORI_PIOPPO = {"red", "orange", "yellow"};

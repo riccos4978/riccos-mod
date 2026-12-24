@@ -86,7 +86,7 @@ public final class Flowers {
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
-			return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(Blocks.CLAY) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
+			return s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(BlockTags.SAND) || s.is(Blocks.CLAY) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
 		}
 
 		@Override

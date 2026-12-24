@@ -35,7 +35,7 @@ public class PricklyPear {
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos p) {
-			return s.is(BlockTags.SAND) || s.is(BlockTags.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GRASS_BLOCK);
+			return s.is(BlockTags.SAND) || s.is(BlockTags.SUBSTRATE_OVERWORLD) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GRASS_BLOCK);
 		}
 
 		@Override

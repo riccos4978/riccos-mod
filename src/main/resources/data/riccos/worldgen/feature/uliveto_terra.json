@@ -6,7 +6,7 @@
   "ground_state": {
     "id": "minecraft:coarse_dirt"
   },
-  "replaceable": "#minecraft:dirt",
+  "replaceable": "#minecraft:substrate_overworld",
   "surface": "floor",
   "vegetation_chance": 0.2,
   "vegetation_feature": {

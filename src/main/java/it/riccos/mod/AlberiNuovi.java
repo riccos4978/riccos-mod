@@ -118,6 +118,40 @@ public final class AlberiNuovi {
 		}
 	}
 
+	// ---------------- forme disegnate e approvate: lette da data/riccos/alberi/<legno>_<n>.json ----------------
+	static final Map<String, java.util.List<Map<BlockPos, String>>> FORME = new HashMap<>();
+
+	static java.util.List<Map<BlockPos, String>> forme(String legno) {
+		return FORME.computeIfAbsent(legno, k -> {
+			java.util.List<Map<BlockPos, String>> l = new java.util.ArrayList<>();
+			for (int i = 0; ; i++) {
+				var in = AlberiNuovi.class.getResourceAsStream("/data/riccos/alberi/" + k + "_" + i + ".json");
+				if (in == null) break;
+				Map<BlockPos, String> m = new HashMap<>();
+				try (var rd = new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)) {
+					for (var el : com.google.gson.JsonParser.parseReader(rd).getAsJsonArray()) {
+						var a = el.getAsJsonArray();
+						m.put(new BlockPos(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt()), a.get(3).getAsString());
+					}
+				} catch (java.io.IOException e) { throw new RuntimeException(e); }
+				l.add(m);
+			}
+			return l;
+		});
+	}
+
+	/** Una delle forme approvate, a caso: tronchi col loro asse, foglie ('F') e foglie fiorite ('G'). */
+	static Forma disegnata(String legno, long s) {
+		Forma f = new Forma(s);
+		var l = forme(legno);
+		for (var e : l.get(f.r.nextInt(l.size())).entrySet()) {
+			BlockPos p = e.getKey(); String t = e.getValue();
+			if (t.startsWith("L")) f.log(p.getX(), p.getY(), p.getZ(), t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
+			else f.v.putIfAbsent(p, t.charAt(0));
+		}
+		return f;
+	}
+
 	// ---------------- forme ----------------
 	static Forma jacaranda(long s) {
 		Forma f = new Forma(s);
@@ -250,6 +284,7 @@ public final class AlberiNuovi {
 	static boolean piazza(WorldGenLevel l, BlockPos o, Forma f, String legno) {
 		Block log = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", legno + "_log"));
 		Block foglie = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", legno + "_leaves"));
+		Block fiorite = BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("riccos", legno + "_flowering_leaves")).orElse(foglie);
 		int giro = f.r.nextInt(4);
 		Map<BlockPos, Character> m = new HashMap<>();
 		Map<BlockPos, Direction.Axis> ax = new HashMap<>();
@@ -274,14 +309,14 @@ public final class AlberiNuovi {
 			if (d >= 6) continue;
 			for (Direction dir : Direction.values()) {
 				BlockPos q = p.relative(dir);
-				if (m.get(q) != null && m.get(q) == 'F' && !dist.containsKey(q)) { dist.put(q, d + 1); coda.add(q); }
+				if (m.get(q) != null && m.get(q) != 'L' && !dist.containsKey(q)) { dist.put(q, d + 1); coda.add(q); }
 			}
 		}
 		for (var e : m.entrySet()) {
 			BlockPos p = e.getKey();
 			if (e.getValue() == 'L') l.setBlock(p, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ax.get(p)), 3);
-			else if (dist.containsKey(p) && libero(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie))
-				l.setBlock(p, foglie.defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
+			else if (dist.containsKey(p) && libero(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))
+				l.setBlock(p, (e.getValue() == 'G' ? fiorite : foglie).defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
 		return true;
 	}
@@ -289,9 +324,17 @@ public final class AlberiNuovi {
 	public static void registra() {
 		// terreno dell'End: pietra dell'End coperta da uno strato blu notte e viola, come il nylium del Nether
 		Fango.blocco("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
-		Natura2.feature("albero_jacaranda", (l, r, o) -> piazza(l, o, jacaranda(r.nextLong()), "jacaranda"));
-		Natura2.feature("albero_beech", (l, r, o) -> piazza(l, o, faggio(r.nextLong()), "beech"));
-		Natura2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, paloVerde(r.nextLong()), "palo_verde"));
+		// foglie fiorite del palo verde: in mezzo a quelle verdi, a macchie
+		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("riccos", "palo_verde_leaves"));
+		Block fiorite = Fiori.blocco("palo_verde_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
+			net.minecraft.core.particles.ColorParticleOption.create(net.minecraft.core.particles.ParticleTypes.TINTED_LEAVES, 0xFFE8C640), java.util.Optional.empty(),
+			Fiori.pr("palo_verde_flowering_leaves", pvFoglie)));
+		Fiori.oggetto("palo_verde_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Fiori.ip("palo_verde_flowering_leaves").useBlockDescriptionPrefix()));
+		((net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE).setFlammable(fiorite, 30, 60);
+		// le forme sono quelle disegnate e approvate (anteprime in tools/alberi)
+		Natura2.feature("albero_jacaranda", (l, r, o) -> piazza(l, o, disegnata("jacaranda", r.nextLong()), "jacaranda"));
+		Natura2.feature("albero_beech", (l, r, o) -> piazza(l, o, disegnata("beech", r.nextLong()), "beech"));
+		Natura2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, disegnata("palo_verde", r.nextLong()), "palo_verde"));
 		Natura2.feature("albero_spirit", (l, r, o) -> piazza(l, o, anime(r.nextLong()), "spirit"));
 		Natura2.feature("albero_void", (l, r, o) -> piazza(l, o, pagoda(r.nextLong()), "void"));
 		// strato di nylium dell'End: una chiazza irregolare sulla pietra dell'End scoperta

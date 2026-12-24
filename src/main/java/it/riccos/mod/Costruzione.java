@@ -196,7 +196,7 @@ public final class Costruzione {
 		"(stripped_)?beech_(log|wood)|beech_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"beech_(leaves|sapling)",
 		"(stripped_)?palo_verde_(log|wood)|palo_verde_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
-		"palo_verde_(leaves|sapling)",
+		"palo_verde_(leaves|flowering_leaves|sapling)",
 		"(stripped_)?spirit_(log|wood)|spirit_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"spirit_(leaves|sapling)",
 		"(stripped_)?void_(log|wood)|void_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",

@@ -79,7 +79,7 @@ public final class FD {
 	public static BlockEntityType<TagliereBE> TAGLIERE_BE;
 
 	static Identifier id(String s) {
-		return s.contains(":") ? Nomi.parse(s) : Nomi.id(s);
+		return s.contains(":") ? Names.parse(s) : Names.id(s);
 	}
 
 	static JsonArray leggi(String f) {
@@ -100,8 +100,8 @@ public final class FD {
 		String s = e.getAsString();
 		if (s.startsWith("#")) return new IngrTag(TagKey.create(Registries.ITEM, id(s.substring(1))));
 		Item i = item(s);
-		if (s.equals("riccos:salsa_pomodoro")) return Cucina.di(java.util.Arrays.copyOfRange(new Item[] {item("salsa_pomodoro"), item("salsa_pomodoro_3"), item("salsa_pomodoro_2"), item("salsa_pomodoro_1")}, 0, 4));
-		return Cucina.di(i);
+		if (s.equals("riccos:salsa_pomodoro")) return Kitchen.di(java.util.Arrays.copyOfRange(new Item[] {item("salsa_pomodoro"), item("salsa_pomodoro_3"), item("salsa_pomodoro_2"), item("salsa_pomodoro_1")}, 0, 4));
+		return Kitchen.di(i);
 	}
 
 	public record IngrTag(TagKey<Item> tag) implements Predicate<ItemStack> {
@@ -399,7 +399,7 @@ public final class FD {
 						if (level.getRandom().nextFloat() > p) continue;
 						Block.popResource(level, pos.above(), new ItemStack(item(o.get("id").getAsString()), o.get("n").getAsInt()));
 					}
-					SoundEvent snd = t.suono() != null ? BuiltInRegistries.SOUND_EVENT.getValue(Nomi.parse(t.suono())) : SoundEvents.SHEEP_SHEAR;
+					SoundEvent snd = t.suono() != null ? BuiltInRegistries.SOUND_EVENT.getValue(Names.parse(t.suono())) : SoundEvents.SHEEP_SHEAR;
 					level.playSound(null, pos, snd != null ? snd : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1F);
 					if (st.isDamageableItem()) st.hurtAndBreak(1, player, hand);
 					be.sopra = ItemStack.EMPTY;
@@ -498,7 +498,7 @@ public final class FD {
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			if (o.has("resto")) resti.put("riccos:" + n, o.get("resto").getAsString());
 			switch (k) {
-				case "item" -> reg(n, n.equals("milk_bottle") ? new Bottiglie.Bottiglia(proprieta(n, o)) : new Item(proprieta(n, o)));
+				case "item" -> reg(n, n.equals("milk_bottle") ? new Bottles.Bottiglia(proprieta(n, o)) : new Item(proprieta(n, o)));
 				case "knife" -> {
 					ToolMaterial m = n.startsWith("flint") ? ToolMaterial.STONE : n.startsWith("golden") ? ToolMaterial.GOLD
 						: n.startsWith("diamond") ? ToolMaterial.DIAMOND : n.startsWith("netherite") ? ToolMaterial.NETHERITE : ToolMaterial.IRON;
@@ -543,8 +543,8 @@ public final class FD {
 		TAGLIERE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("cutting_board"), new BlockEntityType<>(TagliereBE::new, Set.of(TAGLIERE)));
 
 		// ricette: tolgo le nostre per gli oggetti che ora usano quelle della Farmer's Delight
-		Cucina.PENTOLA.removeIf(r -> SOSTITUITI.contains(Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
-		Cucina.TAGLIERE.removeIf(r -> SOSTITUITI.contains(Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
+		Kitchen.PENTOLA.removeIf(r -> SOSTITUITI.contains(Names.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
+		Kitchen.TAGLIERE.removeIf(r -> SOSTITUITI.contains(Names.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
 		for (JsonElement el : leggi("pentola.json")) {
 			JsonObject o = el.getAsJsonObject();
 			List<Predicate<ItemStack>> in = new ArrayList<>();
@@ -552,10 +552,10 @@ public final class FD {
 			Item out = item(o.get("out").getAsString());
 			if (out == Items.AIR) continue;
 			String oid = o.get("out").getAsString();
-			Item cont = resti.containsKey(oid) ? item(resti.get(oid)) : Cucina.CONTENITORE.get(out);
+			Item cont = resti.containsKey(oid) ? item(resti.get(oid)) : Kitchen.CONTENITORE.get(out);
 			if (cont == null && BuiltInRegistries.ITEM.getKey(out).getNamespace().equals("minecraft")) cont = Items.BOWL;
-			Cucina.PENTOLA.add(new Cucina.RicettaPentola(in, cont, out, o.get("n").getAsInt(), o.get("tempo").getAsInt()));
-			if (cont != null) Cucina.CONTENITORE.put(out, cont);
+			Kitchen.PENTOLA.add(new Kitchen.RicettaPentola(in, cont, out, o.get("n").getAsInt(), o.get("tempo").getAsInt()));
+			if (cont != null) Kitchen.CONTENITORE.put(out, cont);
 		}
 		for (JsonElement el : leggi("taglio.json")) {
 			JsonObject o = el.getAsJsonObject();
@@ -568,7 +568,7 @@ public final class FD {
 	}
 
 	static void casa(Registry<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> pools, String pool, String nbt, int peso) {
-		var p = pools.getValue(Nomi.parse(pool));
+		var p = pools.getValue(Names.parse(pool));
 		if (p == null) return;
 		var el = net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement.single(nbt)
 			.apply(net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID);

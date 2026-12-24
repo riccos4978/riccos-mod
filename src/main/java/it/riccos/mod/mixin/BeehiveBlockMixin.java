@@ -25,9 +25,9 @@ public abstract class BeehiveBlockMixin {
 			cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
 			return;
 		}
-		if (!st.is(it.riccos.mod.Miele.vuoto()) || s.getValue(BeehiveBlock.HONEY_LEVEL) < 5) return;
+		if (!st.is(it.riccos.mod.Honey.vuoto()) || s.getValue(BeehiveBlock.HONEY_LEVEL) < 5) return;
 		if (!level.isClientSide()) {
-			it.riccos.mod.Miele.raccogli(level, s, pos, player);
+			it.riccos.mod.Honey.raccogli(level, s, pos, player);
 			ItemStack pieno = new ItemStack(it.riccos.mod.RiccosMod.BARATTOLO_MIELE_ITEM);
 			if (!player.isCreative()) st.shrink(1);
 			if (!player.getInventory().add(pieno)) net.minecraft.world.level.block.Block.popResource(level, pos, pieno);

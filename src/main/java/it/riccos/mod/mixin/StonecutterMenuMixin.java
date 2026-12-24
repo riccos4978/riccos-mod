@@ -18,7 +18,7 @@ public abstract class StonecutterMenuMixin {
 
 	@Inject(method = "setupRecipeList", at = @At("TAIL"))
 	private void riccos$filtra(ItemStack st, CallbackInfo ci) {
-		boolean segheria = (Object) this instanceof it.riccos.mod.Legna.SegheriaMenu;
-		if (it.riccos.mod.Legna.legno(st) != segheria) recipesForInput = SelectableRecipe.SingleInputSet.empty();
+		boolean segheria = (Object) this instanceof it.riccos.mod.Lumber.SegheriaMenu;
+		if (it.riccos.mod.Lumber.legno(st) != segheria) recipesForInput = SelectableRecipe.SingleInputSet.empty();
 	}
 }

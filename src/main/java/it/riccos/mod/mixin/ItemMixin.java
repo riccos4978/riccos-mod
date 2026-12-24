@@ -28,7 +28,7 @@ public abstract class ItemMixin {
 		if (it.riccos.mod.Config.libriPiazzabili && ((Object) this == Items.BOOK || (Object) this == Items.ENCHANTED_BOOK
 				|| (((Object) this == Items.WRITABLE_BOOK || (Object) this == Items.WRITTEN_BOOK)
 					&& ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()))) {
-			InteractionResult r = it.riccos.mod.PilaLibriBlock.piazza(ctx);
+			InteractionResult r = it.riccos.mod.BookPileBlock.piazza(ctx);
 			if (r != null) cir.setReturnValue(r);
 			return;
 		}

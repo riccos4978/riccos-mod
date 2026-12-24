@@ -22,8 +22,8 @@
   "DecoratedPotBlockMixin",
   "PaintingAccessor",
   "BeardifierMixin",
-  "RegistroMixin",
-  "RegistroPredefinitoMixin"
+  "RegistryMixin",
+  "DefaultedRegistryMixin"
  ],
  "injectors": {
   "defaultRequire": 1

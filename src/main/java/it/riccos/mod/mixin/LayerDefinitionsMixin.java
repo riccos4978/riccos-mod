@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Nomi;
+import it.riccos.mod.Names;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.geom.LayerDefinitions;
@@ -19,11 +19,11 @@ public abstract class LayerDefinitionsMixin {
 	@Inject(method = "createRoots", at = @At("RETURN"), cancellable = true)
 	private static void riccos$barche(CallbackInfoReturnable<Map<ModelLayerLocation, LayerDefinition>> cir) {
 		Map<ModelLayerLocation, LayerDefinition> m = new HashMap<>(cir.getReturnValue());
-		for (String w : it.riccos.mod.Barche.LEGNI) {
-			m.put(new ModelLayerLocation(Nomi.id("boat/" + w), "main"), BoatModel.createBoatModel());
-			m.put(new ModelLayerLocation(Nomi.id("chest_boat/" + w), "main"), BoatModel.createChestBoatModel());
+		for (String w : it.riccos.mod.Boats.LEGNI) {
+			m.put(new ModelLayerLocation(Names.id("boat/" + w), "main"), BoatModel.createBoatModel());
+			m.put(new ModelLayerLocation(Names.id("chest_boat/" + w), "main"), BoatModel.createChestBoatModel());
 		}
-		m.put(it.riccos.mod.ManichinoRenderer.LAYER, LayerDefinition.create(net.minecraft.client.model.player.PlayerModel.createMesh(net.minecraft.client.model.geom.builders.CubeDeformation.NONE, false), 64, 64));
+		m.put(it.riccos.mod.RiccosMannequinRenderer.LAYER, LayerDefinition.create(net.minecraft.client.model.player.PlayerModel.createMesh(net.minecraft.client.model.geom.builders.CubeDeformation.NONE, false), 64, 64));
 		cir.setReturnValue(Map.copyOf(m));
 	}
 }

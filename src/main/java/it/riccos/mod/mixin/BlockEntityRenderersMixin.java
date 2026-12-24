@@ -1,7 +1,7 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Nomi;
-import it.riccos.mod.TroncoCavoRenderer;
+import it.riccos.mod.Names;
+import it.riccos.mod.HollowLogRenderer;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -19,21 +19,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BlockEntityRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$troncoCavo(WritableRegistry<BlockEntityRendererProvider<?, ?>> reg, CallbackInfo ci) {
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("tronco_cavo")),
-			(BlockEntityRendererProvider<it.riccos.mod.TroncoCavoBlockEntity, TroncoCavoRenderer.Stato>) TroncoCavoRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("cutting_board")),
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("tronco_cavo")),
+			(BlockEntityRendererProvider<it.riccos.mod.HollowLogBlockEntity, HollowLogRenderer.Stato>) HollowLogRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("cutting_board")),
 			(BlockEntityRendererProvider<it.riccos.mod.FD.TagliereBE, it.riccos.mod.FDRenderer.Stato>) it.riccos.mod.FDRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("vaso_piante")),
-			(BlockEntityRendererProvider<it.riccos.mod.Vasi2.BE, it.riccos.mod.Vasi2Renderer.Stato>) it.riccos.mod.Vasi2Renderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("bottiglie")),
-			(BlockEntityRendererProvider<it.riccos.mod.Bottiglie.BE, it.riccos.mod.BottiglieRenderer.Stato>) it.riccos.mod.BottiglieRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("fornello")),
-			(BlockEntityRendererProvider<it.riccos.mod.FD2.FornelloBE, it.riccos.mod.PianoRenderer.Stato>) it.riccos.mod.PianoRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("skillet")),
-			(BlockEntityRendererProvider<it.riccos.mod.FD2.PadellaBE, it.riccos.mod.PianoRenderer.Stato>) it.riccos.mod.PianoRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("gruppetto")),
-			(BlockEntityRendererProvider<it.riccos.mod.Gruppetti.BE, it.riccos.mod.GruppettoRenderer.Stato>) it.riccos.mod.GruppettoRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Nomi.id("neve_dentro")),
-			(BlockEntityRendererProvider<it.riccos.mod.Natura3.NeveBE, it.riccos.mod.NeveRenderer.Stato>) it.riccos.mod.NeveRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("vaso_piante")),
+			(BlockEntityRendererProvider<it.riccos.mod.Vases2.BE, it.riccos.mod.Vases2Renderer.Stato>) it.riccos.mod.Vases2Renderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("bottiglie")),
+			(BlockEntityRendererProvider<it.riccos.mod.Bottles.BE, it.riccos.mod.BottlesRenderer.Stato>) it.riccos.mod.BottlesRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("fornello")),
+			(BlockEntityRendererProvider<it.riccos.mod.FD2.FornelloBE, it.riccos.mod.StoveRenderer.Stato>) it.riccos.mod.StoveRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("skillet")),
+			(BlockEntityRendererProvider<it.riccos.mod.FD2.PadellaBE, it.riccos.mod.StoveRenderer.Stato>) it.riccos.mod.StoveRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("gruppetto")),
+			(BlockEntityRendererProvider<it.riccos.mod.SmallPiles.BE, it.riccos.mod.SmallPileRenderer.Stato>) it.riccos.mod.SmallPileRenderer::new);
+		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("neve_dentro")),
+			(BlockEntityRendererProvider<it.riccos.mod.Nature3.NeveBE, it.riccos.mod.SnowRenderer.Stato>) it.riccos.mod.SnowRenderer::new);
 	}
 }

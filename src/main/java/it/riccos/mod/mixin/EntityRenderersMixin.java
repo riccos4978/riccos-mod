@@ -1,8 +1,8 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Nomi;
-import it.riccos.mod.CorniceSpettrale;
-import it.riccos.mod.CorniceSpettraleRenderer;
+import it.riccos.mod.Names;
+import it.riccos.mod.SpectralFrame;
+import it.riccos.mod.SpectralFrameRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -21,21 +21,21 @@ public abstract class EntityRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$cornici(WritableRegistry<EntityRendererProvider<?>> reg, CallbackInfo ci) {
 		// due oggetti diversi: il registro non accetta lo stesso valore due volte
-		EntityRendererProvider<CorniceSpettrale> normale = ctx -> new CorniceSpettraleRenderer(ctx);
-		EntityRendererProvider<CorniceSpettrale> luminosa = ctx -> new CorniceSpettraleRenderer(ctx);
-		Registry.register(reg, Nomi.id("cornice_spettrale"), normale);
-		Registry.register(reg, Nomi.id("cornice_spettrale_luminosa"), luminosa);
-		for (String w : it.riccos.mod.Barche.LEGNI) {
-			ModelLayerLocation b = new ModelLayerLocation(Nomi.id("boat/" + w), "main");
-			ModelLayerLocation c = new ModelLayerLocation(Nomi.id("chest_boat/" + w), "main");
+		EntityRendererProvider<SpectralFrame> normale = ctx -> new SpectralFrameRenderer(ctx);
+		EntityRendererProvider<SpectralFrame> luminosa = ctx -> new SpectralFrameRenderer(ctx);
+		Registry.register(reg, Names.id("cornice_spettrale"), normale);
+		Registry.register(reg, Names.id("cornice_spettrale_luminosa"), luminosa);
+		for (String w : it.riccos.mod.Boats.LEGNI) {
+			ModelLayerLocation b = new ModelLayerLocation(Names.id("boat/" + w), "main");
+			ModelLayerLocation c = new ModelLayerLocation(Names.id("chest_boat/" + w), "main");
 			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barca = ctx -> new BoatRenderer(ctx, b);
 			EntityRendererProvider<net.minecraft.world.entity.vehicle.boat.AbstractBoat> barcaBaule = ctx -> new BoatRenderer(ctx, c);
-			Registry.register(reg, Nomi.id(w + "_boat"), barca);
-			Registry.register(reg, Nomi.id(w + "_chest_boat"), barcaBaule);
+			Registry.register(reg, Names.id(w + "_boat"), barca);
+			Registry.register(reg, Names.id(w + "_chest_boat"), barcaBaule);
 		}
-		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.ManichinoRenderer::new;
-		Registry.register(reg, Nomi.id("manichino"), manichino);
-		EntityRendererProvider<it.riccos.mod.Legna.Sedile> sedile = net.minecraft.client.renderer.entity.NoopRenderer::new;
-		Registry.register(reg, Nomi.id("sedile"), sedile);
+		EntityRendererProvider<net.minecraft.world.entity.decoration.ArmorStand> manichino = it.riccos.mod.RiccosMannequinRenderer::new;
+		Registry.register(reg, Names.id("manichino"), manichino);
+		EntityRendererProvider<it.riccos.mod.Lumber.Sedile> sedile = net.minecraft.client.renderer.entity.NoopRenderer::new;
+		Registry.register(reg, Names.id("sedile"), sedile);
 	}
 }

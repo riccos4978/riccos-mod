@@ -14,11 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BiomeMixin {
 	@Inject(method = "shouldSnow", at = @At("RETURN"), cancellable = true)
 	private void riccos$neve(LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
+		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Salt.vicino(s, pos)) cir.setReturnValue(false);
 	}
 
 	@Inject(method = "shouldFreeze(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z", at = @At("RETURN"), cancellable = true)
 	private void riccos$ghiaccio(LevelReader level, BlockPos pos, boolean bordi, CallbackInfoReturnable<Boolean> cir) {
-		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Sale.vicino(s, pos)) cir.setReturnValue(false);
+		if (cir.getReturnValueZ() && level instanceof ServerLevel s && it.riccos.mod.Salt.vicino(s, pos)) cir.setReturnValue(false);
 	}
 }

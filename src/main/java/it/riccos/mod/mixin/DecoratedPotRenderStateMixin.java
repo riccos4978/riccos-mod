@@ -1,14 +1,14 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.ColoreVaso;
-import it.riccos.mod.FioreRenderState;
+import it.riccos.mod.VaseColor;
+import it.riccos.mod.FlowerRenderState;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(DecoratedPotRenderState.class)
-public class DecoratedPotRenderStateMixin implements ColoreVaso, FioreRenderState {
+public class DecoratedPotRenderStateMixin implements VaseColor, FlowerRenderState {
 	@Unique
 	private final BlockModelRenderState riccos$basso = new BlockModelRenderState();
 	@Unique

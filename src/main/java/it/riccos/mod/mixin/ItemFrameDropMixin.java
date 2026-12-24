@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.CorniciColorate;
+import it.riccos.mod.ColoredFrames;
 import net.minecraft.world.entity.decoration.GlowItemFrame;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +15,8 @@ public abstract class ItemFrameDropMixin {
 	@Inject(method = "getFrameItemStack", at = @At("HEAD"), cancellable = true)
 	private void riccos$colorata(CallbackInfoReturnable<ItemStack> cir) {
 		ItemFrame f = (ItemFrame) (Object) this;
-		if (f instanceof it.riccos.mod.CorniceSpettrale) return;
-		Integer c = f.getAttached(CorniciColorate.COLORE);
-		if (c != null && c >= 1 && c <= 16) cir.setReturnValue(CorniciColorate.oggetto(c, f instanceof GlowItemFrame));
+		if (f instanceof it.riccos.mod.SpectralFrame) return;
+		Integer c = f.getAttached(ColoredFrames.COLORE);
+		if (c != null && c >= 1 && c <= 16) cir.setReturnValue(ColoredFrames.oggetto(c, f instanceof GlowItemFrame));
 	}
 }

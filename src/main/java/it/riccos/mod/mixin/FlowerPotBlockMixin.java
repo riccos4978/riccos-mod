@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.VasiFiori;
+import it.riccos.mod.FlowerPots;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -31,33 +31,33 @@ public abstract class FlowerPotBlockMixin extends Block {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(VasiFiori.COLORE);
+		builder.add(FlowerPots.COLORE);
 	}
 
 	@Redirect(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean riccos$pianta(Level level, BlockPos pos, BlockState nuovo, ItemStack stack, BlockState vecchio, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
-		return level.setBlockAndUpdate(pos, VasiFiori.copia(vecchio, nuovo));
+		return level.setBlockAndUpdate(pos, FlowerPots.copia(vecchio, nuovo));
 	}
 
 	@Redirect(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean riccos$togli(Level level, BlockPos pos, BlockState nuovo, BlockState vecchio, Level l, BlockPos p, Player pl, BlockHitResult hit) {
-		return level.setBlockAndUpdate(pos, VasiFiori.copia(vecchio, nuovo));
+		return level.setBlockAndUpdate(pos, FlowerPots.copia(vecchio, nuovo));
 	}
 
 	@Redirect(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean riccos$cambia(ServerLevel level, BlockPos pos, BlockState nuovo, BlockState vecchio, ServerLevel l, BlockPos p, RandomSource r) {
-		return level.setBlockAndUpdate(pos, VasiFiori.copia(vecchio, nuovo));
+		return level.setBlockAndUpdate(pos, FlowerPots.copia(vecchio, nuovo));
 	}
 
 	@Inject(method = "opposite", at = @At("RETURN"), cancellable = true)
 	private void riccos$opposto(BlockState vecchio, CallbackInfoReturnable<BlockState> cir) {
-		cir.setReturnValue(VasiFiori.copia(vecchio, cir.getReturnValue()));
+		cir.setReturnValue(FlowerPots.copia(vecchio, cir.getReturnValue()));
 	}
 
 	/** Pick block su un vaso colorato vuoto: dà il vaso colorato. */
 	@Inject(method = "getCloneItemStack", at = @At("HEAD"), cancellable = true)
 	private void riccos$clona(LevelReader level, BlockPos pos, BlockState state, boolean data, CallbackInfoReturnable<ItemStack> cir) {
-		int c = state.getValue(VasiFiori.COLORE);
-		if (c > 0 && ((FlowerPotBlock) (Object) this).getPotted() == Blocks.AIR) cir.setReturnValue(new ItemStack(VasiFiori.ITEM[c - 1]));
+		int c = state.getValue(FlowerPots.COLORE);
+		if (c > 0 && ((FlowerPotBlock) (Object) this).getPotted() == Blocks.AIR) cir.setReturnValue(new ItemStack(FlowerPots.ITEM[c - 1]));
 	}
 }

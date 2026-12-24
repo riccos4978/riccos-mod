@@ -9,10 +9,10 @@ public class RiccosModClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		// tasto per ordinare bauli, barili e shulker
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
-			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !Ordina.ordinabile(cs.getMenu())) return;
+			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !ChestSorting.ordinabile(cs.getMenu())) return;
 			var a = (it.riccos.mod.mixin.ContainerScreenAccessor) cs;
 			net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(schermo).add(net.minecraft.client.gui.components.Button
-				.builder(net.minecraft.network.chat.Component.literal("A-Z"), b -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new Ordina.Richiesta()))
+				.builder(net.minecraft.network.chat.Component.literal("A-Z"), b -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new ChestSorting.Richiesta()))
 				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 30, a.riccos$alto() + 3, 24, 12)
 				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Sort A-Z")))
 				.build());
@@ -21,11 +21,11 @@ public class RiccosModClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
 			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen inv)) return;
 			var a = (it.riccos.mod.mixin.ContainerScreenAccessor) inv;
-			java.util.function.Supplier<net.minecraft.network.chat.Component> testo = () -> net.minecraft.network.chat.Component.literal(Attrezzi.attivo ? "Auto ON" : "Auto OFF")
-				.withStyle(Attrezzi.attivo ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.GRAY);
+			java.util.function.Supplier<net.minecraft.network.chat.Component> testo = () -> net.minecraft.network.chat.Component.literal(ToolHelpers.attivo ? "Auto ON" : "Auto OFF")
+				.withStyle(ToolHelpers.attivo ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.GRAY);
 			net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(schermo).add(net.minecraft.client.gui.components.Button
 				.builder(testo.get(), b -> {
-					Attrezzi.cambia();
+					ToolHelpers.cambia();
 					b.setMessage(testo.get());
 				})
 				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 52, a.riccos$alto() - 16, 52, 14)
@@ -35,14 +35,14 @@ public class RiccosModClient implements ClientModInitializer {
 		// foglie del baobab: grigie nella texture, prendono il verde delle foglie del bioma come le querce
 		BlockColorRegistry.register((state, level, pos, out) -> out.add(0xFF000000 | (level != null && pos != null
 			? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos) : net.minecraft.world.level.FoliageColor.FOLIAGE_DEFAULT)),
-			net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Nomi.id("baobab_leaves")));
+			net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Names.id("baobab_leaves")));
 		// fiamma blu-violacea di torce, lanterne e falò allo zolfo
-		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Ambra.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
+		net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Amber.FIAMMA_ZOLFO, net.minecraft.client.particle.FlameParticle.Provider::new);
 		BlockColorRegistry.register((state, level, pos, out) -> {
 			int[] c = null;
-			if (level != null && pos != null && level.getBlockEntity(pos) instanceof PilaLibriBlockEntity be) c = be.colori();
-			for (int i = 0; i < PilaLibriBlock.MAX; i++) {
-				int col = c != null && i < c.length ? c[i] : PilaLibri.MARRONE_LIBRO;
+			if (level != null && pos != null && level.getBlockEntity(pos) instanceof BookPileBlockEntity be) c = be.colori();
+			for (int i = 0; i < BookPileBlock.MAX; i++) {
+				int col = c != null && i < c.length ? c[i] : BookPiles.MARRONE_LIBRO;
 				out.add(0xFF000000 | col);
 			}
 		}, RiccosMod.PILA_LIBRI);
@@ -54,9 +54,9 @@ public class RiccosModClient implements ClientModInitializer {
 			for (int i = 0; i < 6; i++) {
 				net.minecraft.world.item.ItemStack s = be != null ? be.getItem(i) : net.minecraft.world.item.ItemStack.EMPTY;
 				boolean colorato = !s.isEmpty() && s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA) != null
-					&& PilaLibri.COLORI.containsKey(s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().isEmpty() ? "" : s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().get(0));
+					&& BookPiles.COLORI.containsKey(s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().isEmpty() ? "" : s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).strings().get(0));
 				// alfa 0: lo strato colorato sparisce e si vede il libro vanilla
-				out.add(colorato ? 0xFF000000 | PilaLibri.colore(s) : 0x00FFFFFF);
+				out.add(colorato ? 0xFF000000 | BookPiles.colore(s) : 0x00FFFFFF);
 				col[i] = colorato;
 			}
 			// dettagli dorati e fessure: senza tinta, visibili solo sui libri colorati
@@ -65,29 +65,29 @@ public class RiccosModClient implements ClientModInitializer {
 		// pezzi dei gruppetti: gli steli di wildflowers (e degli altri fiori a tappeto) prendono il colore dell'erba
 		// calderoni: acqua del colore mescolato o della pozione
 		BlockColorRegistry.register((state, level, pos, out) -> {
-			out.add(0xFF000000 | Calderoni.espandi(state.getValue(Calderoni.TINTA)));
-		}, Calderoni.COLORATO, Calderoni.POZIONE);
+			out.add(0xFF000000 | Cauldrons.espandi(state.getValue(Cauldrons.TINTA)));
+		}, Cauldrons.COLORATO, Cauldrons.POZIONE);
 		// neve con dentro erba, felce o cespuglio: la pianta (tinta 0) prende il colore dell'erba
 		BlockColorRegistry.register((state, level, pos, out) -> {
-			int k = state.getValue(Natura3.Neve.PIANTA);
+			int k = state.getValue(Nature3.Neve.PIANTA);
 			out.add(k >= 1 && k <= 3 ? 0xFF000000 | (level != null && pos != null
 				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
 				: net.minecraft.world.level.GrassColor.getDefaultColor()) : 0xFFFFFFFF);
-		}, Natura3.NEVE);
+		}, Nature3.NEVE);
 		BlockColorRegistry.register((state, level, pos, out) -> {
-			int k = state.getValue(Natura3.NevePianta.PIANTA);
+			int k = state.getValue(Nature3.NevePianta.PIANTA);
 			out.add(k <= 3 ? 0xFF000000 | (level != null && pos != null
 				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
 				: net.minecraft.world.level.GrassColor.getDefaultColor()) : 0xFFFFFFFF);
-		}, Natura3.NEVE_PIANTA);
+		}, Nature3.NEVE_PIANTA);
 		// pezzi del gruppetto: come i blocchi veri, solo gli steli di petali e fiori di campo (tinta 1) prendono il colore dell'erba
 		BlockColorRegistry.register((state, level, pos, out) -> {
-			int tipo = state.getValue(Gruppetti.TIPO);
+			int tipo = state.getValue(SmallPiles.TIPO);
 			int erba = 0xFF000000 | (level != null && pos != null
 				? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
 				: net.minecraft.world.level.GrassColor.getDefaultColor());
 			out.add(0xFFFFFFFF);
 			out.add(tipo <= 1 ? erba : 0xFFFFFFFF);
-		}, Gruppetti.SPICCHIO);
+		}, SmallPiles.SPICCHIO);
 	}
 }

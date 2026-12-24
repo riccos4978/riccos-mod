@@ -1,0 +1,58 @@
+package it.riccos.mod;
+
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+
+/** Set da costruzione di giada (grezza, levigata, mattoni, colonna) e lapislazzuli (levigato, mattoni, colonna). */
+public class GemStones {
+	private static void set(String pezzo, String pieno, Block base) {
+		Block b = Mud.blocco(pieno, Block::new, base);
+		Mud.blocco(pezzo + "_stairs", p -> new StairBlock(b.defaultBlockState(), p) {}, base);
+		Mud.blocco(pezzo + "_slab", SlabBlock::new, base);
+		Mud.blocco(pezzo + "_wall", WallBlock::new, base);
+	}
+
+	public static void registra() {
+		set("jade", "jade", Blocks.CALCITE);
+		set("polished_jade", "polished_jade", Blocks.CALCITE);
+		set("jade_brick", "jade_bricks", Blocks.CALCITE);
+		Mud.blocco("jade_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
+		set("polished_lapis", "polished_lapis", Blocks.LAPIS_BLOCK);
+		set("lapis_brick", "lapis_bricks", Blocks.LAPIS_BLOCK);
+		Mud.blocco("lapis_pillar", RotatedPillarBlock::new, Blocks.LAPIS_BLOCK);
+		// sale (il grezzo con scale/lastra/muretto è già in Nature), porfido e olivina
+		set("polished_salt", "polished_salt", Blocks.CALCITE);
+		set("salt_brick", "salt_bricks", Blocks.CALCITE);
+		Mud.blocco("salt_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
+		set("porphyry", "porphyry", Blocks.GRANITE);
+		set("polished_porphyry", "polished_porphyry", Blocks.GRANITE);
+		set("porphyry_brick", "porphyry_bricks", Blocks.GRANITE);
+		Mud.blocco("porphyry_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		set("olivine", "olivine", Blocks.GRANITE);
+		set("olivine_brick", "olivine_bricks", Blocks.GRANITE);
+		Mud.blocco("olivine_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		var orePasso = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
+		// porfido sotto deserti e badlands (come il porfido egiziano)
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
+				.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)),
+			orePasso, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_porphyry")));
+		// olivina sotto giungle e coste rocciose (come le spiagge verdi delle Hawaii)
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_JUNGLE)
+				.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE)),
+			orePasso, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_olivine")));
+		// giada: ammassi nell'ardesia profonda, più frequenti sotto le montagne
+		var tutti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld();
+		var monti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_MOUNTAIN);
+		var passo = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(tutti, passo,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_jade")));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(monti, passo,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_jade_monti")));
+	}
+}

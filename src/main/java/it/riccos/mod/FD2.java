@@ -76,7 +76,7 @@ public final class FD2 {
 	public static Block RICH_SOIL, RICH_FARMLAND;
 
 	static Identifier id(String n) {
-		return Nomi.id(n);
+		return Names.id(n);
 	}
 
 	static BlockBehaviour.Properties bp(String n, Block base) {
@@ -95,7 +95,7 @@ public final class FD2 {
 
 	/** Fonti di calore sotto la padella. */
 	static boolean caldo(BlockState s) {
-		if (s.getBlock() instanceof Cucina3.Fornello) return s.getValue(Cucina3.Fornello.LIT);
+		if (s.getBlock() instanceof Kitchen3.Fornello) return s.getValue(Kitchen3.Fornello.LIT);
 		if (s.getBlock() instanceof CampfireBlock) return s.getValue(CampfireBlock.LIT);
 		return s.is(Blocks.FIRE) || s.is(Blocks.SOUL_FIRE) || s.is(Blocks.LAVA) || s.is(Blocks.MAGMA_BLOCK);
 	}
@@ -203,7 +203,7 @@ public final class FD2 {
 		public static void tick(Level level, BlockPos pos, BlockState s, FornelloBE be) {
 			if (!(level instanceof ServerLevel sl)) return;
 			boolean cambiato = false;
-			if (!s.getValue(Cucina3.Fornello.LIT)) return;
+			if (!s.getValue(Kitchen3.Fornello.LIT)) return;
 			for (int i = 0; i < 6; i++) cambiato |= be.cuoci(sl, i, pos.above());
 			if (cambiato) be.aggiorna();
 		}
@@ -239,7 +239,7 @@ public final class FD2 {
 		}
 
 		static boolean appoggio(BlockState sotto) {
-			return caldo(sotto) && !(sotto.getBlock() instanceof Cucina3.Fornello);
+			return caldo(sotto) && !(sotto.getBlock() instanceof Kitchen3.Fornello);
 		}
 
 		@Override

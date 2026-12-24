@@ -50,21 +50,21 @@ public class RiccosMod implements ModInitializer {
 	public static Item BARATTOLO_MIELE_ITEM;
 	public static Block MODELLO_CORNICE;
 	public static Block PILA_LIBRI;
-	public static net.minecraft.world.level.block.entity.BlockEntityType<PilaLibriBlockEntity> PILA_LIBRI_BE;
+	public static net.minecraft.world.level.block.entity.BlockEntityType<BookPileBlockEntity> PILA_LIBRI_BE;
 	public static Block FORNO;
 	public static Item FORNO_ITEM;
-	public static net.minecraft.world.level.block.entity.BlockEntityType<FornoBlockEntity> FORNO_BE;
-	public static net.minecraft.world.inventory.MenuType<FornoMenu> FORNO_MENU;
-	public static net.minecraft.world.item.crafting.RecipeType<FornoRecipe> COTTURA;
+	public static net.minecraft.world.level.block.entity.BlockEntityType<KilnBlockEntity> FORNO_BE;
+	public static net.minecraft.world.inventory.MenuType<KilnMenu> FORNO_MENU;
+	public static net.minecraft.world.item.crafting.RecipeType<KilnRecipe> COTTURA;
 	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_BLOCCHI;
 	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_VARIE;
-	public static LibroCottura COTTURA_TUTTO;
+	public static CookingBook COTTURA_TUTTO;
 	public static final ResourceKey<net.minecraft.world.item.crafting.RecipePropertySet> COTTURA_INPUT =
-		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, Nomi.id("cottura_input"));
+		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, Names.id("cottura_input"));
 	public static Block TORNIO;
-	public static net.minecraft.world.inventory.MenuType<TornioMenu> TORNIO_MENU;
-	public static EntityType<CorniceSpettrale> CORNICE;
-	public static EntityType<CorniceSpettrale> CORNICE_LUMINOSA;
+	public static net.minecraft.world.inventory.MenuType<PotteryWheelMenu> TORNIO_MENU;
+	public static EntityType<SpectralFrame> CORNICE;
+	public static EntityType<SpectralFrame> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
 	public static Item CORNICE_LUMINOSA_ITEM;
 	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus", "fragole", "fichi"};
@@ -89,10 +89,10 @@ public class RiccosMod implements ModInitializer {
 		return gusto.equals("bacche_luminose") ? p.lightLevel(s -> 7) : p;
 	}
 
-	private static EntityType<CorniceSpettrale> cornice(String nome) {
+	private static EntityType<SpectralFrame> cornice(String nome) {
 		Identifier i = id(nome);
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, i,
-			EntityType.Builder.<CorniceSpettrale>of(CorniceSpettrale::new, MobCategory.MISC).noLootTable()
+			EntityType.Builder.<SpectralFrame>of(SpectralFrame::new, MobCategory.MISC).noLootTable()
 				.sized(0.5F, 0.5F).eyeHeight(0.0F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE)
 				.build(ResourceKey.create(Registries.ENTITY_TYPE, i)));
 	}
@@ -102,19 +102,19 @@ public class RiccosMod implements ModInitializer {
 	}
 
 	private static Identifier id(String path) {
-		return Nomi.id(path);
+		return Names.id(path);
 	}
 
 	@Override
 	public void onInitialize() {
 		Config.carica();
-		Verifica.registra();
-		Ordina.registra();
-		Calderoni.registra();
-		Quadri.registra();
-		PortoEnd.registra();
-		RovineEnd.registra();
-		Tana.registra();
+		Checks.registra();
+		ChestSorting.registra();
+		Cauldrons.registra();
+		Paintings.registra();
+		EndHarbor.registra();
+		EndRuins.registra();
+		Burrows.registra();
 		String[] nomi = {"candelabro", "candelabro_white", "candelabro_light_gray", "candelabro_gray", "candelabro_black",
 			"candelabro_brown", "candelabro_red", "candelabro_orange", "candelabro_yellow", "candelabro_lime", "candelabro_green",
 			"candelabro_cyan", "candelabro_light_blue", "candelabro_blue", "candelabro_purple", "candelabro_magenta", "candelabro_pink"};
@@ -122,11 +122,11 @@ public class RiccosMod implements ModInitializer {
 		for (String nome : nomi) {
 			Identifier cid = id(nome);
 			Block block = Registry.register(BuiltInRegistries.BLOCK, cid,
-				new CandelabroBlock(BlockBehaviour.Properties.of()
+				new CandelabraBlock(BlockBehaviour.Properties.of()
 					.setId(ResourceKey.create(Registries.BLOCK, cid))
 					.strength(1.0f)
 					.noOcclusion()
-					.lightLevel(s -> s.getValue(CandelabroBlock.LIT) ? 12 : 0)));
+					.lightLevel(s -> s.getValue(CandelabraBlock.LIT) ? 12 : 0)));
 			if (nome.equals("candelabro")) CANDELABRO = block;
 			items.add(Registry.register(BuiltInRegistries.ITEM, cid,
 				new BlockItem(block, new Item.Properties()
@@ -138,7 +138,7 @@ public class RiccosMod implements ModInitializer {
 		// Cespuglio di mirtilli + mirtilli (i mirtilli si piantano e fanno nascere il cespuglio)
 		Identifier cesp = id("cespuglio_mirtilli");
 		CESPUGLIO_MIRTILLI = Registry.register(BuiltInRegistries.BLOCK, cesp,
-			new CespuglioMirtilliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cesp))));
+			new BlueberryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cesp))));
 		Identifier mid = id("mirtilli");
 		MIRTILLI = Registry.register(BuiltInRegistries.ITEM, mid,
 			new BlockItem(CESPUGLIO_MIRTILLI, new Item.Properties().setId(ik(mid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
@@ -146,7 +146,7 @@ public class RiccosMod implements ModInitializer {
 		// Piantina di fragole + fragole (le fragole si piantano)
 		Identifier cfr = id("cespuglio_fragole");
 		CESPUGLIO_FRAGOLE = Registry.register(BuiltInRegistries.BLOCK, cfr,
-			new CespuglioFragoleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cfr))));
+			new StrawberryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(bk(cfr))));
 		Identifier frid = id("fragole");
 		FRAGOLE = Registry.register(BuiltInRegistries.ITEM, frid,
 			new BlockItem(CESPUGLIO_FRAGOLE, new Item.Properties().setId(ik(frid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
@@ -157,14 +157,14 @@ public class RiccosMod implements ModInitializer {
 		for (String t : TORTE) {
 			Identifier tid = id("torta_" + t);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, tid,
-				new TortaBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid)), t)));
+				new LayerCakeBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid)), t)));
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, tid,
 				new BlockItem(b, new Item.Properties().setId(ik(tid)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
 		for (String c : CROSTATE) {
 			Identifier cid2 = id("crostata_" + c);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, cid2,
-				new CrostataBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2)), c)));
+				new TartBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2)), c)));
 			// la crostata di zucca non ha un item suo: si piazza con la torta di zucca vanilla
 			if (c.equals("zucca")) { CROSTATA_ZUCCA = b; continue; }
 			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
@@ -173,12 +173,12 @@ public class RiccosMod implements ModInitializer {
 		// Teschio con candela
 		Identifier tid2 = id("teschio_candela");
 		Block teschio = Registry.register(BuiltInRegistries.BLOCK, tid2,
-			new TeschioCandelaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).setId(bk(tid2))
-				.noOcclusion().lightLevel(st -> st.getValue(TeschioCandelaBlock.LIT) ? 10 : 0)));
+			new SkullCandleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).setId(bk(tid2))
+				.noOcclusion().lightLevel(st -> st.getValue(SkullCandleBlock.LIT) ? 10 : 0)));
 		Identifier tmuro = id("teschio_candela_muro");
 		Block teschioMuro = Registry.register(BuiltInRegistries.BLOCK, tmuro,
-			new TeschioCandelaMuroBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_WALL_SKULL).setId(bk(tmuro))
-				.noOcclusion().lightLevel(st -> st.getValue(CandelabroBlock.LIT) ? 10 : 0)));
+			new SkullCandleWallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_WALL_SKULL).setId(bk(tmuro))
+				.noOcclusion().lightLevel(st -> st.getValue(CandelabraBlock.LIT) ? 10 : 0)));
 		Item teschioItem = Registry.register(BuiltInRegistries.ITEM, tid2,
 			new StandingAndWallBlockItem(teschio, teschioMuro, Direction.DOWN, new Item.Properties().setId(ik(tid2)).useBlockDescriptionPrefix()));
 
@@ -205,13 +205,13 @@ public class RiccosMod implements ModInitializer {
 		Identifier bisc = id("barattolo_biscotti");
 		Item[] tieniB = new Item[1];
 		Block bb = Registry.register(BuiltInRegistries.BLOCK, bisc,
-			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(bisc)), () -> tieniB[0]));
+			new JarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(bisc)), () -> tieniB[0]));
 		tieniB[0] = Registry.register(BuiltInRegistries.ITEM, bisc,
 			new BlockItem(bb, new Item.Properties().setId(ik(bisc)).stacksTo(16).useBlockDescriptionPrefix()));
 		barattoli.add(tieniB[0]);
 		Identifier miele = id("barattolo_miele");
 		BARATTOLO_MIELE = Registry.register(BuiltInRegistries.BLOCK, miele,
-			new BarattoliBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(miele)), () -> BARATTOLO_MIELE_ITEM));
+			new JarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().instabreak().setId(bk(miele)), () -> BARATTOLO_MIELE_ITEM));
 
 
 		// Corone: elmi veri con la texture della corona
@@ -240,12 +240,12 @@ public class RiccosMod implements ModInitializer {
 		// Cornici spettrali (membrana di phantom): spariscono quando ci metti un oggetto
 		Identifier mcor = id("modello_cornice");
 		MODELLO_CORNICE = Registry.register(BuiltInRegistries.BLOCK, mcor,
-			new ModelloCorniceBlock(BlockBehaviour.Properties.of().noOcclusion().setId(bk(mcor))));
+			new FrameModelBlock(BlockBehaviour.Properties.of().noOcclusion().setId(bk(mcor))));
 		CORNICE = cornice("cornice_spettrale");
 		CORNICE_LUMINOSA = cornice("cornice_spettrale_luminosa");
 		Identifier ci1 = id("cornice_spettrale"), ci2 = id("cornice_spettrale_luminosa");
-		CORNICE_ITEM = Registry.register(BuiltInRegistries.ITEM, ci1, new CorniceItem(new Item.Properties().setId(ik(ci1)), () -> CORNICE));
-		CORNICE_LUMINOSA_ITEM = Registry.register(BuiltInRegistries.ITEM, ci2, new CorniceItem(new Item.Properties().setId(ik(ci2)), () -> CORNICE_LUMINOSA));
+		CORNICE_ITEM = Registry.register(BuiltInRegistries.ITEM, ci1, new FrameItem(new Item.Properties().setId(ik(ci1)), () -> CORNICE));
+		CORNICE_LUMINOSA_ITEM = Registry.register(BuiltInRegistries.ITEM, ci2, new FrameItem(new Item.Properties().setId(ik(ci2)), () -> CORNICE_LUMINOSA));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
 			out.accept(CORNICE_ITEM);
 			out.accept(CORNICE_LUMINOSA_ITEM);
@@ -254,15 +254,15 @@ public class RiccosMod implements ModInitializer {
 		// Pile di libri: si craftano con 1-5 libri e tengono i colori di ciascuno
 		Identifier pila = id("pila_libri");
 		PILA_LIBRI = Registry.register(BuiltInRegistries.BLOCK, pila,
-			new PilaLibriBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).strength(0.3f).noOcclusion().noLootTable().setId(bk(pila))));
+			new BookPileBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).strength(0.3f).noOcclusion().noLootTable().setId(bk(pila))));
 		PILA_LIBRI_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, pila,
-			new net.minecraft.world.level.block.entity.BlockEntityType<>(PilaLibriBlockEntity::new, java.util.Set.of(PILA_LIBRI)));
-		// Vasi decorativi nei 16 colori della terracotta: ogni colore è un blocco a sé
+			new net.minecraft.world.level.block.entity.BlockEntityType<>(BookPileBlockEntity::new, java.util.Set.of(PILA_LIBRI)));
+		// Vases decorativi nei 16 colori della terracotta: ogni colore è un blocco a sé
 		List<Item> vasi = new ArrayList<>();
 		for (String c : COLORI_VASI) {
 			Identifier vid = id("vaso_" + c);
 			Block v = Registry.register(BuiltInRegistries.BLOCK, vid,
-				new VasoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().setId(bk(vid))));
+				new VaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT).noOcclusion().setId(bk(vid))));
 			((FabricBlockEntityType) BlockEntityTypes.DECORATED_POT).addValidBlock(v);
 			vasi.add(Registry.register(BuiltInRegistries.ITEM, vid,
 				new BlockItem(v, new Item.Properties().setId(ik(vid)).useBlockDescriptionPrefix()
@@ -292,34 +292,34 @@ public class RiccosMod implements ModInitializer {
 
 		// Forno da vasaio: cuoce al doppio, ma solo blocchi (niente minerali né cibo)
 		Identifier cott = id("cottura");
-		COTTURA = Registry.register(BuiltInRegistries.RECIPE_TYPE, cott, new net.minecraft.world.item.crafting.RecipeType<FornoRecipe>() {
+		COTTURA = Registry.register(BuiltInRegistries.RECIPE_TYPE, cott, new net.minecraft.world.item.crafting.RecipeType<KilnRecipe>() {
 			@Override
 			public String toString() {
 				return "riccos:cottura";
 			}
 		});
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, cott, FornoRecipe.SERIALIZER);
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, cott, KilnRecipe.SERIALIZER);
 		COTTURA_BLOCCHI = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, id("cottura_blocchi"), new net.minecraft.world.item.crafting.RecipeBookCategory());
 		COTTURA_VARIE = Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, id("cottura_varie"), new net.minecraft.world.item.crafting.RecipeBookCategory());
-		COTTURA_TUTTO = new LibroCottura(COTTURA_BLOCCHI, COTTURA_VARIE);
+		COTTURA_TUTTO = new CookingBook(COTTURA_BLOCCHI, COTTURA_VARIE);
 		Identifier fid = id("forno_vasaio");
 		FORNO = Registry.register(BuiltInRegistries.BLOCK, fid,
-			new FornoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).setId(bk(fid))));
+			new KilnBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).setId(bk(fid))));
 		FORNO_ITEM = Registry.register(BuiltInRegistries.ITEM, fid,
 			new BlockItem(FORNO, new Item.Properties().setId(ik(fid)).useBlockDescriptionPrefix()));
 		FORNO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, fid,
-			new net.minecraft.world.level.block.entity.BlockEntityType<>(FornoBlockEntity::new, java.util.Set.of(FORNO)));
+			new net.minecraft.world.level.block.entity.BlockEntityType<>(KilnBlockEntity::new, java.util.Set.of(FORNO)));
 		FORNO_MENU = Registry.register(BuiltInRegistries.MENU, fid,
-			new net.minecraft.world.inventory.MenuType<>(FornoMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+			new net.minecraft.world.inventory.MenuType<>(KilnMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 
 		// Tornio del vasaio: cambia facce e colore dei vasi
 		Identifier tor = id("tornio");
 		TORNIO = Registry.register(BuiltInRegistries.BLOCK, tor,
-			new TornioBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD_BRICKS).noOcclusion().setId(bk(tor))));
+			new PotteryWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD_BRICKS).noOcclusion().setId(bk(tor))));
 		Item tornioItem = Registry.register(BuiltInRegistries.ITEM, tor,
 			new BlockItem(TORNIO, new Item.Properties().setId(ik(tor)).useBlockDescriptionPrefix()));
 		TORNIO_MENU = Registry.register(BuiltInRegistries.MENU, tor,
-			new net.minecraft.world.inventory.MenuType<>(TornioMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+			new net.minecraft.world.inventory.MenuType<>(PotteryWheelMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
 			out.accept(FORNO_ITEM);
 			out.accept(tornioItem);
@@ -344,57 +344,57 @@ public class RiccosMod implements ModInitializer {
 		for (String c : COCCI) sorgenti.add(id(c + "_pottery_sherd"));
 		for (Identifier src : sorgenti) {
 			Item coccio = BuiltInRegistries.ITEM.getValue(src);
-			String nome = Nomi.percorso(src).replace("_pottery_sherd", "");
+			String nome = Names.percorso(src).replace("_pottery_sherd", "");
 			Identifier cid = id(nome + "_coccio_crudo");
-			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new CoccioCrudo(new Item.Properties().setId(ik(cid)), coccio)));
+			crudi.add(Registry.register(BuiltInRegistries.ITEM, cid, new RawSherd(new Item.Properties().setId(ik(cid)), coccio)));
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
-		Salice.registra();
-		Palma.registra();
-		Olivo.registra();
-		FicoRosa.registra();
-		Geodi.registra();
-		GeodiForme.registra();
-		PietreGemme.registra();
-		AlberiNuovi.registra();
-		PianteEnd.registra();
-		AnimeBalani.registra();
-		Vegetazione.registra();
-		ArmaturaLuminosa.registra();
-		Carbonizzato.registra();
-		Tela.registra();
-		Legna.registra();
-		Vasi2.registra();
-		Fango.registra();
-		Pietre.registra();
-		Natura2.registra();
-		Sospetti.registra();
-		Funghi.registra();
-		Natura3.registra();
-		Fattoria.registra();
-		Attrezzi.registra();
-		VasiCasuali.registra();
-		Rametti.registra();
-		CorniciColorate.registra();
-		Gruppetti.registra();
-		Ambra.registra();
-		Varianti.registra();
-		TroncoCavo.registra();
-		Barche.registra();
-		Costruzione.registra();
-		Natura.registra();
-		Fiori.registra();
-		Decorazioni.registra();
-		Cucina.registra();
-		Cucina2.registra();
-		Bottiglie.registra();
-		Persiane.registra();
-		Marmellate.registra();
-		Sale.registra();
-		Miele.registra();
-		Cucina3.registra();
-		Cucina4.registra();
+		Woods.registra();
+		Palm.registra();
+		Olive.registra();
+		PricklyPear.registra();
+		Geodes.registra();
+		GeodeShapes.registra();
+		GemStones.registra();
+		NewTrees.registra();
+		EndPlants.registra();
+		SoulGrassAndBarnacles.registra();
+		Vegetation.registra();
+		GlowingArmor.registra();
+		CharredWood.registra();
+		Canvas.registra();
+		Lumber.registra();
+		Vases2.registra();
+		Mud.registra();
+		Stones.registra();
+		Nature2.registra();
+		SuspiciousBlocks.registra();
+		Mushrooms.registra();
+		Nature3.registra();
+		Farm.registra();
+		ToolHelpers.registra();
+		RandomVases.registra();
+		Twigs.registra();
+		ColoredFrames.registra();
+		SmallPiles.registra();
+		Amber.registra();
+		MissingVariants.registra();
+		HollowLogs.registra();
+		Boats.registra();
+		Building.registra();
+		Nature.registra();
+		Flowers.registra();
+		Decorations.registra();
+		Kitchen.registra();
+		Kitchen2.registra();
+		Bottles.registra();
+		Shutters.registra();
+		Jams.registra();
+		Salt.registra();
+		Honey.registra();
+		Kitchen3.registra();
+		Kitchen4.registra();
 		FD.registra();
 		FD2.registra();
 		FD3.registra();
@@ -407,18 +407,18 @@ public class RiccosMod implements ModInitializer {
 
 		// Giro dell'argilla: vaso crudo (4 palline a rombo) e mattone crudo (2 palline), da cuocere
 		Identifier vcid = id("vaso_crudo");
-		Block vasoCrudo = Registry.register(BuiltInRegistries.BLOCK, vcid, new VasoBlockCrudo(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).noOcclusion().setId(bk(vcid))));
+		Block vasoCrudo = Registry.register(BuiltInRegistries.BLOCK, vcid, new RawVaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).noOcclusion().setId(bk(vcid))));
 		Item vasoCrudoItem = Registry.register(BuiltInRegistries.ITEM, vcid, new BlockItem(vasoCrudo, new Item.Properties().setId(ik(vcid)).useBlockDescriptionPrefix()));
 		Identifier mcid = id("mattone_crudo");
 		Item mattoneCrudo = Registry.register(BuiltInRegistries.ITEM, mcid, new Item(new Item.Properties().setId(ik(mcid))));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> { out.accept(vasoCrudoItem); out.accept(mattoneCrudo); });
 
-		// Vasi da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
+		// Vases da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
 		List<Item> vasiFiori = new ArrayList<>();
 		for (net.minecraft.world.item.DyeColor dc : net.minecraft.world.item.DyeColor.values()) {
 			Identifier fid2 = id("vaso_fiori_" + dc.getSerializedName());
-			Item it = Registry.register(BuiltInRegistries.ITEM, fid2, new VasoFioriItem(new Item.Properties().setId(ik(fid2)), dc.getId() + 1));
-			VasiFiori.ITEM[dc.getId()] = it;
+			Item it = Registry.register(BuiltInRegistries.ITEM, fid2, new FlowerPotItem(new Item.Properties().setId(ik(fid2)), dc.getId() + 1));
+			FlowerPots.ITEM[dc.getId()] = it;
 			vasiFiori.add(it);
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> vasiFiori.forEach(out::accept));
@@ -442,6 +442,6 @@ public class RiccosMod implements ModInitializer {
 
 		cibo.addAll(barattoli);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
-		Costruzione.schedaCreativo();
+		Building.schedaCreativo();
 	}
 }

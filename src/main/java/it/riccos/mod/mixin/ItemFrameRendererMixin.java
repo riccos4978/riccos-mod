@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.CorniciColorate;
+import it.riccos.mod.ColoredFrames;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.client.renderer.entity.state.ItemFrameRenderState;
@@ -20,8 +20,8 @@ public abstract class ItemFrameRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/decoration/ItemFrame;Lnet/minecraft/client/renderer/entity/state/ItemFrameRenderState;F)V", at = @At("TAIL"))
 	private void riccos$colore(ItemFrame f, ItemFrameRenderState s, float pt, CallbackInfo ci) {
 		if (s.isInvisible || s.mapId != null) return;
-		Integer c = f.getAttached(CorniciColorate.COLORE);
+		Integer c = f.getAttached(ColoredFrames.COLORE);
 		if (c == null || c < 1 || c > 16) return;
-		blockModelResolver.update(s.frameModel, CorniciColorate.stato(c, s.isGlowFrame), ItemFrameRenderer.BLOCK_DISPLAY_CONTEXT);
+		blockModelResolver.update(s.frameModel, ColoredFrames.stato(c, s.isGlowFrame), ItemFrameRenderer.BLOCK_DISPLAY_CONTEXT);
 	}
 }

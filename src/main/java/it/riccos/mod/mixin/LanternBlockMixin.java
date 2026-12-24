@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.LumeBlock;
+import it.riccos.mod.CandleHolderBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static it.riccos.mod.Lanterne.MURO;
+import static it.riccos.mod.Lanterns.MURO;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 
 /** Le lanterne vanilla si possono appendere al muro: stesso blocco, modello col braccetto. */
@@ -48,7 +48,7 @@ public abstract class LanternBlockMixin extends Block {
 	private void riccos$piazzaAMuro(BlockPlaceContext ctx, CallbackInfoReturnable<BlockState> cir) {
 		if (!it.riccos.mod.Config.lanterneAMuro) return;
 		Direction face = ctx.getClickedFace();
-		if (face.getAxis().isHorizontal() && LumeBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
+		if (face.getAxis().isHorizontal() && CandleHolderBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
 			boolean acqua = ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER;
 			cir.setReturnValue(defaultBlockState().setValue(MURO, true).setValue(HORIZONTAL_FACING, face)
 				.setValue(LanternBlock.HANGING, false).setValue(BlockStateProperties.WATERLOGGED, acqua));
@@ -57,14 +57,14 @@ public abstract class LanternBlockMixin extends Block {
 
 	@Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
 	private void riccos$reggeMuro(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (state.getValue(MURO)) cir.setReturnValue(LumeBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING)));
+		if (state.getValue(MURO)) cir.setReturnValue(CandleHolderBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING)));
 	}
 
 	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
 	private void riccos$cadeSenzaMuro(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
 			BlockPos nPos, BlockState nState, RandomSource random, CallbackInfoReturnable<BlockState> cir) {
 		if (state.getValue(MURO) && dir == state.getValue(HORIZONTAL_FACING).getOpposite()
-				&& !LumeBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING))) {
+				&& !CandleHolderBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING))) {
 			cir.setReturnValue(Blocks.AIR.defaultBlockState());
 		}
 	}
@@ -73,7 +73,7 @@ public abstract class LanternBlockMixin extends Block {
 	private void riccos$formaMuro(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx, CallbackInfoReturnable<VoxelShape> cir) {
 		if (state.getValue(MURO)) {
 			Direction f = state.getValue(HORIZONTAL_FACING);
-			cir.setReturnValue(Shapes.or(LumeBlock.box(f, 5, 2, 5, 11, 11, 11), LumeBlock.box(f, 7, 11, 7, 9, 15, 16)));
+			cir.setReturnValue(Shapes.or(CandleHolderBlock.box(f, 5, 2, 5, 11, 11, 11), CandleHolderBlock.box(f, 7, 11, 7, 9, 15, 16)));
 		}
 	}
 }

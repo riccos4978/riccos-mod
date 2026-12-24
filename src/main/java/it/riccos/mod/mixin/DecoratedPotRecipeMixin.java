@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Vasi;
+import it.riccos.mod.Vases;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.DecoratedPotRecipe;
@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class DecoratedPotRecipeMixin {
 	@Inject(method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;", at = @At("RETURN"))
 	private void riccos$pulisci(CraftingInput input, CallbackInfoReturnable<ItemStack> cir) {
-		Vasi.pulisci(cir.getReturnValue());
+		Vases.pulisci(cir.getReturnValue());
 	}
 }

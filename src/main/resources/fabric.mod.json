@@ -20,7 +20,7 @@
       "it.riccos.mod.RiccosModClient"
     ],
     "terrablender": [
-      "it.riccos.mod.BiomiTB"
+      "it.riccos.mod.TerraBlenderBiomes"
     ]
   },
   "depends": {

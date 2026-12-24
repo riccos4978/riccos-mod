@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CampfireBlockMixin {
 	@Inject(method = "makeParticles", at = @At("HEAD"), cancellable = true)
 	private static void riccos$sottoPentola(Level level, BlockPos pos, boolean segnale, boolean extra, CallbackInfo ci) {
-		if (level.getBlockState(pos.above()).getBlock() instanceof it.riccos.mod.Cucina.PentolaBlock) ci.cancel();
+		if (level.getBlockState(pos.above()).getBlock() instanceof it.riccos.mod.Kitchen.PentolaBlock) ci.cancel();
 	}
 }

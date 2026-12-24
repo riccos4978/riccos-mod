@@ -1,6 +1,6 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Vasi;
+import it.riccos.mod.Vases;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.PotDecorations;
@@ -12,7 +12,7 @@ public abstract class ItemStackMixin {
 	public int getMaxStackSize() {
 		ItemStack self = (ItemStack) (Object) this;
 		PotDecorations d = self.get(DataComponents.POT_DECORATIONS);
-		if (d != null && Vasi.haCocci(d)) return 1;
+		if (d != null && Vases.haCocci(d)) return 1;
 		return self.getOrDefault(DataComponents.MAX_STACK_SIZE, 1);
 	}
 }

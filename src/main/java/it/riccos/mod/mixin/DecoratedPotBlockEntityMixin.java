@@ -1,10 +1,10 @@
 package it.riccos.mod.mixin;
 
-import it.riccos.mod.Vasi;
+import it.riccos.mod.Vases;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 import net.minecraft.world.level.block.entity.PotDecorations;
-import it.riccos.mod.Natura3;
+import it.riccos.mod.Nature3;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Un vaso piazzato con facce di soli mattoni torna liscio, così rompendolo si impila con gli altri. */
 @Mixin(DecoratedPotBlockEntity.class)
-public abstract class DecoratedPotBlockEntityMixin implements Natura3.FioreVaso {
+public abstract class DecoratedPotBlockEntityMixin implements Nature3.FioreVaso {
 	@Unique
 	private BlockState riccos$fiore;
 
@@ -46,6 +46,6 @@ public abstract class DecoratedPotBlockEntityMixin implements Natura3.FioreVaso 
 
 	@Inject(method = "applyImplicitComponents", at = @At("TAIL"))
 	private void riccos$pulisci(DataComponentGetter getter, CallbackInfo ci) {
-		decorations = Vasi.pulisci(decorations);
+		decorations = Vases.pulisci(decorations);
 	}
 }

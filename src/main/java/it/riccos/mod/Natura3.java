@@ -34,7 +34,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -503,21 +502,6 @@ public final class Natura3 {
 		}
 	}
 
-	/** Mette la neve dentro un blocco che la accetta. */
-	public static boolean innevaBlocco(net.minecraft.world.level.LevelAccessor l, BlockPos p, int strati) {
-		BlockState s = l.getBlockState(p);
-		if (!accettaNeve(s)) return false;
-		int k = Neve.indice(s);
-		if (k > 0) return l.setBlock(p, NEVE_PIANTA.defaultBlockState().setValue(NevePianta.LAYERS, strati).setValue(NevePianta.PIANTA, k), 3);
-		l.setBlock(p, NEVE.defaultBlockState().setValue(Neve.LAYERS, strati), 3);
-		if (l.getBlockEntity(p) instanceof NeveBE be) {
-			be.dentro = s;
-			be.aggiorna();
-			return true;
-		}
-		l.setBlock(p, s, 3);
-		return false;
-	}
 
 	// ======================= fiori alti nei vasi decorati =======================
 

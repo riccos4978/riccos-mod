@@ -10,7 +10,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,10 +35,6 @@ public class PilaLibriBlockEntity extends BlockEntity {
 		}
 	}
 
-	public boolean haIncantati() {
-		for (ItemStack s : libri) if (s.is(Items.ENCHANTED_BOOK) || s.hasFoil()) return true;
-		return false;
-	}
 
 	public List<ItemStack> libri() {
 		return libri;

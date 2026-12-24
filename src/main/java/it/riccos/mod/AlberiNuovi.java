@@ -81,34 +81,7 @@ public final class AlberiNuovi {
 			return p;
 		}
 
-		int[] ramo(int[] s, double dx, double dz, int lung, double salita, double curva) {
-			double x = s[0], y = s[1], z = s[2];
-			int[] prev = s;
-			for (int i = 0; i < lung; i++) {
-				x += dx + u(-curva, curva);
-				z += dz + u(-curva, curva);
-				y += salita * (1 - i / (double) (lung + 1)) + 0.3;
-				int[] p = {(int) Math.round(x), (int) Math.round(y), (int) Math.round(z)};
-				linea(prev, p);
-				prev = p;
-			}
-			return prev;
-		}
 
-		void ciuffo(int[] c, int rx, int ry, double pendenti, double buchi, boolean piatto) {
-			for (int x = -rx - 1; x <= rx + 1; x++)
-				for (int z = -rx - 1; z <= rx + 1; z++) {
-					double rr = Math.sqrt(x * x + z * z) / (rx + u(-0.6, 0.6));
-					if (rr > 1) continue;
-					int alto = Math.max(1, (int) Math.round(ry * Math.sqrt(1 - rr * rr) + u(-0.4, 0.4)));
-					int basso = piatto ? 0 : -alto / 2;
-					for (int y = basso; y < alto; y++) if (r.nextDouble() > buchi || rr < 0.5) foglia(c[0] + x, c[1] + y, c[2] + z);
-					if (rr > 0.6 && r.nextDouble() < pendenti) {
-						int k = 2 + r.nextInt(2);
-						for (int i = 1; i <= k; i++) foglia(c[0] + x, c[1] + basso - i, c[2] + z);
-					}
-				}
-		}
 
 		void disco(int cx, int cy, int cz, int rag) {
 			for (int x = -rag; x <= rag; x++)
@@ -153,48 +126,8 @@ public final class AlberiNuovi {
 	}
 
 	// ---------------- forme ----------------
-	static Forma jacaranda(long s) {
-		Forma f = new Forma(s);
-		int[][] P = {{4, 3, 3, 35, 0, 5}, {3, 4, 3, 50, 25, 4}, {5, 2, 3, 25, 0, 6}, {2, 4, 4, 60, 30, 4}};
-		int[] p = P[f.r.nextInt(4)];
-		int[] t = f.tronco(0, 0, p[5], p[4] / 100.0);
-		for (int k = 0; k < p[0]; k++) {
-			double a = k / (double) p[0] * 6.28 + f.u(-0.4, 0.4);
-			int[] e = f.ramo(t, Math.cos(a) * 0.9, Math.sin(a) * 0.9, p[1] + f.r.nextInt(3) - 1, 0.9, 0.35);
-			f.ciuffo(e, p[2] - f.r.nextInt(2), 2, p[3] / 100.0, 0.08, true);
-		}
-		return f;
-	}
 
-	static Forma faggio(long s) {
-		Forma f = new Forma(s);
-		int[][] P = {{7, 3, 4, 3, 0}, {9, 2, 3, 4, 0}, {6, 5, 3, 2, 0}, {8, 4, 5, 3, 1}};
-		int[] p = P[f.r.nextInt(4)];
-		int[] t = f.tronco(0, 0, p[0], 0);
-		if (p[4] == 1) for (int[] d : new int[][] {{1, 0}, {0, 1}, {1, 1}}) f.tronco(d[0], d[1], p[0] - 2, 0);
-		int[][] rad = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-		for (int i = 0; i < 3; i++) f.log(rad[i][0], 0, rad[i][1], Direction.Axis.Y);
-		f.ciuffo(new int[] {t[0], t[1] - 1, t[2]}, p[2], p[3], 0, 0.05, false);
-		for (int k = 0; k < p[1]; k++) {
-			double a = f.u(0, 6.28);
-			int y0 = p[0] / 2 + f.r.nextInt(Math.max(1, p[0] - p[0] / 2));
-			int[] e = f.ramo(new int[] {0, y0, 0}, Math.cos(a), Math.sin(a), 3, 0.6, 0.2);
-			f.ciuffo(new int[] {e[0], e[1] + 1, e[2]}, p[2] - 1, p[3], 0, 0.06, false);
-		}
-		return f;
-	}
 
-	static Forma paloVerde(long s) {
-		Forma f = new Forma(s);
-		int[][] P = {{4, 5, 2, 0}, {3, 6, 2, 0}, {5, 4, 2, 1}, {2, 6, 2, 0}};
-		int[] p = P[f.r.nextInt(4)];
-		for (int k = 0; k < p[0]; k++) {
-			double a = k / (double) p[0] * 6.28 + f.u(-0.5, 0.5);
-			int[] e = f.ramo(new int[] {0, 0, 0}, Math.cos(a) * 0.55, Math.sin(a) * 0.55, p[1] + f.r.nextInt(3) - 1, p[3] == 1 ? 0.5 : 0.9, 0.45);
-			f.ciuffo(e, p[2], p[3] == 1 ? 1 : 2, 0, 0.55, true);
-		}
-		return f;
-	}
 
 	static void cappello(Forma f, int[] t, int r, int pendenti) {
 		cappello(f, t, r, pendenti, 2, 4);

@@ -143,12 +143,6 @@ public class GeodiForme {
 		return true;
 	}
 
-	@SafeVarargs
-	private static void aggiungi(String g, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>... biomi) {
-		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(biomi),
-			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("geode_" + g)));
-	}
 
 	/** Il cristallo del geode dipende dal bioma che c'è in superficie sopra di lui. */
 	static String gemmaDi(WorldGenLevel l, BlockPos o) {

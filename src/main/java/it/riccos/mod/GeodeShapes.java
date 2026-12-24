@@ -130,25 +130,36 @@ public class GeodeShapes {
 			if (f.d(x, y, z) < 3) { celle++; if (l.getBlockState(o.offset(x, y, z)).isAir()) inGrotta++; }
 		// se è quasi tutto nel vuoto verrebbe una palla appesa nella grotta: meglio non farlo
 		if (celle == 0 || inGrotta > celle * 0.55) return false;
-		// ogni blocco messo, con quello che c'era prima, per poter togliere i pezzetti staccati
+		// il guscio si costruisce a strati attorno al vuoto interno, così è sempre chiuso da ogni lato:
+		// gemma (e gemma germogliante) attaccata al vuoto, poi calcite, poi basalto levigato, anche dove passa una grotta
+		java.util.Set<BlockPos> dentro = new java.util.HashSet<>();
+		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++)
+			if (f.d(x, y, z) < 0) dentro.add(new BlockPos(x, y, z));
+		java.util.Set<BlockPos> usati = new java.util.HashSet<>(dentro);
+		java.util.List<java.util.Set<BlockPos>> strati = new java.util.ArrayList<>();
+		java.util.Set<BlockPos> bordo = dentro;
+		for (int k = 0; k < 3; k++) {
+			java.util.Set<BlockPos> nuovo = new java.util.HashSet<>();
+			for (BlockPos q : bordo) for (Direction dd : Direction.values()) { BlockPos v = q.relative(dd); if (!usati.contains(v)) nuovo.add(v); }
+			usati.addAll(nuovo); strati.add(nuovo); bordo = nuovo;
+		}
 		java.util.Map<BlockPos, BlockState> messi = new java.util.HashMap<>();
 		java.util.List<BlockPos> pareti = new java.util.ArrayList<>();
-		for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) for (int y = -H; y <= H; y++) {
-			double d = f.d(x, y, z);
-			if (d >= 3) continue;
-			BlockPos p = o.offset(x, y, z);
+		for (BlockPos q : dentro) {
+			BlockPos p = o.offset(q);
 			BlockState c = l.getBlockState(p);
-			if (c.is(BlockTags.FEATURES_CANNOT_REPLACE)) continue;
-			boolean grotta = c.isAir();
-			// dove la grotta taglia il geode si lascia aperto, ma il fondo si chiude: niente buchi sotto il geode
-			boolean fondo = grotta && y < 0 && d < 2 && !l.getBlockState(p.below()).isAir();
-			if (d < 0) { if (!grotta) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2); }
-			else if (!grotta || fondo) {
-				BlockState n2 = (d < 1 ? (r.nextFloat() < 0.083F ? bud : gem) : d < 2 ? Blocks.CALCITE : Blocks.SMOOTH_BASALT).defaultBlockState();
-				l.setBlock(p, n2, 2); messi.put(p.immutable(), c);
-				if (d < 1) pareti.add(p.immutable());
-			}
+			if (!c.isAir() && !c.is(BlockTags.FEATURES_CANNOT_REPLACE)) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
 		}
+		Block[] materiali = {null, Blocks.CALCITE, Blocks.SMOOTH_BASALT};
+		for (int k = 0; k < 3; k++)
+			for (BlockPos q : strati.get(k)) {
+				BlockPos p = o.offset(q);
+				BlockState c = l.getBlockState(p);
+				if (c.is(BlockTags.FEATURES_CANNOT_REPLACE)) continue;
+				Block m = k == 0 ? (r.nextFloat() < 0.083F ? bud : gem) : materiali[k];
+				l.setBlock(p, m.defaultBlockState(), 2); messi.put(p.immutable(), c);
+				if (k == 0) pareti.add(p.immutable());
+			}
 		// pezzetti staccati (pilastri di basalto, blocchi di gemma appesi): si tiene solo il pezzo più grande del guscio
 		java.util.Set<BlockPos> visti = new java.util.HashSet<>();
 		java.util.List<java.util.List<BlockPos>> pezzi = new java.util.ArrayList<>();

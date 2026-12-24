@@ -178,7 +178,12 @@ public final class NewFlowers {
 			}
 			return fatto;
 		});
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.VEGETAL_DECORATION,
+		// fiori ed erba delle anime: tanti nel bosco delle anime, pochi nella valle delle anime
+		var boscoAnime = ResourceKey.create(Registries.BIOME, Names.id("spirit_forest"));
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(boscoAnime), GenerationStep.Decoration.VEGETAL_DECORATION,
 			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lanterne_anime")));
+		for (String f : new String[] {"lanterne_anime_rade", "erba_anime_rada"})
+			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.VEGETAL_DECORATION,
+				ResourceKey.create(Registries.PLACED_FEATURE, Names.id(f)));
 	}
 }

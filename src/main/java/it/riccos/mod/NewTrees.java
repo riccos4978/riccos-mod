@@ -328,11 +328,8 @@ public final class NewTrees {
 		// dove nascono
 		addTo("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
 			net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST));
-		addTo("faggi_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST,
-			net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST));
-		addTo("palo_verde_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
-			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)));
-		addTo("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
+		// gli alberi nuovi stanno solo nei loro biomi (faggeta, macchia di palo verde, bosco delle anime): niente nei biomi vanilla,
+		// tranne palme e baobab che sono altrove
 		// bosco delle anime nel Nether: il terreno diventa suolo e sabbia delle anime, poi crescono gli alberi
 		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("spirit_forest"));
 		Nature2.feature("suolo_anime", (l, r, o) -> {
@@ -351,7 +348,9 @@ public final class NewTrees {
 			return fatto;
 		});
 		net.fabricmc.fabric.api.biome.v1.NetherBiomes.addNetherBiome(boscoAnime,
-			net.minecraft.world.level.biome.Climate.parameters(-0.35F, -0.35F, 0F, 0F, 0F, 0F, 0.05F));
+			// clima caldo e secco, attaccato alla valle delle anime (0, -0.5): i due biomi si toccano come deserto e savana,
+			// e lontano dagli altri punti del Nether il bosco viene grande
+			net.minecraft.world.level.biome.Climate.parameters(0.35F, -0.65F, 0F, 0F, 0F, 0F, 0F));
 		// bosco dell'End sulle isole esterne
 		net.fabricmc.fabric.api.biome.v1.TheEndBiomes.addHighlandsBiome(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
 			Names.id("void_forest")), 1.0);

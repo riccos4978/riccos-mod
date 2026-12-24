@@ -1,0 +1,12 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:yellow_sea_sponge",
+  "riccos:orange_sea_sponge",
+  "riccos:red_sea_sponge",
+  "riccos:purple_sea_sponge",
+  "riccos:light_blue_sea_sponge",
+  "riccos:pink_sea_sponge",
+  "riccos:lime_sea_sponge"
+ ]
+}

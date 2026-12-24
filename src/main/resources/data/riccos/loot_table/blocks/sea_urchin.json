@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "riccos:sea_urchin",
+       "condition": {
+        "type": "minecraft:any_of",
+        "terms": [
+         {
+          "type": "minecraft:match_tool",
+          "predicate": {
+           "items": "minecraft:shears"
+          }
+         },
+         {
+          "type": "minecraft:match_tool",
+          "predicate": {
+           "predicates": {
+            "minecraft:enchantments": [
+             {
+              "enchantments": "minecraft:silk_touch",
+              "levels": {
+               "min": 1
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "riccos:sea_urchin_roe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "random_sequence": "riccos:blocks/sea_urchin"
+}

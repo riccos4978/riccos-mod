@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Vegetation dei biomi della mod: ocotillo e agave nella macchia di palo verde, ciclamino nella faggeta, cisto nell'uliveto, iris tra le jacarande. */
+/** Vegetation dei biomi della mod: ocotillo e agave nella macchia di palo verde, ciclamino nella faggeta, cisto nell'uliveto, iris tra le jacarande, rododendro in montagna. */
 public final class Vegetation {
 	private Vegetation() {
 	}
@@ -119,10 +119,20 @@ public final class Vegetation {
 		vaso("ciclamino", ciclamino);
 		vaso("iris", iris);
 		vaso("agave", AGAVE);
+		// rododendro: cespuglio fiorito di montagna, velenoso come quello vero
+		Block rododendro = Flowers.registerBlock("rhododendron", new Flowers.FioreBonemeal(MobEffects.POISON, 8, Flowers.pr("rhododendron", Blocks.ALLIUM)));
+		registerWithItem("rhododendron", rododendro);
+		vaso("rhododendron", rododendro);
 
 		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(6) == 0 ? AGAVE_FIORITA : AGAVE));
 		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.DIRT), () -> ciclamino));
 		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.DIRT), () -> cisto));
 		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.DIRT), () -> iris));
+		Nature2.feature("rododendri_monti", (l, r, o) -> scatter(l, r, o, 12, s -> s.is(BlockTags.DIRT), () -> rododendro));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.MEADOW,
+				net.minecraft.world.level.biome.Biomes.WINDSWEPT_HILLS, net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("rododendri_monti")));
 	}
 }

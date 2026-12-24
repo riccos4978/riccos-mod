@@ -370,5 +370,15 @@
   "out": "riccos:vegetable_noodles",
   "n": 1,
   "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/pasta",
+   "riccos:sea_urchin_roe",
+   "riccos:sea_urchin_roe"
+  ],
+  "out": "riccos:sea_urchin_pasta",
+  "n": 1,
+  "tempo": 200
  }
 ]

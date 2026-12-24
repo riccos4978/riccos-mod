@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 public class RiccosModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// riquadro della cazzuola quando ci passi sopra col mouse
+		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : null);
 		// tasto per ordinare bauli, barili e shulker
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
 			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !ChestSorting.ordinabile(cs.getMenu())) return;

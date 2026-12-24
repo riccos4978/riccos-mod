@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "riccos:dead_sea_sponge"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "riccos:blocks/dead_sea_sponge"
+}

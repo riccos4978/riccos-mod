@@ -46,7 +46,7 @@ public class GemStones {
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_JUNGLE)
 				.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE)),
 			orePasso, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_olivine")));
-		// giada: ammassi nell'ardesia profonda, più frequenti sotto le montagne
+		// giada: macchie grandi come quelle di tufo, sopra il livello della lava; un po' di più sotto le montagne
 		var tutti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld();
 		var monti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_MOUNTAIN);
 		var passo = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;

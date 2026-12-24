@@ -42,7 +42,7 @@ public final class ColoredFrames {
 		return 0;
 	}
 
-	public static ItemStack oggetto(int colore, boolean luminosa) {
+	public static ItemStack registerItem(int colore, boolean luminosa) {
 		return new ItemStack(ITEM[colore][luminosa ? 1 : 0]);
 	}
 
@@ -100,7 +100,7 @@ public final class ColoredFrames {
 		return MODELLO.defaultBlockState().setValue(Modello.C, colore).setValue(Modello.LUMINOSA, luminosa);
 	}
 
-	public static void registra() {
+	public static void register() {
 		var id = Mud.id("modello_cornice_colorata");
 		MODELLO = Registry.register(BuiltInRegistries.BLOCK, id, new Modello(BlockBehaviour.Properties.of().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id))));
 		for (DyeColor d : DyeColor.values())

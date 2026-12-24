@@ -64,7 +64,7 @@ public final class Nature2 {
 		return b;
 	}
 
-	static Block blocco(String n) {
+	static Block registerBlock(String n) {
 		return cerca("riccos:" + Names.nuovo(n));
 	}
 
@@ -99,7 +99,7 @@ public final class Nature2 {
 			BlockState s = c.getLevel().getBlockState(c.getClickedPos());
 			if (s.is(this)) return s.setValue(SASSI, Math.min(4, s.getValue(SASSI) + 1));
 			return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite())
-				.setValue(VARIANTE, SmallPiles.varianteDi(c.getClickedPos()));
+				.setValue(VARIANTE, SmallPiles.variantOf(c.getClickedPos()));
 		}
 
 		@Override
@@ -123,8 +123,8 @@ public final class Nature2 {
 
 	private static void registraCorallo(String c, String morto) {
 		// versioni morte proprie della mod
-		Block mortoPianta = Mud.blocco("dead_" + c + "_coral", BaseCoralPlantBlock::new, Blocks.DEAD_TUBE_CORAL);
-		Block mortoBlocco = Mud.blocco("dead_" + c + "_coral_block", Block::new, Blocks.DEAD_TUBE_CORAL_BLOCK);
+		Block mortoPianta = Mud.registerBlock("dead_" + c + "_coral", BaseCoralPlantBlock::new, Blocks.DEAD_TUBE_CORAL);
+		Block mortoBlocco = Mud.registerBlock("dead_" + c + "_coral_block", Block::new, Blocks.DEAD_TUBE_CORAL_BLOCK);
 		Identifier dv = id("dead_" + c + "_coral_fan"), dm = id("dead_" + c + "_coral_wall_fan");
 		Block mortoVentaglio = Registry.register(BuiltInRegistries.BLOCK, dv,
 			new BaseCoralFanBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN).setId(ResourceKey.create(Registries.BLOCK, dv))));
@@ -133,8 +133,8 @@ public final class Nature2 {
 				.overrideDescription(mortoVentaglio.getDescriptionId()).setId(ResourceKey.create(Registries.BLOCK, dm))));
 		Registry.register(BuiltInRegistries.ITEM, dv, new StandingAndWallBlockItem(mortoVentaglio, mortoMuro, Direction.DOWN,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, dv)).useBlockDescriptionPrefix()));
-		Mud.blocco(c + "_coral", p -> new CoralPlantBlock(mortoPianta, p), Blocks.TUBE_CORAL);
-		Mud.blocco(c + "_coral_block", p -> new CoralBlock(mortoBlocco, p), Blocks.TUBE_CORAL_BLOCK);
+		Mud.registerBlock(c + "_coral", p -> new CoralPlantBlock(mortoPianta, p), Blocks.TUBE_CORAL);
+		Mud.registerBlock(c + "_coral_block", p -> new CoralBlock(mortoBlocco, p), Blocks.TUBE_CORAL_BLOCK);
 		Identifier iv = id(c + "_coral_fan"), im = id(c + "_coral_wall_fan");
 		Block ventaglio = Registry.register(BuiltInRegistries.BLOCK, iv,
 			new CoralFanBlock(mortoVentaglio, BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN).setId(ResourceKey.create(Registries.BLOCK, iv))));
@@ -145,16 +145,16 @@ public final class Nature2 {
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, iv)).useBlockDescriptionPrefix()));
 	}
 
-	public static void registra() {
-		for (String f : FOGLIE) Mud.blocco("foglie_secche_" + f, LeafLitterBlock::new, Blocks.LEAF_LITTER);
+	public static void register() {
+		for (String f : FOGLIE) Mud.registerBlock("foglie_secche_" + f, LeafLitterBlock::new, Blocks.LEAF_LITTER);
 		for (String m : MUSCHI) {
-			Mud.blocco(m + "_moss_block", p -> new Nature3.Muschio(p, m), Blocks.MOSS_BLOCK);
-			Mud.blocco(m + "_moss_carpet", CarpetBlock::new, Blocks.MOSS_CARPET);
+			Mud.registerBlock(m + "_moss_block", p -> new Nature3.Muschio(p, m), Blocks.MOSS_BLOCK);
+			Mud.registerBlock(m + "_moss_carpet", CarpetBlock::new, Blocks.MOSS_CARPET);
 		}
-		for (String m : new String[] {"orange", "yellow"}) Mud.blocco(m + "_shrub", BushBlock::new, Blocks.BUSH);
+		for (String m : new String[] {"orange", "yellow"}) Mud.registerBlock(m + "_shrub", BushBlock::new, Blocks.BUSH);
 		for (String[] c : CORALLI) registraCorallo(c[0], c[1]);
 		// foglie innevate dei mondi vecchi (ora le fa la mod Snow): tornano foglie di abete normali
-		abeteInnevato = Mud.blocco("snowy_spruce_leaves", p -> new TintedParticleLeavesBlock(0.01F, p) {
+		abeteInnevato = Mud.registerBlock("snowy_spruce_leaves", p -> new TintedParticleLeavesBlock(0.01F, p) {
 			@Override
 			protected boolean isRandomlyTicking(BlockState s) {
 				return true;
@@ -165,7 +165,7 @@ public final class Nature2 {
 				l.setBlock(q, Blocks.SPRUCE_LEAVES.withPropertiesOf(s), 2);
 			}
 		}, Blocks.SPRUCE_LEAVES);
-		for (String s : SASSI) Mud.blocco(s + "_pebbles", p -> new Sassi(p.noCollision().noOcclusion().instabreak()), vanilla(s));
+		for (String s : SASSI) Mud.registerBlock(s + "_pebbles", p -> new Sassi(p.noCollision().noOcclusion().instabreak()), vanilla(s));
 
 		// ---- generazione ----
 		feature("sottobosco_pioppo", Nature2::sottobosco);
@@ -180,8 +180,8 @@ public final class Nature2 {
 		feature("campo_lavanda_pieno", Nature2::campoLavanda);
 		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
-		aggiungi("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
-		aggiungi("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+		addTo("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
+		addTo("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
 				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN));
 		// funghi nuovi per terra: piccoli a gruppetti, tappeti e, raramente, giganti
@@ -194,11 +194,11 @@ public final class Nature2 {
 		dove.put("chanterelle", arr(bf, ogp, ogs, dappled));
 		for (var e : dove.entrySet()) {
 			String t = e.getKey();
-			feature("funghi_" + t, (l, r, o) -> piccoli(l, r, o, blocco(t)));
+			feature("funghi_" + t, (l, r, o) -> piccoli(l, r, o, registerBlock(t)));
 			feature("gigante_" + t, (l, r, o) -> gigante(l, r, o, t));
-			aggiungi("funghi_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
+			addTo("funghi_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
 			// i giganti solo nell'isola dei funghi
-			aggiungi("gigante_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, t.equals("green_russula")
+			addTo("gigante_" + t, GenerationStep.Decoration.VEGETAL_DECORATION, t.equals("green_russula")
 				? BiomeSelectors.includeByKey(Biomes.MUSHROOM_FIELDS, Biomes.SWAMP, Biomes.MANGROVE_SWAMP) // la colombina gigante anche nelle paludi
 				: BiomeSelectors.includeByKey(Biomes.MUSHROOM_FIELDS));
 		}
@@ -212,32 +212,32 @@ public final class Nature2 {
 		tappeti.put("prugnolo_carpet", arr(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.PLAINS));
 		for (var e : tappeti.entrySet()) {
 			String t = e.getKey();
-			feature(t, (l, r, o) -> tappeto(l, r, o, blocco(t)));
-			aggiungi(t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
+			feature(t, (l, r, o) -> tappeto(l, r, o, registerBlock(t)));
+			addTo(t, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(e.getValue()));
 		}
 		net.minecraft.tags.TagKey<Biome> innevati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
 		net.minecraft.tags.TagKey<Biome> ghiacciati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
-		aggiungi("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
+		addTo("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
 			BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(innevati).negate()).and(BiomeSelectors.tag(ghiacciati).negate()));
-		aggiungi("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+		addTo("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
-		aggiungi("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
-		aggiungi("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
-		aggiungi("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
-		aggiungi("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
-		aggiungi("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
+		addTo("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		addTo("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
+		addTo("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
+		addTo("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
+		addTo("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		// ulivi: per ora sparsi nelle pianure e un po' più fitti sull'altopiano della savana (niente bioma loro)
-		aggiungi("olive_altopiano", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU));
+		addTo("olive_altopiano", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU));
 		// massi in tutti i biomi di terra (non in mare, fiumi, spiagge, deserti, badlands, funghi e uliveto, che ha i suoi)
-		aggiungi("massi_comuni", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
+		addTo("massi_comuni", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
 			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_RIVER).negate())
 			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BEACH).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS).negate())
 			.and(BiomeSelectors.excludeByKey(Biomes.DESERT, Biomes.MUSHROOM_FIELDS, Biomes.STONY_SHORE, Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS, Biomes.ICE_SPIKES))
 			.and(BiomeSelectors.excludeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("olive_grove")),
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("palo_verde_scrub")))));
-		aggiungi("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
-		aggiungi("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
-		aggiungi("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
+		addTo("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+		addTo("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
+		addTo("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
 	}
 
@@ -263,19 +263,19 @@ public final class Nature2 {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, id(n), codec[0]);
 	}
 
-	private static void aggiungi(String n, GenerationStep.Decoration step, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
+	private static void addTo(String n, GenerationStep.Decoration step, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
 		BiomeModifications.addFeature(sel, step, ResourceKey.create(Registries.PLACED_FEATURE, id(n)));
 	}
 
 	// ---------------- feature ----------------
 
-	private static BlockPos terreno(WorldGenLevel l, BlockPos o) {
+	private static BlockPos groundAt(WorldGenLevel l, BlockPos o) {
 		return l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o);
 	}
 
 	/** Il blocco di terreno vero sotto la colonna: salta tappeti di muschio, foglie per terra, erba e simili. */
-	private static BlockPos suoloVero(WorldGenLevel l, BlockPos o) {
-		BlockPos p = terreno(l, o).below();
+	private static BlockPos realGround(WorldGenLevel l, BlockPos o) {
+		BlockPos p = groundAt(l, o).below();
 		for (int k = 0; k < 4; k++) {
 			BlockState s = l.getBlockState(p);
 			if (s.isAir() || s.canBeReplaced() || s.is(Blocks.PALE_MOSS_CARPET) || s.is(Blocks.MOSS_CARPET) || s.is(Blocks.LEAF_LITTER)
@@ -285,7 +285,7 @@ public final class Nature2 {
 		return p;
 	}
 
-	private static boolean erboso(BlockState s) {
+	private static boolean isGrassy(BlockState s) {
 		return s.is(BlockTags.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL);
 	}
 
@@ -294,7 +294,7 @@ public final class Nature2 {
 	static final ResourceKey<Biome> DAPPLED = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
 
 	/** La colonna è davvero bosco di pioppi o ciliegeto (non basta il bioma dell'angolo del chunk). */
-	private static boolean giusto(WorldGenLevel l, BlockPos p) {
+	private static boolean rightTool(WorldGenLevel l, BlockPos p) {
 		var b = l.getBiome(p);
 		return b.is(DAPPLED) || b.is(Biomes.CHERRY_GROVE);
 	}
@@ -327,7 +327,7 @@ public final class Nature2 {
 	}
 
 	private static BlockState lettiera(String colore, RandomSource r, BlockState vecchia) {
-		BlockState s = blocco("foglie_secche_" + foglieDi(colore)).defaultBlockState();
+		BlockState s = registerBlock("foglie_secche_" + foglieDi(colore)).defaultBlockState();
 		Direction f = vecchia != null && vecchia.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? vecchia.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.Plane.HORIZONTAL.getRandomDirection(r);
 		int n = vecchia != null && vecchia.hasProperty(BlockStateProperties.SEGMENT_AMOUNT) ? vecchia.getValue(BlockStateProperties.SEGMENT_AMOUNT) : 1 + r.nextInt(4);
 		return s.setValue(BlockStateProperties.HORIZONTAL_FACING, f).setValue(BlockStateProperties.SEGMENT_AMOUNT, n);
@@ -344,10 +344,10 @@ public final class Nature2 {
 		boolean ciliegi = l.getBiome(new BlockPos(x0 + 8, o.getY() + 64, z0 + 8)).is(Biomes.CHERRY_GROVE);
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
-				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
-				if (!giusto(l, p)) continue;
+				BlockPos p = groundAt(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				if (!rightTool(l, p)) continue;
 				BlockState qui = l.getBlockState(p);
-				if (!erboso(l.getBlockState(p.below()))) continue;
+				if (!isGrassy(l.getBlockState(p.below()))) continue;
 				String c = coloreFoglie(l, p);
 				if (ciliegi && !"pink".equals(c)) continue;
 				if (c == null) c = COLORI_PIOPPO[(int) (chiazza(p.getX() + 17, p.getZ() + 17, seme * 31) * 2.999F)];
@@ -356,7 +356,7 @@ public final class Nature2 {
 					fatto = true;
 				} else if (!ciliegi && qui.isAir() && r.nextInt(70) == 0) {
 					// cespuglio sparso del colore degli alberi sopra
-					Block cesp = c.equals("red") ? vanilla("red_shrub") : c.equals("pink") ? null : blocco(c + "_shrub");
+					Block cesp = c.equals("red") ? vanilla("red_shrub") : c.equals("pink") ? null : registerBlock(c + "_shrub");
 					if (cesp != null && cesp != Blocks.AIR) { l.setBlock(p, cesp.defaultBlockState(), 2); fatto = true; }
 				} else if (qui.isAir() && r.nextFloat() < 0.15F + 0.6F * chiazza(p.getX(), p.getZ(), seme)) {
 					l.setBlock(p, lettiera(c, r, null), 2);
@@ -365,33 +365,33 @@ public final class Nature2 {
 			}
 		// chiazze di terra brulla (1-2 per chunk)
 		if (!ciliegi) for (int k = 1 + r.nextInt(2); k > 0; k--) {
-			BlockPos centro = terreno(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
-			if (!giusto(l, centro)) continue;
+			BlockPos centro = groundAt(l, new BlockPos(x0 + r.nextInt(16), 0, z0 + r.nextInt(16)));
+			if (!rightTool(l, centro)) continue;
 			double rx = 1.5 + r.nextDouble() * 2, rz = 1.5 + r.nextDouble() * 2;
 			for (int dx = -4; dx <= 4; dx++)
 				for (int dz = -4; dz <= 4; dz++) {
 					if (dx * dx / (rx * rx) + dz * dz / (rz * rz) > 1 + r.nextFloat() * 0.3) continue;
-					BlockPos q = terreno(l, centro.offset(dx, 0, dz)).below();
+					BlockPos q = groundAt(l, centro.offset(dx, 0, dz)).below();
 					if (l.getBlockState(q).is(Blocks.GRASS_BLOCK)) l.setBlock(q, (r.nextInt(5) == 0 ? Blocks.DIRT : Blocks.COARSE_DIRT).defaultBlockState(), 2);
 				}
 		}
 		// grande macchia di muschio colorato, circa in un chunk su due
 		if (!ciliegi && r.nextInt(6) == 0) {
-			BlockPos centro = terreno(l, new BlockPos(x0 + 4 + r.nextInt(8), 0, z0 + 4 + r.nextInt(8)));
-			if (!giusto(l, centro)) return fatto;
+			BlockPos centro = groundAt(l, new BlockPos(x0 + 4 + r.nextInt(8), 0, z0 + 4 + r.nextInt(8)));
+			if (!rightTool(l, centro)) return fatto;
 			String c = coloreFoglie(l, centro);
 			if (c == null || c.equals("pink")) c = COLORI_PIOPPO[r.nextInt(3)];
-			Block muschio = blocco(c + "_moss_block"), tappeto = blocco(c + "_moss_carpet");
-			Block cesp = c.equals("red") ? vanilla("red_shrub") : blocco(c + "_shrub");
+			Block muschio = registerBlock(c + "_moss_block"), tappeto = registerBlock(c + "_moss_carpet");
+			Block cesp = c.equals("red") ? vanilla("red_shrub") : registerBlock(c + "_shrub");
 			double rx = 4 + r.nextInt(4), rz = 4 + r.nextInt(4);
 			for (int dx = -8; dx <= 8; dx++)
 				for (int dz = -8; dz <= 8; dz++) {
 					double d = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
 					if (d > 1 + r.nextFloat() * 0.35) continue; // bordo frastagliato
-					BlockPos p = terreno(l, centro.offset(dx, 0, dz));
-					if (!giusto(l, p)) continue;
+					BlockPos p = groundAt(l, centro.offset(dx, 0, dz));
+					if (!rightTool(l, p)) continue;
 					BlockState sotto = l.getBlockState(p.below());
-					if (!erboso(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
+					if (!isGrassy(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
 					BlockState qui = l.getBlockState(p);
 					if (!qui.isAir() && !qui.is(BlockTags.REPLACEABLE) && !qui.is(Blocks.LEAF_LITTER) && !Names.percorso(BuiltInRegistries.BLOCK.getKey(qui.getBlock())).startsWith("foglie_secche")) continue;
 					l.setBlock(p.below(), muschio.defaultBlockState(), 2);
@@ -432,7 +432,7 @@ public final class Nature2 {
 
 	/** Usata dalla struttura riccos:tana_*: piazza la tana nella colonna x,z già scelta. */
 	static boolean tanaQui(WorldGenLevel l, RandomSource r, int x, int z, String nome, net.minecraft.world.level.block.Rotation rot) {
-		BlockPos suolo = suoloVero(l, new BlockPos(x, 0, z));
+		BlockPos suolo = realGround(l, new BlockPos(x, 0, z));
 		if (!suoloTana(l.getBlockState(suolo))) return false;
 		return piazzaTana(l, r, suolo, nome, rot);
 	}
@@ -446,7 +446,7 @@ public final class Nature2 {
 		var dim = tpl.get().getSize();
 		for (BlockPos c : new BlockPos[]{new BlockPos(0, 0, 0), new BlockPos(dim.getX() - 1, 0, 0), new BlockPos(0, 0, dim.getZ() - 1), new BlockPos(dim.getX() - 1, 0, dim.getZ() - 1)}) {
 			BlockPos q = base.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(c, net.minecraft.world.level.block.Mirror.NONE, rot, BlockPos.ZERO));
-			int h = suoloVero(l, q).getY();
+			int h = realGround(l, q).getY();
 			if (Math.abs(h - suolo.getY()) > 1) return false;
 		}
 		// prima mi segno com'è il terreno sopra la tana (il suo tetto), così dopo lo rimetto uguale e la tana si mimetizza
@@ -499,11 +499,11 @@ public final class Nature2 {
 	/** Campi di lavanda: quasi ogni blocco d'erba ha la sua lavanda (circa il 90%), un terzo è lavanda alta. */
 	private static boolean campoLavanda(WorldGenLevel l, RandomSource r, BlockPos o) {
 		int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
-		Block bassa = blocco("lavanda"), alta = blocco("lavanda_alta");
+		Block bassa = registerBlock("lavanda"), alta = registerBlock("lavanda_alta");
 		boolean fatto = false;
 		for (int dx = 0; dx < 16; dx++)
 			for (int dz = 0; dz < 16; dz++) {
-				BlockPos p = terreno(l, new BlockPos(x0 + dx, 0, z0 + dz));
+				BlockPos p = groundAt(l, new BlockPos(x0 + dx, 0, z0 + dz));
 				if (!l.getBiome(p).is(CAMPI_LAVANDA)) continue;
 				if (!l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) continue;
 				BlockState qui = l.getBlockState(p);
@@ -539,7 +539,7 @@ public final class Nature2 {
 					Direction.Axis ax = s.getValue(BlockStateProperties.AXIS);
 					if (ax == Direction.Axis.Y) break;
 					// palme e baobab hanno tronchi storti e rami orizzontali appoggiati a terra: non sono tronchi caduti
-					if (s.getBlock() == blocco("palm_log") || s.getBlock() == blocco("baobab_log")) break;
+					if (s.getBlock() == registerBlock("palm_log") || s.getBlock() == registerBlock("baobab_log")) break;
 					Block cavo = BuiltInRegistries.BLOCK.getValue(id("hollow_" + Names.percorso(BuiltInRegistries.BLOCK.getKey(s.getBlock()))));
 					if (cavo == null || cavo == Blocks.AIR) break;
 					// tutto il tronco caduto, lungo il suo asse
@@ -586,7 +586,7 @@ public final class Nature2 {
 		boolean fatto = false;
 		for (int i = 0; i < 3; i++) {
 			String c = CORALLI[r.nextInt(CORALLI.length)][0];
-			Block blocco = blocco(c + "_coral_block"), pianta = blocco(c + "_coral"), ventaglio = blocco(c + "_coral_fan"), muro = blocco(c + "_coral_wall_fan");
+			Block registerBlock = registerBlock(c + "_coral_block"), pianta = registerBlock(c + "_coral"), ventaglio = registerBlock(c + "_coral_fan"), muro = registerBlock(c + "_coral_wall_fan");
 			BlockPos fondo = l.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, o.offset(r.nextInt(16) - 8, 0, r.nextInt(16) - 8));
 			if (!l.getBlockState(fondo).is(Blocks.WATER) || !l.getBlockState(fondo.above(3)).is(Blocks.WATER)) continue;
 			if (!scogliera(l, fondo)) continue; // solo dove c'è già una barriera corallina vanilla
@@ -597,7 +597,7 @@ public final class Nature2 {
 				BlockPos q = fondo.above(r.nextInt(alto)).relative(Direction.Plane.HORIZONTAL.getRandomDirection(r));
 				if (l.getBlockState(q).is(Blocks.WATER) && l.getBlockState(q.below()).isSolid() || blocchi.contains(q.below())) blocchi.add(q);
 			}
-			for (BlockPos q : blocchi) if (l.getBlockState(q).is(Blocks.WATER)) l.setBlock(q, blocco.defaultBlockState(), 2);
+			for (BlockPos q : blocchi) if (l.getBlockState(q).is(Blocks.WATER)) l.setBlock(q, registerBlock.defaultBlockState(), 2);
 			for (BlockPos q : blocchi) {
 				BlockPos su = q.above();
 				if (l.getBlockState(su).is(Blocks.WATER) && r.nextInt(3) != 0) l.setBlock(su, (r.nextBoolean() ? pianta : ventaglio).defaultBlockState(), 2);
@@ -632,7 +632,7 @@ public final class Nature2 {
 	private static boolean piccoli(WorldGenLevel l, RandomSource r, BlockPos o, Block fungo) {
 		int quanti = 2 + r.nextInt(4), fatti = 0;
 		for (int i = 0; i < 14 && fatti < quanti; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4));
+			BlockPos p = groundAt(l, o.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4));
 			BlockState qui = l.getBlockState(p);
 			if (!(qui.isAir() || qui.is(Blocks.SHORT_GRASS)) || !suoloFunghi(l.getBlockState(p.below()))) continue;
 			l.setBlock(p, fungo.defaultBlockState(), 2);
@@ -645,7 +645,7 @@ public final class Nature2 {
 	private static boolean tappeto(WorldGenLevel l, RandomSource r, BlockPos o, Block t) {
 		int quanti = 2 + r.nextInt(4), fatti = 0;
 		for (int i = 0; i < 12 && fatti < quanti; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(7) - 3, 0, r.nextInt(7) - 3));
+			BlockPos p = groundAt(l, o.offset(r.nextInt(7) - 3, 0, r.nextInt(7) - 3));
 			BlockState qui = l.getBlockState(p);
 			if (!(qui.isAir() || qui.is(Blocks.SHORT_GRASS)) || !suoloFunghi(l.getBlockState(p.below()))) continue;
 			l.setBlock(p, t.defaultBlockState().setValue(net.minecraft.world.level.block.FlowerBedBlock.AMOUNT, 1 + r.nextInt(4))
@@ -657,7 +657,7 @@ public final class Nature2 {
 
 	/** Fungo gigante raro, su terreno libero. */
 	private static boolean gigante(WorldGenLevel l, RandomSource r, BlockPos o, String tipo) {
-		BlockPos p = terreno(l, o);
+		BlockPos p = groundAt(l, o);
 		BlockState sotto = l.getBlockState(p.below());
 		if (!suoloFunghi(sotto)) return false;
 		return Mushrooms.gigante(l, p, tipo, r);
@@ -676,8 +676,8 @@ public final class Nature2 {
 				int giri = 0;
 				while (giri++ < 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).is(BlockTags.LEAVES))) p = p.below();
 				BlockState s = l.getBlockState(p);
-				Block fungo = s.is(Blocks.BIRCH_LOG) ? blocco("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? blocco("fungo_mensola")
-					: s.is(Blocks.OAK_LOG) ? blocco("banded_shelf_fungus") : s.is(Blocks.JUNGLE_LOG) ? blocco("golden_shelf_fungus") : s.is(Blocks.PALE_OAK_LOG) ? blocco("pale_shelf_mushroom") : null;
+				Block fungo = s.is(Blocks.BIRCH_LOG) ? registerBlock("fungo_mensola_betulla") : (s.is(Blocks.DARK_OAK_LOG) || s.is(vanilla("poplar_log"))) ? registerBlock("fungo_mensola")
+					: s.is(Blocks.OAK_LOG) ? registerBlock("banded_shelf_fungus") : s.is(Blocks.JUNGLE_LOG) ? registerBlock("golden_shelf_fungus") : s.is(Blocks.PALE_OAK_LOG) ? registerBlock("pale_shelf_mushroom") : null;
 				if (fungo == null || s.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y) continue;
 				// sulle querce e nella giungla gli alberi sono tantissimi: lì solo un tronco ogni tanto
 				if ((s.is(Blocks.OAK_LOG) || s.is(Blocks.JUNGLE_LOG)) && r.nextInt(4) != 0) continue;
@@ -702,18 +702,18 @@ public final class Nature2 {
 	private static boolean ferruginosa(WorldGenLevel l, RandomSource r, BlockPos o) {
 		// poche chiazze ma grandi: strisce lunghe e storte, come le vene di calcite nelle montagne
 		if (r.nextInt(9) != 0) return false;
-		Block terra = blocco("ferruginous_dirt");
+		Block terra = registerBlock("ferruginous_dirt");
 		BlockPos c = new BlockPos((o.getX() & ~15) + 4 + r.nextInt(8), 0, (o.getZ() & ~15) + 4 + r.nextInt(8));
 		double ang = r.nextDouble() * Math.PI, cos = Math.cos(ang), sin = Math.sin(ang);
-		double lung = 7 + r.nextDouble() * 5, larg = 1.8 + r.nextDouble() * 1.6, curva = (r.nextDouble() - 0.5) * 0.25;
+		double lung = 7 + r.nextDouble() * 5, larg = 1.8 + r.nextDouble() * 1.6, curvePath = (r.nextDouble() - 0.5) * 0.25;
 		boolean fatto = false;
 		for (int dx = -13; dx <= 13; dx++)
 			for (int dz = -13; dz <= 13; dz++) {
 				double u = dx * cos + dz * sin, v = -dx * sin + dz * cos;
-				v -= curva * u * u / 2; // la striscia si piega un po'
+				v -= curvePath * u * u / 2; // la striscia si piega un po'
 				double w = larg * (1 - 0.5 * (u / lung) * (u / lung)); // più sottile alle punte
 				if (Math.abs(u) > lung || Math.abs(v) > w + r.nextFloat() * 0.6) continue;
-				BlockPos q = terreno(l, c.offset(dx, 0, dz)).below();
+				BlockPos q = groundAt(l, c.offset(dx, 0, dz)).below();
 				BlockState s = l.getBlockState(q);
 				if (!s.is(Blocks.GRASS_BLOCK) && !s.is(Blocks.PODZOL) && !s.is(Blocks.COARSE_DIRT) && !s.is(Blocks.DIRT)) continue;
 				l.setBlock(q, terra.defaultBlockState(), 2);
@@ -725,15 +725,15 @@ public final class Nature2 {
 
 	/** Foglie verdi appena cadute: qualche mucchietto sotto gli alberi dei boschi. */
 	private static boolean foglieVerdi(WorldGenLevel l, RandomSource r, BlockPos o) {
-		return foglieSotto(l, r, o, blocco("foglie_secche_verdi"), 8);
+		return foglieSotto(l, r, o, registerBlock("foglie_secche_verdi"), 8);
 	}
 
 	/** Foglie per terra sotto gli alberi, intorno al punto. */
 	private static boolean foglieSotto(WorldGenLevel l, RandomSource r, BlockPos o, Block foglie, int tentativi) {
 		boolean fatto = false;
 		for (int i = 0; i < tentativi; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(12) - 6, 0, r.nextInt(12) - 6));
-			if (!erboso(l.getBlockState(p.below())) || !(l.getBlockState(p).isAir() || l.getBlockState(p).is(Blocks.SHORT_GRASS))) continue;
+			BlockPos p = groundAt(l, o.offset(r.nextInt(12) - 6, 0, r.nextInt(12) - 6));
+			if (!isGrassy(l.getBlockState(p.below())) || !(l.getBlockState(p).isAir() || l.getBlockState(p).is(Blocks.SHORT_GRASS))) continue;
 			boolean sottoAlbero = false;
 			for (int h = 2; h < 20 && !sottoAlbero; h++) sottoAlbero = l.getBlockState(p.above(h)).is(BlockTags.LEAVES);
 			if (!sottoAlbero) continue;
@@ -748,16 +748,16 @@ public final class Nature2 {
 	private static boolean sassi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		boolean fatto = false;
 		for (int i = 0; i < 4; i++) {
-			BlockPos p = terreno(l, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
+			BlockPos p = groundAt(l, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
 			BlockState sotto = l.getBlockState(p.below());
 			String tipo;
 			if (sotto.is(Blocks.SAND)) tipo = "sandstone";
 			else if (sotto.is(Blocks.RED_SAND) || sotto.is(BlockTags.TERRACOTTA)) tipo = "red_sandstone";
-			else if (erboso(sotto) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.MUD)) tipo = r.nextBoolean() ? "stone" : "cobblestone";
+			else if (isGrassy(sotto) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.MUD)) tipo = r.nextBoolean() ? "stone" : "cobblestone";
 			else continue;
 			if (sotto.is(Blocks.SNOW_BLOCK) || sotto.is(Blocks.POWDER_SNOW)) continue;
 			if (!l.getBlockState(p).isAir() && !l.getBlockState(p).is(Blocks.SHORT_GRASS)) continue;
-			l.setBlock(p, blocco(tipo + "_pebbles").defaultBlockState().setValue(Sassi.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
+			l.setBlock(p, registerBlock(tipo + "_pebbles").defaultBlockState().setValue(Sassi.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r))
 				.setValue(Sassi.SASSI, 1 + r.nextInt(4)).setValue(Sassi.VARIANTE, r.nextInt(5)), 2);
 			fatto = true;
 		}
@@ -780,7 +780,7 @@ public final class Nature2 {
 				l.setBlock(p.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
 	}
 
-	private static BlockState gradino(RandomSource r, boolean lastra) {
+	private static BlockState stairStep(RandomSource r, boolean lastra) {
 		int k = r.nextInt(3);
 		Block b = lastra ? (k == 0 ? Blocks.COBBLESTONE_SLAB : k == 1 ? Blocks.STONE_SLAB : Blocks.ANDESITE_SLAB)
 			: (k == 0 ? Blocks.COBBLESTONE_STAIRS : k == 1 ? Blocks.STONE_STAIRS : Blocks.ANDESITE_STAIRS);
@@ -790,19 +790,19 @@ public final class Nature2 {
 	}
 
 	/** Mette un blocco solo dove c'è aria, erba o piante (non rompe alberi né altro). */
-	private static void metti(WorldGenLevel l, BlockPos p, BlockState s) {
+	private static void placeIfFree(WorldGenLevel l, BlockPos p, BlockState s) {
 		BlockState c = l.getBlockState(p);
-		if (c.isAir() || c.canBeReplaced() || c.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || erboso(c) || c.is(Blocks.COARSE_DIRT) || c.is(Blocks.STONE))
+		if (c.isAir() || c.canBeReplaced() || c.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || isGrassy(c) || c.is(Blocks.COARSE_DIRT) || c.is(Blocks.STONE))
 			l.setBlock(p, s, 2);
 	}
 
 	private static boolean massi(WorldGenLevel l, RandomSource r, BlockPos o) {
-		BlockPos base = suoloVero(l, o);
+		BlockPos base = realGround(l, o);
 		BlockState sotto = l.getBlockState(base);
-		if (!(erboso(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;
+		if (!(isGrassy(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;
 		if (!l.getBlockState(base.above()).isAir() && !l.getBlockState(base.above()).canBeReplaced()) return false;
 		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
-		java.util.function.BiConsumer<BlockPos, BlockState> mt = (p, st) -> { metti(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
+		java.util.function.BiConsumer<BlockPos, BlockState> mt = (p, st) -> { placeIfFree(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
 		int forma = r.nextInt(4);
 		switch (forma) {
 			case 0 -> { // lastra piatta allungata, mezza interrata
@@ -812,8 +812,8 @@ public final class Nature2 {
 					BlockPos q = base.relative(d, i).relative(d.getClockWise(), j);
 					boolean bordo = i == 0 || i == lun - 1 || j == lar - 1;
 					mt.accept(q, pietra(r));
-					if (!bordo || r.nextInt(3) == 0) mt.accept(q.above(), bordo ? gradino(r, true) : pietra(r));
-					else if (r.nextBoolean()) mt.accept(q.above(), gradino(r, true));
+					if (!bordo || r.nextInt(3) == 0) mt.accept(q.above(), bordo ? stairStep(r, true) : pietra(r));
+					else if (r.nextBoolean()) mt.accept(q.above(), stairStep(r, true));
 				}
 			}
 			case 1 -> { // pietra in piedi, un po' storta
@@ -824,17 +824,17 @@ public final class Nature2 {
 				for (int y = 1; y <= h; y++) {
 					q = q.above();
 					if (y == h - 1 && r.nextBoolean()) q = q.relative(d);
-					mt.accept(q, y == h ? gradino(r, false) : pietra(r));
+					mt.accept(q, y == h ? stairStep(r, false) : pietra(r));
 					if (y == 1 && r.nextBoolean()) mt.accept(q.relative(d.getOpposite()), pietra(r));
 				}
-				if (r.nextBoolean()) mt.accept(base.relative(d.getClockWise()).above(), gradino(r, true));
+				if (r.nextBoolean()) mt.accept(base.relative(d.getClockWise()).above(), stairStep(r, true));
 			}
 			case 2 -> { // mucchio di pietre piccole
 				int n = 4 + r.nextInt(4);
 				for (int i = 0; i < n; i++) {
-					BlockPos q = suoloVero(l, base.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2)).above();
+					BlockPos q = realGround(l, base.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2)).above();
 					int k = r.nextInt(3);
-					mt.accept(q, k == 0 ? pietra(r) : gradino(r, k == 1));
+					mt.accept(q, k == 0 ? pietra(r) : stairStep(r, k == 1));
 				}
 			}
 			default -> { // masso schiacciato e irregolare, affondato (qualche volta col muschio sopra)
@@ -852,12 +852,12 @@ public final class Nature2 {
 	// ---------------- massi di tutti i biomi: formazioni diverse da quelle dell'uliveto ----------------
 
 	private static boolean massiComuni(WorldGenLevel l, RandomSource r, BlockPos o) {
-		BlockPos base = suoloVero(l, o);
+		BlockPos base = realGround(l, o);
 		BlockState sotto = l.getBlockState(base);
-		if (!(erboso(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.PODZOL))) return false;
+		if (!(isGrassy(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.PODZOL))) return false;
 		if (!l.getBlockState(base.above()).isAir() && !l.getBlockState(base.above()).canBeReplaced()) return false;
 		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
-		java.util.function.BiConsumer<BlockPos, BlockState> m = (p, st) -> { metti(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
+		java.util.function.BiConsumer<BlockPos, BlockState> m = (p, st) -> { placeIfFree(l, p, st); if (l.getBlockState(p) == st) messi.add(p); };
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 		switch (r.nextInt(4)) {
 			case 0 -> { // dente: una punta alta e storta, coi fianchi a gradoni
@@ -867,7 +867,7 @@ public final class Nature2 {
 					BlockPos c = base.above(y).relative(d, y / 2);
 					for (int x = -raggio; x <= raggio; x++) for (int z = -raggio; z <= raggio; z++)
 						if (Math.abs(x) + Math.abs(z) <= raggio && (raggio == 0 || r.nextInt(4) > 0)) m.accept(c.offset(x, 0, z), pietra(r));
-					if (y == h) m.accept(c.above(), gradino(r, false));
+					if (y == h) m.accept(c.above(), stairStep(r, false));
 				}
 			}
 			case 1 -> { // masso spaccato: due metà con una fessura in mezzo
@@ -883,16 +883,16 @@ public final class Nature2 {
 					BlockPos q = base.relative(d, i);
 					m.accept(q, pietra(r));
 					m.accept(q.above(), pietra(r));
-					if (i % 2 == 0) m.accept(q.above(2), gradino(r, true));
+					if (i % 2 == 0) m.accept(q.above(2), stairStep(r, true));
 				}
 			}
 			default -> { // cumulo tondo e basso, coi bordi a gradini
 				for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
 					int dd = x * x + z * z;
 					if (dd > 5) continue;
-					BlockPos q = suoloVero(l, base.offset(x, 0, z));
+					BlockPos q = realGround(l, base.offset(x, 0, z));
 					if (dd <= 2) { m.accept(q.above(), pietra(r)); if (dd == 0) m.accept(q.above(2), pietra(r)); }
-					else if (r.nextInt(3) > 0) m.accept(q.above(), gradino(r, r.nextBoolean()));
+					else if (r.nextInt(3) > 0) m.accept(q.above(), stairStep(r, r.nextBoolean()));
 				}
 			}
 		}

@@ -76,7 +76,7 @@ public final class FD3 {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 		Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 		return b;
@@ -262,13 +262,13 @@ public final class FD3 {
 			level.setBlock(su, POMODORI_CORDA.defaultBlockState(), 3);
 	}
 
-	public static void registra() {
-		blocco("rice_bale", new BallaRiso(bp("rice_bale", Blocks.HAY_BLOCK)));
-		Block legno = blocco("wooden_basket", new CestoBlock(bp("wooden_basket", Blocks.BARREL).strength(1.5F).noOcclusion()));
-		Block bambu = blocco("bamboo_basket", new CestoBlock(bp("bamboo_basket", Blocks.BARREL).strength(1.5F).noOcclusion()));
-		CESTO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("basket"), new BlockEntityType<>(CestoBE::new, Set.of(legno, bambu)));
-		blocco("rope_fence", new FenceBlock(bp("rope_fence", Blocks.OAK_FENCE).strength(0.5F)));
-		blocco("rope_fence_gate", new FenceGateBlock(WoodType.OAK, bp("rope_fence_gate", Blocks.OAK_FENCE_GATE).strength(0.5F)));
+	public static void register() {
+		registerBlock("rice_bale", new BallaRiso(bp("rice_bale", Blocks.HAY_BLOCK)));
+		Block woodSet = registerBlock("wooden_basket", new CestoBlock(bp("wooden_basket", Blocks.BARREL).strength(1.5F).noOcclusion()));
+		Block bambu = registerBlock("bamboo_basket", new CestoBlock(bp("bamboo_basket", Blocks.BARREL).strength(1.5F).noOcclusion()));
+		CESTO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("basket"), new BlockEntityType<>(CestoBE::new, Set.of(woodSet, bambu)));
+		registerBlock("rope_fence", new FenceBlock(bp("rope_fence", Blocks.OAK_FENCE).strength(0.5F)));
+		registerBlock("rope_fence_gate", new FenceGateBlock(WoodType.OAK, bp("rope_fence_gate", Blocks.OAK_FENCE_GATE).strength(0.5F)));
 		POMODORI_CORDA = Registry.register(BuiltInRegistries.BLOCK, id("tomatoes_on_rope"),
 			new PomodoriCorda(bp("tomatoes_on_rope", Blocks.BEETROOTS)));
 	}

@@ -125,29 +125,29 @@ public final class EndPlants {
 		}
 	}
 
-	static void conOggetto(String n, Block b) {
-		Flowers.oggetto(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
+	static void registerWithItem(String n, Block b) {
+		Flowers.registerItem(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
 	}
 
-	public static void registra() {
-		Block erba = Flowers.blocco("void_grass", new Erba(Flowers.pr("void_grass", Blocks.SHORT_GRASS)));
-		conOggetto("void_grass", erba);
-		Block muschio = Flowers.blocco("starry_moss_carpet", new CarpetBlock(Flowers.pr("starry_moss_carpet", Blocks.MOSS_CARPET)));
-		conOggetto("starry_moss_carpet", muschio);
+	public static void register() {
+		Block erba = Flowers.registerBlock("void_grass", new Erba(Flowers.pr("void_grass", Blocks.SHORT_GRASS)));
+		registerWithItem("void_grass", erba);
+		Block muschio = Flowers.registerBlock("starry_moss_carpet", new CarpetBlock(Flowers.pr("starry_moss_carpet", Blocks.MOSS_CARPET)));
+		registerWithItem("starry_moss_carpet", muschio);
 		// la campanula fa una luce bassissima
-		Block camp = Flowers.blocco("end_bellflower", new Fiore(MobEffects.SLOW_FALLING, 5, Flowers.pr("end_bellflower", Blocks.CORNFLOWER).lightLevel(s -> 3)));
-		conOggetto("end_bellflower", camp);
-		Block occhio = Flowers.blocco("void_eye", new Fiore(MobEffects.NIGHT_VISION, 5, Flowers.pr("void_eye", Blocks.ALLIUM)));
-		conOggetto("void_eye", occhio);
+		Block camp = Flowers.registerBlock("end_bellflower", new Fiore(MobEffects.SLOW_FALLING, 5, Flowers.pr("end_bellflower", Blocks.CORNFLOWER).lightLevel(s -> 3)));
+		registerWithItem("end_bellflower", camp);
+		Block occhio = Flowers.registerBlock("void_eye", new Fiore(MobEffects.NIGHT_VISION, 5, Flowers.pr("void_eye", Blocks.ALLIUM)));
+		registerWithItem("void_eye", occhio);
 		// in vaso, come gli altri fiori (il colore del vaso lo aggiunge il mixin dei vasi)
-		Flowers.blocco("potted_end_bellflower", new net.minecraft.world.level.block.FlowerPotBlock(camp, Flowers.pr("potted_end_bellflower", Blocks.POTTED_POPPY).lightLevel(s -> 3)));
-		Flowers.blocco("potted_void_eye", new net.minecraft.world.level.block.FlowerPotBlock(occhio, Flowers.pr("potted_void_eye", Blocks.POTTED_POPPY)));
+		Flowers.registerBlock("potted_end_bellflower", new net.minecraft.world.level.block.FlowerPotBlock(camp, Flowers.pr("potted_end_bellflower", Blocks.POTTED_POPPY).lightLevel(s -> 3)));
+		Flowers.registerBlock("potted_void_eye", new net.minecraft.world.level.block.FlowerPotBlock(occhio, Flowers.pr("potted_void_eye", Blocks.POTTED_POPPY)));
 		// liane: la punta ha il grappolo di perline e fa un po' più luce del corpo
-		TESTA = Flowers.blocco("void_vines", new LianaTesta(Flowers.pr("void_vines", Blocks.WEEPING_VINES).lightLevel(s -> 4)));
-		CORPO = Flowers.blocco("void_vines_plant", new LianaCorpo(Flowers.pr("void_vines_plant", Blocks.WEEPING_VINES_PLANT).lightLevel(s -> 2)));
-		conOggetto("void_vines", TESTA);
-		Block lichene = Flowers.blocco("end_lichen", new GlowLichenBlock(Flowers.pr("end_lichen", Blocks.GLOW_LICHEN).lightLevel(s -> 0)));
-		Flowers.oggetto("end_lichen", new BlockItem(lichene, Flowers.ip("end_lichen").useBlockDescriptionPrefix()));
+		TESTA = Flowers.registerBlock("void_vines", new LianaTesta(Flowers.pr("void_vines", Blocks.WEEPING_VINES).lightLevel(s -> 4)));
+		CORPO = Flowers.registerBlock("void_vines_plant", new LianaCorpo(Flowers.pr("void_vines_plant", Blocks.WEEPING_VINES_PLANT).lightLevel(s -> 2)));
+		registerWithItem("void_vines", TESTA);
+		Block lichene = Flowers.registerBlock("end_lichen", new GlowLichenBlock(Flowers.pr("end_lichen", Blocks.GLOW_LICHEN).lightLevel(s -> 0)));
+		Flowers.registerItem("end_lichen", new BlockItem(lichene, Flowers.ip("end_lichen").useBlockDescriptionPrefix()));
 
 		// ---------- generazione ----------
 		// sottobosco: erba, muschio e fiori sparsi sul nylium
@@ -203,6 +203,6 @@ public final class EndPlants {
 		});
 		var fine = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
 			net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("void_forest")));
-		NewTrees.aggiungi("lichene_end", fine);
+		NewTrees.addTo("lichene_end", fine);
 	}
 }

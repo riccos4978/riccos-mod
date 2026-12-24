@@ -79,16 +79,16 @@ public final class Vegetation {
 		}
 	}
 
-	static void conOggetto(String n, Block b) {
-		Flowers.oggetto(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
+	static void registerWithItem(String n, Block b) {
+		Flowers.registerItem(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
 	}
 
 	static Block vaso(String n, Block f) {
-		return Flowers.blocco("potted_" + n, new net.minecraft.world.level.block.FlowerPotBlock(f, Flowers.pr("potted_" + n, Blocks.POTTED_POPPY)));
+		return Flowers.registerBlock("potted_" + n, new net.minecraft.world.level.block.FlowerPotBlock(f, Flowers.pr("potted_" + n, Blocks.POTTED_POPPY)));
 	}
 
 	/** Sparge piante su un terreno adatto intorno all'origine. */
-	static boolean sparsi(net.minecraft.world.level.WorldGenLevel l, RandomSource r, BlockPos o, int prove, java.util.function.Predicate<BlockState> suolo, java.util.function.Supplier<Block> cosa) {
+	static boolean scatter(net.minecraft.world.level.WorldGenLevel l, RandomSource r, BlockPos o, int prove, java.util.function.Predicate<BlockState> suolo, java.util.function.Supplier<Block> cosa) {
 		boolean fatto = false;
 		for (int i = 0; i < prove; i++) {
 			BlockPos p = o.offset(r.nextInt(11) - 5, r.nextInt(5) - 2, r.nextInt(11) - 5);
@@ -103,26 +103,26 @@ public final class Vegetation {
 		return fatto;
 	}
 
-	public static void registra() {
-		Block ocotillo = Flowers.blocco("ocotillo", new Ocotillo(Flowers.pr("ocotillo", Blocks.LILAC)));
-		Flowers.oggetto("ocotillo", new DoubleHighBlockItem(ocotillo, Flowers.ip("ocotillo").useBlockDescriptionPrefix()));
-		AGAVE = Flowers.blocco("agave", new Agave(false, Flowers.pr("agave", Blocks.SHORT_DRY_GRASS)));
-		AGAVE_FIORITA = Flowers.blocco("flowering_agave", new Agave(true, Flowers.pr("flowering_agave", Blocks.SHORT_DRY_GRASS)));
-		conOggetto("agave", AGAVE);
-		conOggetto("flowering_agave", AGAVE_FIORITA);
-		Block ciclamino = Flowers.blocco("ciclamino", new Flowers.FioreBonemeal(MobEffects.REGENERATION, 5, Flowers.pr("ciclamino", Blocks.ALLIUM)));
-		conOggetto("ciclamino", ciclamino);
-		Block cisto = Flowers.blocco("cisto", new Flowers.FioreBonemeal(MobEffects.SATURATION, 0.35F, Flowers.pr("cisto", Blocks.ALLIUM)));
-		conOggetto("cisto", cisto);
-		Block iris = Flowers.blocco("iris", new Flowers.FioreBonemeal(MobEffects.NIGHT_VISION, 5, Flowers.pr("iris", Blocks.CORNFLOWER)));
-		conOggetto("iris", iris);
+	public static void register() {
+		Block ocotillo = Flowers.registerBlock("ocotillo", new Ocotillo(Flowers.pr("ocotillo", Blocks.LILAC)));
+		Flowers.registerItem("ocotillo", new DoubleHighBlockItem(ocotillo, Flowers.ip("ocotillo").useBlockDescriptionPrefix()));
+		AGAVE = Flowers.registerBlock("agave", new Agave(false, Flowers.pr("agave", Blocks.SHORT_DRY_GRASS)));
+		AGAVE_FIORITA = Flowers.registerBlock("flowering_agave", new Agave(true, Flowers.pr("flowering_agave", Blocks.SHORT_DRY_GRASS)));
+		registerWithItem("agave", AGAVE);
+		registerWithItem("flowering_agave", AGAVE_FIORITA);
+		Block ciclamino = Flowers.registerBlock("ciclamino", new Flowers.FioreBonemeal(MobEffects.REGENERATION, 5, Flowers.pr("ciclamino", Blocks.ALLIUM)));
+		registerWithItem("ciclamino", ciclamino);
+		Block cisto = Flowers.registerBlock("cisto", new Flowers.FioreBonemeal(MobEffects.SATURATION, 0.35F, Flowers.pr("cisto", Blocks.ALLIUM)));
+		registerWithItem("cisto", cisto);
+		Block iris = Flowers.registerBlock("iris", new Flowers.FioreBonemeal(MobEffects.NIGHT_VISION, 5, Flowers.pr("iris", Blocks.CORNFLOWER)));
+		registerWithItem("iris", iris);
 		vaso("ciclamino", ciclamino);
 		vaso("iris", iris);
 		vaso("agave", AGAVE);
 
-		Nature2.feature("macchia_palo_verde", (l, r, o) -> sparsi(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(6) == 0 ? AGAVE_FIORITA : AGAVE));
-		Nature2.feature("ciclamini_faggeta", (l, r, o) -> sparsi(l, r, o, 14, s -> s.is(BlockTags.DIRT), () -> ciclamino));
-		Nature2.feature("cisti_uliveto", (l, r, o) -> sparsi(l, r, o, 8, s -> s.is(BlockTags.DIRT), () -> cisto));
-		Nature2.feature("iris_jacarande", (l, r, o) -> sparsi(l, r, o, 10, s -> s.is(BlockTags.DIRT), () -> iris));
+		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(6) == 0 ? AGAVE_FIORITA : AGAVE));
+		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.DIRT), () -> ciclamino));
+		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.DIRT), () -> cisto));
+		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.DIRT), () -> iris));
 	}
 }

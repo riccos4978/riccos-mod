@@ -40,19 +40,19 @@ public class BookPileBlockEntity extends BlockEntity {
 		return libri;
 	}
 
-	public void aggiungi(ItemStack libro) {
+	public void addTo(ItemStack libro) {
 		if (libri.size() < BookPileBlock.MAX) libri.add(libro);
-		aggiorna();
+		refresh();
 	}
 
 	public ItemStack togliInCima() {
 		ItemStack s = libri.isEmpty() ? ItemStack.EMPTY : libri.remove(libri.size() - 1);
-		aggiorna();
+		refresh();
 		return s;
 	}
 
 	/** Salva e manda subito i dati nuovi ai giocatori vicini. */
-	private void aggiorna() {
+	private void refresh() {
 		setChanged();
 		if (level != null && !level.isClientSide()) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 	}

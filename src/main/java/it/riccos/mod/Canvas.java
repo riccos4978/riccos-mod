@@ -46,14 +46,14 @@ public final class Canvas {
 
 	/** Quattro blocchi per un tipo di legno di tela: a terra, a parete, appeso, appeso a parete. */
 	private static void segno(String pre, String tex) {
-		WoodType legno = new WoodType(tex, BlockSetType.DEFAULT_WOOD);
-		Block sign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "canvas_sign"), new StandingSignBlock(legno, props(pre + "canvas_sign", Blocks.OAK_SIGN)));
+		WoodType woodSet = new WoodType(tex, BlockSetType.DEFAULT_WOOD);
+		Block sign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "canvas_sign"), new StandingSignBlock(woodSet, props(pre + "canvas_sign", Blocks.OAK_SIGN)));
 		Block wsign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "canvas_wall_sign"),
-			new WallSignBlock(legno, props(pre + "canvas_wall_sign", Blocks.OAK_WALL_SIGN).overrideLootTable(sign.getLootTable())));
+			new WallSignBlock(woodSet, props(pre + "canvas_wall_sign", Blocks.OAK_WALL_SIGN).overrideLootTable(sign.getLootTable())));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, id(pre + "canvas_sign"), new StandingAndWallBlockItem(sign, wsign, Direction.DOWN, iprops(pre + "canvas_sign"))));
-		Block hsign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "hanging_canvas_sign"), new CeilingHangingSignBlock(legno, props(pre + "hanging_canvas_sign", Blocks.OAK_HANGING_SIGN)));
+		Block hsign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "hanging_canvas_sign"), new CeilingHangingSignBlock(woodSet, props(pre + "hanging_canvas_sign", Blocks.OAK_HANGING_SIGN)));
 		Block whsign = Registry.register(BuiltInRegistries.BLOCK, id(pre + "wall_hanging_canvas_sign"),
-			new WallHangingSignBlock(legno, props(pre + "wall_hanging_canvas_sign", Blocks.OAK_WALL_HANGING_SIGN).overrideLootTable(hsign.getLootTable())));
+			new WallHangingSignBlock(woodSet, props(pre + "wall_hanging_canvas_sign", Blocks.OAK_WALL_HANGING_SIGN).overrideLootTable(hsign.getLootTable())));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, id(pre + "hanging_canvas_sign"), new HangingSignItem(hsign, whsign, iprops(pre + "hanging_canvas_sign"))));
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(wsign);
@@ -61,7 +61,7 @@ public final class Canvas {
 		((FabricBlockEntityType) BlockEntityTypes.HANGING_SIGN).addValidBlock(whsign);
 	}
 
-	public static void registra() {
+	public static void register() {
 		segno("", "canvas");
 		segno("white_", "canvas_white");
 		segno("orange_", "canvas_orange");

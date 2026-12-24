@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class Checks {
 	private Checks() {}
 
-	public static void registra() {
+	public static void register() {
 		if (!Boolean.getBoolean("riccos.verifica")) return;
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {
 			for (Block b : BuiltInRegistries.BLOCK) {

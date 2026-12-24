@@ -67,7 +67,7 @@ public final class Decorations {
 		return Names.id(s);
 	}
 
-	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
+	private static Block registerBlock(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
 		Identifier i = id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, i, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
@@ -139,14 +139,14 @@ public final class Decorations {
 		@Override
 		public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 			Direction f = ctx.getClickedFace();
-			if (f.getAxis().isHorizontal() && CandleHolderBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), f))
+			if (f.getAxis().isHorizontal() && CandleHolderBlock.wallHolds(ctx.getLevel(), ctx.getClickedPos(), f))
 				return defaultBlockState().setValue(MURO, true).setValue(FACING, f);
 			return appeso(ctx.getLevel(), ctx.getClickedPos()) ? defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()) : null;
 		}
 
 		@Override
 		protected boolean canSurvive(BlockState s, LevelReader level, BlockPos pos) {
-			return s.getValue(MURO) ? CandleHolderBlock.muroRegge(level, pos, s.getValue(FACING)) : appeso(level, pos);
+			return s.getValue(MURO) ? CandleHolderBlock.wallHolds(level, pos, s.getValue(FACING)) : appeso(level, pos);
 		}
 
 		@Override
@@ -165,7 +165,7 @@ public final class Decorations {
 			return 0;
 		}
 
-		static ItemStack oggetto(int i) {
+		static ItemStack registerItem(int i) {
 			return i == 0 ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Names.parse(PIANTE[i])));
 		}
 
@@ -186,7 +186,7 @@ public final class Decorations {
 			int i = s.getValue(PIANTA);
 			if (i == 0) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
-				if (!player.getInventory().add(oggetto(i))) Block.popResource(level, pos, oggetto(i));
+				if (!player.getInventory().add(registerItem(i))) Block.popResource(level, pos, registerItem(i));
 				level.setBlock(pos, s.setValue(PIANTA, 0), 3);
 			}
 			return InteractionResult.SUCCESS;
@@ -232,10 +232,10 @@ public final class Decorations {
 
 	public static Item MANICHINO_ITEM;
 
-	public static void registra() {
+	public static void register() {
 		for (String c : COLORI) {
 			String n = c.isEmpty() ? "lampadario" : "lampadario_" + c;
-			blocco(n, Lampadario::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(1.0f).noOcclusion().lightLevel(s -> s.getValue(CandleHolderBlock.LIT) ? 12 : 0));
+			registerBlock(n, Lampadario::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(1.0f).noOcclusion().lightLevel(s -> s.getValue(CandleHolderBlock.LIT) ? 12 : 0));
 		}
 
 		ResourceKey<EntityType<?>> km = ResourceKey.create(Registries.ENTITY_TYPE, id("manichino"));

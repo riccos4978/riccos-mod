@@ -23,7 +23,7 @@ public class EndHarbor extends Structure {
 		this.dentro = dentro;
 	}
 
-	public static void registra() {
+	public static void register() {
 		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Names.id("end_harbor"), () -> CODEC);
 	}
 

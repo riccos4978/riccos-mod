@@ -116,19 +116,19 @@ public class HollowLogBlock extends BaseEntityBlock implements SimpleWaterlogged
 		if (!(stack.getItem() instanceof BlockItem bi) || !(level.getBlockEntity(pos) instanceof HollowLogBlockEntity be))
 			return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		BlockState nuovo = bi.getBlock().defaultBlockState();
-		BlockState dentro = be.blocco();
+		BlockState dentro = be.registerBlock();
 		if (dentro.is(Blocks.FLOWER_POT)) {
 			Block v = vasoCon(bi.getBlock());
 			if (v == null) return super.useItemOn(stack, state, level, pos, player, hand, hit);
 			if (!level.isClientSide()) {
-				be.metti(new ItemStack(net.minecraft.world.item.Items.FLOWER_POT), v.defaultBlockState(), stack.copyWithCount(1));
+				be.placeIfFree(new ItemStack(net.minecraft.world.item.Items.FLOWER_POT), v.defaultBlockState(), stack.copyWithCount(1));
 				stack.consume(1, player);
 			}
 			return InteractionResult.SUCCESS;
 		}
 		if (!dentro.isAir() || !puoContenere(nuovo)) return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		if (!level.isClientSide()) {
-			be.metti(stack.copyWithCount(1), nuovo, ItemStack.EMPTY);
+			be.placeIfFree(stack.copyWithCount(1), nuovo, ItemStack.EMPTY);
 			stack.consume(1, player);
 			boolean pieno = nuovo.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) == Shapes.block();
 			BlockState ns = state.setValue(LIGHT_LEVEL, nuovo.getLightEmission());

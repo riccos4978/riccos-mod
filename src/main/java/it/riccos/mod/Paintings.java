@@ -18,7 +18,7 @@ import net.minecraft.world.item.Items;
 public final class Paintings {
 	private Paintings() {}
 
-	public static void registra() {
+	public static void register() {
 		UseEntityCallback.EVENT.register((pl, l, h, e, hit) -> {
 			if (!(e instanceof Painting q) || !pl.getItemInHand(h).is(Items.BRUSH)) return InteractionResult.PASS;
 			if (l.isClientSide()) return InteractionResult.SUCCESS;

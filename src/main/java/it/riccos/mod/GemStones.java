@@ -10,31 +10,31 @@ import net.minecraft.world.level.block.WallBlock;
 /** Set da costruzione di giada (grezza, levigata, mattoni, colonna) e lapislazzuli (levigato, mattoni, colonna). */
 public class GemStones {
 	private static void set(String pezzo, String pieno, Block base) {
-		Block b = Mud.blocco(pieno, Block::new, base);
-		Mud.blocco(pezzo + "_stairs", p -> new StairBlock(b.defaultBlockState(), p) {}, base);
-		Mud.blocco(pezzo + "_slab", SlabBlock::new, base);
-		Mud.blocco(pezzo + "_wall", WallBlock::new, base);
+		Block b = Mud.registerBlock(pieno, Block::new, base);
+		Mud.registerBlock(pezzo + "_stairs", p -> new StairBlock(b.defaultBlockState(), p) {}, base);
+		Mud.registerBlock(pezzo + "_slab", SlabBlock::new, base);
+		Mud.registerBlock(pezzo + "_wall", WallBlock::new, base);
 	}
 
-	public static void registra() {
+	public static void register() {
 		set("jade", "jade", Blocks.CALCITE);
 		set("polished_jade", "polished_jade", Blocks.CALCITE);
 		set("jade_brick", "jade_bricks", Blocks.CALCITE);
-		Mud.blocco("jade_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
+		Mud.registerBlock("jade_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
 		set("polished_lapis", "polished_lapis", Blocks.LAPIS_BLOCK);
 		set("lapis_brick", "lapis_bricks", Blocks.LAPIS_BLOCK);
-		Mud.blocco("lapis_pillar", RotatedPillarBlock::new, Blocks.LAPIS_BLOCK);
+		Mud.registerBlock("lapis_pillar", RotatedPillarBlock::new, Blocks.LAPIS_BLOCK);
 		// sale (il grezzo con scale/lastra/muretto è già in Nature), porfido e olivina
 		set("polished_salt", "polished_salt", Blocks.CALCITE);
 		set("salt_brick", "salt_bricks", Blocks.CALCITE);
-		Mud.blocco("salt_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
+		Mud.registerBlock("salt_pillar", RotatedPillarBlock::new, Blocks.CALCITE);
 		set("porphyry", "porphyry", Blocks.GRANITE);
 		set("polished_porphyry", "polished_porphyry", Blocks.GRANITE);
 		set("porphyry_brick", "porphyry_bricks", Blocks.GRANITE);
-		Mud.blocco("porphyry_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		Mud.registerBlock("porphyry_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
 		set("olivine", "olivine", Blocks.GRANITE);
 		set("olivine_brick", "olivine_bricks", Blocks.GRANITE);
-		Mud.blocco("olivine_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
+		Mud.registerBlock("olivine_pillar", RotatedPillarBlock::new, Blocks.GRANITE);
 		var orePasso = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
 		// porfido sotto deserti e badlands (come il porfido egiziano)
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(

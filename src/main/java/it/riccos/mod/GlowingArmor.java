@@ -106,7 +106,7 @@ public class GlowingArmor extends SimpleSmithingRecipe {
 
 	private static final Map<UUID, Luce> LUCI = new HashMap<>();
 
-	private static void spegni(net.minecraft.server.MinecraftServer srv, UUID id) {
+	private static void turnOff(net.minecraft.server.MinecraftServer srv, UUID id) {
 		Luce l = LUCI.remove(id);
 		if (l == null) return;
 		ServerLevel w = srv.getLevel(l.mondo());
@@ -115,12 +115,12 @@ public class GlowingArmor extends SimpleSmithingRecipe {
 		if (s.is(Blocks.LIGHT)) w.setBlock(l.pos(), s.getValue(BlockStateProperties.WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
 	}
 
-	static void aggiorna(ServerPlayer p) {
+	static void refresh(ServerPlayer p) {
 		int pezzi = 0;
 		for (EquipmentSlot sl : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
 			if (luminosa(p.getItemBySlot(sl))) pezzi++;
 		var srv = p.level().getServer();
-		if (pezzi == 0 || p.isSpectator() || p.isRemoved()) { spegni(srv, p.getUUID()); return; }
+		if (pezzi == 0 || p.isSpectator() || p.isRemoved()) { turnOff(srv, p.getUUID()); return; }
 		ServerLevel w = (ServerLevel) p.level();
 		BlockPos qui = BlockPos.containing(p.getX(), p.getEyeY() - 0.5, p.getZ());
 		Luce prima = LUCI.get(p.getUUID());
@@ -128,20 +128,20 @@ public class GlowingArmor extends SimpleSmithingRecipe {
 		BlockState s = w.getBlockState(qui);
 		boolean acqua = s.is(Blocks.WATER) && s.getFluidState().isSource();
 		if (!s.isAir() && !acqua) return;   // non sostituisco niente: se lì c'è un blocco, la luce resta dov'era
-		spegni(srv, p.getUUID());
+		turnOff(srv, p.getUUID());
 		int livello = 4 + pezzi;            // da 5 (un pezzo) a 8 (armatura completa): luce bassa
 		w.setBlock(qui, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, livello).setValue(BlockStateProperties.WATERLOGGED, acqua), 3);
 		LUCI.put(p.getUUID(), new Luce(w.dimension(), qui));
 	}
 
-	public static void registra() {
+	public static void register() {
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Names.id("armatura_luminosa"), SERIALIZER);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(srv -> {
-			for (ServerPlayer p : srv.getPlayerList().getPlayers()) aggiorna(p);
+			for (ServerPlayer p : srv.getPlayerList().getPlayers()) refresh(p);
 		});
-		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, srv) -> spegni(srv, h.player.getUUID()));
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, srv) -> turnOff(srv, h.player.getUUID()));
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(srv -> {
-			for (UUID id : new java.util.ArrayList<>(LUCI.keySet())) spegni(srv, id);
+			for (UUID id : new java.util.ArrayList<>(LUCI.keySet())) turnOff(srv, id);
 		});
 	}
 }

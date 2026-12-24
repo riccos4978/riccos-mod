@@ -26,7 +26,7 @@ public final class Boats {
 		return Names.id(s);
 	}
 
-	public static void registra() {
+	public static void register() {
 		for (String w : LEGNI) barche(w);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(out -> ITEMS.forEach(out::accept));
 	}

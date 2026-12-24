@@ -68,7 +68,7 @@ public final class Honey {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Names.id("raccogli_miele"), RaccogliMiele.CODEC);
 		net.minecraft.core.Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Names.id("blocca_alveare"), BloccaAlveare.CODEC);
 	}

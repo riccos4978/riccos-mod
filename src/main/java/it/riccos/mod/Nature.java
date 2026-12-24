@@ -69,14 +69,14 @@ public final class Nature {
 		return ResourceKey.create(Registries.PLACED_FEATURE, Names.id(n));
 	}
 
-	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, java.util.List<Item> tab) {
+	private static Block registerBlock(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, java.util.List<Item> tab) {
 		Identifier i = Names.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
 		tab.add(Registry.register(BuiltInRegistries.ITEM, i, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
 		return b;
 	}
 
-	public static void registra() {
+	public static void register() {
 		Identifier ci = Names.id("camomilla");
 		Block cam = Registry.register(BuiltInRegistries.BLOCK, ci, new Flowers.FioreBonemeal(MobEffects.REGENERATION, 5,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OXEYE_DAISY).setId(ResourceKey.create(Registries.BLOCK, ci))));
@@ -97,11 +97,11 @@ public final class Nature {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY).setId(ResourceKey.create(Registries.BLOCK, pc))));
 		// blocco di sale (scale, lastre, muretti) e sacco di sale
 		java.util.List<Item> saleTab = new java.util.ArrayList<>();
-		Block sb = blocco("salt_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).requiresCorrectToolForDrops(), saleTab);
-		blocco("salt_stairs", p -> new net.minecraft.world.level.block.StairBlock(sb.defaultBlockState(), p) {}, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
-		blocco("salt_slab", net.minecraft.world.level.block.SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
-		blocco("salt_wall", net.minecraft.world.level.block.WallBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
-		blocco("salt_sack", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK), saleTab);
+		Block sb = registerBlock("salt_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).requiresCorrectToolForDrops(), saleTab);
+		registerBlock("salt_stairs", p -> new net.minecraft.world.level.block.StairBlock(sb.defaultBlockState(), p) {}, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		registerBlock("salt_slab", net.minecraft.world.level.block.SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		registerBlock("salt_wall", net.minecraft.world.level.block.WallBlock::new, BlockBehaviour.Properties.ofFullCopy(sb), saleTab);
+		registerBlock("salt_sack", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK), saleTab);
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> saleTab.forEach(out::accept));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(camI);

@@ -59,17 +59,17 @@ public class PricklyPear {
 		}
 	}
 
-	public static void registra() {
-		FICO = Flowers.blocco("prickly_pear", new Fico(Flowers.pr("prickly_pear", Blocks.SWEET_BERRY_BUSH)));
-		PALA = Flowers.oggetto("prickly_pear", new BlockItem(FICO, Flowers.ip("prickly_pear").useBlockDescriptionPrefix()));
-		FRUTTO = Flowers.oggetto("prickly_pear_fruit", new Item(Flowers.ip("prickly_pear_fruit")
+	public static void register() {
+		FICO = Flowers.registerBlock("prickly_pear", new Fico(Flowers.pr("prickly_pear", Blocks.SWEET_BERRY_BUSH)));
+		PALA = Flowers.registerItem("prickly_pear", new BlockItem(FICO, Flowers.ip("prickly_pear").useBlockDescriptionPrefix()));
+		FRUTTO = Flowers.registerItem("prickly_pear_fruit", new Item(Flowers.ip("prickly_pear_fruit")
 			.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.35F).build(), Consumables.DEFAULT_FOOD)));
-		ROSA = Flowers.blocco("desert_rose", new AmethystClusterBlock(7.0F, 3.0F,
+		ROSA = Flowers.registerBlock("desert_rose", new AmethystClusterBlock(7.0F, 3.0F,
 			Flowers.pr("desert_rose", Blocks.AMETHYST_CLUSTER).lightLevel(s -> 0)));
-		GERMOGLIO_ROSA = Flowers.blocco("desert_rose_bud", new AmethystClusterBlock(4.0F, 3.0F,
+		GERMOGLIO_ROSA = Flowers.registerBlock("desert_rose_bud", new AmethystClusterBlock(4.0F, 3.0F,
 			Flowers.pr("desert_rose_bud", Blocks.SMALL_AMETHYST_BUD).lightLevel(s -> 0)));
-		Item ir = Flowers.oggetto("desert_rose", new BlockItem(ROSA, Flowers.ip("desert_rose").useBlockDescriptionPrefix()));
-		Item ig = Flowers.oggetto("desert_rose_bud", new BlockItem(GERMOGLIO_ROSA, Flowers.ip("desert_rose_bud").useBlockDescriptionPrefix()));
+		Item ir = Flowers.registerItem("desert_rose", new BlockItem(ROSA, Flowers.ip("desert_rose").useBlockDescriptionPrefix()));
+		Item ig = Flowers.registerItem("desert_rose_bud", new BlockItem(GERMOGLIO_ROSA, Flowers.ip("desert_rose_bud").useBlockDescriptionPrefix()));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(PALA); out.accept(ig); out.accept(ir);
 		});

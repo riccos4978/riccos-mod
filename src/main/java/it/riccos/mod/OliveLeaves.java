@@ -27,7 +27,7 @@ public class OliveLeaves extends UntintedParticleLeavesBlock {
 		this.conOlive = conOlive;
 	}
 
-	private static Block blocco(String n) { return BuiltInRegistries.BLOCK.getValue(Flowers.id(n)); }
+	private static Block registerBlock(String n) { return BuiltInRegistries.BLOCK.getValue(Flowers.id(n)); }
 
 	@Override
 	protected boolean isRandomlyTicking(BlockState s) { return !conOlive || super.isRandomlyTicking(s); }
@@ -36,7 +36,7 @@ public class OliveLeaves extends UntintedParticleLeavesBlock {
 	protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
 		super.randomTick(s, l, p, r);                               // decadimento delle foglie lontane dal tronco
 		if (!conOlive && l.getBlockState(p).is(this) && r.nextInt(45) == 0)
-			l.setBlock(p, blocco("fruiting_olive_leaves").withPropertiesOf(l.getBlockState(p)), 2);
+			l.setBlock(p, registerBlock("fruiting_olive_leaves").withPropertiesOf(l.getBlockState(p)), 2);
 	}
 
 	@Override
@@ -45,7 +45,7 @@ public class OliveLeaves extends UntintedParticleLeavesBlock {
 		if (level instanceof ServerLevel sl) {
 			popResource(sl, pos, new ItemStack(Kitchen4.OLIVE, 1 + sl.getRandom().nextInt(2)));
 			sl.playSound(null, pos, SoundEvents.CAVE_VINES_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + sl.getRandom().nextFloat() * 0.4F);
-			BlockState n = blocco("olive_leaves").withPropertiesOf(s);
+			BlockState n = registerBlock("olive_leaves").withPropertiesOf(s);
 			sl.setBlock(pos, n, 2);
 			sl.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, n));
 		}

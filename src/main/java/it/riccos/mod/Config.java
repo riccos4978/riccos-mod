@@ -20,7 +20,7 @@ public final class Config {
 	private Config() {
 	}
 
-	private static boolean leggi(JsonObject o, String sez, String k, boolean def, JsonObject out) {
+	private static boolean readJson(JsonObject o, String sez, String k, boolean def, JsonObject out) {
 		boolean v = def;
 		if (o != null && o.has(sez) && o.getAsJsonObject(sez).has(k)) v = o.getAsJsonObject(sez).get(k).getAsBoolean();
 		if (!out.has(sez)) out.add(sez, new JsonObject());
@@ -50,19 +50,19 @@ public final class Config {
 			org.slf4j.LoggerFactory.getLogger("riccos").warn("riccos.json non leggibile, uso i valori di default", e);
 		}
 		JsonObject out = new JsonObject();
-		lanterneAMuro = leggi(letto, "vanilla_changes", "wall_lanterns", true, out);
-		zuppe16 = leggi(letto, "vanilla_changes", "stew_stack_16", true, out);
+		lanterneAMuro = readJson(letto, "vanilla_changes", "wall_lanterns", true, out);
+		zuppe16 = readJson(letto, "vanilla_changes", "stew_stack_16", true, out);
 		pausaMorsi = leggiN(letto, "jam", "bite_cooldown_ticks", 20, out);
 		raggioChorus = leggiN(letto, "jam", "chorus_radius", 8, out);
-		cuoco = leggi(letto, "villagers", "cook", true, out);
-		libriPiazzabili = leggi(letto, "vanilla_changes", "placeable_books", true, out);
-		crostataZuccaPiazzabile = leggi(letto, "vanilla_changes", "placeable_pumpkin_pie", true, out);
-		vasiA64 = leggi(letto, "vanilla_changes", "decorated_pot_stack_64", true, out);
-		mirtilliNelMondo = leggi(letto, "worldgen", "blueberries", true, out);
-		camomillaNelMondo = leggi(letto, "worldgen", "chamomile", true, out);
-		saleNelMondo = leggi(letto, "worldgen", "salt", true, out);
-		trifogliNelMondo = leggi(letto, "worldgen", "clovers", true, out);
-		rampicantiNelMondo = leggi(letto, "worldgen", "flowering_vines", true, out);
+		cuoco = readJson(letto, "villagers", "cook", true, out);
+		libriPiazzabili = readJson(letto, "vanilla_changes", "placeable_books", true, out);
+		crostataZuccaPiazzabile = readJson(letto, "vanilla_changes", "placeable_pumpkin_pie", true, out);
+		vasiA64 = readJson(letto, "vanilla_changes", "decorated_pot_stack_64", true, out);
+		mirtilliNelMondo = readJson(letto, "worldgen", "blueberries", true, out);
+		camomillaNelMondo = readJson(letto, "worldgen", "chamomile", true, out);
+		saleNelMondo = readJson(letto, "worldgen", "salt", true, out);
+		trifogliNelMondo = readJson(letto, "worldgen", "clovers", true, out);
+		rampicantiNelMondo = readJson(letto, "worldgen", "flowering_vines", true, out);
 		try {
 			Files.writeString(p, g.toJson(out));
 		} catch (Exception e) {

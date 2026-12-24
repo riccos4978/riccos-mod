@@ -37,7 +37,7 @@ public final class Mud {
 		return Names.id(n);
 	}
 
-	static Block blocco(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
+	static Block registerBlock(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
 		Block b = Registry.register(BuiltInRegistries.BLOCK, id(n), f.apply(BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)))));
 		Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n))).useBlockDescriptionPrefix()));
 		return b;
@@ -60,34 +60,34 @@ public final class Mud {
 		return s;
 	}
 
-	public static void registra() {
+	public static void register() {
 		for (String f : FORME) COLORATI.put(f, new HashMap<>());
 		for (DyeColor dc : DyeColor.values()) {
 			String c = dc.getSerializedName();
 			String n = c + "_mud_bricks";
-			Block pieno = blocco(n, Block::new, Blocks.MUD_BRICKS);
+			Block pieno = registerBlock(n, Block::new, Blocks.MUD_BRICKS);
 			COLORATI.get("").put(c, pieno);
-			COLORATI.get("_stairs").put(c, blocco(c + "_mud_brick_stairs", p -> new StairBlock(pieno.defaultBlockState(), p) {}, Blocks.MUD_BRICK_STAIRS));
-			COLORATI.get("_slab").put(c, blocco(c + "_mud_brick_slab", SlabBlock::new, Blocks.MUD_BRICK_SLAB));
-			COLORATI.get("_wall").put(c, blocco(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
+			COLORATI.get("_stairs").put(c, registerBlock(c + "_mud_brick_stairs", p -> new StairBlock(pieno.defaultBlockState(), p) {}, Blocks.MUD_BRICK_STAIRS));
+			COLORATI.get("_slab").put(c, registerBlock(c + "_mud_brick_slab", SlabBlock::new, Blocks.MUD_BRICK_SLAB));
+			COLORATI.get("_wall").put(c, registerBlock(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
 		}
 		// mattoni colorati classici (16 colori), si fanno col pennello sui mattoni vanilla o con 8 mattoni e un colorante
 		for (DyeColor dc : DyeColor.values()) {
 			String c = dc.getSerializedName();
-			Block pieno = blocco(c + "_bricks", Block::new, Blocks.BRICKS);
-			blocco(c + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, Blocks.BRICK_STAIRS);
-			blocco(c + "_brick_slab", SlabBlock::new, Blocks.BRICK_SLAB);
-			blocco(c + "_brick_wall", WallBlock::new, Blocks.BRICK_WALL);
+			Block pieno = registerBlock(c + "_bricks", Block::new, Blocks.BRICKS);
+			registerBlock(c + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, Blocks.BRICK_STAIRS);
+			registerBlock(c + "_brick_slab", SlabBlock::new, Blocks.BRICK_SLAB);
+			registerBlock(c + "_brick_wall", WallBlock::new, Blocks.BRICK_WALL);
 		}
 		// mattoni di terracotta (naturale e 16 colori) e di argilla cruda, con scale, lastre e muretti
 		java.util.List<String> pre = new java.util.ArrayList<>(java.util.List.of("terracotta", "clay"));
 		for (DyeColor dc : DyeColor.values()) pre.add(dc.getSerializedName() + "_terracotta");
 		for (String p : pre) {
 			Block base = p.equals("clay") ? Blocks.MUD_BRICKS : Blocks.BRICKS;
-			Block pieno = blocco(p + "_bricks", Block::new, base);
-			blocco(p + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, p.equals("clay") ? Blocks.MUD_BRICK_STAIRS : Blocks.BRICK_STAIRS);
-			blocco(p + "_brick_slab", SlabBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_SLAB : Blocks.BRICK_SLAB);
-			blocco(p + "_brick_wall", WallBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_WALL : Blocks.BRICK_WALL);
+			Block pieno = registerBlock(p + "_bricks", Block::new, base);
+			registerBlock(p + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, p.equals("clay") ? Blocks.MUD_BRICK_STAIRS : Blocks.BRICK_STAIRS);
+			registerBlock(p + "_brick_slab", SlabBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_SLAB : Blocks.BRICK_SLAB);
+			registerBlock(p + "_brick_wall", WallBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_WALL : Blocks.BRICK_WALL);
 		}
 		// pennelli colorati nostri (16): pennello + colorante
 		for (DyeColor dc : DyeColor.values()) {
@@ -159,7 +159,7 @@ public final class Mud {
 				if (piante != null && level.getBlockEntity(pos) instanceof Vases2.BE be2) {
 					be2.piante.addAll(piante);
 					be2.eta = eta;
-					be2.aggiorna();
+					be2.refresh();
 				}
 				level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
 				if (!player.isCreative()) st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -208,7 +208,7 @@ public final class Mud {
 					|| (b instanceof net.minecraft.world.level.block.EntityBlock && !(b instanceof Vases2.Vaso) && !(b instanceof net.minecraft.world.level.block.SignBlock)
 						&& !(b instanceof net.minecraft.world.level.block.DecoratedPotBlock))) adatto = false;
 			if (!adatto) continue;
-			for (var c : e.getValue().entrySet()) metti(resto, c.getKey(), c.getValue());
+			for (var c : e.getValue().entrySet()) placeIfFree(resto, c.getKey(), c.getValue());
 			// il blocco base senza colore (terracotta, mattoni, mattoni di fango, candela, vaso_agricolo...)
 			String nomeBase = resto.endsWith("#") ? resto.substring(0, resto.length() - 1) : resto;
 			for (String ns : new String[] {"minecraft", "riccos"}) {
@@ -226,7 +226,7 @@ public final class Mud {
 		base(Blocks.DECORATED_POT, "vaso#");
 	}
 
-	static void metti(String fam, String colore, Block b) {
+	static void placeIfFree(String fam, String colore, Block b) {
 		if (b == null || b == Blocks.AIR) return;
 		TABELLA.computeIfAbsent(fam, k -> new HashMap<>()).put(colore, b);
 		FAMIGLIA.put(b, fam);

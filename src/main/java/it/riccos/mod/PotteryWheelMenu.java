@@ -80,10 +80,10 @@ public class PotteryWheelMenu extends ItemCombinerMenu {
 
 	@Override
 	public void createResult() {
-		resultSlots.setItem(0, calcola());
+		resultSlots.setItem(0, compute());
 	}
 
-	private ItemStack calcola() {
+	private ItemStack compute() {
 		ItemStack vaso = inputSlots.getItem(VASO);
 		if (vaso.isEmpty()) return ItemStack.EMPTY;
 		ItemStack col = inputSlots.getItem(COLORE);
@@ -119,7 +119,7 @@ public class PotteryWheelMenu extends ItemCombinerMenu {
 			faccia(inputSlots.getItem(S), vecchie.front()));
 
 		ItemStack out = vaso.transmuteCopy(dest, 1);
-		out.set(DataComponents.POT_DECORATIONS, Vases.pulisci(nuove));
+		out.set(DataComponents.POT_DECORATIONS, Vases.clean(nuove));
 		return out;
 	}
 

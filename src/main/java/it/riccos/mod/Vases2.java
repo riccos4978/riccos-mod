@@ -143,7 +143,7 @@ public final class Vases2 {
 						be.piante.add(st.copyWithCount(1));
 						if (!player.isCreative()) st.shrink(1);
 						level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
-						be.aggiorna();
+						be.refresh();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -175,7 +175,7 @@ public final class Vases2 {
 						be.piante.add(st.copyWithCount(1));
 						if (!player.isCreative()) st.shrink(1);
 						level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
-						be.aggiorna();
+						be.refresh();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -185,7 +185,7 @@ public final class Vases2 {
 						be.eta = Math.min(be.coltura().getMaxAge(), be.eta + 2 + level.getRandom().nextInt(2));
 						if (!player.isCreative()) st.shrink(1);
 						level.levelEvent(1505, pos, 15);
-						be.aggiorna();
+						be.refresh();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -195,7 +195,7 @@ public final class Vases2 {
 					be.eta = 0;
 					if (!player.isCreative()) st.shrink(1);
 					level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
-					be.aggiorna();
+					be.refresh();
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -204,7 +204,7 @@ public final class Vases2 {
 				be.piante.add(st.copyWithCount(1));
 				if (!player.isCreative()) st.shrink(1);
 				level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -226,7 +226,7 @@ public final class Vases2 {
 					ItemStack f = be.piante.remove(be.piante.size() - 1);
 					if (!player.getInventory().add(f)) Block.popResource(level, pos, f);
 				}
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -287,11 +287,11 @@ public final class Vases2 {
 			// circa come una coltura su terra arata bagnata
 			if (level.getRandom().nextInt(1200) == 0) {
 				be.eta++;
-				be.aggiorna();
+				be.refresh();
 			}
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -331,7 +331,7 @@ public final class Vases2 {
 		}
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 		Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n))).useBlockDescriptionPrefix()));
 		return b;
@@ -341,16 +341,16 @@ public final class Vases2 {
 		return BlockBehaviour.Properties.ofFullCopy(base).noOcclusion().strength(0.6F).setId(ResourceKey.create(Registries.BLOCK, id(n)));
 	}
 
-	public static void registra() {
+	public static void register() {
 		for (String tipo : new String[] {"vaso_agricolo", "fioriera"}) {
 			boolean agr = tipo.equals("vaso_agricolo");
-			BLOCCHI.add(blocco(tipo, new Vaso(pr(tipo, Blocks.TERRACOTTA), agr)));
+			BLOCCHI.add(registerBlock(tipo, new Vaso(pr(tipo, Blocks.TERRACOTTA), agr)));
 			for (DyeColor dc : DyeColor.values()) {
 				String n = tipo + "_" + dc.getSerializedName();
-				BLOCCHI.add(blocco(n, new Vaso(pr(n, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(dc.getSerializedName() + "_terracotta"))), agr)));
+				BLOCCHI.add(registerBlock(n, new Vaso(pr(n, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(dc.getSerializedName() + "_terracotta"))), agr)));
 			}
 			// crudo: argilla da cuocere nel forno da vasaio
-			blocco(tipo + "_crudo", new Vaso(pr(tipo + "_crudo", Blocks.CLAY), agr) {
+			registerBlock(tipo + "_crudo", new Vaso(pr(tipo + "_crudo", Blocks.CLAY), agr) {
 				@Override
 				public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
 					return null;
@@ -367,7 +367,7 @@ public final class Vases2 {
 				}
 			});
 		}
-		blocco("vaso_fiori_crudo", new Block(pr("vaso_fiori_crudo", Blocks.CLAY).instabreak()) {
+		registerBlock("vaso_fiori_crudo", new Block(pr("vaso_fiori_crudo", Blocks.CLAY).instabreak()) {
 			private static final VoxelShape FORMA = box(5, 0, 5, 11, 6, 11);
 
 			@Override

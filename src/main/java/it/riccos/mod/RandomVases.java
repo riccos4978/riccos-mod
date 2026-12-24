@@ -39,7 +39,7 @@ public class RandomVases implements StructureProcessor {
 		this.colorati = colorati;
 	}
 
-	public static void registra() {
+	public static void register() {
 		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, Names.id("vasi_casuali"), CODEC);
 	}
 
@@ -48,10 +48,10 @@ public class RandomVases implements StructureProcessor {
 	}
 
 	/** Famiglia del vaso: 0 decorato, 1 agricolo, 2 fioriera, 3 da fiori; -1 se non è un vaso. */
-	static int famiglia(Block blocco) {
-		Identifier id = BuiltInRegistries.BLOCK.getKey(blocco);
+	static int famiglia(Block registerBlock) {
+		Identifier id = BuiltInRegistries.BLOCK.getKey(registerBlock);
 		String p = Names.percorso(id);
-		if (blocco == Blocks.DECORATED_POT || blocco == Blocks.FLOWER_POT) return blocco == Blocks.FLOWER_POT ? 3 : 0;
+		if (registerBlock == Blocks.DECORATED_POT || registerBlock == Blocks.FLOWER_POT) return registerBlock == Blocks.FLOWER_POT ? 3 : 0;
 		if (!id.getNamespace().equals("riccos")) return -1;
 		if (p.equals("vaso_crudo")) return 0;
 		if (p.equals("vaso_fiori_crudo")) return 3;
@@ -61,17 +61,17 @@ public class RandomVases implements StructureProcessor {
 		return -1;
 	}
 
-	static boolean crudo(Block blocco) {
-		return Names.percorso(BuiltInRegistries.BLOCK.getKey(blocco)).endsWith("_crudo");
+	static boolean crudo(Block registerBlock) {
+		return Names.percorso(BuiltInRegistries.BLOCK.getKey(registerBlock)).endsWith("_crudo");
 	}
 
 	@Override
 	public StructureBlockInfo processBlock(LevelReader level, BlockPos origine, BlockPos centro, BlockPos posOriginale, StructureBlockInfo info, StructurePlaceSettings settings) {
-		Block blocco = info.state().getBlock();
-		int fam = famiglia(blocco);
+		Block registerBlock = info.state().getBlock();
+		int fam = famiglia(registerBlock);
 		if (fam < 0) return info;
 		RandomSource r = settings.getRandom(info.pos());
-		boolean eraCrudo = crudo(blocco);
+		boolean eraCrudo = crudo(registerBlock);
 		boolean diventaCrudo = eraCrudo ? r.nextFloat() < crudiCrudi : r.nextFloat() >= cottiCotti;
 		String colore = r.nextFloat() < colorati ? COLORI[r.nextInt(COLORI.length)] : null;
 		BlockState nuovo;
@@ -91,7 +91,7 @@ public class RandomVases implements StructureProcessor {
 			else nb = fam == 0 ? Blocks.DECORATED_POT : b("riccos", base);
 			nuovo = nb.withPropertiesOf(info.state());
 		}
-		if (nuovo.getBlock() == blocco && nuovo.equals(info.state())) return info;
+		if (nuovo.getBlock() == registerBlock && nuovo.equals(info.state())) return info;
 		return new StructureBlockInfo(info.pos(), nuovo, null);
 	}
 

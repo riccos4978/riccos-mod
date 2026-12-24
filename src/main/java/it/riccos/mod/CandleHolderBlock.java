@@ -65,7 +65,7 @@ public class CandleHolderBlock extends HorizontalDirectionalBlock {
 	}
 
 	/** Il blocco dietro (verso il muro) regge? */
-	public static boolean muroRegge(LevelReader level, BlockPos pos, Direction facing) {
+	public static boolean wallHolds(LevelReader level, BlockPos pos, Direction facing) {
 		BlockPos dietro = pos.relative(facing.getOpposite());
 		return level.getBlockState(dietro).isFaceSturdy(level, dietro, facing);
 	}

@@ -149,7 +149,7 @@ public final class Flowers {
 			BlockState s = super.getStateForPlacement(c);
 			BlockState prima = c.getLevel().getBlockState(c.getClickedPos());
 			if (s == null || prima.is(this)) return s;
-			return s.setValue(Nature2.Sassi.VARIANTE, SmallPiles.varianteDi(c.getClickedPos()));
+			return s.setValue(Nature2.Sassi.VARIANTE, SmallPiles.variantOf(c.getClickedPos()));
 		}
 	}
 
@@ -221,11 +221,11 @@ public final class Flowers {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		return Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 	}
 
-	static Item oggetto(String n, Item i) {
+	static Item registerItem(String n, Item i) {
 		return Registry.register(BuiltInRegistries.ITEM, id(n), i);
 	}
 
@@ -234,13 +234,13 @@ public final class Flowers {
 	}
 
 	@SafeVarargs
-	private static void genera(String n, ResourceKey<Biome>... biomi) {
+	private static void generateGeode(String n, ResourceKey<Biome>... biomi) {
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(biomi), GenerationStep.Decoration.VEGETAL_DECORATION, pf(n));
 	}
 
 	public static final String[] TAPPETI = {"fiori_azzurri", "fiori_viola", "fiori_arancioni", "fiori_magenta", "fiori_rossi"};
 
-	public static void registra() {
+	public static void register() {
 		// farina d'ossa sui fiori piccoli vanilla: ne fanno cadere uno uguale, come i fiori della mod
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((pl, l, h, hit) -> {
 			var st = pl.getItemInHand(h);
@@ -254,74 +254,74 @@ public final class Flowers {
 			}
 			return net.minecraft.world.InteractionResult.SUCCESS;
 		});
-		Block lav = blocco("lavanda", new FioreBonemeal(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
-		oggetto("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
+		Block lav = registerBlock("lavanda", new FioreBonemeal(MobEffects.SPEED, 5, pr("lavanda", Blocks.ALLIUM)));
+		registerItem("lavanda", new BlockItem(lav, ip("lavanda").useBlockDescriptionPrefix()));
 		// lavanda alta: fiore di due blocchi, col farina d'ossa ne fa cadere un'altra (come i fiori alti vanilla)
-		Block lavAlta = blocco("lavanda_alta", new net.minecraft.world.level.block.TallFlowerBlock(pr("lavanda_alta", Blocks.LILAC)));
-		oggetto("lavanda_alta", new DoubleHighBlockItem(lavAlta, ip("lavanda_alta").useBlockDescriptionPrefix()));
-		Block ste = blocco("stella_alpina", new FioreBonemeal(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
-		oggetto("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
-		Block tifa = blocco("tifa", new Tifa(pr("tifa", Blocks.PEONY)));
-		oggetto("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
-		Block nin = blocco("ninfea_fiorita", new NinfeaFiorita(pr("ninfea_fiorita", Blocks.LILY_PAD)));
-		oggetto("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
-		Block gli = blocco("glicine", new Glicine(pr("glicine", Blocks.VINE)));
-		oggetto("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
+		Block lavAlta = registerBlock("lavanda_alta", new net.minecraft.world.level.block.TallFlowerBlock(pr("lavanda_alta", Blocks.LILAC)));
+		registerItem("lavanda_alta", new DoubleHighBlockItem(lavAlta, ip("lavanda_alta").useBlockDescriptionPrefix()));
+		Block ste = registerBlock("stella_alpina", new FioreBonemeal(MobEffects.RESISTANCE, 5, pr("stella_alpina", Blocks.OXEYE_DAISY)));
+		registerItem("stella_alpina", new BlockItem(ste, ip("stella_alpina").useBlockDescriptionPrefix()));
+		Block tifa = registerBlock("tifa", new Tifa(pr("tifa", Blocks.PEONY)));
+		registerItem("tifa", new DoubleHighBlockItem(tifa, ip("tifa").useBlockDescriptionPrefix()));
+		Block nin = registerBlock("ninfea_fiorita", new NinfeaFiorita(pr("ninfea_fiorita", Blocks.LILY_PAD)));
+		registerItem("ninfea_fiorita", new PlaceOnFluidBlockItem(nin, ip("ninfea_fiorita").useBlockDescriptionPrefix()));
+		Block gli = registerBlock("glicine", new Glicine(pr("glicine", Blocks.VINE)));
+		registerItem("baccello_glicine", new BlockItem(gli, ip("baccello_glicine").useItemDescriptionPrefix()));
 		// fiori del deserto (crescono sulla sabbia) e orchidee colorate
 		// fiore di cipolla: l'allium vanilla di una volta, si ottiene rompendo la cipolla selvatica
-		Block cip = blocco("onion_flower", new FioreBonemeal(MobEffects.FIRE_RESISTANCE, 4, pr("onion_flower", Blocks.ALLIUM)));
-		oggetto("onion_flower", new BlockItem(cip, ip("onion_flower").useBlockDescriptionPrefix()));
+		Block cip = registerBlock("onion_flower", new FioreBonemeal(MobEffects.FIRE_RESISTANCE, 4, pr("onion_flower", Blocks.ALLIUM)));
+		registerItem("onion_flower", new BlockItem(cip, ip("onion_flower").useBlockDescriptionPrefix()));
 		java.util.List<Block> vasabili = new java.util.ArrayList<>(java.util.List.of(lav, ste, cip));
 		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco"}) {
-			Block b = blocco(n, new FioreDeserto(MobEffects.FIRE_RESISTANCE, 4, pr(n, Blocks.AZURE_BLUET)));
-			oggetto(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+			Block b = registerBlock(n, new FioreDeserto(MobEffects.FIRE_RESISTANCE, 4, pr(n, Blocks.AZURE_BLUET)));
+			registerItem(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 			vasabili.add(b);
 		}
 		for (String n : new String[] {"yellow_orchid", "pink_orchid", "white_orchid"}) {
-			Block b = blocco(n, new FioreBonemeal(MobEffects.SATURATION, 0.35F, pr(n, Blocks.BLUE_ORCHID)));
-			oggetto(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
+			Block b = registerBlock(n, new FioreBonemeal(MobEffects.SATURATION, 0.35F, pr(n, Blocks.BLUE_ORCHID)));
+			registerItem(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 			vasabili.add(b);
 		}
-		Block cactusGiallo = blocco("yellow_cactus_flower", new net.minecraft.world.level.block.CactusFlowerBlock(pr("yellow_cactus_flower", Blocks.CACTUS_FLOWER)));
-		oggetto("yellow_cactus_flower", new BlockItem(cactusGiallo, ip("yellow_cactus_flower").useBlockDescriptionPrefix()));
+		Block cactusGiallo = registerBlock("yellow_cactus_flower", new net.minecraft.world.level.block.CactusFlowerBlock(pr("yellow_cactus_flower", Blocks.CACTUS_FLOWER)));
+		registerItem("yellow_cactus_flower", new BlockItem(cactusGiallo, ip("yellow_cactus_flower").useBlockDescriptionPrefix()));
 		for (Block f : vasabili) {
 			String n = "potted_" + Names.percorso(BuiltInRegistries.BLOCK.getKey(f));
-			blocco(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
+			registerBlock(n, new net.minecraft.world.level.block.FlowerPotBlock(f, pr(n, Blocks.POTTED_POPPY)));
 		}
 		for (String t : TAPPETI) {
-			Block b = blocco(t, new TappetoFiori(pr(t, Blocks.WILDFLOWERS)));
-			oggetto(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
+			Block b = registerBlock(t, new TappetoFiori(pr(t, Blocks.WILDFLOWERS)));
+			registerItem(t, new BlockItem(b, ip(t).useBlockDescriptionPrefix()));
 		}
 
 		// la lavanda adesso nasce solo nei campi di lavanda (bioma con TerraBlender)
-		genera("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
-		genera("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
+		generateGeode("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+		generateGeode("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
 		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco", "yellow_cactus_flower"})
-			genera("patch_" + n, Biomes.DESERT);
-		genera("patch_yellow_orchid", Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
-		genera("patch_pink_orchid", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP);
-		genera("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
-		genera("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
-		genera("patch_fiori_magenta", Biomes.MEADOW);
+			generateGeode("patch_" + n, Biomes.DESERT);
+		generateGeode("patch_yellow_orchid", Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+		generateGeode("patch_pink_orchid", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP);
+		generateGeode("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
+		generateGeode("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+		generateGeode("patch_fiori_magenta", Biomes.MEADOW);
 		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("olive_grove"));
-		genera("patch_fiori_rossi", Biomes.FOREST, uliveto);
+		generateGeode("patch_fiori_rossi", Biomes.FOREST, uliveto);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),
 			GenerationStep.Decoration.UNDERGROUND_ORES, pf("argilla_extra"));
 		// Colture selvatiche di Farmer's Delight (MIT): barbabietola, carota, patata, cipolla, pomodoro (cavolo tolto).
 		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes", "wild_cabbages"}) {
-			Block b = blocco(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));
-			oggetto(c, new BlockItem(b, ip(c).useBlockDescriptionPrefix()));
+			Block b = registerBlock(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));
+			registerItem(c, new BlockItem(b, ip(c).useBlockDescriptionPrefix()));
 		}
-		genera("patch_wild_beetroots", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA);
-		genera("patch_wild_carrots", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.PLAINS);
-		genera("patch_wild_potatoes", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST);
-		genera("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
-		genera("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
-		genera("patch_wild_cabbages", Biomes.TAIGA, Biomes.MEADOW, Biomes.FOREST);
+		generateGeode("patch_wild_beetroots", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA);
+		generateGeode("patch_wild_carrots", Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.PLAINS);
+		generateGeode("patch_wild_potatoes", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST);
+		generateGeode("patch_wild_onions", Biomes.PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
+		generateGeode("patch_wild_tomatoes", Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, uliveto);
+		generateGeode("patch_wild_cabbages", Biomes.TAIGA, Biomes.MEADOW, Biomes.FOREST);
 		// Riso selvatico di Farmer's Delight: come la tifa, cresce in acqua.
-		Block riso = blocco("wild_rice", new Tifa(pr("wild_rice", Blocks.PEONY)));
-		oggetto("wild_rice", new DoubleHighBlockItem(riso, ip("wild_rice").useBlockDescriptionPrefix()));
-		genera("patch_wild_rice", Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+		Block riso = registerBlock("wild_rice", new Tifa(pr("wild_rice", Blocks.PEONY)));
+		registerItem("wild_rice", new DoubleHighBlockItem(riso, ip("wild_rice").useBlockDescriptionPrefix()));
+		generateGeode("patch_wild_rice", Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
 	}
 }

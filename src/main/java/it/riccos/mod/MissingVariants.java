@@ -45,7 +45,7 @@ public final class MissingVariants {
 	private MissingVariants() {
 	}
 
-	private static void blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
+	private static void registerBlock(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
 		Identifier i = Names.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, i))));
 		dest.add(Registry.register(BuiltInRegistries.ITEM, i,
@@ -56,22 +56,22 @@ public final class MissingVariants {
 		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(nome));
 	}
 
-	public static void registra() {
+	public static void register() {
 		List<String> terr = new ArrayList<>(List.of("terracotta"));
 		for (String c : COLORI) terr.add(c + "_terracotta");
 		for (String t : terr) {
 			Block base = vanilla(t);
-			blocco(t + "_stairs", p -> new StairBlock(base.defaultBlockState(), p) {}, base);
-			blocco(t + "_slab", SlabBlock::new, base);
-			blocco(t + "_wall", WallBlock::new, base);
+			registerBlock(t + "_stairs", p -> new StairBlock(base.defaultBlockState(), p) {}, base);
+			registerBlock(t + "_slab", SlabBlock::new, base);
+			registerBlock(t + "_wall", WallBlock::new, base);
 		}
-		for (String c : COLORI) blocco(c + "_concrete_wall", WallBlock::new, vanilla(c + "_concrete"));
+		for (String c : COLORI) registerBlock(c + "_concrete_wall", WallBlock::new, vanilla(c + "_concrete"));
 		dest = MANC;
 		for (String[] v : MANCANTI) {
 			Block base = vanilla(v[0]);
-			if (v[2].contains("t")) blocco(v[1] + "_stairs", p -> new StairBlock(base.defaultBlockState(), p) {}, base);
-			if (v[2].contains("s")) blocco(v[1] + "_slab", SlabBlock::new, base);
-			if (v[2].contains("w")) blocco(v[1] + "_wall", WallBlock::new, base);
+			if (v[2].contains("t")) registerBlock(v[1] + "_stairs", p -> new StairBlock(base.defaultBlockState(), p) {}, base);
+			if (v[2].contains("s")) registerBlock(v[1] + "_slab", SlabBlock::new, base);
+			if (v[2].contains("w")) registerBlock(v[1] + "_wall", WallBlock::new, base);
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> MANC.forEach(out::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COLORED_BLOCKS).register(out -> TAB.forEach(out::accept));

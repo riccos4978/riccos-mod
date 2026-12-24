@@ -35,7 +35,7 @@ public final class NewTrees {
 			asse.putIfAbsent(p, a);
 		}
 
-		void foglia(int x, int y, int z) {
+		void leaf(int x, int y, int z) {
 			v.putIfAbsent(new BlockPos(x, y, z), 'F');
 		}
 
@@ -61,7 +61,7 @@ public final class NewTrees {
 			}
 		}
 
-		void curva(int[]... pts) {
+		void curvePath(int[]... pts) {
 			for (int i = 0; i + 1 < pts.length; i++) linea(pts[i], pts[i + 1]);
 		}
 
@@ -83,19 +83,19 @@ public final class NewTrees {
 
 
 
-		void disco(int cx, int cy, int cz, int rag) {
+		void disc(int cx, int cy, int cz, int rag) {
 			for (int x = -rag; x <= rag; x++)
 				for (int z = -rag; z <= rag; z++)
-					if (x * x + z * z <= rag * rag + 0.5) foglia(cx + x, cy, cz + z);
-			for (int[] d : new int[][] {{rag, 0}, {-rag, 0}, {0, rag}, {0, -rag}}) foglia(cx + d[0], cy - 1, cz + d[1]);
+					if (x * x + z * z <= rag * rag + 0.5) leaf(cx + x, cy, cz + z);
+			for (int[] d : new int[][] {{rag, 0}, {-rag, 0}, {0, rag}, {0, -rag}}) leaf(cx + d[0], cy - 1, cz + d[1]);
 		}
 	}
 
 	// ---------------- forme disegnate e approvate: lette da data/riccos/alberi/<legno>_<n>.json ----------------
 	static final Map<String, java.util.List<Map<BlockPos, String>>> FORME = new HashMap<>();
 
-	static java.util.List<Map<BlockPos, String>> forme(String legno) {
-		return FORME.computeIfAbsent(legno, k -> {
+	static java.util.List<Map<BlockPos, String>> forme(String woodSet) {
+		return FORME.computeIfAbsent(woodSet, k -> {
 			java.util.List<Map<BlockPos, String>> l = new java.util.ArrayList<>();
 			for (int i = 0; ; i++) {
 				var in = NewTrees.class.getResourceAsStream("/data/riccos/alberi/" + k + "_" + i + ".json");
@@ -114,9 +114,9 @@ public final class NewTrees {
 	}
 
 	/** Una delle forme approvate, a caso: tronchi col loro asse, foglie ('F') e foglie fiorite ('G'). */
-	static Forma disegnata(String legno, long s) {
+	static Forma drawnShape(String woodSet, long s) {
 		Forma f = new Forma(s);
-		var l = forme(legno);
+		var l = forme(woodSet);
 		for (var e : l.get(f.r.nextInt(l.size())).entrySet()) {
 			BlockPos p = e.getKey(); String t = e.getValue();
 			if (t.startsWith("L")) f.log(p.getX(), p.getY(), p.getZ(), t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
@@ -129,23 +129,23 @@ public final class NewTrees {
 
 
 
-	static void cappello(Forma f, int[] t, int r, int pendenti) {
-		cappello(f, t, r, pendenti, 2, 4);
+	static void mushroomCap(Forma f, int[] t, int r, int pendenti) {
+		mushroomCap(f, t, r, pendenti, 2, 4);
 	}
 
-	static void cappello(Forma f, int[] t, int r, int pendenti, int lmin, int lmax) {
+	static void mushroomCap(Forma f, int[] t, int r, int pendenti, int lmin, int lmax) {
 		for (int x = -r; x <= r; x++)
 			for (int z = -r; z <= r; z++) {
 				double d = Math.sqrt(x * x + z * z);
 				if (d > r + 0.4) continue;
 				boolean bordo = d > r - 1;
-				for (int y = 0; y < (bordo ? 1 : 2); y++) f.foglia(t[0] + x, t[1] + 1 + y - (bordo ? 1 : 0), t[2] + z);
+				for (int y = 0; y < (bordo ? 1 : 2); y++) f.leaf(t[0] + x, t[1] + 1 + y - (bordo ? 1 : 0), t[2] + z);
 			}
 		for (int k = 0; k < pendenti; k++) {
 			double a = f.u(0, 6.28);
 			int x = t[0] + (int) Math.round(Math.cos(a) * r), z = t[2] + (int) Math.round(Math.sin(a) * r);
 			int l = lmin + f.r.nextInt(lmax - lmin + 1);
-			for (int y = 0; y < l; y++) f.foglia(x, t[1] - 1 - y, z);
+			for (int y = 0; y < l; y++) f.leaf(x, t[1] - 1 - y, z);
 		}
 	}
 
@@ -154,31 +154,31 @@ public final class NewTrees {
 		switch (f.r.nextInt(4)) {
 			case 0 -> { // fungo delle anime: gambo curvo e cappello a cupola, con i filamenti che pendono
 				int[] t = {1, 8, 1};
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {1, 5, 0}, t);
-				cappello(f, t, 3, 6);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {1, 5, 0}, t);
+				mushroomCap(f, t, 3, 6);
 			}
 			case 1 -> { // fungo doppio: due gambi dalla stessa base, due cappelli
 				int[] a = {-2, 7, -1}, b = {2, 9, 1};
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 2, 0}, new int[] {-1, 4, 0}, a);
-				f.curva(new int[] {0, 0, 0}, new int[] {1, 3, 0}, new int[] {2, 5, 1}, b);
-				cappello(f, a, 3, 4);
-				cappello(f, b, 2, 4);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {0, 2, 0}, new int[] {-1, 4, 0}, a);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {1, 3, 0}, new int[] {2, 5, 1}, b);
+				mushroomCap(f, a, 3, 4);
+				mushroomCap(f, b, 2, 4);
 			}
 			case 2 -> { // fungo a due piani: cappellino a metà del gambo e cappello grande in cima
 				int[] t = {1, 11, 1};
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 4, 0}, new int[] {1, 7, 0}, t);
-				cappello(f, new int[] {0, 5, 0}, 2, 3, 1, 2);
-				cappello(f, t, 3, 6, 2, 4);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {0, 4, 0}, new int[] {1, 7, 0}, t);
+				mushroomCap(f, new int[] {0, 5, 0}, 2, 3, 1, 2);
+				mushroomCap(f, t, 3, 6, 2, 4);
 			}
 			default -> { // fungo piangente: dal cappello ricadono ciocche lunghe e rade
 				int[] t = {-1, 9, -1};
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {-1, 6, 0}, t);
-				cappello(f, t, 3, 0);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {0, 3, 0}, new int[] {-1, 6, 0}, t);
+				mushroomCap(f, t, 3, 0);
 				for (int a = 0; a < 9; a++) {
 					double ang = a / 9.0 * 6.28;
 					int x = t[0] + (int) Math.round(Math.cos(ang) * 3.3), z = t[2] + (int) Math.round(Math.sin(ang) * 3.3);
 					int l = 3 + f.r.nextInt(5);
-					for (int y = 0; y < l; y++) f.foglia(x, t[1] - y, z);
+					for (int y = 0; y < l; y++) f.leaf(x, t[1] - y, z);
 				}
 			}
 		}
@@ -190,34 +190,34 @@ public final class NewTrees {
 		switch (f.r.nextInt(4)) {
 			case 0 -> {
 				f.tronco(0, 0, 13, 0);
-				f.disco(0, 5, 0, 4); f.disco(0, 9, 0, 3); f.disco(0, 13, 0, 2); f.foglia(0, 14, 0);
+				f.disc(0, 5, 0, 4); f.disc(0, 9, 0, 3); f.disc(0, 13, 0, 2); f.leaf(0, 14, 0);
 			}
 			case 1 -> {
 				f.tronco(0, 0, 9, 0);
-				f.disco(0, 5, 0, 4); f.disco(0, 9, 0, 3); f.foglia(0, 10, 0);
+				f.disc(0, 5, 0, 4); f.disc(0, 9, 0, 3); f.leaf(0, 10, 0);
 			}
 			case 2 -> {
 				f.tronco(0, 0, 16, 0);
-				f.disco(0, 5, 0, 4); f.disco(0, 9, 0, 3); f.disco(0, 12, 0, 3); f.disco(0, 16, 0, 2); f.foglia(0, 17, 0);
+				f.disc(0, 5, 0, 4); f.disc(0, 9, 0, 3); f.disc(0, 12, 0, 3); f.disc(0, 16, 0, 2); f.leaf(0, 17, 0);
 			}
 			default -> {
-				f.curva(new int[] {0, 0, 0}, new int[] {0, 4, 0}, new int[] {1, 7, 0}, new int[] {2, 10, 1}, new int[] {2, 13, 1});
-				f.disco(0, 5, 0, 4); f.disco(1, 9, 0, 3); f.disco(2, 13, 1, 2); f.foglia(2, 14, 1);
+				f.curvePath(new int[] {0, 0, 0}, new int[] {0, 4, 0}, new int[] {1, 7, 0}, new int[] {2, 10, 1}, new int[] {2, 13, 1});
+				f.disc(0, 5, 0, 4); f.disc(1, 9, 0, 3); f.disc(2, 13, 1, 2); f.leaf(2, 14, 1);
 			}
 		}
 		return f;
 	}
 
 	// ---------------- piazzamento ----------------
-	static boolean libero(WorldGenLevel l, BlockPos p) {
+	static boolean isFree(WorldGenLevel l, BlockPos p) {
 		BlockState s = l.getBlockState(p);
 		return s.isAir() || s.canBeReplaced() || s.getBlock() instanceof LeavesBlock || s.getBlock() instanceof net.minecraft.world.level.block.SaplingBlock;
 	}
 
-	static boolean piazza(WorldGenLevel l, BlockPos o, Forma f, String legno) {
-		Block log = BuiltInRegistries.BLOCK.getValue(Names.id(legno + "_log"));
-		Block foglie = BuiltInRegistries.BLOCK.getValue(Names.id(legno + "_leaves"));
-		Block fiorite = BuiltInRegistries.BLOCK.getOptional(Names.id(legno + "_flowering_leaves")).orElse(foglie);
+	static boolean placeShape(WorldGenLevel l, BlockPos o, Forma f, String woodSet) {
+		Block log = BuiltInRegistries.BLOCK.getValue(Names.id(woodSet + "_log"));
+		Block foglie = BuiltInRegistries.BLOCK.getValue(Names.id(woodSet + "_leaves"));
+		Block fiorite = BuiltInRegistries.BLOCK.getOptional(Names.id(woodSet + "_flowering_leaves")).orElse(foglie);
 		int giro = f.r.nextInt(4);
 		Map<BlockPos, Character> m = new HashMap<>();
 		Map<BlockPos, Direction.Axis> ax = new HashMap<>();
@@ -231,9 +231,9 @@ public final class NewTrees {
 			if (giro % 2 == 1 && a != Direction.Axis.Y) a = a == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
 			ax.put(q, a);
 		}
-		boolean largo = legno.equals("baobab");
+		boolean largo = woodSet.equals("baobab");
 		for (var e : m.entrySet()) {
-			if (e.getValue() != 'L' || e.getKey().equals(o) || libero(l, e.getKey())) continue;
+			if (e.getValue() != 'L' || e.getKey().equals(o) || isFree(l, e.getKey())) continue;
 			BlockState c = l.getBlockState(e.getKey());
 			if (largo && e.getKey().getY() <= o.getY() + 2 && (c.is(net.minecraft.tags.BlockTags.DIRT) || c.is(net.minecraft.tags.BlockTags.SAND) || c.is(net.minecraft.tags.BlockTags.TERRACOTTA))) continue;
 			return false;
@@ -257,9 +257,9 @@ public final class NewTrees {
 				l.setBlock(p, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ax.get(p)), 3);
 				// radici: sotto la base del baobab il tronco scende finché trova terra (niente tronco sospeso sui pendii)
 				if (largo && p.getY() == o.getY())
-					for (int k = 1; k <= 5 && libero(l, p.below(k)); k++) l.setBlock(p.below(k), log.defaultBlockState(), 3);
+					for (int k = 1; k <= 5 && isFree(l, p.below(k)); k++) l.setBlock(p.below(k), log.defaultBlockState(), 3);
 			}
-			else if (dist.containsKey(p) && libero(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))
+			else if (dist.containsKey(p) && isFree(l, p) && !(l.getBlockState(p).getBlock() instanceof LeavesBlock && l.getBlockState(p).getBlock() != foglie && l.getBlockState(p).getBlock() != fiorite))
 				l.setBlock(p, (e.getValue() == 'G' ? fiorite : foglie).defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
 		if (largo) {   // qualche frutto appeso sotto la cupola
@@ -271,23 +271,23 @@ public final class NewTrees {
 		return true;
 	}
 
-	public static void registra() {
+	public static void register() {
 		// terreno dell'End: pietra dell'End coperta da uno strato blu notte e viola, come il nylium del Nether
-		Mud.blocco("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
+		Mud.registerBlock("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
 		// foglie fiorite del palo verde: in mezzo a quelle verdi, a macchie
 		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(Names.id("palo_verde_leaves"));
-		Block fiorite = Flowers.blocco("palo_verde_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
+		Block fiorite = Flowers.registerBlock("palo_verde_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
 			net.minecraft.core.particles.ColorParticleOption.create(net.minecraft.core.particles.ParticleTypes.TINTED_LEAVES, 0xFFE8C640), java.util.Optional.empty(),
 			Flowers.pr("palo_verde_flowering_leaves", pvFoglie)));
-		Flowers.oggetto("palo_verde_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Flowers.ip("palo_verde_flowering_leaves").useBlockDescriptionPrefix()));
+		Flowers.registerItem("palo_verde_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Flowers.ip("palo_verde_flowering_leaves").useBlockDescriptionPrefix()));
 		((net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE).setFlammable(fiorite, 30, 60);
 		// le forme sono quelle disegnate e approvate (anteprime in tools/alberi)
-		Nature2.feature("albero_baobab", (l, r, o) -> piazza(l, o, disegnata("baobab", r.nextLong()), "baobab"));
-		Nature2.feature("albero_jacaranda", (l, r, o) -> piazza(l, o, disegnata("jacaranda", r.nextLong()), "jacaranda"));
-		Nature2.feature("albero_beech", (l, r, o) -> piazza(l, o, disegnata("beech", r.nextLong()), "beech"));
-		Nature2.feature("albero_palo_verde", (l, r, o) -> piazza(l, o, disegnata("palo_verde", r.nextLong()), "palo_verde"));
-		Nature2.feature("albero_spirit", (l, r, o) -> piazza(l, o, anime(r.nextLong()), "spirit"));
-		Nature2.feature("albero_void", (l, r, o) -> piazza(l, o, pagoda(r.nextLong()), "void"));
+		Nature2.feature("albero_baobab", (l, r, o) -> placeShape(l, o, drawnShape("baobab", r.nextLong()), "baobab"));
+		Nature2.feature("albero_jacaranda", (l, r, o) -> placeShape(l, o, drawnShape("jacaranda", r.nextLong()), "jacaranda"));
+		Nature2.feature("albero_beech", (l, r, o) -> placeShape(l, o, drawnShape("beech", r.nextLong()), "beech"));
+		Nature2.feature("albero_palo_verde", (l, r, o) -> placeShape(l, o, drawnShape("palo_verde", r.nextLong()), "palo_verde"));
+		Nature2.feature("albero_spirit", (l, r, o) -> placeShape(l, o, anime(r.nextLong()), "spirit"));
+		Nature2.feature("albero_void", (l, r, o) -> placeShape(l, o, pagoda(r.nextLong()), "void"));
 		// strato di nylium dell'End: una chiazza irregolare sulla pietra dell'End scoperta
 		Nature2.feature("nylium_end", (l, r, o) -> {
 			Block ny = BuiltInRegistries.BLOCK.getValue(Names.id("void_nylium"));
@@ -320,19 +320,19 @@ public final class NewTrees {
 				if (!sotto) continue;
 				l.setBlock(p, fiori.defaultBlockState().setValue(net.minecraft.world.level.block.FlowerBedBlock.AMOUNT, 1 + r.nextInt(4))
 					.setValue(net.minecraft.world.level.block.FlowerBedBlock.FACING, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r))
-					.setValue(Nature2.Sassi.VARIANTE, SmallPiles.varianteDi(p)), 2);
+					.setValue(Nature2.Sassi.VARIANTE, SmallPiles.variantOf(p)), 2);
 				fatto = true;
 			}
 			return fatto;
 		});
 		// dove nascono
-		aggiungi("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
+		addTo("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
 			net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST));
-		aggiungi("faggi_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST,
+		addTo("faggi_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST,
 			net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST));
-		aggiungi("palo_verde_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
+		addTo("palo_verde_sparsi", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.DESERT)
 			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)));
-		aggiungi("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
+		addTo("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
 		// bosco delle anime nel Nether: il terreno diventa suolo e sabbia delle anime, poi crescono gli alberi
 		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("spirit_forest"));
 		Nature2.feature("suolo_anime", (l, r, o) -> {
@@ -357,7 +357,7 @@ public final class NewTrees {
 			Names.id("void_forest")), 1.0);
 	}
 
-	static void aggiungi(String n, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
+	static void addTo(String n, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(sel, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id(n)));
 	}

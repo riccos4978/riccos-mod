@@ -48,7 +48,7 @@ public abstract class LanternBlockMixin extends Block {
 	private void riccos$piazzaAMuro(BlockPlaceContext ctx, CallbackInfoReturnable<BlockState> cir) {
 		if (!it.riccos.mod.Config.lanterneAMuro) return;
 		Direction face = ctx.getClickedFace();
-		if (face.getAxis().isHorizontal() && CandleHolderBlock.muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
+		if (face.getAxis().isHorizontal() && CandleHolderBlock.wallHolds(ctx.getLevel(), ctx.getClickedPos(), face)) {
 			boolean acqua = ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER;
 			cir.setReturnValue(defaultBlockState().setValue(MURO, true).setValue(HORIZONTAL_FACING, face)
 				.setValue(LanternBlock.HANGING, false).setValue(BlockStateProperties.WATERLOGGED, acqua));
@@ -57,14 +57,14 @@ public abstract class LanternBlockMixin extends Block {
 
 	@Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
 	private void riccos$reggeMuro(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (state.getValue(MURO)) cir.setReturnValue(CandleHolderBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING)));
+		if (state.getValue(MURO)) cir.setReturnValue(CandleHolderBlock.wallHolds(level, pos, state.getValue(HORIZONTAL_FACING)));
 	}
 
 	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
 	private void riccos$cadeSenzaMuro(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
 			BlockPos nPos, BlockState nState, RandomSource random, CallbackInfoReturnable<BlockState> cir) {
 		if (state.getValue(MURO) && dir == state.getValue(HORIZONTAL_FACING).getOpposite()
-				&& !CandleHolderBlock.muroRegge(level, pos, state.getValue(HORIZONTAL_FACING))) {
+				&& !CandleHolderBlock.wallHolds(level, pos, state.getValue(HORIZONTAL_FACING))) {
 			cir.setReturnValue(Blocks.AIR.defaultBlockState());
 		}
 	}

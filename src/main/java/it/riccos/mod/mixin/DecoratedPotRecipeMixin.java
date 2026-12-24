@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(DecoratedPotRecipe.class)
 public abstract class DecoratedPotRecipeMixin {
 	@Inject(method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;", at = @At("RETURN"))
-	private void riccos$pulisci(CraftingInput input, CallbackInfoReturnable<ItemStack> cir) {
-		Vases.pulisci(cir.getReturnValue());
+	private void riccos$clean(CraftingInput input, CallbackInfoReturnable<ItemStack> cir) {
+		Vases.clean(cir.getReturnValue());
 	}
 }

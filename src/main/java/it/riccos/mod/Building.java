@@ -103,7 +103,7 @@ public final class Building {
 		}
 	}
 
-	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, List<Item> tab) {
+	private static Block registerBlock(String nome, Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p, List<Item> tab) {
 		Identifier i = Names.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(p.setId(ResourceKey.create(Registries.BLOCK, i))));
 		tab.add(Registry.register(BuiltInRegistries.ITEM, i,
@@ -111,7 +111,7 @@ public final class Building {
 		return b;
 	}
 
-	private static BlockBehaviour.Properties di(Block b) {
+	private static BlockBehaviour.Properties ingredient(Block b) {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
@@ -263,7 +263,7 @@ public final class Building {
 
 	/** Posizione dentro il gruppo: l'ordine delle voci scritte nel gruppo (coltelli dal più povero al più ricco, ecc.). */
 	static int posto(String[] g, String n) {
-		int k = gruppo(g, n);
+		int k = groupIndex(g, n);
 		if (k >= g.length) return 0;
 		// divide solo sulle | fuori dalle parentesi, così ogni voce resta un'espressione valida
 		java.util.List<String> voci = new java.util.ArrayList<>();
@@ -283,7 +283,7 @@ public final class Building {
 		return voci.size();
 	}
 
-	static int gruppo(String[] g, String n) {
+	static int groupIndex(String[] g, String n) {
 		for (int i = 0; i < g.length; i++) if (n.matches(g[i])) return i;
 		return g.length;
 	}
@@ -335,7 +335,7 @@ public final class Building {
 						};
 						boolean forme = true;
 						// ordine: gruppo, poi l'ordine delle voci scritte nel gruppo, poi materiale/forma/colore (mai alfabetico puro)
-						lista.sort(java.util.Comparator.comparingInt((Item i) -> gruppo(g, Names.percorso(BuiltInRegistries.ITEM.getKey(i))))
+						lista.sort(java.util.Comparator.comparingInt((Item i) -> groupIndex(g, Names.percorso(BuiltInRegistries.ITEM.getKey(i))))
 							.thenComparingInt(i -> posto(g, Names.percorso(BuiltInRegistries.ITEM.getKey(i))))
 							.thenComparing(i -> forme ? chiave(Names.percorso(BuiltInRegistries.ITEM.getKey(i))) : Names.percorso(BuiltInRegistries.ITEM.getKey(i))));
 						lista.forEach(out::accept);
@@ -353,18 +353,18 @@ public final class Building {
 		});
 	}
 
-	public static void registra() {
-		blocco("sabuulum_slate", Sablum::new, di(Blocks.SMOOTH_SANDSTONE), TAB);
-		blocco("terracotta_panels", Pannelli::new, di(Blocks.TERRACOTTA), TAB);
+	public static void register() {
+		registerBlock("sabuulum_slate", Sablum::new, ingredient(Blocks.SMOOTH_SANDSTONE), TAB);
+		registerBlock("terracotta_panels", Pannelli::new, ingredient(Blocks.TERRACOTTA), TAB);
 		for (String c : new String[] {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"})
-			blocco(c + "_terracotta_panels", Pannelli::new, di(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta"))), TAB);
-		Block paglia = blocco("thatch", Block::new, di(Blocks.HAY_BLOCK), TAB);
-		blocco("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, di(Blocks.HAY_BLOCK), TAB);
-		blocco("thatch_slab", SlabBlock::new, di(Blocks.HAY_BLOCK), TAB);
-		blocco("thatch_wall", WallBlock::new, di(Blocks.HAY_BLOCK), TAB);
-		FERRUGINOSA = blocco("ferruginous_dirt", Block::new, di(Blocks.DIRT), NAT);
-		blocco("clovers", Trifogli::new, di(Blocks.PINK_PETALS), NAT);
-		blocco("flowering_vines", RampicantiFioriti::new, di(Blocks.VINE), NAT);
+			registerBlock(c + "_terracotta_panels", Pannelli::new, ingredient(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta"))), TAB);
+		Block paglia = registerBlock("thatch", Block::new, ingredient(Blocks.HAY_BLOCK), TAB);
+		registerBlock("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, ingredient(Blocks.HAY_BLOCK), TAB);
+		registerBlock("thatch_slab", SlabBlock::new, ingredient(Blocks.HAY_BLOCK), TAB);
+		registerBlock("thatch_wall", WallBlock::new, ingredient(Blocks.HAY_BLOCK), TAB);
+		FERRUGINOSA = registerBlock("ferruginous_dirt", Block::new, ingredient(Blocks.DIRT), NAT);
+		registerBlock("clovers", Trifogli::new, ingredient(Blocks.PINK_PETALS), NAT);
+		registerBlock("flowering_vines", RampicantiFioriti::new, ingredient(Blocks.VINE), NAT);
 		FireBlock fuoco = (FireBlock) Blocks.FIRE;
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Names.id("thatch")), 60, 20);
 		fuoco.setFlammable(BuiltInRegistries.BLOCK.getValue(Names.id("thatch_stairs")), 60, 20);

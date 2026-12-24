@@ -33,8 +33,8 @@ public class HollowLogRenderer implements BlockEntityRenderer<HollowLogBlockEnti
 	@Override
 	public void extractRenderState(HollowLogBlockEntity be, Stato s, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay crumb) {
 		BlockEntityRenderState.extractBase(be, s, crumb);
-		if (be.blocco().isAir()) s.modello.clear();
-		else resolver.update(s.modello, be.blocco(), DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
+		if (be.registerBlock().isAir()) s.modello.clear();
+		else resolver.update(s.modello, be.registerBlock(), DisplayRenderer.BLOCK_DISPLAY_CONTEXT);
 	}
 
 	@Override

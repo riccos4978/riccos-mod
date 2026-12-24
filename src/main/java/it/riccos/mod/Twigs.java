@@ -73,7 +73,7 @@ public final class Twigs {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		var id = Mud.id("rametti");
 		RAMETTI = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.LEAF_LITTER)
 			.noCollision().noOcclusion().instabreak().setId(ResourceKey.create(Registries.BLOCK, id))));
@@ -92,7 +92,7 @@ public final class Twigs {
 				if (hit.getDirection() != Direction.UP) return InteractionResult.PASS;
 				p = p.above();
 				if (!l.getBlockState(p).canBeReplaced()) return InteractionResult.PASS;
-				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.fromYRot(pl.getYRot()).getOpposite()).setValue(Blocco.VARIANTE, SmallPiles.varianteDi(p));
+				nuovo = RAMETTI.defaultBlockState().setValue(Blocco.FACING, Direction.fromYRot(pl.getYRot()).getOpposite()).setValue(Blocco.VARIANTE, SmallPiles.variantOf(p));
 				if (!nuovo.canSurvive(l, p)) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {
@@ -104,7 +104,7 @@ public final class Twigs {
 		});
 
 		// generazione: pochi rametti nei boschi (molti meno dei sassi)
-		Nature2.feature("rametti", Twigs::piazza);
+		Nature2.feature("rametti", Twigs::placeShape);
 		var boschi = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_FOREST).or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_TAIGA))
 			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(BiomeTags.IS_JUNGLE));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(boschi,
@@ -117,7 +117,7 @@ public final class Twigs {
 			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, Names.id("rametti_radi")));
 	}
 
-	private static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean placeShape(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, o.offset(r.nextInt(8) - 4, 0, r.nextInt(8) - 4));
 		BlockState sotto = l.getBlockState(p.below());
 		if (!(sotto.is(net.minecraft.tags.BlockTags.DIRT) || sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL))) return false;

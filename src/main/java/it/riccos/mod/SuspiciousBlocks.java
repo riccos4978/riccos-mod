@@ -36,11 +36,11 @@ public final class SuspiciousBlocks {
 		}
 	}
 
-	public static void registra() {
-		Block end = Mud.blocco("suspicious_end_stone", p -> new Fermo(Blocks.END_STONE, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
-		Block terra = Mud.blocco("suspicious_dirt", p -> new Fermo(Blocks.DIRT, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
+	public static void register() {
+		Block end = Mud.registerBlock("suspicious_end_stone", p -> new Fermo(Blocks.END_STONE, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
+		Block terra = Mud.registerBlock("suspicious_dirt", p -> new Fermo(Blocks.DIRT, SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED, p), Blocks.SUSPICIOUS_GRAVEL);
 		// blocchi del gallinaccio gigante (per ora solo da costruire)
-		Mud.blocco("chanterelle_block", net.minecraft.world.level.block.HugeMushroomBlock::new, Blocks.BROWN_MUSHROOM_BLOCK);
+		Mud.registerBlock("chanterelle_block", net.minecraft.world.level.block.HugeMushroomBlock::new, Blocks.BROWN_MUSHROOM_BLOCK);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(end);
 		((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(terra);
 	}

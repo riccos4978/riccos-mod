@@ -83,7 +83,7 @@ public final class Kitchen {
 		}
 	}
 
-	static Predicate<ItemStack> di(Item... it) {
+	static Predicate<ItemStack> ingredient(Item... it) {
 		return new Ingr(it);
 	}
 
@@ -103,22 +103,22 @@ public final class Kitchen {
 	public static final Map<RicettaPentola, java.util.function.UnaryOperator<ItemStack>> RIFINITURA = new java.util.IdentityHashMap<>();
 
 	/** Trova quale slot usa ogni ingrediente (ogni slot una volta sola); null se non combacia. */
-	static int[] abbina(List<Predicate<ItemStack>> ingr, List<ItemStack> slot) {
+	static int[] match(List<Predicate<ItemStack>> ingr, List<ItemStack> slot) {
 		int pieni = 0;
 		for (ItemStack s : slot) if (!s.isEmpty()) pieni++;
 		if (pieni != ingr.size()) return null;
 		int[] uso = new int[ingr.size()];
 		boolean[] preso = new boolean[slot.size()];
-		return abbina(ingr, slot, 0, uso, preso) ? uso : null;
+		return match(ingr, slot, 0, uso, preso) ? uso : null;
 	}
 
-	private static boolean abbina(List<Predicate<ItemStack>> ingr, List<ItemStack> slot, int k, int[] uso, boolean[] preso) {
+	private static boolean match(List<Predicate<ItemStack>> ingr, List<ItemStack> slot, int k, int[] uso, boolean[] preso) {
 		if (k == ingr.size()) return true;
 		for (int i = 0; i < slot.size(); i++)
 			if (!preso[i] && !slot.get(i).isEmpty() && ingr.get(k).test(slot.get(i))) {
 				preso[i] = true;
 				uso[k] = i;
-				if (abbina(ingr, slot, k + 1, uso, preso)) return true;
+				if (match(ingr, slot, k + 1, uso, preso)) return true;
 				preso[i] = false;
 			}
 		return false;
@@ -245,7 +245,7 @@ public final class Kitchen {
 			RicettaPentola r = null;
 			int[] uso = null;
 			for (RicettaPentola rp : PENTOLA) {
-				uso = abbina(rp.ingr(), ing);
+				uso = match(rp.ingr(), ing);
 				if (uso != null) { r = rp; break; }
 			}
 			boolean cambiato = prima != (be.caldo == 1);
@@ -279,14 +279,14 @@ public final class Kitchen {
 				cambiato = true;
 			}
 			// il piatto pronto va nel risultato quando c'è il suo contenitore
-			ItemStack piatto = be.items.get(6);
-			if (!piatto.isEmpty()) {
-				Item cont = CONTENITORE.get(piatto.getItem());
+			ItemStack dish = be.items.get(6);
+			if (!dish.isEmpty()) {
+				Item cont = CONTENITORE.get(dish.getItem());
 				ItemStack c = be.items.get(7);
-				ItemStack uno = piatto.copyWithCount(1);
+				ItemStack uno = dish.copyWithCount(1);
 				if ((cont == null || c.is(cont)) && sta(be.items.get(8), uno)) {
 					if (cont != null) c.shrink(1);
-					piatto.shrink(1);
+					dish.shrink(1);
 					if (be.items.get(8).isEmpty()) be.items.set(8, uno);
 					else be.items.get(8).grow(1);
 					cambiato = true;
@@ -478,7 +478,7 @@ public final class Kitchen {
 		RicettaTagliere trova() {
 			List<ItemStack> l = new ArrayList<>();
 			for (int i = 0; i < 6; i++) l.add(griglia.getItem(i));
-			for (RicettaTagliere r : TAGLIERE) if (abbina(r.ingr(), l) != null) return r;
+			for (RicettaTagliere r : TAGLIERE) if (match(r.ingr(), l) != null) return r;
 			return null;
 		}
 
@@ -494,7 +494,7 @@ public final class Kitchen {
 			if (r == null) return;
 			List<ItemStack> l = new ArrayList<>();
 			for (int i = 0; i < 6; i++) l.add(griglia.getItem(i));
-			int[] uso = abbina(r.ingr(), l);
+			int[] uso = match(r.ingr(), l);
 			for (int u : uso) {
 				ItemStack st = griglia.getItem(u);
 				net.minecraft.world.item.ItemStackTemplate rt = st.getItem().getCraftingRemainder();
@@ -580,7 +580,7 @@ public final class Kitchen {
 	}
 
 	// ---------- registrazione ----------
-	private static Item cibo(String n, int fame, float sat, Item resto, int stack, List<Item> tab) {
+	private static Item food(String n, int fame, float sat, Item resto, int stack, List<Item> tab) {
 		Identifier i = id(n);
 		Item.Properties p = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).stacksTo(stack)
 			.food(new FoodProperties.Builder().nutrition(fame).saturationModifier(sat).build(), Consumables.DEFAULT_FOOD);
@@ -597,7 +597,7 @@ public final class Kitchen {
 		return it;
 	}
 
-	public static void registra() {
+	public static void register() {
 		List<Item> tab = new ArrayList<>();
 		Identifier pi = id("pentola");
 		PENTOLA_BLOCCO = Registry.register(BuiltInRegistries.BLOCK, pi, new PentolaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
@@ -613,24 +613,24 @@ public final class Kitchen {
 		Item formaI = Registry.register(BuiltInRegistries.ITEM, fi, new BlockItem(forma, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, fi)).stacksTo(16).useBlockDescriptionPrefix()));
 		tab.add(formaI);
 
-		Item zuppaZucca = cibo("zuppa_zucca", 6, 0.6F, Items.BOWL, 16, tab);
-		Item zuppaPesce = cibo("zuppa_pesce", 7, 0.6F, Items.BOWL, 16, tab);
-		Item maiale = cibo("maiale_brasato", 8, 0.6F, Items.BOWL, 16, tab);
-		Item pure = cibo("pure_patate", 7, 0.6F, Items.BOWL, 16, tab);
-		Item fetta = cibo("fetta_formaggio", 3, 0.5F, null, 64, tab);
+		Item zuppaZucca = food("zuppa_zucca", 6, 0.6F, Items.BOWL, 16, tab);
+		Item zuppaPesce = food("zuppa_pesce", 7, 0.6F, Items.BOWL, 16, tab);
+		Item maiale = food("maiale_brasato", 8, 0.6F, Items.BOWL, 16, tab);
+		Item pure = food("pure_patate", 7, 0.6F, Items.BOWL, 16, tab);
+		Item fetta = food("fetta_formaggio", 3, 0.5F, null, 64, tab);
 		Item farina = semplice("farina", tab);
 		Item impasto = semplice("impasto", tab);
 
-		PENTOLA.add(new RicettaPentola(List.of(di(Items.PUMPKIN), di(Items.BAKED_POTATO)), Items.BOWL, zuppaZucca, 1, 200));
-		PENTOLA.add(new RicettaPentola(List.of(di(Items.COOKED_SALMON, Items.COOKED_COD), di(Items.DRIED_KELP)), Items.BOWL, zuppaPesce, 1, 200));
-		PENTOLA.add(new RicettaPentola(List.of(di(Items.COOKED_PORKCHOP), di(Items.APPLE)), Items.BOWL, maiale, 1, 200));
-		PENTOLA.add(new RicettaPentola(List.of(di(Items.BAKED_POTATO), di(Items.BAKED_POTATO), di(Items.MILK_BUCKET)), Items.BOWL, pure, 1, 200));
-		PENTOLA.add(new RicettaPentola(List.of(di(Items.MILK_BUCKET)), null, formaI, 1, 400));
+		PENTOLA.add(new RicettaPentola(List.of(ingredient(Items.PUMPKIN), ingredient(Items.BAKED_POTATO)), Items.BOWL, zuppaZucca, 1, 200));
+		PENTOLA.add(new RicettaPentola(List.of(ingredient(Items.COOKED_SALMON, Items.COOKED_COD), ingredient(Items.DRIED_KELP)), Items.BOWL, zuppaPesce, 1, 200));
+		PENTOLA.add(new RicettaPentola(List.of(ingredient(Items.COOKED_PORKCHOP), ingredient(Items.APPLE)), Items.BOWL, maiale, 1, 200));
+		PENTOLA.add(new RicettaPentola(List.of(ingredient(Items.BAKED_POTATO), ingredient(Items.BAKED_POTATO), ingredient(Items.MILK_BUCKET)), Items.BOWL, pure, 1, 200));
+		PENTOLA.add(new RicettaPentola(List.of(ingredient(Items.MILK_BUCKET)), null, formaI, 1, 400));
 		for (RicettaPentola r : PENTOLA) if (r.contenitore() != null) CONTENITORE.put(r.risultato(), r.contenitore());
 
-		TAGLIERE.add(new RicettaTagliere(List.of(di(Items.WHEAT), di(Items.WHEAT)), farina, 2));
-		TAGLIERE.add(new RicettaTagliere(List.of(di(farina), di(farina), di(Items.WATER_BUCKET)), impasto, 3));
-		TAGLIERE.add(new RicettaTagliere(List.of(di(formaI)), fetta, 4));
+		TAGLIERE.add(new RicettaTagliere(List.of(ingredient(Items.WHEAT), ingredient(Items.WHEAT)), farina, 2));
+		TAGLIERE.add(new RicettaTagliere(List.of(ingredient(farina), ingredient(farina), ingredient(Items.WATER_BUCKET)), impasto, 3));
+		TAGLIERE.add(new RicettaTagliere(List.of(ingredient(formaI)), fetta, 4));
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> tab.forEach(out::accept));
 	}

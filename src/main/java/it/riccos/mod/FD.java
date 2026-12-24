@@ -82,7 +82,7 @@ public final class FD {
 		return s.contains(":") ? Names.parse(s) : Names.id(s);
 	}
 
-	static JsonArray leggi(String f) {
+	static JsonArray readJson(String f) {
 		return JsonParser.parseReader(new InputStreamReader(FD.class.getResourceAsStream("/data/riccos/fd/" + f))).getAsJsonArray();
 	}
 
@@ -100,8 +100,8 @@ public final class FD {
 		String s = e.getAsString();
 		if (s.startsWith("#")) return new IngrTag(TagKey.create(Registries.ITEM, id(s.substring(1))));
 		Item i = item(s);
-		if (s.equals("riccos:salsa_pomodoro")) return Kitchen.di(java.util.Arrays.copyOfRange(new Item[] {item("salsa_pomodoro"), item("salsa_pomodoro_3"), item("salsa_pomodoro_2"), item("salsa_pomodoro_1")}, 0, 4));
-		return Kitchen.di(i);
+		if (s.equals("riccos:salsa_pomodoro")) return Kitchen.ingredient(java.util.Arrays.copyOfRange(new Item[] {item("salsa_pomodoro"), item("salsa_pomodoro_3"), item("salsa_pomodoro_2"), item("salsa_pomodoro_1")}, 0, 4));
+		return Kitchen.ingredient(i);
 	}
 
 	public record IngrTag(TagKey<Item> tag) implements Predicate<ItemStack> {
@@ -387,7 +387,7 @@ public final class FD {
 					be.sopra = st.copyWithCount(1);
 					if (!player.isCreative()) st.shrink(1);
 					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1F, 0.8F);
-					be.aggiorna();
+					be.refresh();
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -403,7 +403,7 @@ public final class FD {
 					level.playSound(null, pos, snd != null ? snd : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1F);
 					if (st.isDamageableItem()) st.hurtAndBreak(1, player, hand);
 					be.sopra = ItemStack.EMPTY;
-					be.aggiorna();
+					be.refresh();
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -416,7 +416,7 @@ public final class FD {
 			if (!level.isClientSide()) {
 				if (!player.getInventory().add(be.sopra)) Block.popResource(level, pos.above(), be.sopra);
 				be.sopra = ItemStack.EMPTY;
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -429,7 +429,7 @@ public final class FD {
 			super(TAGLIERE_BE, pos, s);
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -479,7 +479,7 @@ public final class FD {
 		return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)));
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		return Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 	}
 
@@ -487,13 +487,13 @@ public final class FD {
 	static final Set<String> SOSTITUITI = Set.of("panino_manzo_verdure", "panino_pollo_verdure", "panino_maiale_verdure", "panino_montone_verdure",
 		"pollo_arrosto", "prosciutto_miele", "zucca_ripiena", "zuppa_zucca", "patata_ripiena", "polpette_salsa", "manzo_umido", "macedonia", "insalata_mista", "zuppa_pesce");
 
-	public static void registra() {
+	public static void register() {
 		COMFORT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id("comfort"), new Comodita());
 		NOURISHMENT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id("nourishment"), new Nutrimento());
 
 		List<JsonObject> blocchi = new ArrayList<>();
 		java.util.Map<String, String> resti = new java.util.HashMap<>();
-		for (JsonElement el : leggi("oggetti.json")) {
+		for (JsonElement el : readJson("oggetti.json")) {
 			JsonObject o = el.getAsJsonObject();
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			if (o.has("resto")) resti.put("riccos:" + n, o.get("resto").getAsString());
@@ -512,14 +512,14 @@ public final class FD {
 		for (JsonObject o : blocchi) {
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			Block b = switch (k) {
-				case "crate" -> blocco(n, new Block(bp(n, Blocks.OAK_PLANKS)));
-				case "cutting_board" -> TAGLIERE = blocco(n, new TagliereBlock(bp(n, Blocks.OAK_PLANKS).noOcclusion()));
+				case "crate" -> registerBlock(n, new Block(bp(n, Blocks.OAK_PLANKS)));
+				case "cutting_board" -> TAGLIERE = registerBlock(n, new TagliereBlock(bp(n, Blocks.OAK_PLANKS).noOcclusion()));
 				case "feast" -> {
 					String porz = o.get("porzione").getAsString();
 					if (n.equals("rice_roll_medley_block")) porz = "kelp_roll_slice,salmon_roll,cod_roll";
 					boolean ciot = o.get("ciotola").getAsBoolean();
 					BlockBehaviour.Properties p = bp(n, Blocks.CAKE).noOcclusion();
-					yield blocco(n, o.get("servings").getAsInt() == 8 ? new Festa8(p, porz, ciot)
+					yield registerBlock(n, o.get("servings").getAsInt() == 8 ? new Festa8(p, porz, ciot)
 						: n.endsWith("_block") ? new Festa4(p, porz, ciot) : new Torta(p, porz));
 				}
 				default -> null;
@@ -527,9 +527,9 @@ public final class FD {
 			if (b != null) reg(n, new BlockItem(b, ip(n).stacksTo(k.equals("feast") ? 1 : 64).useBlockDescriptionPrefix()));
 		}
 		// casse e sacchi (Crate Delight, MIT)
-		for (JsonElement el : leggi("casse.json")) {
+		for (JsonElement el : readJson("casse.json")) {
 			String n = el.getAsString();
-			Block b = blocco(n, new Block(bp(n, n.endsWith("_bag") ? Blocks.HAY_BLOCK : Blocks.OAK_PLANKS)));
+			Block b = registerBlock(n, new Block(bp(n, n.endsWith("_bag") ? Blocks.HAY_BLOCK : Blocks.OAK_PLANKS)));
 			reg(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 		}
 		// case dello chef nei villaggi (Chefs Delight, MIT)
@@ -545,7 +545,7 @@ public final class FD {
 		// ricette: tolgo le nostre per gli oggetti che ora usano quelle della Farmer's Delight
 		Kitchen.PENTOLA.removeIf(r -> SOSTITUITI.contains(Names.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
 		Kitchen.TAGLIERE.removeIf(r -> SOSTITUITI.contains(Names.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
-		for (JsonElement el : leggi("pentola.json")) {
+		for (JsonElement el : readJson("pentola.json")) {
 			JsonObject o = el.getAsJsonObject();
 			List<Predicate<ItemStack>> in = new ArrayList<>();
 			for (JsonElement x : o.getAsJsonArray("ingr")) in.add(ingr(x));
@@ -557,7 +557,7 @@ public final class FD {
 			Kitchen.PENTOLA.add(new Kitchen.RicettaPentola(in, cont, out, o.get("n").getAsInt(), o.get("tempo").getAsInt()));
 			if (cont != null) Kitchen.CONTENITORE.put(out, cont);
 		}
-		for (JsonElement el : leggi("taglio.json")) {
+		for (JsonElement el : readJson("taglio.json")) {
 			JsonObject o = el.getAsJsonObject();
 			List<JsonObject> out = new ArrayList<>();
 			for (JsonElement x : o.getAsJsonArray("out")) out.add(x.getAsJsonObject());

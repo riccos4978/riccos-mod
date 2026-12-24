@@ -95,21 +95,21 @@ public final class SoulGrassAndBarnacles {
 			BlockState s = super.getStateForPlacement(c);
 			if (s == null) return null;
 			BlockState prima = c.getLevel().getBlockState(c.getClickedPos());
-			return prima.is(this) ? s.setValue(VARIANTE, prima.getValue(VARIANTE)) : s.setValue(VARIANTE, SmallPiles.varianteDi(c.getClickedPos()) % 4);
+			return prima.is(this) ? s.setValue(VARIANTE, prima.getValue(VARIANTE)) : s.setValue(VARIANTE, SmallPiles.variantOf(c.getClickedPos()) % 4);
 		}
 	}
 
-	static void conOggetto(String n, Block b) {
-		Flowers.oggetto(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
+	static void registerWithItem(String n, Block b) {
+		Flowers.registerItem(n, new BlockItem(b, Flowers.ip(n).useBlockDescriptionPrefix()));
 	}
 
-	public static void registra() {
-		BASSA = Flowers.blocco("soul_grass", new ErbaAnime(false, Flowers.pr("soul_grass", Blocks.SHORT_DRY_GRASS).lightLevel(s -> 1)));
-		ALTA = Flowers.blocco("tall_soul_grass", new ErbaAnime(true, Flowers.pr("tall_soul_grass", Blocks.TALL_DRY_GRASS).lightLevel(s -> 2)));
-		conOggetto("soul_grass", BASSA);
-		conOggetto("tall_soul_grass", ALTA);
-		Block balani = Flowers.blocco("barnacles", new Balani(Flowers.pr("barnacles", Blocks.GLOW_LICHEN).lightLevel(s -> 0)));
-		conOggetto("barnacles", balani);
+	public static void register() {
+		BASSA = Flowers.registerBlock("soul_grass", new ErbaAnime(false, Flowers.pr("soul_grass", Blocks.SHORT_DRY_GRASS).lightLevel(s -> 1)));
+		ALTA = Flowers.registerBlock("tall_soul_grass", new ErbaAnime(true, Flowers.pr("tall_soul_grass", Blocks.TALL_DRY_GRASS).lightLevel(s -> 2)));
+		registerWithItem("soul_grass", BASSA);
+		registerWithItem("tall_soul_grass", ALTA);
+		Block balani = Flowers.registerBlock("barnacles", new Balani(Flowers.pr("barnacles", Blocks.GLOW_LICHEN).lightLevel(s -> 0)));
+		registerWithItem("barnacles", balani);
 
 		// erba delle anime nel bosco delle anime: più bassa che alta
 		Nature2.feature("erba_anime", (l, r, o) -> {
@@ -142,7 +142,7 @@ public final class SoulGrassAndBarnacles {
 			}
 			return fatto;
 		});
-		NewTrees.aggiungi("balani", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE,
+		NewTrees.addTo("balani", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE,
 			net.minecraft.world.level.biome.Biomes.BEACH, net.minecraft.world.level.biome.Biomes.SNOWY_BEACH));
 	}
 }

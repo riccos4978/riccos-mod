@@ -28,22 +28,22 @@ public abstract class ItemMixin {
 		if (it.riccos.mod.Config.libriPiazzabili && ((Object) this == Items.BOOK || (Object) this == Items.ENCHANTED_BOOK
 				|| (((Object) this == Items.WRITABLE_BOOK || (Object) this == Items.WRITTEN_BOOK)
 					&& ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()))) {
-			InteractionResult r = it.riccos.mod.BookPileBlock.piazza(ctx);
+			InteractionResult r = it.riccos.mod.BookPileBlock.placeShape(ctx);
 			if (r != null) cir.setReturnValue(r);
 			return;
 		}
-		Block blocco;
-		if ((Object) this == Items.PUMPKIN_PIE && it.riccos.mod.Config.crostataZuccaPiazzabile) blocco = RiccosMod.CROSTATA_ZUCCA;
+		Block registerBlock;
+		if ((Object) this == Items.PUMPKIN_PIE && it.riccos.mod.Config.crostataZuccaPiazzabile) registerBlock = RiccosMod.CROSTATA_ZUCCA;
 		else return;
 		BlockPlaceContext pc = new BlockPlaceContext(ctx);
 		if (!pc.canPlace()) return;
 		Level level = pc.getLevel();
 		BlockPos pos = pc.getClickedPos();
-		BlockState state = blocco.getStateForPlacement(pc);
+		BlockState state = registerBlock.getStateForPlacement(pc);
 		if (state == null || !state.canSurvive(level, pos)) return;
 		if (!level.setBlock(pos, state, 11)) return;
 		Player player = pc.getPlayer();
-		(blocco == RiccosMod.CROSTATA_ZUCCA ? SoundEvents.WOOL : SoundEvents.GLASS).placeSound().ifPresent(suono ->
+		(registerBlock == RiccosMod.CROSTATA_ZUCCA ? SoundEvents.WOOL : SoundEvents.GLASS).placeSound().ifPresent(suono ->
 			level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, suono, SoundSource.BLOCKS, 1.0F, 0.8F));
 		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 		pc.getItemInHand().consume(1, player);

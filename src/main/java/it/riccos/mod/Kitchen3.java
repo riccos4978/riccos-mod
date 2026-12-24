@@ -65,13 +65,13 @@ public final class Kitchen3 {
 			super(p);
 		}
 
-		static boolean foglia(net.minecraft.world.level.block.state.BlockState s) {
+		static boolean leaf(net.minecraft.world.level.block.state.BlockState s) {
 			return s.is(BuiltInRegistries.BLOCK.getValue(id("baobab_leaves")));
 		}
 
 		@Override
 		protected boolean canSurvive(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.core.BlockPos p) {
-			return foglia(l.getBlockState(p.above()));
+			return leaf(l.getBlockState(p.above()));
 		}
 
 		@Override
@@ -104,7 +104,7 @@ public final class Kitchen3 {
 		return it;
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		return Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 	}
 
@@ -112,19 +112,19 @@ public final class Kitchen3 {
 		return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, id(n)));
 	}
 
-	static FoodProperties cibo(float cosce, float sat) {
+	static FoodProperties food(float cosce, float sat) {
 		int n = Math.round(cosce * 2);
 		return new FoodProperties.Builder().nutrition(n).saturationModifier(sat / (2f * n)).build();
 	}
 
-	static Item piatto(String n, float cosce, float sat, Item resto, int stack) {
-		Item.Properties p = ip(n).stacksTo(stack).food(cibo(cosce, sat), Consumables.DEFAULT_FOOD);
+	static Item dish(String n, float cosce, float sat, Item resto, int stack) {
+		Item.Properties p = ip(n).stacksTo(stack).food(food(cosce, sat), Consumables.DEFAULT_FOOD);
 		if (resto != null) p = p.usingConvertsTo(resto);
 		return reg(n, new Item(p));
 	}
 
-	static Item bevanda(String n, float cosce, float sat, Item resto) {
-		Item.Properties p = ip(n).stacksTo(16).food(cibo(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(resto);
+	static Item drink(String n, float cosce, float sat, Item resto) {
+		Item.Properties p = ip(n).stacksTo(16).food(food(cosce, sat), Consumables.DEFAULT_DRINK).usingConvertsTo(resto);
 		return reg(n, resto == Items.GLASS_BOTTLE ? new Item(p) : new Bottles.Bottiglia(p));
 	}
 
@@ -272,10 +272,10 @@ public final class Kitchen3 {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (hit.getDirection() == Direction.UP && st.has(DataComponents.FOOD) && level.getBlockEntity(pos) instanceof FD2.FornelloBE be && be.libero()) {
+			if (hit.getDirection() == Direction.UP && st.has(DataComponents.FOOD) && level.getBlockEntity(pos) instanceof FD2.FornelloBE be && be.isFree()) {
 				if (!level.isClientSide()) {
 					ItemStack c = player.isCreative() ? st.copy() : st;
-					if (!be.metti(c)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+					if (!be.placeIfFree(c)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
 				}
 				return InteractionResult.SUCCESS;
@@ -390,7 +390,7 @@ public final class Kitchen3 {
 			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER, scambi));
 	}
 
-	public static void registra() {
+	public static void register() {
 		Item pomodoro = it("pomodoro"), cipolla = it("cipolla"), lattuga = it("lattuga"), fetta = it("fetta_formaggio");
 		Item sale = it("sale"), mirtilli = it("mirtilli"), fragole = it("fragole");
 		barattoli();
@@ -402,35 +402,35 @@ public final class Kitchen3 {
 		Item s3 = reg("salsa_pomodoro_3", new Bottles.Bottiglia(ip("salsa_pomodoro_3").stacksTo(16).craftRemainder(s2)));
 		Item s4 = reg("salsa_pomodoro", new Bottles.Bottiglia(ip("salsa_pomodoro").stacksTo(16).craftRemainder(s3)));
 		TAB.remove(s1); TAB.remove(s2); TAB.remove(s3);
-		var SALSA = Kitchen.di(s4, s3, s2, s1);
+		var SALSA = Kitchen.ingredient(s4, s3, s2, s1);
 		var P = Kitchen.PENTOLA;
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(pomodoro), Kitchen.di(pomodoro), Kitchen.di(pomodoro), Kitchen.di(sale)), bott, s4, 1, 200));
-		Item umido = piatto("manzo_umido", 4, 9, Items.BOWL, 16);
-		Item polp = piatto("polpette_salsa", 4, 9, Items.BOWL, 16);
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.COOKED_BEEF), SALSA, Kitchen.di(cipolla)), Items.BOWL, umido, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON), Kitchen.di(Items.BREAD), SALSA), Items.BOWL, polp, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(pomodoro), Kitchen.ingredient(pomodoro), Kitchen.ingredient(pomodoro), Kitchen.ingredient(sale)), bott, s4, 1, 200));
+		Item umido = dish("manzo_umido", 4, 9, Items.BOWL, 16);
+		Item polp = dish("polpette_salsa", 4, 9, Items.BOWL, 16);
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.COOKED_BEEF), SALSA, Kitchen.ingredient(cipolla)), Items.BOWL, umido, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON), Kitchen.ingredient(Items.BREAD), SALSA), Items.BOWL, polp, 1, 200));
 
 		// succhi (boccali, torna la bottiglia di vetro)
-		Item sAng = bevanda("succo_anguria", 1.5F, 1.5F, bott);
-		Item sMel = bevanda("sidro_mele", 2, 2, bott);
-		Item cioc = bevanda("cioccolata_calda", 2, 2, Items.GLASS_BOTTLE);
-		Item sBac = bevanda("succo_bacche", 1.5F, 1.5F, bott);
-		Item sMir = bevanda("succo_mirtilli", 1.5F, 1.5F, bott);
-		Item sFra = bevanda("succo_fragole", 1.5F, 1.5F, bott);
-		Item sCar = bevanda("succo_carota", 1.5F, 1.5F, bott);
+		Item sAng = drink("succo_anguria", 1.5F, 1.5F, bott);
+		Item sMel = drink("sidro_mele", 2, 2, bott);
+		Item cioc = drink("cioccolata_calda", 2, 2, Items.GLASS_BOTTLE);
+		Item sBac = drink("succo_bacche", 1.5F, 1.5F, bott);
+		Item sMir = drink("succo_mirtilli", 1.5F, 1.5F, bott);
+		Item sFra = drink("succo_fragole", 1.5F, 1.5F, bott);
+		Item sCar = drink("succo_carota", 1.5F, 1.5F, bott);
 		// frutto del baobab (si mangia anche crudo; si rimette appeso sotto le foglie del baobab) e il suo succo
-		Block fruttoB = blocco("frutto_baobab", new FruttoBaobab(pr("frutto_baobab", net.minecraft.world.level.block.Blocks.COCOA).noCollision()));
-		Item fruttoI = reg("frutto_baobab", new net.minecraft.world.item.BlockItem(fruttoB, ip("frutto_baobab").food(cibo(1.5F, 1.5F)).useBlockDescriptionPrefix()));
-		Item sBao = bevanda("succo_baobab", 2, 2, bott);
+		Block fruttoB = registerBlock("frutto_baobab", new FruttoBaobab(pr("frutto_baobab", net.minecraft.world.level.block.Blocks.COCOA).noCollision()));
+		Item fruttoI = reg("frutto_baobab", new net.minecraft.world.item.BlockItem(fruttoB, ip("frutto_baobab").food(food(1.5F, 1.5F)).useBlockDescriptionPrefix()));
+		Item sBao = drink("succo_baobab", 2, 2, bott);
 		Item vetro = bott;
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.MELON_SLICE), Kitchen.di(Items.MELON_SLICE), Kitchen.di(Items.MELON_SLICE), Kitchen.di(Items.SUGAR)), vetro, sAng, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.APPLE), Kitchen.di(Items.APPLE), Kitchen.di(Items.SUGAR)), vetro, sMel, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.COCOA_BEANS), Kitchen.di(Items.COCOA_BEANS), Kitchen.di(Items.MILK_BUCKET), Kitchen.di(Items.SUGAR)), Items.GLASS_BOTTLE, cioc, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.SWEET_BERRIES), Kitchen.di(Items.SWEET_BERRIES), Kitchen.di(Items.SWEET_BERRIES), Kitchen.di(Items.SUGAR)), vetro, sBac, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(mirtilli), Kitchen.di(mirtilli), Kitchen.di(mirtilli), Kitchen.di(Items.SUGAR)), vetro, sMir, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(fragole), Kitchen.di(fragole), Kitchen.di(fragole), Kitchen.di(Items.SUGAR)), vetro, sFra, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.CARROT), Kitchen.di(Items.CARROT), Kitchen.di(Items.CARROT), Kitchen.di(Items.SUGAR)), vetro, sCar, 1, 200));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(fruttoI), Kitchen.di(fruttoI), Kitchen.di(fruttoI), Kitchen.di(Items.SUGAR)), vetro, sBao, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.MELON_SLICE), Kitchen.ingredient(Items.MELON_SLICE), Kitchen.ingredient(Items.MELON_SLICE), Kitchen.ingredient(Items.SUGAR)), vetro, sAng, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.APPLE), Kitchen.ingredient(Items.APPLE), Kitchen.ingredient(Items.SUGAR)), vetro, sMel, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.COCOA_BEANS), Kitchen.ingredient(Items.COCOA_BEANS), Kitchen.ingredient(Items.MILK_BUCKET), Kitchen.ingredient(Items.SUGAR)), Items.GLASS_BOTTLE, cioc, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.SWEET_BERRIES), Kitchen.ingredient(Items.SWEET_BERRIES), Kitchen.ingredient(Items.SWEET_BERRIES), Kitchen.ingredient(Items.SUGAR)), vetro, sBac, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(mirtilli), Kitchen.ingredient(mirtilli), Kitchen.ingredient(mirtilli), Kitchen.ingredient(Items.SUGAR)), vetro, sMir, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(fragole), Kitchen.ingredient(fragole), Kitchen.ingredient(fragole), Kitchen.ingredient(Items.SUGAR)), vetro, sFra, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.CARROT), Kitchen.ingredient(Items.CARROT), Kitchen.ingredient(Items.CARROT), Kitchen.ingredient(Items.SUGAR)), vetro, sCar, 1, 200));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(fruttoI), Kitchen.ingredient(fruttoI), Kitchen.ingredient(fruttoI), Kitchen.ingredient(Items.SUGAR)), vetro, sBao, 1, 200));
 
 		// panini al tagliere: 2 pani + fetta di formaggio + carne cotta -> 2
 		var T = Kitchen.TAGLIERE;
@@ -438,31 +438,31 @@ public final class Kitchen3 {
 			{"panino_montone", Items.COOKED_MUTTON, 3.5F}, {"panino_pollo", Items.COOKED_CHICKEN, 3F}};
 		for (Object[] p : panini) {
 			float c = (Float) p[2];
-			Item pan = piatto((String) p[0], c, c * 2, null, 16);
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BREAD), Kitchen.di(Items.BREAD), Kitchen.di(fetta), Kitchen.di((Item) p[1])), pan, 2));
-			Item ver = piatto(p[0] + "_verdure", c + 0.5F, c * 2 + 1, null, 16);
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BREAD), Kitchen.di(Items.BREAD), Kitchen.di(fetta), Kitchen.di((Item) p[1]), Kitchen.di(lattuga), Kitchen.di(pomodoro)), ver, 2));
+			Item pan = dish((String) p[0], c, c * 2, null, 16);
+			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta), Kitchen.ingredient((Item) p[1])), pan, 2));
+			Item ver = dish(p[0] + "_verdure", c + 0.5F, c * 2 + 1, null, 16);
+			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta), Kitchen.ingredient((Item) p[1]), Kitchen.ingredient(lattuga), Kitchen.ingredient(pomodoro)), ver, 2));
 		}
 
 
 		// altri cibi
 		var cs = net.minecraft.world.item.component.Consumable.builder().consumeSeconds(0.8F).animation(net.minecraft.world.item.ItemUseAnimation.EAT)
 			.sound(SoundEvents.GENERIC_EAT).build();
-		Item carneSecca = reg("carne_secca", new Item(ip("carne_secca").stacksTo(64).food(cibo(2.5F, 6), cs)));
+		Item carneSecca = reg("carne_secca", new Item(ip("carne_secca").stacksTo(64).food(food(2.5F, 6), cs)));
 		for (Item m : new Item[] {Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_MUTTON})
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(m), Kitchen.di(sale)), carneSecca, 2));
-		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BREAD), Kitchen.di(fetta)), piatto("pane_formaggio", 3.5F, 7, null, 16), 1));
-		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BREAD), Kitchen.di(RiccosMod.BARATTOLO_MIELE_ITEM)), piatto("pane_miele", 3.5F, 7, null, 16), 1));
+			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(m), Kitchen.ingredient(sale)), carneSecca, 2));
+		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta)), dish("pane_formaggio", 3.5F, 7, null, 16), 1));
+		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(RiccosMod.BARATTOLO_MIELE_ITEM)), dish("pane_miele", 3.5F, 7, null, 16), 1));
 		for (String g : RiccosMod.MARMELLATE)
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BREAD), Kitchen.di(java.util.Arrays.copyOfRange(Jams.LIVELLI.get(g), 1, 5))), g.equals("chorus") ? reg("pane_marmellata_chorus", new Item(ip("pane_marmellata_chorus").stacksTo(16).food(cibo(3.5F, 7),
+			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(java.util.Arrays.copyOfRange(Jams.LIVELLI.get(g), 1, 5))), g.equals("chorus") ? reg("pane_marmellata_chorus", new Item(ip("pane_marmellata_chorus").stacksTo(16).food(food(3.5F, 7),
 				net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(Config.raggioChorus, true)).build())))
-				: piatto("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
-		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.BAKED_POTATO),
-			Kitchen.di(fetta), Kitchen.di(Items.COOKED_BEEF)), piatto("patata_ripiena", 3.5F, 7, null, 16), 4));
-		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.BOWL), Kitchen.di(fetta), Kitchen.di(fetta), Kitchen.di(Items.APPLE), Kitchen.di(Items.SWEET_BERRIES)),
-			piatto("piatto_formaggi", 4, 8, Items.BOWL, 16), 1));
-		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.di(Items.STICK), Kitchen.di(Items.STICK), Kitchen.di(Items.MELON_SLICE), Kitchen.di(Items.MELON_SLICE),
-			Kitchen.di(Items.SWEET_BERRIES), Kitchen.di(Items.SWEET_BERRIES)), piatto("spiedino_frutta", 2, 4, Items.STICK, 16), 2));
+				: dish("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
+		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO),
+			Kitchen.ingredient(fetta), Kitchen.ingredient(Items.COOKED_BEEF)), dish("patata_ripiena", 3.5F, 7, null, 16), 4));
+		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BOWL), Kitchen.ingredient(fetta), Kitchen.ingredient(fetta), Kitchen.ingredient(Items.APPLE), Kitchen.ingredient(Items.SWEET_BERRIES)),
+			dish("piatto_formaggi", 4, 8, Items.BOWL, 16), 1));
+		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.STICK), Kitchen.ingredient(Items.STICK), Kitchen.ingredient(Items.MELON_SLICE), Kitchen.ingredient(Items.MELON_SLICE),
+			Kitchen.ingredient(Items.SWEET_BERRIES), Kitchen.ingredient(Items.SWEET_BERRIES)), dish("spiedino_frutta", 2, 4, Items.STICK, 16), 2));
 		// fiori essiccati e tè (boccale, torna la bottiglia di vetro)
 		Object[][] tisane = {{"camomilla", net.minecraft.world.effect.MobEffects.ABSORPTION, 400}, {"margherita", net.minecraft.world.effect.MobEffects.REGENERATION, 400},
 			{"fiordaliso", net.minecraft.world.effect.MobEffects.JUMP_BOOST, 400}, {"papavero", net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400},
@@ -475,7 +475,7 @@ public final class Kitchen3 {
 			secchi[k] = secco;
 			@SuppressWarnings("unchecked")
 			Item tea = te("te_" + t[0], (net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) t[1], (Integer) t[2]);
-			P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(secco), Kitchen.di(secco), Kitchen.di(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, tea, 1, 200));
+			P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(secco), Kitchen.ingredient(secco), Kitchen.ingredient(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, tea, 1, 200));
 		}
 		// tè misto: 2 fiori diversi, entrambi gli effetti a metà durata
 		for (int a = 0; a < tisane.length; a++) for (int b = a + 1; b < tisane.length; b++) {
@@ -484,7 +484,7 @@ public final class Kitchen3 {
 			@SuppressWarnings("unchecked")
 			var eb = new net.minecraft.world.effect.MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) tisane[b][1], Math.max(4, (Integer) tisane[b][2] / 2), 0);
 			Item fa = secchi[a], fb = secchi[b];
-			var r = new Kitchen.RicettaPentola(List.of(Kitchen.di(fa), Kitchen.di(fb), Kitchen.di(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, misto, 1, 200);
+			var r = new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(fa), Kitchen.ingredient(fb), Kitchen.ingredient(Items.WATER_BUCKET)), Items.GLASS_BOTTLE, misto, 1, 200);
 			P.add(r);
 			Kitchen.RIFINITURA.put(r, st -> {
 				st.set(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumable.builder().consumeSeconds(1.6F)
@@ -506,23 +506,23 @@ public final class Kitchen3 {
 		Item[] festeI = new Item[3];
 		for (int k = 0; k < 3; k++) {
 			String n = (String) feste[k][0];
-			Block b = blocco(n, new Banchetto(pr(n, Blocks.CAKE).noOcclusion(), (Float) feste[k][1], (Float) feste[k][2], (String) feste[k][3]));
+			Block b = registerBlock(n, new Banchetto(pr(n, Blocks.CAKE).noOcclusion(), (Float) feste[k][1], (Float) feste[k][2], (String) feste[k][3]));
 			festeI[k] = reg(n, new BlockItem(b, ip(n).stacksTo(1).useBlockDescriptionPrefix()));
 		}
-		var FUNGO = Kitchen.di(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.COOKED_CHICKEN), Kitchen.di(Items.COOKED_CHICKEN), Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.CARROT), Kitchen.di(Items.CARROT)), Items.BOWL, festeI[0], 1, 400));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.COOKED_PORKCHOP), Kitchen.di(Items.COOKED_PORKCHOP), Kitchen.di(RiccosMod.BARATTOLO_MIELE_ITEM), Kitchen.di(Items.APPLE), Kitchen.di(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
-		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.di(Items.PUMPKIN), Kitchen.di(Items.BAKED_POTATO), Kitchen.di(Items.BAKED_POTATO), FUNGO, Kitchen.di(fetta)), Items.BOWL, festeI[2], 1, 400));
+		var FUNGO = Kitchen.ingredient(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.COOKED_CHICKEN), Kitchen.ingredient(Items.COOKED_CHICKEN), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.CARROT), Kitchen.ingredient(Items.CARROT)), Items.BOWL, festeI[0], 1, 400));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.COOKED_PORKCHOP), Kitchen.ingredient(Items.COOKED_PORKCHOP), Kitchen.ingredient(RiccosMod.BARATTOLO_MIELE_ITEM), Kitchen.ingredient(Items.APPLE), Kitchen.ingredient(Items.APPLE)), Items.BOWL, festeI[1], 1, 400));
+		P.add(new Kitchen.RicettaPentola(List.of(Kitchen.ingredient(Items.PUMPKIN), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), FUNGO, Kitchen.ingredient(fetta)), Items.BOWL, festeI[2], 1, 400));
 		for (Kitchen.RicettaPentola r : P) if (r.contenitore() != null) Kitchen.CONTENITORE.put(r.risultato(), r.contenitore());
 
 		// fornello in mattoni (Farmer's Delight)
-		Block forn = blocco("fornello", new Fornello(pr("fornello", Blocks.BRICKS).lightLevel(st -> st.getValue(BlockStateProperties.LIT) ? 13 : 0)));
+		Block forn = registerBlock("fornello", new Fornello(pr("fornello", Blocks.BRICKS).lightLevel(st -> st.getValue(BlockStateProperties.LIT) ? 13 : 0)));
 		reg("fornello", new BlockItem(forn, ip("fornello").useBlockDescriptionPrefix()));
 
 		// credenze (Farmer's Delight)
 		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void"}) {
 			String n = "credenza_" + l;
-			Block b = blocco(n, new Credenza(pr(n, Blocks.BARREL)));
+			Block b = registerBlock(n, new Credenza(pr(n, Blocks.BARREL)));
 			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(b);
 			reg(n, new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 		}

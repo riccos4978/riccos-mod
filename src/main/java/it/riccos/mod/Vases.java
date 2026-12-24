@@ -23,12 +23,12 @@ public final class Vases {
 	}
 
 	/** Facce fatte solo di mattoni = nessuna decorazione. */
-	public static PotDecorations pulisci(PotDecorations d) {
+	public static PotDecorations clean(PotDecorations d) {
 		return haCocci(d) ? d : PotDecorations.EMPTY;
 	}
 
 	/** Normalizza le decorazioni dell'item, così i vasi lisci si impilano tutti insieme. */
-	public static void pulisci(ItemStack stack) {
+	public static void clean(ItemStack stack) {
 		PotDecorations d = stack.get(DataComponents.POT_DECORATIONS);
 		if (d != null && !haCocci(d)) stack.set(DataComponents.POT_DECORATIONS, PotDecorations.EMPTY);
 	}

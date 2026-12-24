@@ -123,7 +123,7 @@ public final class Nature3 {
 			};
 		}
 
-		static TipoUovo di(ItemStack s) {
+		static TipoUovo ingredient(ItemStack s) {
 			if (s.is(Items.EGG)) return BIANCO;
 			if (s.is(Items.BROWN_EGG)) return MARRONE;
 			if (s.is(Items.BLUE_EGG)) return BLU;
@@ -158,7 +158,7 @@ public final class Nature3 {
 		}
 
 		/** Mette un uovo nel primo posto libero (null se è pieno). */
-		static BlockState aggiungi(BlockState s, TipoUovo t) {
+		static BlockState addTo(BlockState s, TipoUovo t) {
 			for (EnumProperty<TipoUovo> u : UOVO) if (s.getValue(u) == TipoUovo.NESSUNO) return s.setValue(u, t);
 			return null;
 		}
@@ -192,7 +192,7 @@ public final class Nature3 {
 
 		@Override
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
-			TipoUovo t = TipoUovo.di(st);
+			TipoUovo t = TipoUovo.ingredient(st);
 			if (t == null && st.is(Items.FEATHER)) {
 				if (s.getValue(PIUME) >= 3) return InteractionResult.FAIL;
 				if (!l.isClientSide()) {
@@ -203,7 +203,7 @@ public final class Nature3 {
 				return InteractionResult.SUCCESS;
 			}
 			if (t == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
-			BlockState nuovo = aggiungi(s, t);
+			BlockState nuovo = addTo(s, t);
 			if (nuovo == null) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
 				l.setBlockAndUpdate(p, nuovo);
@@ -252,9 +252,9 @@ public final class Nature3 {
 			// raccoglie uova e piume cadute lì vicino (le uova rotolano nel nido)
 			for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(3.0, 1.0, 3.0))) {
 				ItemStack st = it.getItem();
-				TipoUovo t = TipoUovo.di(st);
+				TipoUovo t = TipoUovo.ingredient(st);
 				while (!st.isEmpty()) {
-					BlockState dopo = t != null ? aggiungi(s, t) : st.is(Items.FEATHER) && s.getValue(PIUME) < 3 ? s.setValue(PIUME, s.getValue(PIUME) + 1) : null;
+					BlockState dopo = t != null ? addTo(s, t) : st.is(Items.FEATHER) && s.getValue(PIUME) < 3 ? s.setValue(PIUME, s.getValue(PIUME) + 1) : null;
 					if (dopo == null) break;
 					s = dopo;
 					st.shrink(1);
@@ -263,7 +263,7 @@ public final class Nature3 {
 			}
 			double cx = p.getX() + 0.5, cy = p.getY() + 0.1, cz = p.getZ() + 0.5;
 			// le galline che stanno per fare l'uovo vengono al nido (se c'è posto) e lo fanno qui dentro
-			boolean posto = aggiungi(s, TipoUovo.BIANCO) != null;
+			boolean posto = addTo(s, TipoUovo.BIANCO) != null;
 			boolean seduta = false;
 			for (Chicken c : l.getEntitiesOfClass(Chicken.class, new AABB(p).inflate(8, 3, 8), c -> !c.isBaby() && c.isAlive())) {
 				double dx = c.getX() - cx, dz = c.getZ() - cz;
@@ -318,7 +318,7 @@ public final class Nature3 {
 			super(NEVE_BE, p, s);
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -512,8 +512,8 @@ public final class Nature3 {
 		void riccos$setFiore(BlockState s);
 	}
 
-	public static void registra() {
-		Mud.blocco("nido_gallina", Nido::new, Blocks.HAY_BLOCK);
+	public static void register() {
+		Mud.registerBlock("nido_gallina", Nido::new, Blocks.HAY_BLOCK);
 
 		Identifier in = id("neve_dentro");
 		NEVE = Registry.register(BuiltInRegistries.BLOCK, in, new Neve(BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, in))));

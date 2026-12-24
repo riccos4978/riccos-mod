@@ -40,7 +40,7 @@ public class Burrows extends Structure {
 		this.tane = tane;
 	}
 
-	public static void registra() {
+	public static void register() {
 		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Names.id("tana"), () -> CODEC);
 		PEZZO = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, Names.id("tana"), (StructurePieceType) Pezzo::new);
 	}
@@ -65,13 +65,13 @@ public class Burrows extends Structure {
 			int x = c.chunkPos().getMinBlockX() + 4 + r.nextInt(8), z = c.chunkPos().getMinBlockZ() + 4 + r.nextInt(8);
 			int y = h(c, x, z, Heightmap.Types.WORLD_SURFACE_WG);
 			if (y != h(c, x, z, Heightmap.Types.OCEAN_FLOOR_WG)) continue; // sott'acqua no
-			boolean piatto = true;
+			boolean dish = true;
 			BlockPos base = new BlockPos(x, y - 3, z);
 			for (BlockPos k : new BlockPos[]{new BlockPos(0, 0, 0), new BlockPos(dim.getX() - 1, 0, 0), new BlockPos(0, 0, dim.getZ() - 1), new BlockPos(dim.getX() - 1, 0, dim.getZ() - 1)}) {
 				BlockPos q = base.offset(StructureTemplate.transform(k, Mirror.NONE, rot, BlockPos.ZERO));
-				if (Math.abs(h(c, q.getX(), q.getZ(), Heightmap.Types.WORLD_SURFACE_WG) - y) > 1) { piatto = false; break; }
+				if (Math.abs(h(c, q.getX(), q.getZ(), Heightmap.Types.WORLD_SURFACE_WG) - y) > 1) { dish = false; break; }
 			}
-			if (!piatto) continue;
+			if (!dish) continue;
 			BlockPos pos = new BlockPos(x, y, z);
 			return Optional.of(new GenerationStub(pos, b -> b.addPiece(new Pezzo(x, y, z, nome, rot))));
 		}

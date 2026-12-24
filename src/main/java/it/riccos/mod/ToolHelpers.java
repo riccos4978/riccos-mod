@@ -78,7 +78,7 @@ public final class ToolHelpers {
 		return v;
 	}
 
-	public static void registra() {
+	public static void register() {
 		carica();
 		// solo per i test: elenca le fonti di luce della mod (per le luci colorate)
 		if (System.getenv("RICCOS_LUCI") != null) net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(srv -> {

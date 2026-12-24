@@ -34,7 +34,7 @@ public final class Stones {
 			b.add(CAPITELLO);
 		}
 
-		private net.minecraft.world.level.block.state.BlockState calcola(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.state.BlockState sopra) {
+		private net.minecraft.world.level.block.state.BlockState compute(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.state.BlockState sopra) {
 			boolean continua = sopra.is(this) && sopra.getValue(AXIS) == net.minecraft.core.Direction.Axis.Y;
 			return s.setValue(CAPITELLO, s.getValue(AXIS) == net.minecraft.core.Direction.Axis.Y && !continua);
 		}
@@ -42,14 +42,14 @@ public final class Stones {
 		@Override
 		public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c) {
 			net.minecraft.world.level.block.state.BlockState s = super.getStateForPlacement(c);
-			return s == null ? null : calcola(s, c.getLevel().getBlockState(c.getClickedPos().above()));
+			return s == null ? null : compute(s, c.getLevel().getBlockState(c.getClickedPos().above()));
 		}
 
 		@Override
 		protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.LevelReader level,
 				net.minecraft.world.level.ScheduledTickAccess t, BlockPos pos, net.minecraft.core.Direction dir, BlockPos nPos,
 				net.minecraft.world.level.block.state.BlockState n, net.minecraft.util.RandomSource r) {
-			return dir == net.minecraft.core.Direction.UP ? calcola(s, n) : s;
+			return dir == net.minecraft.core.Direction.UP ? compute(s, n) : s;
 		}
 	}
 
@@ -61,47 +61,47 @@ public final class Stones {
 	}
 
 	private static void set(String brick, String pieno, Block base) {
-		Block b = Mud.blocco(pieno, Block::new, base);
-		Mud.blocco(brick + "_stairs", p -> new StairBlock(b.defaultBlockState(), p) {}, base);
-		Mud.blocco(brick + "_slab", SlabBlock::new, base);
-		Mud.blocco(brick + "_wall", WallBlock::new, base);
+		Block b = Mud.registerBlock(pieno, Block::new, base);
+		Mud.registerBlock(brick + "_stairs", p -> new StairBlock(b.defaultBlockState(), p) {}, base);
+		Mud.registerBlock(brick + "_slab", SlabBlock::new, base);
+		Mud.registerBlock(brick + "_wall", WallBlock::new, base);
 	}
 
-	public static void registra() {
+	public static void register() {
 		for (String[] m : MATTONI) set(m[0] + "_brick", m[0] + "_bricks", v(m[1]));
 		// dripstone: scale, lastre e muretti del blocco
 		Block dr = Blocks.DRIPSTONE_BLOCK;
-		Mud.blocco("dripstone_stairs", p -> new StairBlock(dr.defaultBlockState(), p) {}, dr);
-		Mud.blocco("dripstone_slab", SlabBlock::new, dr);
-		Mud.blocco("dripstone_wall", WallBlock::new, dr);
+		Mud.registerBlock("dripstone_stairs", p -> new StairBlock(dr.defaultBlockState(), p) {}, dr);
+		Mud.registerBlock("dripstone_slab", SlabBlock::new, dr);
+		Mud.registerBlock("dripstone_wall", WallBlock::new, dr);
 		// da Missing Blocks (MIT, LegendStudios)
 		set("dark_prismarine_brick", "dark_prismarine_bricks", Blocks.DARK_PRISMARINE);
 		set("polished_dark_prismarine", "polished_dark_prismarine", Blocks.DARK_PRISMARINE);
 		set("smooth_dark_prismarine", "smooth_dark_prismarine", Blocks.DARK_PRISMARINE);
 		set("polished_dripstone", "polished_dripstone", Blocks.DRIPSTONE_BLOCK);
 		set("polished_packed_mud", "polished_packed_mud", Blocks.PACKED_MUD);
-		Mud.blocco("chiseled_mud_bricks", Block::new, Blocks.MUD_BRICKS);
+		Mud.registerBlock("chiseled_mud_bricks", Block::new, Blocks.MUD_BRICKS);
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
 		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", v(c + "_terracotta"));
-		for (String w : LEGNI) Mud.blocco("carved_" + w, Block::new, v(w + "_planks"));
-		Mud.blocco("carved_bamboo", Block::new, Blocks.BAMBOO_PLANKS);
-		Mud.blocco("carved_poplar", Block::new, v("poplar_planks"));
-		Mud.blocco("carved_willow", Block::new, Blocks.OAK_PLANKS);
-		Mud.blocco("carved_baobab", Block::new, Blocks.OAK_PLANKS);
-		Mud.blocco("carved_palm", Block::new, Blocks.OAK_PLANKS);
-		Mud.blocco("carved_olive", Block::new, Blocks.OAK_PLANKS);
-		for (String w : new String[] {"jacaranda", "beech", "palo_verde", "spirit", "void"}) Mud.blocco("carved_" + w, Block::new, Blocks.OAK_PLANKS);
-		Mud.blocco("carved_charcoal", Block::new, Blocks.OAK_PLANKS);
+		for (String w : LEGNI) Mud.registerBlock("carved_" + w, Block::new, v(w + "_planks"));
+		Mud.registerBlock("carved_bamboo", Block::new, Blocks.BAMBOO_PLANKS);
+		Mud.registerBlock("carved_poplar", Block::new, v("poplar_planks"));
+		Mud.registerBlock("carved_willow", Block::new, Blocks.OAK_PLANKS);
+		Mud.registerBlock("carved_baobab", Block::new, Blocks.OAK_PLANKS);
+		Mud.registerBlock("carved_palm", Block::new, Blocks.OAK_PLANKS);
+		Mud.registerBlock("carved_olive", Block::new, Blocks.OAK_PLANKS);
+		for (String w : new String[] {"jacaranda", "beech", "palo_verde", "spirit", "void"}) Mud.registerBlock("carved_" + w, Block::new, Blocks.OAK_PLANKS);
+		Mud.registerBlock("carved_charcoal", Block::new, Blocks.OAK_PLANKS);
 		for (int i = 0; i < PILASTRI.length; i++) {
 			String n = PILASTRI[i];
 			boolean cap = n.equals("sandstone") || n.equals("blackstone");
-			Mud.blocco(n + "_pillar", cap ? Pilastro::new : RotatedPillarBlock::new, v(BASI_PILASTRI[i]));
+			Mud.registerBlock(n + "_pillar", cap ? Pilastro::new : RotatedPillarBlock::new, v(BASI_PILASTRI[i]));
 		}
 		// funghi a mensola sui tronchi
-		Mud.blocco("fungo_mensola_betulla", p -> new ShelfFungus(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM_BLOCK);
-		Mud.blocco("fungo_mensola", p -> new ShelfFungus(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM_BLOCK);
+		Mud.registerBlock("fungo_mensola_betulla", p -> new ShelfFungus(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM_BLOCK);
+		Mud.registerBlock("fungo_mensola", p -> new ShelfFungus(p.noOcclusion().instabreak()), Blocks.BROWN_MUSHROOM_BLOCK);
 		// fango rosso
-		Mud.blocco("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);
+		Mud.registerBlock("packed_ferruginous_mud", Block::new, Blocks.PACKED_MUD);
 		set("ferruginous_mud_brick", "ferruginous_mud_bricks", Blocks.MUD_BRICKS);
 
 	}

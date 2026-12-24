@@ -34,7 +34,7 @@ public final class CharredWood {
 		return Names.id(s);
 	}
 
-	private static Block blocco(String nome, Function<BlockBehaviour.Properties, Block> f, Block base, boolean item) {
+	private static Block registerBlock(String nome, Function<BlockBehaviour.Properties, Block> f, Block base, boolean item) {
 		Identifier i = id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(BlockBehaviour.Properties.ofFullCopy(base)
 			.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).ignitedByLava().setId(ResourceKey.create(Registries.BLOCK, i))));
@@ -43,33 +43,33 @@ public final class CharredWood {
 		return b;
 	}
 
-	public static void registra() {
-		WoodType legno = new WoodType("charcoal", BlockSetType.DEFAULT_WOOD);
+	public static void register() {
+		WoodType woodSet = new WoodType("charcoal", BlockSetType.DEFAULT_WOOD);
 		BlockSetType set = BlockSetType.DEFAULT_WOOD;
-		blocco("charcoal_log", RotatedPillarBlock::new, Blocks.OAK_LOG, true);
-		blocco("charcoal_wood", RotatedPillarBlock::new, Blocks.OAK_WOOD, true);
-		Block planks = blocco("charcoal_planks", Block::new, Blocks.OAK_PLANKS, true);
-		blocco("charcoal_stairs", p -> new StairBlock(planks.defaultBlockState(), p) {}, Blocks.OAK_STAIRS, true);
-		blocco("charcoal_slab", SlabBlock::new, Blocks.OAK_SLAB, true);
-		blocco("charcoal_fence", FenceBlock::new, Blocks.OAK_FENCE, true);
-		blocco("charcoal_fence_gate", p -> new FenceGateBlock(legno, p), Blocks.OAK_FENCE_GATE, true);
-		Block door = blocco("charcoal_door", p -> new DoorBlock(set, p) {}, Blocks.OAK_DOOR, false);
+		registerBlock("charcoal_log", RotatedPillarBlock::new, Blocks.OAK_LOG, true);
+		registerBlock("charcoal_wood", RotatedPillarBlock::new, Blocks.OAK_WOOD, true);
+		Block planks = registerBlock("charcoal_planks", Block::new, Blocks.OAK_PLANKS, true);
+		registerBlock("charcoal_stairs", p -> new StairBlock(planks.defaultBlockState(), p) {}, Blocks.OAK_STAIRS, true);
+		registerBlock("charcoal_slab", SlabBlock::new, Blocks.OAK_SLAB, true);
+		registerBlock("charcoal_fence", FenceBlock::new, Blocks.OAK_FENCE, true);
+		registerBlock("charcoal_fence_gate", p -> new FenceGateBlock(woodSet, p), Blocks.OAK_FENCE_GATE, true);
+		Block door = registerBlock("charcoal_door", p -> new DoorBlock(set, p) {}, Blocks.OAK_DOOR, false);
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, id("charcoal_door"), new DoubleHighBlockItem(door,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("charcoal_door"))).useBlockDescriptionPrefix())));
-		blocco("charcoal_trapdoor", p -> new TrapDoorBlock(set, p) {}, Blocks.OAK_TRAPDOOR, true);
-		blocco("charcoal_button", p -> new ButtonBlock(set, 30, p) {}, Blocks.OAK_BUTTON, true);
-		blocco("charcoal_pressure_plate", p -> new PressurePlateBlock(set, p) {}, Blocks.OAK_PRESSURE_PLATE, true);
-		Block sign = blocco("charcoal_sign", p -> new StandingSignBlock(legno, p), Blocks.OAK_SIGN, false);
-		Block wsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_sign"), new WallSignBlock(legno, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
+		registerBlock("charcoal_trapdoor", p -> new TrapDoorBlock(set, p) {}, Blocks.OAK_TRAPDOOR, true);
+		registerBlock("charcoal_button", p -> new ButtonBlock(set, 30, p) {}, Blocks.OAK_BUTTON, true);
+		registerBlock("charcoal_pressure_plate", p -> new PressurePlateBlock(set, p) {}, Blocks.OAK_PRESSURE_PLATE, true);
+		Block sign = registerBlock("charcoal_sign", p -> new StandingSignBlock(woodSet, p), Blocks.OAK_SIGN, false);
+		Block wsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_sign"), new WallSignBlock(woodSet, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
 			.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).overrideLootTable(sign.getLootTable()).setId(ResourceKey.create(Registries.BLOCK, id("charcoal_wall_sign")))));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, id("charcoal_sign"), new StandingAndWallBlockItem(sign, wsign, Direction.DOWN,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("charcoal_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
-		Block hsign = blocco("charcoal_hanging_sign", p -> new CeilingHangingSignBlock(legno, p), Blocks.OAK_HANGING_SIGN, false);
-		Block whsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_hanging_sign"), new WallHangingSignBlock(legno, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
+		Block hsign = registerBlock("charcoal_hanging_sign", p -> new CeilingHangingSignBlock(woodSet, p), Blocks.OAK_HANGING_SIGN, false);
+		Block whsign = Registry.register(BuiltInRegistries.BLOCK, id("charcoal_wall_hanging_sign"), new WallHangingSignBlock(woodSet, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
 			.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).overrideLootTable(hsign.getLootTable()).setId(ResourceKey.create(Registries.BLOCK, id("charcoal_wall_hanging_sign")))));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, id("charcoal_hanging_sign"), new HangingSignItem(hsign, whsign,
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("charcoal_hanging_sign"))).stacksTo(16).useBlockDescriptionPrefix())));
-		Block shelf = blocco("charcoal_shelf", ShelfBlock::new, Blocks.OAK_SHELF, true);
+		Block shelf = registerBlock("charcoal_shelf", ShelfBlock::new, Blocks.OAK_SHELF, true);
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(sign);
 		((FabricBlockEntityType) BlockEntityTypes.SIGN).addValidBlock(wsign);
 		((FabricBlockEntityType) BlockEntityTypes.HANGING_SIGN).addValidBlock(hsign);

@@ -43,22 +43,22 @@ public class Geodes {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		java.util.List<net.minecraft.world.item.Item> oggetti = new java.util.ArrayList<>();
 		for (String g : GEMME) {
-			Block b = Flowers.blocco(g + "_block", new Block(Flowers.pr(g + "_block", Blocks.AMETHYST_BLOCK)));
-			Block bud = Flowers.blocco("budding_" + g, new Gemmato(g, Flowers.pr("budding_" + g, Blocks.BUDDING_AMETHYST)));
-			Block s = Flowers.blocco("small_" + g + "_bud", new AmethystClusterBlock(3.0F, 4.0F, Flowers.pr("small_" + g + "_bud", Blocks.SMALL_AMETHYST_BUD)));
-			Block m = Flowers.blocco("medium_" + g + "_bud", new AmethystClusterBlock(4.0F, 3.0F, Flowers.pr("medium_" + g + "_bud", Blocks.MEDIUM_AMETHYST_BUD)));
-			Block lg = Flowers.blocco("large_" + g + "_bud", new AmethystClusterBlock(5.0F, 3.0F, Flowers.pr("large_" + g + "_bud", Blocks.LARGE_AMETHYST_BUD)));
-			Block c = Flowers.blocco(g + "_cluster", new AmethystClusterBlock(7.0F, 3.0F, Flowers.pr(g + "_cluster", Blocks.AMETHYST_CLUSTER)));
+			Block b = Flowers.registerBlock(g + "_block", new Block(Flowers.pr(g + "_block", Blocks.AMETHYST_BLOCK)));
+			Block bud = Flowers.registerBlock("budding_" + g, new Gemmato(g, Flowers.pr("budding_" + g, Blocks.BUDDING_AMETHYST)));
+			Block s = Flowers.registerBlock("small_" + g + "_bud", new AmethystClusterBlock(3.0F, 4.0F, Flowers.pr("small_" + g + "_bud", Blocks.SMALL_AMETHYST_BUD)));
+			Block m = Flowers.registerBlock("medium_" + g + "_bud", new AmethystClusterBlock(4.0F, 3.0F, Flowers.pr("medium_" + g + "_bud", Blocks.MEDIUM_AMETHYST_BUD)));
+			Block lg = Flowers.registerBlock("large_" + g + "_bud", new AmethystClusterBlock(5.0F, 3.0F, Flowers.pr("large_" + g + "_bud", Blocks.LARGE_AMETHYST_BUD)));
+			Block c = Flowers.registerBlock(g + "_cluster", new AmethystClusterBlock(7.0F, 3.0F, Flowers.pr(g + "_cluster", Blocks.AMETHYST_CLUSTER)));
 			for (Block x : new Block[]{b, bud, s, m, lg, c}) {
 				String n = Names.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(x));
-				oggetti.add(Flowers.oggetto(n, new BlockItem(x, Flowers.ip(n).useBlockDescriptionPrefix())));
+				oggetti.add(Flowers.registerItem(n, new BlockItem(x, Flowers.ip(n).useBlockDescriptionPrefix())));
 			}
 		}
 		java.util.List<net.minecraft.world.item.Item> frammenti = new java.util.ArrayList<>();
-		for (String g : GEMME) frammenti.add(Flowers.oggetto(g + "_shard", new net.minecraft.world.item.Item(Flowers.ip(g + "_shard")
+		for (String g : GEMME) frammenti.add(Flowers.registerItem(g + "_shard", new net.minecraft.world.item.Item(Flowers.ip(g + "_shard")
 			.trimMaterial(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRIM_MATERIAL, Flowers.id(g))))));   // finitura per armature
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> oggetti.forEach(out::accept));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> frammenti.forEach(out::accept));

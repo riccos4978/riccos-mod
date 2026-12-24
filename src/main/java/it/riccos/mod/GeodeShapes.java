@@ -35,7 +35,7 @@ public class GeodeShapes {
 		};
 	}
 
-	static Forma tubo(double[][] p, double[] rag, Rumore n, double amp) {
+	static Forma tubeShape(double[][] p, double[] rag, Rumore n, double amp) {
 		return (x, y, z) -> {
 			double best = 99;
 			for (int i = 0; i < p.length - 1; i++) {
@@ -50,7 +50,7 @@ public class GeodeShapes {
 		};
 	}
 
-	static Forma unione(Forma... f) {
+	static Forma union(Forma... f) {
 		return (x, y, z) -> { double m = 99; for (Forma g : f) m = Math.min(m, g.d(x, y, z)); return m; };
 	}
 
@@ -59,15 +59,15 @@ public class GeodeShapes {
 		double k = 0.85 + r.nextDouble() * 0.3;   // dimensione che cambia da geode a geode
 		switch (r.nextInt(6)) {
 			case 0: alto[0] = 9; return blob(0, 0, 0, 6 * k, 8 * k, 6 * k, n, 1.6);
-			case 1: alto[0] = 7; return unione(blob(-4 * k, 0, -1, 5.5 * k, 6 * k, 5.5 * k, n, 1.3), blob(4 * k, -1, 2, 5 * k, 5.5 * k, 5 * k, n, 1.3));
+			case 1: alto[0] = 7; return union(blob(-4 * k, 0, -1, 5.5 * k, 6 * k, 5.5 * k, n, 1.3), blob(4 * k, -1, 2, 5 * k, 5.5 * k, 5 * k, n, 1.3));
 			case 2: {
 				alto[0] = 7;
 				double[][] b = {{-4, -2, -3, 4.5}, {4, -2, -4, 4}, {0, 4, 1, 5}, {5, 3, 5, 3.5}, {-5, 3, 4, 3.2}};
 				Forma[] f = new Forma[b.length * 2 - 1];
 				for (int i = 0; i < b.length; i++) f[i] = blob(b[i][0] * k, b[i][1] * k, b[i][2] * k, b[i][3] * k, b[i][3] * k * 0.95, b[i][3] * k, n, 1.1);
 				for (int i = 0; i < b.length - 1; i++)
-					f[b.length + i] = tubo(new double[][]{{b[i][0] * k, b[i][1] * k, b[i][2] * k}, {b[i + 1][0] * k, b[i + 1][1] * k, b[i + 1][2] * k}}, new double[]{1.4, 1.4}, n, 0.3);
-				return unione(f);
+					f[b.length + i] = tubeShape(new double[][]{{b[i][0] * k, b[i][1] * k, b[i][2] * k}, {b[i + 1][0] * k, b[i + 1][1] * k, b[i + 1][2] * k}}, new double[]{1.4, 1.4}, n, 0.3);
+				return union(f);
 			}
 			case 3: {   // camino rettangolare
 				double h = 26 * k; alto[0] = (int) (h / 2) + 2;
@@ -103,14 +103,14 @@ public class GeodeShapes {
 					r3[i] = new double[]{-1 + 12 * t, 2 * t, 8 * t};
 				}
 				double[] rg = {2.2, 2.0, 1.8, 1.7, 1.6, 1.4};
-				return unione(tubo(tr, new double[]{2.6, 2.6, 2.6, 2.6, 2.6, 2.6}, n, 0.8), tubo(r1, rg, n, 0.8), tubo(r2, rg, n, 0.8), tubo(r3, rg, n, 0.8));
+				return union(tubeShape(tr, new double[]{2.6, 2.6, 2.6, 2.6, 2.6, 2.6}, n, 0.8), tubeShape(r1, rg, n, 0.8), tubeShape(r2, rg, n, 0.8), tubeShape(r3, rg, n, 0.8));
 			}
 		}
 	}
 
 	static Block b(String n) { return BuiltInRegistries.BLOCK.getValue(Flowers.id(n)); }
 
-	static boolean genera(String gemma, WorldGenLevel l, RandomSource r, BlockPos o) {
+	static boolean generateGeode(String gemma, WorldGenLevel l, RandomSource r, BlockPos o) {
 		Rumore n = new Rumore(r);
 		int[] alto = {8};
 		Forma f = scegli(r, n, alto);
@@ -156,9 +156,9 @@ public class GeodeShapes {
 		return "amethyst";
 	}
 
-	public static void registra() {
+	public static void register() {
 		// il geode d'ametista vanilla viene sostituito da quello con le forme nuove, con la stessa frequenza
-		Nature2.feature("geode_amethyst", (l, r, o) -> genera(gemmaDi(l, o), l, r, o));
+		Nature2.feature("geode_amethyst", (l, r, o) -> generateGeode(gemmaDi(l, o), l, r, o));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(Flowers.id("via_geode_vanilla")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(), ctx -> ctx.getGenerationSettings().removeFeature(
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("amethyst_geode"))));

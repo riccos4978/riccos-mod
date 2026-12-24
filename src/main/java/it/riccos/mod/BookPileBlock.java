@@ -118,7 +118,7 @@ public class BookPileBlock extends HorizontalDirectionalBlock implements EntityB
 	}
 
 	/** Chiamato quando usi un libro su un blocco. Ritorna null se non c'entra niente (il libro fa la sua cosa normale). */
-	public static InteractionResult piazza(UseOnContext ctx) {
+	public static InteractionResult placeShape(UseOnContext ctx) {
 		Level level = ctx.getLevel();
 		BlockPos pos = ctx.getClickedPos();
 		BlockState st = level.getBlockState(pos);
@@ -128,7 +128,7 @@ public class BookPileBlock extends HorizontalDirectionalBlock implements EntityB
 		if (st.is(pila)) {
 			if (st.getValue(LIBRI) >= MAX) return null;
 			if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BookPileBlockEntity be) {
-				be.aggiungi(stack.copyWithCount(1));
+				be.addTo(stack.copyWithCount(1));
 				level.setBlock(pos, st.setValue(LIBRI, be.libri().size()), Block.UPDATE_ALL);
 				stack.consume(1, player);
 				level.playSound(null, pos, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0f, 1.0f);
@@ -143,7 +143,7 @@ public class BookPileBlock extends HorizontalDirectionalBlock implements EntityB
 		if (!nuovo.canSurvive(level, at)) return null;
 		if (!level.isClientSide()) {
 			level.setBlock(at, nuovo, Block.UPDATE_ALL);
-			if (level.getBlockEntity(at) instanceof BookPileBlockEntity be) be.aggiungi(stack.copyWithCount(1));
+			if (level.getBlockEntity(at) instanceof BookPileBlockEntity be) be.addTo(stack.copyWithCount(1));
 			stack.consume(1, player);
 			level.playSound(null, at, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0f, 1.0f);
 		}

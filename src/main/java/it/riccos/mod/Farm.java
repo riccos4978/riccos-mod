@@ -116,7 +116,7 @@ public class Farm {
 			});
 		}
 
-		static Cibo di(ItemStack s) {
+		static Cibo ingredient(ItemStack s) {
 			if (s.is(Items.WHEAT)) return GRANO;
 			if (s.is(Items.WHEAT_SEEDS) || s.is(Items.BEETROOT_SEEDS) || s.is(Items.MELON_SEEDS) || s.is(Items.PUMPKIN_SEEDS) || s.is(Items.TORCHFLOWER_SEEDS)) return SEMI;
 			if (s.is(Items.CARROT) || s.is(Items.POTATO) || s.is(Items.BEETROOT)) return ORTAGGI;
@@ -210,7 +210,7 @@ public class Farm {
 		}
 
 		/** Tutti i pezzi collegati (fino a 128). */
-		static List<BlockPos> gruppo(LevelReader l, BlockPos p) {
+		static List<BlockPos> groupIndex(LevelReader l, BlockPos p) {
 			List<BlockPos> tutti = new java.util.ArrayList<>();
 			java.util.Set<BlockPos> visti = new java.util.HashSet<>();
 			java.util.ArrayDeque<BlockPos> coda = new java.util.ArrayDeque<>();
@@ -238,7 +238,7 @@ public class Farm {
 			return name().toLowerCase();
 		}
 
-		Cibo cibo() {
+		Cibo food() {
 			return switch (this) {
 				case GRANO -> Cibo.GRANO;
 				case SEMI -> Cibo.SEMI;
@@ -247,7 +247,7 @@ public class Farm {
 			};
 		}
 
-		static Contenuto di(Cibo c) {
+		static Contenuto ingredient(Cibo c) {
 			return switch (c) {
 				case GRANO -> GRANO;
 				case SEMI -> SEMI;
@@ -278,7 +278,7 @@ public class Farm {
 
 		/** Tutti i pezzi della stessa vasca (collegati in qualsiasi direzione). */
 		List<BlockPos> fila(Level l, BlockPos p, BlockState s) {
-			return gruppo(l, p);
+			return groupIndex(l, p);
 		}
 
 		/** Mette lo stesso contenuto in tutta la vasca. */
@@ -334,7 +334,7 @@ public class Farm {
 		/** Abbeveratoi vecchi col cibo dentro (ora il cibo va nella mangiatoia): restituisce il cibo e si svuota. */
 		@Override
 		protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
-			Cibo c = s.getValue(CONTENUTO).cibo();
+			Cibo c = s.getValue(CONTENUTO).food();
 			if (c == null) return;
 			ItemStack st = c.esempio();
 			st.setCount(s.getValue(QUANTITA));
@@ -360,7 +360,7 @@ public class Farm {
 			return name().toLowerCase();
 		}
 
-		static CiboM di(ItemStack s) {
+		static CiboM ingredient(ItemStack s) {
 			if (s.is(Items.WHEAT)) return GRANO;
 			if (s.is(Items.WHEAT_SEEDS) || s.is(Items.BEETROOT_SEEDS) || s.is(Items.MELON_SEEDS) || s.is(Items.PUMPKIN_SEEDS)
 				|| s.is(Items.TORCHFLOWER_SEEDS) || s.is(Items.PITCHER_POD)) return SEMI;
@@ -428,7 +428,7 @@ public class Farm {
 
 		@Override
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player pl, InteractionHand h, BlockHitResult hit) {
-			if (CiboM.di(st) == null || !(l.getBlockEntity(p) instanceof MangiatoiaBE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (CiboM.ingredient(st) == null || !(l.getBlockEntity(p) instanceof MangiatoiaBE be)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!be.accetta(st)) return InteractionResult.FAIL;
 			if (!l.isClientSide()) {
 				// il cibo si sparge in tutta la mangiatoia collegata, così sale tutta insieme
@@ -457,7 +457,7 @@ public class Farm {
 		}
 
 		CiboM tipo() {
-			for (ItemStack i : items) if (!i.isEmpty()) return CiboM.di(i);
+			for (ItemStack i : items) if (!i.isEmpty()) return CiboM.ingredient(i);
 			return CiboM.VUOTO;
 		}
 
@@ -468,13 +468,13 @@ public class Farm {
 		}
 
 		boolean accetta(ItemStack st) {
-			CiboM c = CiboM.di(st), t = level == null ? tipo() : tipoGruppo(level, worldPosition);
+			CiboM c = CiboM.ingredient(st), t = level == null ? tipo() : tipoGruppo(level, worldPosition);
 			return c != null && (t == CiboM.VUOTO || t == c);
 		}
 
 		static List<MangiatoiaBE> tutte(Level l, BlockPos p) {
 			List<MangiatoiaBE> out = new java.util.ArrayList<>();
-			for (BlockPos q : Vasca.gruppo(l, p)) if (l.getBlockEntity(q) instanceof MangiatoiaBE be) out.add(be);
+			for (BlockPos q : Vasca.groupIndex(l, p)) if (l.getBlockEntity(q) instanceof MangiatoiaBE be) out.add(be);
 			return out;
 		}
 
@@ -494,7 +494,7 @@ public class Farm {
 					for (int i = 0; i < g.size(); i++) if (!piena[i] && (scelta < 0 || g.get(i).totale() < g.get(scelta).totale())) scelta = i;
 					if (scelta < 0) break;
 					ItemStack uno = st.split(1);
-					ItemStack r = g.get(scelta).metti(uno);
+					ItemStack r = g.get(scelta).placeIfFree(uno);
 					if (!r.isEmpty()) {
 						piena[scelta] = true;
 						st.grow(1);
@@ -503,7 +503,7 @@ public class Farm {
 			} finally {
 				muto = false;
 			}
-			aggiorna(l, p);
+			refresh(l, p);
 			return st;
 		}
 
@@ -517,7 +517,7 @@ public class Farm {
 		static boolean muto;
 
 		/** Tutto il gruppo mostra lo stesso cibo e lo stesso livello (la media dei pezzi). */
-		static void aggiorna(Level l, BlockPos p) {
+		static void refresh(Level l, BlockPos p) {
 			List<MangiatoiaBE> g = tutte(l, p);
 			if (g.isEmpty()) return;
 			int somma = 0;
@@ -537,7 +537,7 @@ public class Farm {
 		}
 
 		/** Mette quanto ci sta e restituisce quello che avanza. */
-		ItemStack metti(ItemStack st) {
+		ItemStack placeIfFree(ItemStack st) {
 			for (int i = 0; i < items.size() && !st.isEmpty(); i++) {
 				ItemStack x = items.get(i);
 				if (x.isEmpty()) {
@@ -576,7 +576,7 @@ public class Farm {
 		public void setChanged() {
 			super.setChanged();
 			if (level == null || level.isClientSide() || muto) return;
-			aggiorna(level, worldPosition);
+			refresh(level, worldPosition);
 		}
 
 		static void tick(ServerLevel l, BlockPos p, MangiatoiaBE be) {
@@ -584,12 +584,12 @@ public class Farm {
 			be.attesa = 0;
 			CiboM t = tipoGruppo(l, p);
 			if (t == CiboM.VUOTO) return;
-			ItemStack cibo = ItemStack.EMPTY;
+			ItemStack food = ItemStack.EMPTY;
 			for (MangiatoiaBE x : tutte(l, p)) {
-				for (ItemStack i : x.items) if (!i.isEmpty()) { cibo = i.copy(); break; }
-				if (!cibo.isEmpty()) break;
+				for (ItemStack i : x.items) if (!i.isEmpty()) { food = i.copy(); break; }
+				if (!food.isEmpty()) break;
 			}
-			final ItemStack esempio = cibo;
+			final ItemStack esempio = food;
 			double cx = p.getX() + 0.5, cy = p.getY(), cz = p.getZ() + 0.5;
 			List<Animal> vicini = l.getEntitiesOfClass(Animal.class, new AABB(p).inflate(7, 2, 7), a -> a.isAlive() && a.isFood(esempio));
 			if (vicini.isEmpty()) return;
@@ -778,11 +778,11 @@ public class Farm {
 
 	// ======================= registrazione =======================
 
-	static Block blocco(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
-		return Mud.blocco(n, f, base);
+	static Block registerBlock(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
+		return Mud.registerBlock(n, f, base);
 	}
 
-	public static void registra() {
+	public static void register() {
 		ToolMaterial[] mat = {ToolMaterial.COPPER, ToolMaterial.IRON, ToolMaterial.GOLD, ToolMaterial.DIAMOND, ToolMaterial.NETHERITE};
 		String[] nomi = {"falce_rame", "falce_ferro", "falce_oro", "falce_diamante", "falce_netherite"};
 		for (int i = 0; i < mat.length; i++) {
@@ -792,14 +792,14 @@ public class Farm {
 			if (m == ToolMaterial.NETHERITE) p = p.fireResistant();
 			Registry.register(BuiltInRegistries.ITEM, id(nomi[i]), new Falce(p));
 		}
-		blocco("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE_BRICKS);
+		registerBlock("abbeveratoio", p -> new Abbeveratoio(p.noOcclusion()), Blocks.STONE_BRICKS);
 		// mangiatoie di legno
 		java.util.Set<Block> mangiatoie = new java.util.HashSet<>();
 		for (String w : LEGNI_MANGIATOIA) {
 			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_planks"));
 			if (base == null || base == Blocks.AIR) base = BuiltInRegistries.BLOCK.getValue(id(w + "_planks"));
 			if (base == null || base == Blocks.AIR) base = Blocks.OAK_PLANKS;
-			mangiatoie.add(blocco("mangiatoia_" + w, p -> new Mangiatoia(p.noOcclusion().strength(2.0F)), base));
+			mangiatoie.add(registerBlock("mangiatoia_" + w, p -> new Mangiatoia(p.noOcclusion().strength(2.0F)), base));
 		}
 		MANGIATOIA_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mangiatoia"), new net.minecraft.world.level.block.entity.BlockEntityType<>(MangiatoiaBE::new, mangiatoie));
 		// cancelli larghi in tutti i legni
@@ -807,7 +807,7 @@ public class Farm {
 			Block base = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(w + "_fence_gate"));
 			if (base == null || base == Blocks.AIR) base = BuiltInRegistries.BLOCK.getValue(id(w + "_fence_gate"));
 			if (base == null || base == Blocks.AIR) base = Blocks.OAK_FENCE_GATE;
-			blocco("cancello_largo_" + w, p -> new CancelloLargo(p.noOcclusion()), base);
+			registerBlock("cancello_largo_" + w, p -> new CancelloLargo(p.noOcclusion()), base);
 		}
 	}
 }

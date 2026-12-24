@@ -87,7 +87,7 @@ public final class FD2 {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
 	}
 
-	static Block blocco(String n, Block b) {
+	static Block registerBlock(String n, Block b) {
 		Registry.register(BuiltInRegistries.BLOCK, id(n), b);
 		Registry.register(BuiltInRegistries.ITEM, id(n), new BlockItem(b, ip(n).useBlockDescriptionPrefix()));
 		return b;
@@ -117,7 +117,7 @@ public final class FD2 {
 			totale = new int[n];
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -185,16 +185,16 @@ public final class FD2 {
 			super(FORNELLO_BE, pos, s, 6);
 		}
 
-		boolean libero() {
+		boolean isFree() {
 			return level != null && level.getBlockState(getBlockPos().above()).isAir();
 		}
 
-		public boolean metti(ItemStack st) {
-			if (!libero() || ricetta(level, st).isEmpty()) return false;
+		public boolean placeIfFree(ItemStack st) {
+			if (!isFree() || ricetta(level, st).isEmpty()) return false;
 			for (int i = 0; i < 6; i++) if (oggetti.get(i).isEmpty()) {
 				oggetti.set(i, st.split(1));
 				tempo[i] = 0;
-				aggiorna();
+				refresh();
 				return true;
 			}
 			return false;
@@ -205,7 +205,7 @@ public final class FD2 {
 			boolean cambiato = false;
 			if (!s.getValue(Kitchen3.Fornello.LIT)) return;
 			for (int i = 0; i < 6; i++) cambiato |= be.cuoci(sl, i, pos.above());
-			if (cambiato) be.aggiorna();
+			if (cambiato) be.refresh();
 		}
 	}
 
@@ -217,7 +217,7 @@ public final class FD2 {
 
 		public static void tick(Level level, BlockPos pos, BlockState s, PadellaBE be) {
 			if (!(level instanceof ServerLevel sl) || !caldo(level.getBlockState(pos.below()))) return;
-			if (be.cuoci(sl, 0, pos)) be.aggiorna();
+			if (be.cuoci(sl, 0, pos)) be.refresh();
 			if (!be.oggetti.get(0).isEmpty() && level.getRandom().nextInt(8) == 0)
 				sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 1, 0.15, 0, 0.15, 0);
 		}
@@ -287,7 +287,7 @@ public final class FD2 {
 					if (!player.isCreative()) st.shrink(n);
 				} else return InteractionResult.TRY_WITH_EMPTY_HAND;
 				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -299,7 +299,7 @@ public final class FD2 {
 				ItemStack c = be.oggetti.get(0).copy();
 				if (!player.getInventory().add(c)) Block.popResource(level, pos.above(), c);
 				be.oggetti.set(0, ItemStack.EMPTY);
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -623,19 +623,19 @@ public final class FD2 {
 		}
 	}
 
-	public static void registra() {
-		RICH_SOIL = blocco("rich_soil", new TerraRicca(bp("rich_soil", Blocks.DIRT)));
-		RICH_FARMLAND = blocco("rich_soil_farmland", new TerraRiccaArata(bp("rich_soil_farmland", Blocks.FARMLAND)));
-		blocco("organic_compost", new Compost(bp("organic_compost", Blocks.DIRT)));
-		blocco("brown_mushroom_colony", new Colonia(bp("brown_mushroom_colony", Blocks.BROWN_MUSHROOM), Items.BROWN_MUSHROOM));
-		blocco("red_mushroom_colony", new Colonia(bp("red_mushroom_colony", Blocks.RED_MUSHROOM), Items.RED_MUSHROOM));
-		blocco("rope", new Corda(bp("rope", Blocks.HAY_BLOCK).noCollision().strength(0.2F)));
-		blocco("safety_net", new Rete(bp("safety_net", Blocks.HAY_BLOCK).strength(0.2F).noOcclusion()));
-		blocco("straw_bale", new RotatedPillarBlock(bp("straw_bale", Blocks.HAY_BLOCK)));
-		blocco("canvas_rug", new CarpetBlock(bp("canvas_rug", Blocks.MOSS_CARPET)));
-		blocco("tatami", new Tatami(bp("tatami", Blocks.HAY_BLOCK)));
-		blocco("half_tatami_mat", new MezzoTatami(bp("half_tatami_mat", Blocks.MOSS_CARPET)));
-		blocco("full_tatami_mat", new TatamiIntero(bp("full_tatami_mat", Blocks.MOSS_CARPET)));
+	public static void register() {
+		RICH_SOIL = registerBlock("rich_soil", new TerraRicca(bp("rich_soil", Blocks.DIRT)));
+		RICH_FARMLAND = registerBlock("rich_soil_farmland", new TerraRiccaArata(bp("rich_soil_farmland", Blocks.FARMLAND)));
+		registerBlock("organic_compost", new Compost(bp("organic_compost", Blocks.DIRT)));
+		registerBlock("brown_mushroom_colony", new Colonia(bp("brown_mushroom_colony", Blocks.BROWN_MUSHROOM), Items.BROWN_MUSHROOM));
+		registerBlock("red_mushroom_colony", new Colonia(bp("red_mushroom_colony", Blocks.RED_MUSHROOM), Items.RED_MUSHROOM));
+		registerBlock("rope", new Corda(bp("rope", Blocks.HAY_BLOCK).noCollision().strength(0.2F)));
+		registerBlock("safety_net", new Rete(bp("safety_net", Blocks.HAY_BLOCK).strength(0.2F).noOcclusion()));
+		registerBlock("straw_bale", new RotatedPillarBlock(bp("straw_bale", Blocks.HAY_BLOCK)));
+		registerBlock("canvas_rug", new CarpetBlock(bp("canvas_rug", Blocks.MOSS_CARPET)));
+		registerBlock("tatami", new Tatami(bp("tatami", Blocks.HAY_BLOCK)));
+		registerBlock("half_tatami_mat", new MezzoTatami(bp("half_tatami_mat", Blocks.MOSS_CARPET)));
+		registerBlock("full_tatami_mat", new TatamiIntero(bp("full_tatami_mat", Blocks.MOSS_CARPET)));
 		Registry.register(BuiltInRegistries.ITEM, id("canvas"), new Item(ip("canvas")));
 
 		Block padella = Registry.register(BuiltInRegistries.BLOCK, id("skillet"), new PadellaBlock(bp("skillet", Blocks.IRON_BLOCK).strength(0.5F, 6F).noOcclusion()));

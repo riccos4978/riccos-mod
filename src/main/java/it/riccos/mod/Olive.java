@@ -34,12 +34,12 @@ public final class Olive {
 		return Names.id(n);
 	}
 
-	public static void registra() {
+	public static void register() {
 		Tronco.TIPO = Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, id("olive_trunk_placer"), new TrunkPlacerType<>(Tronco.CODEC));
 		Chioma.TIPO = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id("olive_foliage_placer"), new FoliagePlacerType<>(Chioma.CODEC));
 	}
 
-	static BlockState legno() {
+	static BlockState woodSet() {
 		return BuiltInRegistries.BLOCK.getValue(id("olive_log")).defaultBlockState();   // solo tronchi, niente blocchi di legno
 	}
 
@@ -57,8 +57,8 @@ public final class Olive {
 		}
 
 		/** Legno con la corteccia su tutti i lati: per i nodi, le curve e le radici. */
-		void nodo(WorldGenLevel l, BiConsumer<BlockPos, BlockState> s, RandomSource r, BlockPos p, TreeFeature cfg) {
-			placeLog(l, s, r, p, cfg, x -> legno());
+		void knot(WorldGenLevel l, BiConsumer<BlockPos, BlockState> s, RandomSource r, BlockPos p, TreeFeature cfg) {
+			placeLog(l, s, r, p, cfg, x -> woodSet());
 		}
 
 		@Override
@@ -70,25 +70,25 @@ public final class Olive {
 				if (r.nextInt(3) == 0) continue;
 				BlockPos q = pos.relative(d);
 				if (vecchio && (d == Direction.EAST || d == Direction.SOUTH)) q = q.relative(d);
-				if (l.isStateAtPosition(q.below(), st -> !st.isAir())) nodo(l, s, r, q, cfg);
+				if (l.isStateAtPosition(q.below(), st -> !st.isAir())) knot(l, s, r, q, cfg);
 			}
 			// tronco: largo 2x2 negli ulivi vecchi per i primi due blocchi, poi si torce
 			BlockPos.MutableBlockPos m = pos.mutable();
 			Direction torsione = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 			for (int i = 0; i < h; i++) {
 				if (vecchio && i < 2) {
-					for (BlockPos q : new BlockPos[] {m, m.east(), m.south(), m.east().south()}) nodo(l, s, r, q, cfg);
+					for (BlockPos q : new BlockPos[] {m, m.east(), m.south(), m.east().south()}) knot(l, s, r, q, cfg);
 				} else if (i == h / 2 && r.nextBoolean()) {
-					nodo(l, s, r, m, cfg);
+					knot(l, s, r, m, cfg);
 					m.move(torsione);
-					nodo(l, s, r, m, cfg);
+					knot(l, s, r, m, cfg);
 				} else {
 					placeLog(l, s, r, m, cfg);
 				}
 				m.move(Direction.UP);
 			}
 			BlockPos cima = m.below().immutable();
-			nodo(l, s, r, cima, cfg);
+			knot(l, s, r, cima, cfg);
 			chiome.add(new FoliagePlacer.FoliageAttachment(cima.above(), 0, false));
 			// rami: 3-5, sparsi attorno, che salgono storti verso l'esterno
 			int n = 3 + r.nextInt(3);
@@ -106,7 +106,7 @@ public final class Olive {
 					int ny = b.getY() + (r.nextFloat() < 0.55F ? 1 : 0);
 					b.set((int) Math.floor(fx), ny, (int) Math.floor(fz));
 					Direction.Axis asse = Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z;
-					if (i % 2 == 1) nodo(l, s, r, b, cfg);
+					if (i % 2 == 1) knot(l, s, r, b, cfg);
 					else placeLog(l, s, r, b, cfg, x -> x.setValue(RotatedPillarBlock.AXIS, asse));
 				}
 				chiome.add(new FoliagePlacer.FoliageAttachment(b.above().immutable(), 0, false));

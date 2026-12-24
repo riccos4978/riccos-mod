@@ -118,38 +118,38 @@ public class Amber {
 		return fatto;
 	}
 
-	public static void registra() {
+	public static void register() {
 		FIAMMA_ZOLFO = Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("sulfur_flame"), FabricParticleTypes.simple());
 
 		// ambra: dal blocco di resina cotto, più set di scale, lastre, muretti e mattoni
-		Block ambra = Mud.blocco("amber_block", Block::new, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_stairs", p -> new StairBlock(ambra.defaultBlockState(), p) {}, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_slab", SlabBlock::new, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_wall", WallBlock::new, Blocks.RESIN_BRICKS);
-		Block mattoni = Mud.blocco("amber_bricks", Block::new, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_brick_stairs", p -> new StairBlock(mattoni.defaultBlockState(), p) {}, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_brick_slab", SlabBlock::new, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_brick_wall", WallBlock::new, Blocks.RESIN_BRICKS);
-		Mud.blocco("amber_glass", p -> new TransparentBlock(p) {}, Blocks.GLASS);
-		Mud.blocco("amber_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		Block ambra = Mud.registerBlock("amber_block", Block::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_stairs", p -> new StairBlock(ambra.defaultBlockState(), p) {}, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_slab", SlabBlock::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_wall", WallBlock::new, Blocks.RESIN_BRICKS);
+		Block mattoni = Mud.registerBlock("amber_bricks", Block::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_brick_stairs", p -> new StairBlock(mattoni.defaultBlockState(), p) {}, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_brick_slab", SlabBlock::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_brick_wall", WallBlock::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("amber_glass", p -> new TransparentBlock(p) {}, Blocks.GLASS);
+		Mud.registerBlock("amber_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 		// vetri a quadretti: vetro normale e i 16 colori, blocco e lastra
 		java.util.List<String> vetri = new java.util.ArrayList<>(java.util.List.of("gridded_glass"));
 		for (String c : Building.COLORI) vetri.add(c + "_stained_gridded_glass");
 		for (String v : vetri) {
-			Mud.blocco(v, p -> new TransparentBlock(p) {}, Blocks.GLASS);
-			Mud.blocco(v + "_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+			Mud.registerBlock(v, p -> new TransparentBlock(p) {}, Blocks.GLASS);
+			Mud.registerBlock(v + "_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 		}
 		// vetro oscurato: il pannello che manca in vanilla, e la versione a quadretti (blocca la luce come quello vanilla)
-		Mud.blocco("tinted_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
-		Mud.blocco("tinted_gridded_glass", net.minecraft.world.level.block.TintedGlassBlock::new, Blocks.TINTED_GLASS);
-		Mud.blocco("tinted_gridded_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		Mud.registerBlock("tinted_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
+		Mud.registerBlock("tinted_gridded_glass", net.minecraft.world.level.block.TintedGlassBlock::new, Blocks.TINTED_GLASS);
+		Mud.registerBlock("tinted_gridded_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.GLASS_PANE);
 
 		torcia("amber", ParticleTypes.FLAME);
 		torcia("sulfur", FIAMMA_ZOLFO);
-		Mud.blocco("amber_lantern", LanternBlock::new, Blocks.LANTERN);
-		Mud.blocco("sulfur_lantern", LanternBlock::new, Blocks.LANTERN);
+		Mud.registerBlock("amber_lantern", LanternBlock::new, Blocks.LANTERN);
+		Mud.registerBlock("sulfur_lantern", LanternBlock::new, Blocks.LANTERN);
 		// catena d'oro, da abbinare alla lanterna allo zolfo
-		Mud.blocco("gold_chain", net.minecraft.world.level.block.ChainBlock::new, Blocks.IRON_CHAIN);
+		Mud.registerBlock("gold_chain", net.minecraft.world.level.block.ChainBlock::new, Blocks.IRON_CHAIN);
 
 		// falò d'ambra e allo zolfo, in tutti i legni dei falò della mod
 		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void"})

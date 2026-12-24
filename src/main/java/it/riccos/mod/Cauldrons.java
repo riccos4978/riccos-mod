@@ -52,7 +52,7 @@ public final class Cauldrons {
 	/** Colore dell'acqua nello stato del blocco (4 bit per canale): così la tinta non dipende dal blocco-entità e non sbaglia mai. */
 	public static final net.minecraft.world.level.block.state.properties.IntegerProperty TINTA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tinta", 0, 4095);
 
-	public static int comprimi(int c) {
+	public static int compress(int c) {
 		return ((c >> 20 & 15) << 8) | ((c >> 12 & 15) << 4) | (c >> 4 & 15);
 	}
 
@@ -60,9 +60,9 @@ public final class Cauldrons {
 		return (t >> 8 & 15) * 17 << 16 | (t >> 4 & 15) * 17 << 8 | (t & 15) * 17;
 	}
 
-	static void tingi(Level l, BlockPos p, int colore) {
+	static void dye(Level l, BlockPos p, int colore) {
 		BlockState s = l.getBlockState(p);
-		if (s.hasProperty(TINTA) && s.getValue(TINTA) != comprimi(colore)) l.setBlockAndUpdate(p, s.setValue(TINTA, comprimi(colore)));
+		if (s.hasProperty(TINTA) && s.getValue(TINTA) != compress(colore)) l.setBlockAndUpdate(p, s.setValue(TINTA, compress(colore)));
 	}
 	public static BlockEntityType<BE> TIPO_BE;
 	/** Frecce intinte per ogni livello di pozione (come la Bedrock). */
@@ -103,7 +103,7 @@ public final class Cauldrons {
 			super(TIPO_BE, p, s);
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -141,7 +141,7 @@ public final class Cauldrons {
 		public Blocco(BlockBehaviour.Properties p, boolean pozioni) {
 			super(Biome.Precipitation.NONE, new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher(), p);
 			this.pozioni = pozioni;
-			registerDefaultState(defaultBlockState().setValue(TINTA, comprimi(0x3F76E4)));
+			registerDefaultState(defaultBlockState().setValue(TINTA, compress(0x3F76E4)));
 		}
 
 		@Override
@@ -167,7 +167,7 @@ public final class Cauldrons {
 		}
 	}
 
-	static void abbassa(BlockState s, Level l, BlockPos p) {
+	static void lower(BlockState s, Level l, BlockPos p) {
 		LayeredCauldronBlock.lowerFillLevel(s, l, p);
 	}
 
@@ -176,8 +176,8 @@ public final class Cauldrons {
 		if (tinta >= 0) {
 			if (!l.isClientSide()) {
 				be.colore = mescola(be.colore, tinta);
-				be.aggiorna();
-				tingi(l, p, be.colore);
+				be.refresh();
+				dye(l, p, be.colore);
 				if (!pl.isCreative()) st.shrink(1);
 				l.playSound(null, p, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
@@ -186,7 +186,7 @@ public final class Cauldrons {
 		if (st.is(LAVABILI) || st.is(TINGIBILI) || st.has(DataComponents.DYED_COLOR)) {
 			if (!l.isClientSide()) {
 				st.set(DataComponents.DYED_COLOR, new DyedItemColor(be.colore));
-				abbassa(s, l, p);
+				lower(s, l, p);
 				l.playSound(null, p, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
 			}
 			return InteractionResult.SUCCESS;
@@ -201,7 +201,7 @@ public final class Cauldrons {
 				ItemStack piena = new ItemStack(Items.POTION);
 				piena.set(DataComponents.POTION_CONTENTS, be.pozione);
 				pl.setItemInHand(h, ItemUtils.createFilledResult(st, pl, piena));
-				abbassa(s, l, p);
+				lower(s, l, p);
 				l.playSound(null, p, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 			return InteractionResult.SUCCESS;
@@ -229,7 +229,7 @@ public final class Cauldrons {
 				frecce.set(DataComponents.POTION_CONTENTS, be.pozione);
 				if (!pl.isCreative()) st.shrink(n);
 				if (!pl.getInventory().add(frecce)) Block.popResource(l, p, frecce);
-				abbassa(s, l, p);
+				lower(s, l, p);
 				l.playSound(null, p, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
 			}
 			return InteractionResult.SUCCESS;
@@ -237,7 +237,7 @@ public final class Cauldrons {
 		return InteractionResult.PASS;
 	}
 
-	public static void registra() {
+	public static void register() {
 		COLORATO = Registry.register(BuiltInRegistries.BLOCK, Mud.id("dyed_water_cauldron"), new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON)
 			.setId(ResourceKey.create(Registries.BLOCK, Mud.id("dyed_water_cauldron"))), false));
 		POZIONE = Registry.register(BuiltInRegistries.BLOCK, Mud.id("potion_cauldron"), new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON)
@@ -255,9 +255,9 @@ public final class Cauldrons {
 					l.setBlockAndUpdate(p, COLORATO.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, s.getValue(LayeredCauldronBlock.LEVEL)));
 					if (l.getBlockEntity(p) instanceof BE be) {
 						be.colore = tinta;
-						be.aggiorna();
+						be.refresh();
 					}
-					tingi(l, p, tinta);
+					dye(l, p, tinta);
 					if (!pl.isCreative()) st.shrink(1);
 					l.playSound(null, p, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}
@@ -270,9 +270,9 @@ public final class Cauldrons {
 					l.setBlockAndUpdate(p, POZIONE.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 1));
 					if (l.getBlockEntity(p) instanceof BE be) {
 						be.pozione = pc;
-						be.aggiorna();
+						be.refresh();
 					}
-					tingi(l, p, pc.getColor());
+					dye(l, p, pc.getColor());
 					pl.setItemInHand(h, ItemUtils.createFilledResult(st, pl, new ItemStack(Items.GLASS_BOTTLE)));
 					l.playSound(null, p, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}

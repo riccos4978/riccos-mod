@@ -40,7 +40,7 @@ public class CandelabraBlock extends CandleHolderBlock {
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		Direction face = ctx.getClickedFace();
-		if (face.getAxis().isHorizontal() && muroRegge(ctx.getLevel(), ctx.getClickedPos(), face)) {
+		if (face.getAxis().isHorizontal() && wallHolds(ctx.getLevel(), ctx.getClickedPos(), face)) {
 			return defaultBlockState().setValue(FACING, face).setValue(MURO, true);
 		}
 		int seg = net.minecraft.world.level.block.state.properties.RotationSegment.convertToSegment(ctx.getRotation() + 180.0F);
@@ -55,7 +55,7 @@ public class CandelabraBlock extends CandleHolderBlock {
 
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-		return !state.getValue(MURO) || muroRegge(level, pos, state.getValue(FACING));
+		return !state.getValue(MURO) || wallHolds(level, pos, state.getValue(FACING));
 	}
 
 	@Override

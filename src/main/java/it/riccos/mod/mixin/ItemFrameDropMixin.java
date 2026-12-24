@@ -17,6 +17,6 @@ public abstract class ItemFrameDropMixin {
 		ItemFrame f = (ItemFrame) (Object) this;
 		if (f instanceof it.riccos.mod.SpectralFrame) return;
 		Integer c = f.getAttached(ColoredFrames.COLORE);
-		if (c != null && c >= 1 && c <= 16) cir.setReturnValue(ColoredFrames.oggetto(c, f instanceof GlowItemFrame));
+		if (c != null && c >= 1 && c <= 16) cir.setReturnValue(ColoredFrames.registerItem(c, f instanceof GlowItemFrame));
 	}
 }

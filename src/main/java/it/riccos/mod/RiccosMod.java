@@ -108,13 +108,13 @@ public class RiccosMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Config.carica();
-		Checks.registra();
-		ChestSorting.registra();
-		Cauldrons.registra();
-		Paintings.registra();
-		EndHarbor.registra();
-		EndRuins.registra();
-		Burrows.registra();
+		Checks.register();
+		ChestSorting.register();
+		Cauldrons.register();
+		Paintings.register();
+		EndHarbor.register();
+		EndRuins.register();
+		Burrows.register();
 		String[] nomi = {"candelabro", "candelabro_white", "candelabro_light_gray", "candelabro_gray", "candelabro_black",
 			"candelabro_brown", "candelabro_red", "candelabro_orange", "candelabro_yellow", "candelabro_lime", "candelabro_green",
 			"candelabro_cyan", "candelabro_light_blue", "candelabro_blue", "candelabro_purple", "candelabro_magenta", "candelabro_pink"};
@@ -151,14 +151,14 @@ public class RiccosMod implements ModInitializer {
 		FRAGOLE = Registry.register(BuiltInRegistries.ITEM, frid,
 			new BlockItem(CESPUGLIO_FRAGOLE, new Item.Properties().setId(ik(frid)).food(Foods.SWEET_BERRIES).useItemDescriptionPrefix()));
 
-		List<Item> cibo = new ArrayList<>();
-		cibo.add(MIRTILLI);
-		cibo.add(FRAGOLE);
+		List<Item> food = new ArrayList<>();
+		food.add(MIRTILLI);
+		food.add(FRAGOLE);
 		for (String t : TORTE) {
 			Identifier tid = id("torta_" + t);
 			Block b = Registry.register(BuiltInRegistries.BLOCK, tid,
 				new LayerCakeBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(tid)), t)));
-			cibo.add(Registry.register(BuiltInRegistries.ITEM, tid,
+			food.add(Registry.register(BuiltInRegistries.ITEM, tid,
 				new BlockItem(b, new Item.Properties().setId(ik(tid)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
 		for (String c : CROSTATE) {
@@ -167,7 +167,7 @@ public class RiccosMod implements ModInitializer {
 				new TartBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2)), c)));
 			// la crostata di zucca non ha un item suo: si piazza con la torta di zucca vanilla
 			if (c.equals("zucca")) { CROSTATA_ZUCCA = b; continue; }
-			cibo.add(Registry.register(BuiltInRegistries.ITEM, cid2,
+			food.add(Registry.register(BuiltInRegistries.ITEM, cid2,
 				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
 		// Teschio con candela
@@ -186,11 +186,11 @@ public class RiccosMod implements ModInitializer {
 		List<Item> barili = new ArrayList<>();
 		for (String b : BARILI) {
 			Identifier bid = id("barile_" + b);
-			Block blocco = Registry.register(BuiltInRegistries.BLOCK, bid,
+			Block registerBlock = Registry.register(BuiltInRegistries.BLOCK, bid,
 				new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(bk(bid))));
-			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(blocco);
+			((FabricBlockEntityType) BlockEntityTypes.BARREL).addValidBlock(registerBlock);
 			Item bi = Registry.register(BuiltInRegistries.ITEM, bid,
-				new BlockItem(blocco, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix()));
+				new BlockItem(registerBlock, new Item.Properties().setId(ik(bid)).useBlockDescriptionPrefix()));
 			// bacche e mirtilli: sostituiti dalle casse, restano solo per i mondi vecchi
 			if (!b.equals("bacche") && !b.equals("mirtilli")) barili.add(bi);
 		}
@@ -229,11 +229,11 @@ public class RiccosMod implements ModInitializer {
 		Identifier mc = id("modello_corona");
 		Item modello = Registry.register(BuiltInRegistries.ITEM, mc, new Item(new Item.Properties().setId(ik(mc))));
 		Identifier cp = id("cappello_paglia");
-		Item cappello = Registry.register(BuiltInRegistries.ITEM, cp, new Item(new Item.Properties().setId(ik(cp)).stacksTo(1)
+		Item mushroomCap = Registry.register(BuiltInRegistries.ITEM, cp, new Item(new Item.Properties().setId(ik(cp)).stacksTo(1)
 			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build())));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> {
 			corone.forEach(out::accept);
-			out.accept(cappello);
+			out.accept(mushroomCap);
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(modello));
 
@@ -350,54 +350,54 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
-		Woods.registra();
-		Palm.registra();
-		Olive.registra();
-		PricklyPear.registra();
-		Geodes.registra();
-		GeodeShapes.registra();
-		GemStones.registra();
-		NewTrees.registra();
-		EndPlants.registra();
-		SoulGrassAndBarnacles.registra();
-		Vegetation.registra();
-		GlowingArmor.registra();
-		CharredWood.registra();
-		Canvas.registra();
-		Lumber.registra();
-		Vases2.registra();
-		Mud.registra();
-		Stones.registra();
-		Nature2.registra();
-		SuspiciousBlocks.registra();
-		Mushrooms.registra();
-		Nature3.registra();
-		Farm.registra();
-		ToolHelpers.registra();
-		RandomVases.registra();
-		Twigs.registra();
-		ColoredFrames.registra();
-		SmallPiles.registra();
-		Amber.registra();
-		MissingVariants.registra();
-		HollowLogs.registra();
-		Boats.registra();
-		Building.registra();
-		Nature.registra();
-		Flowers.registra();
-		Decorations.registra();
-		Kitchen.registra();
-		Kitchen2.registra();
-		Bottles.registra();
-		Shutters.registra();
-		Jams.registra();
-		Salt.registra();
-		Honey.registra();
-		Kitchen3.registra();
-		Kitchen4.registra();
-		FD.registra();
-		FD2.registra();
-		FD3.registra();
+		Woods.register();
+		Palm.register();
+		Olive.register();
+		PricklyPear.register();
+		Geodes.register();
+		GeodeShapes.register();
+		GemStones.register();
+		NewTrees.register();
+		EndPlants.register();
+		SoulGrassAndBarnacles.register();
+		Vegetation.register();
+		GlowingArmor.register();
+		CharredWood.register();
+		Canvas.register();
+		Lumber.register();
+		Vases2.register();
+		Mud.register();
+		Stones.register();
+		Nature2.register();
+		SuspiciousBlocks.register();
+		Mushrooms.register();
+		Nature3.register();
+		Farm.register();
+		ToolHelpers.register();
+		RandomVases.register();
+		Twigs.register();
+		ColoredFrames.register();
+		SmallPiles.register();
+		Amber.register();
+		MissingVariants.register();
+		HollowLogs.register();
+		Boats.register();
+		Building.register();
+		Nature.register();
+		Flowers.register();
+		Decorations.register();
+		Kitchen.register();
+		Kitchen2.register();
+		Bottles.register();
+		Shutters.register();
+		Jams.register();
+		Salt.register();
+		Honey.register();
+		Kitchen3.register();
+		Kitchen4.register();
+		FD.register();
+		FD2.register();
+		FD3.register();
 		for (String c : new String[] {"crate_of_berries", "crate_of_blueberries", "crate_of_strawberries", "sunflower_crate"}) {
 			Identifier cid = id(c);
 			Block cb = Registry.register(BuiltInRegistries.BLOCK, cid, new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(bk(cid))));
@@ -440,8 +440,8 @@ public class RiccosMod implements ModInitializer {
 			com.google.common.collect.ImmutableSet.of(), com.google.common.collect.ImmutableSet.of(),
 			SoundEvents.VILLAGER_WORK_MASON, scambi));
 
-		cibo.addAll(barattoli);
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> cibo.forEach(out::accept));
+		food.addAll(barattoli);
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> food.forEach(out::accept));
 		Building.schedaCreativo();
 	}
 }

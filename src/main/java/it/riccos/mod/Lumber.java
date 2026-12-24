@@ -33,7 +33,7 @@ public final class Lumber {
 	public static net.minecraft.world.entity.EntityType<Sedile> SEDILE;
 
 	/** Legno: tronchi e assi, gli unici oggetti che la segheria accetta (e che il tagliapietre rifiuta). */
-	public static boolean legno(net.minecraft.world.item.ItemStack st) {
+	public static boolean woodSet(net.minecraft.world.item.ItemStack st) {
 		return st.is(net.minecraft.tags.ItemTags.LOGS) || st.is(net.minecraft.tags.ItemTags.PLANKS)
 			|| Names.percorso(BuiltInRegistries.ITEM.getKey(st.getItem())).startsWith("charcoal_log");
 	}
@@ -156,7 +156,7 @@ public final class Lumber {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		for (String l : LEGNI) {
 			Block base = l.equals("crimson") || l.equals("warped") ? Blocks.CRIMSON_PLANKS : Blocks.OAK_PLANKS;
 			String cp = l + "_stump";

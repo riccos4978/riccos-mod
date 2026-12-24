@@ -29,8 +29,8 @@ public class FrondsDecorator extends TreeDecorator {
 
 	@Override
 	public void place(Context ctx) {
-		for (BlockPos foglia : ctx.leaves()) {
-			BlockPos giu = foglia.below();
+		for (BlockPos leaf : ctx.leaves()) {
+			BlockPos giu = leaf.below();
 			if (!ctx.isAir(giu) || ctx.random().nextFloat() >= probabilita) continue;
 			int n = 1 + ctx.random().nextInt(lunghezza);
 			for (int i = 0; i < n && ctx.isAir(giu); i++) {

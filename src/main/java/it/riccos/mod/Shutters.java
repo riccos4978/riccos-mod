@@ -157,7 +157,7 @@ public final class Shutters {
 		}
 
 		/** Tutte le persiane collegate: la colonna e la persiana gemella accanto. */
-		List<BlockPos> gruppo(Level level, BlockPos start, BlockState s0) {
+		List<BlockPos> groupIndex(Level level, BlockPos start, BlockState s0) {
 			List<BlockPos> out = new ArrayList<>();
 			Set<BlockPos> visti = new HashSet<>();
 			ArrayDeque<BlockPos> coda = new ArrayDeque<>();
@@ -177,7 +177,7 @@ public final class Shutters {
 			return out;
 		}
 
-		boolean libero(Level level, BlockPos p) {
+		boolean isFree(Level level, BlockPos p) {
 			BlockState s = level.getBlockState(p);
 			return s.canBeReplaced() || s.getBlock() instanceof Persiana;
 		}
@@ -188,8 +188,8 @@ public final class Shutters {
 				BlockState s = level.getBlockState(p);
 				Direction f = s.getValue(FACING);
 				Doppia d = s.getValue(DOPPIA);
-				if (d != Doppia.RIGHT && !libero(level, p.relative(f.getClockWise()))) return false;
-				if (d != Doppia.LEFT && !libero(level, p.relative(f.getCounterClockWise()))) return false;
+				if (d != Doppia.RIGHT && !isFree(level, p.relative(f.getClockWise()))) return false;
+				if (d != Doppia.LEFT && !isFree(level, p.relative(f.getCounterClockWise()))) return false;
 			}
 			return true;
 		}
@@ -207,7 +207,7 @@ public final class Shutters {
 		@Override
 		protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 			if (!level.isClientSide()) {
-				List<BlockPos> g = gruppo(level, pos, s);
+				List<BlockPos> g = groupIndex(level, pos, s);
 				int n = (s.getValue(OPEN) + 1) % 3;
 				if (n == 2 && !puoAprireTutto(level, g)) n = 0;
 				imposta(level, g, n, null, pos);
@@ -242,7 +242,7 @@ public final class Shutters {
 			boolean on = level.hasNeighborSignal(pos);
 			if (on == s.getValue(POWERED)) return;
 			level.setBlock(pos, s.setValue(POWERED, on), 2);
-			List<BlockPos> g = gruppo(level, pos, s);
+			List<BlockPos> g = groupIndex(level, pos, s);
 			int want = on ? 1 : 0;
 			if (level.getBlockState(pos).getValue(OPEN) != want) imposta(level, g, want, null, pos);
 		}
@@ -274,7 +274,7 @@ public final class Shutters {
 
 	public static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void", "charcoal"};
 
-	public static void registra() {
+	public static void register() {
 		for (String l : LEGNI) {
 			Block base = switch (l) {
 				case "crimson", "warped" -> Blocks.CRIMSON_DOOR;
@@ -301,8 +301,8 @@ public final class Shutters {
 		Block[] basi = new Block[4];
 		for (int k = 0; k < 4; k++) basi[k] = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(st[k].replace("copper", "cut_copper")));
 		for (int k = 0; k < 4; k++) {
-			mn[k] = Mud.blocco(st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
-			mc[k] = Mud.blocco("waxed_" + st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
+			mn[k] = Mud.registerBlock(st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
+			mc[k] = Mud.registerBlock("waxed_" + st[k].replace("copper", "cut_copper") + "_wall", MurettoRame::new, basi[k]);
 			CERA.put(mn[k], mc[k]);
 			TOGLI_CERA.put(mc[k], mn[k]);
 		}

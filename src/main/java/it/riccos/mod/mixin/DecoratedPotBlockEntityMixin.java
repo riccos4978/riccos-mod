@@ -45,7 +45,7 @@ public abstract class DecoratedPotBlockEntityMixin implements Nature3.FioreVaso 
 	private PotDecorations decorations;
 
 	@Inject(method = "applyImplicitComponents", at = @At("TAIL"))
-	private void riccos$pulisci(DataComponentGetter getter, CallbackInfo ci) {
-		decorations = Vases.pulisci(decorations);
+	private void riccos$clean(DataComponentGetter getter, CallbackInfo ci) {
+		decorations = Vases.clean(decorations);
 	}
 }

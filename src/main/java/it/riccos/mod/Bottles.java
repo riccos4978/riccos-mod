@@ -75,7 +75,7 @@ public final class Bottles {
 			Level level = c.getLevel();
 			BlockPos pos = c.getClickedPos();
 			if (level.getBlockState(pos).is(BLOCCO)) {
-				if (level.getBlockEntity(pos) instanceof BE be && be.aggiungi(c.getItemInHand(), pl)) return InteractionResult.SUCCESS;
+				if (level.getBlockEntity(pos) instanceof BE be && be.addTo(c.getItemInHand(), pl)) return InteractionResult.SUCCESS;
 				return InteractionResult.FAIL;
 			}
 			BlockPos dove = pos.relative(c.getClickedFace());
@@ -83,7 +83,7 @@ public final class Bottles {
 				return InteractionResult.FAIL;
 			if (!level.isClientSide()) {
 				level.setBlock(dove, BLOCCO.defaultBlockState(), 3);
-				if (level.getBlockEntity(dove) instanceof BE be) be.aggiungi(c.getItemInHand(), pl);
+				if (level.getBlockEntity(dove) instanceof BE be) be.addTo(c.getItemInHand(), pl);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -119,7 +119,7 @@ public final class Bottles {
 				if (!player.getInventory().add(st)) Block.popResource(level, pos, st);
 				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.2F);
 				if (be.bottiglie.isEmpty()) level.removeBlock(pos, false);
-				else be.aggiorna();
+				else be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -145,18 +145,18 @@ public final class Bottles {
 			super(TIPO_BE, pos, s);
 		}
 
-		boolean aggiungi(ItemStack mano, Player pl) {
+		boolean addTo(ItemStack mano, Player pl) {
 			if (bottiglie.size() >= 4) return false;
 			if (level != null && !level.isClientSide()) {
 				bottiglie.add(mano.copyWithCount(1));
 				if (!pl.isCreative()) mano.shrink(1);
 				level.playSound(null, getBlockPos(), SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7F, 1.3F);
-				aggiorna();
+				refresh();
 			}
 			return true;
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 		}
@@ -194,7 +194,7 @@ public final class Bottles {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		Identifier bi = id("bottiglie");
 		BLOCCO = Registry.register(BuiltInRegistries.BLOCK, bi, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
 			.strength(0.3F).noOcclusion().noLootTable().setId(ResourceKey.create(Registries.BLOCK, bi))));

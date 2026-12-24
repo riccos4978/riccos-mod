@@ -160,7 +160,7 @@ public final class Jams {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		Item vuoto = BuiltInRegistries.ITEM.getValue(id("barattolo_vuoto"));
 		Item[][] frutti = {{RiccosMod.MIRTILLI}, {Items.SWEET_BERRIES}, {Items.GLOW_BERRIES}, {Items.APPLE}, {Items.PUMPKIN}, {Items.CHORUS_FRUIT}, {RiccosMod.FRAGOLE}, {PricklyPear.FRUTTO}};
 		for (int g = 0; g < RiccosMod.MARMELLATE.length; g++) {
@@ -189,9 +189,9 @@ public final class Jams {
 			}
 			TAB.add(l[4]);
 			List<java.util.function.Predicate<ItemStack>> ingr = new ArrayList<>();
-			ingr.add(Kitchen.di(Items.SUGAR));
+			ingr.add(Kitchen.ingredient(Items.SUGAR));
 			int quanti = gusto.equals("zucca") ? 1 : 3;
-			for (int k = 0; k < quanti; k++) ingr.add(Kitchen.di(frutti[g]));
+			for (int k = 0; k < quanti; k++) ingr.add(Kitchen.ingredient(frutti[g]));
 			Kitchen.PENTOLA.add(new Kitchen.RicettaPentola(ingr, vuoto, l[4], 1, 200));
 		}
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS)

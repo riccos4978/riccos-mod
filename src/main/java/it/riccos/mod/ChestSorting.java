@@ -35,7 +35,7 @@ public final class ChestSorting {
 		return m instanceof ChestMenu || m instanceof ShulkerBoxMenu;
 	}
 
-	public static void registra() {
+	public static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Richiesta.TIPO, Richiesta.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Richiesta.TIPO, (r, ctx) -> ctx.server().execute(() -> ordina(ctx.player())));
 	}

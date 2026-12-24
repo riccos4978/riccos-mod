@@ -22,16 +22,16 @@ public final class Salt {
 
 	static ResourceKey<PoiType> SPARSO, SACCO;
 
-	static ResourceKey<PoiType> poi(String n, String blocco) {
+	static ResourceKey<PoiType> poi(String n, String registerBlock) {
 		ResourceKey<PoiType> k = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Names.id(n));
-		Block b = BuiltInRegistries.BLOCK.getValue(Names.id(blocco));
+		Block b = BuiltInRegistries.BLOCK.getValue(Names.id(registerBlock));
 		Set<BlockState> stati = Set.copyOf(b.getStateDefinition().getPossibleStates());
 		Holder<PoiType> h = Registry.registerForHolder(BuiltInRegistries.POINT_OF_INTEREST_TYPE, k, new PoiType(stati, 0, 1));
 		PoiTypes.registerBlockStates(h, stati);
 		return k;
 	}
 
-	public static void registra() {
+	public static void register() {
 		SPARSO = poi("sale_sparso", "sale_sparso");
 		SACCO = poi("sacco_sale", "salt_sack");
 	}

@@ -54,7 +54,7 @@ public final class SmallPiles {
 	public static final IntegerProperty PEZZO = IntegerProperty.create("spicchio", 1, 4);
 
 	/** Variante (0..4) scelta dalla posizione: sempre la stessa nello stesso punto. */
-	public static int varianteDi(BlockPos p) {
+	public static int variantOf(BlockPos p) {
 		return Math.floorMod((int) (p.asLong() ^ (p.asLong() >>> 29)) * 31 + 7, 5);
 	}
 
@@ -103,7 +103,7 @@ public final class SmallPiles {
 		return (q & 2) == 0 ? -0.25 : 0.25;
 	}
 
-	static boolean pavimento(BlockState s) {
+	static boolean floorAt(BlockState s) {
 		return s.getBlock() instanceof CarpetBlock;
 	}
 
@@ -128,7 +128,7 @@ public final class SmallPiles {
 	}
 
 	/** Gira un angolo di 90° in senso orario, n volte (come la rotazione y del blockstate). */
-	static int gira(int q, int n) {
+	static int turn(int q, int n) {
 		int[] cw = {1, 3, 0, 2};
 		for (int k = 0; k < (n & 3); k++) q = cw[q];
 		return q;
@@ -141,22 +141,22 @@ public final class SmallPiles {
 	/** Il pezzo singolo che sta nell'angolo q (per i tipi noti uno dei 4 pezzi veri, scelto a caso ma sempre uguale in quel punto). */
 	static BlockState pezzo(BlockState s, int q, BlockPos pos, Direction verso) {
 		Direction[] dirs = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
-		if (s.hasProperty(Nature2.Sassi.VARIANTE)) s = s.setValue(Nature2.Sassi.VARIANTE, Math.floorMod(varianteDi(pos) + q, 5));
+		if (s.hasProperty(Nature2.Sassi.VARIANTE)) s = s.setValue(Nature2.Sassi.VARIANTE, Math.floorMod(variantOf(pos) + q, 5));
 		if (tipo(s) >= 0 && verso != null)
 			for (int i = 1; i <= 4; i++)
-				if (gira(angoloBase(s, i - 1), passi(verso)) == q)
+				if (turn(angoloBase(s, i - 1), passi(verso)) == q)
 					return s.setValue(quantita(s), i).setValue(BlockStateProperties.HORIZONTAL_FACING, verso);
 		if (tipo(s) >= 0) {
 			int h = Math.floorMod((int) (pos.asLong() * 31 + q * 7 + BuiltInRegistries.BLOCK.getKey(s.getBlock()).hashCode()), 4);
 			for (int k = 0; k < 4; k++) {
 				Direction d = dirs[(h + k) % 4];
 				for (int i = 1; i <= 4; i++)
-					if (gira(angoloBase(s, i - 1), passi(d)) == q)
+					if (turn(angoloBase(s, i - 1), passi(d)) == q)
 						return s.setValue(quantita(s), i).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
 			}
 		}
 		for (Direction d : dirs)
-			if (gira(angoloBase(s, 0), passi(d)) == q)
+			if (turn(angoloBase(s, 0), passi(d)) == q)
 				return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
 		return s.setValue(quantita(s), 1);
 	}
@@ -164,11 +164,11 @@ public final class SmallPiles {
 	/** Un pezzo solo (quantità 1) girato in modo da stare nell'angolo q. */
 	static BlockState pezzoUno(BlockState s, int q) {
 		for (Direction d : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST})
-			if (gira(angoloBase(s, 0), passi(d)) == q) return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
+			if (turn(angoloBase(s, 0), passi(d)) == q) return s.setValue(quantita(s), 1).setValue(BlockStateProperties.HORIZONTAL_FACING, d);
 		return s.setValue(quantita(s), 1);
 	}
 
-	static boolean oggetto(BlockState s) {
+	static boolean registerItem(BlockState s) {
 		Block b = s.getBlock();
 		if (spicchi(s)) return true;
 		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
@@ -185,7 +185,7 @@ public final class SmallPiles {
 	}
 
 	public static class BE extends BlockEntity {
-		public BlockState pavimento = Blocks.AIR.defaultBlockState();
+		public BlockState floorAt = Blocks.AIR.defaultBlockState();
 		public final BlockState[] oggetti = {Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState()};
 		/** Verso del primo blocco a spicchi: i pezzi aggiunti dopo continuano la sua sequenza (come se fosse un tappeto solo di più colori). */
 		public Direction verso = null;
@@ -195,15 +195,15 @@ public final class SmallPiles {
 		}
 
 		int quanti() {
-			int n = pavimento.isAir() ? 0 : 1;
+			int n = floorAt.isAir() ? 0 : 1;
 			for (BlockState o : oggetti) if (!o.isAir()) n++;
 			return n;
 		}
 
-		void aggiorna() {
+		void refresh() {
 			setChanged();
 			if (level == null) return;
-			int luce = pavimento.getLightEmission();
+			int luce = floorAt.getLightEmission();
 			for (BlockState o : oggetti) luce = Math.max(luce, o.getLightEmission());
 			BlockState s = getBlockState();
 			if (s.getValue(Blocco.LUCE) != luce) level.setBlock(getBlockPos(), s.setValue(Blocco.LUCE, luce), 3);
@@ -213,7 +213,7 @@ public final class SmallPiles {
 		@Override
 		protected void loadAdditional(ValueInput in) {
 			super.loadAdditional(in);
-			pavimento = in.read("pavimento", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+			floorAt = in.read("pavimento", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
 			for (int i = 0; i < 4; i++) oggetti[i] = in.read("oggetto" + i, BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
 			verso = in.getString("verso").map(Direction::byName).orElse(null);
 			if (level != null && level.isClientSide()) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 8);
@@ -222,7 +222,7 @@ public final class SmallPiles {
 		@Override
 		protected void saveAdditional(ValueOutput out) {
 			super.saveAdditional(out);
-			out.store("pavimento", BlockState.CODEC, pavimento);
+			out.store("pavimento", BlockState.CODEC, floorAt);
 			for (int i = 0; i < 4; i++) out.store("oggetto" + i, BlockState.CODEC, oggetti[i]);
 			if (verso != null) out.putString("verso", verso.getSerializedName());
 		}
@@ -264,7 +264,7 @@ public final class SmallPiles {
 		static VoxelShape forma(BlockGetter l, BlockPos p, CollisionContext c, boolean collisione) {
 			if (!(l.getBlockEntity(p) instanceof BE be)) return Block.box(0, 0, 0, 16, 1, 16);
 			VoxelShape s = Shapes.empty();
-			if (!be.pavimento.isAir()) s = collisione ? be.pavimento.getCollisionShape(l, p, c) : be.pavimento.getShape(l, p, c);
+			if (!be.floorAt.isAir()) s = collisione ? be.floorAt.getCollisionShape(l, p, c) : be.floorAt.getShape(l, p, c);
 			for (int q = 0; q < 4; q++) {
 				BlockState o = be.oggetti[q];
 				if (o.isAir()) continue;
@@ -294,7 +294,7 @@ public final class SmallPiles {
 		@Override
 		public BlockState playerWillDestroy(Level l, BlockPos p, BlockState s, Player pl) {
 			if (l.getBlockEntity(p) instanceof BE be) {
-				if (!be.pavimento.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.pavimento));
+				if (!be.floorAt.isAir()) l.levelEvent(pl, 2001, p, Block.getId(be.floorAt));
 				for (BlockState o : be.oggetti) if (!o.isAir()) l.levelEvent(pl, 2001, p, Block.getId(daRompere(o)));
 			}
 			l.gameEvent(net.minecraft.world.level.gameevent.GameEvent.BLOCK_DESTROY, p, net.minecraft.world.level.gameevent.GameEvent.Context.of(pl, s));
@@ -307,7 +307,7 @@ public final class SmallPiles {
 				// tolto il blocco sotto: cadono i pezzi veri, con le loro particelle
 				if (l instanceof net.minecraft.server.level.ServerLevel sl && l.getBlockEntity(p) instanceof BE be) {
 					java.util.List<BlockState> pezzi = new java.util.ArrayList<>();
-					if (!be.pavimento.isAir()) pezzi.add(be.pavimento);
+					if (!be.floorAt.isAir()) pezzi.add(be.floorAt);
 					for (BlockState o : be.oggetti) if (!o.isAir()) pezzi.add(daRompere(o));
 					for (BlockState o : pezzi) {
 						Block.dropResources(o, sl, p, null);
@@ -323,10 +323,10 @@ public final class SmallPiles {
 	/** Toglie dal gruppetto un pezzo e, se ne resta uno solo, torna un blocco normale. */
 	static void semplifica(Level l, BlockPos p, BE be) {
 		if (be.quanti() > 1) {
-			be.aggiorna();
+			be.refresh();
 			return;
 		}
-		BlockState resto = be.pavimento;
+		BlockState resto = be.floorAt;
 		for (int q = 0; q < 4; q++) if (!be.oggetti[q].isAir()) resto = spicchi(be.oggetti[q]) ? pezzoUno(be.oggetti[q], q) : be.oggetti[q];
 		l.setBlock(p, resto.isAir() ? Blocks.AIR.defaultBlockState() : resto, 3);
 	}
@@ -343,7 +343,7 @@ public final class SmallPiles {
 		else if (st.getItem() instanceof FlowerPotItem vf) s = Blocks.FLOWER_POT.defaultBlockState().setValue(FlowerPots.COLORE, vf.colore());
 		else if (st.getItem() instanceof BlockItem bi) s = bi.getBlock().defaultBlockState();
 		else return null;
-		if (!pavimento(s) && !oggetto(s)) return null;
+		if (!floorAt(s) && !registerItem(s)) return null;
 		Direction verso = Direction.fromYRot(pl.getYRot()).getOpposite();
 		if (s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) s = s.setValue(BlockStateProperties.HORIZONTAL_FACING, verso);
 		return s;
@@ -361,7 +361,7 @@ public final class SmallPiles {
 		return VASI_CON.get(pianta);
 	}
 
-	public static void registra() {
+	public static void register() {
 		var id = Mud.id("gruppetto");
 		GRUPPETTO = Registry.register(BuiltInRegistries.BLOCK, id, new Blocco(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)
 			.noOcclusion().instabreak().lightLevel(s -> s.getValue(Blocco.LUCE)).setId(ResourceKey.create(Registries.BLOCK, id))));
@@ -384,8 +384,8 @@ public final class SmallPiles {
 						tolto = be.oggetti[q];
 						be.oggetti[q] = Blocks.AIR.defaultBlockState();
 					} else {
-						tolto = be.pavimento;
-						be.pavimento = Blocks.AIR.defaultBlockState();
+						tolto = be.floorAt;
+						be.floorAt = Blocks.AIR.defaultBlockState();
 					}
 					if (tolto.isAir()) return InteractionResult.PASS;
 					if (!pl.isCreative()) Block.dropResources(daRompere(tolto), l, p, null, pl, ItemStack.EMPTY);
@@ -405,7 +405,7 @@ public final class SmallPiles {
 						bv.oggetti[q] = FlowerPots.copia(bv.oggetti[q], pianta.defaultBlockState());
 						l.playSound(null, p, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
 						if (!pl.isCreative()) st.shrink(1);
-						bv.aggiorna();
+						bv.refresh();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -415,7 +415,7 @@ public final class SmallPiles {
 						if (!pl.getInventory().add(fiore)) Block.popResource(l, p, fiore);
 						bv.oggetti[q] = FlowerPots.copia(bv.oggetti[q], Blocks.FLOWER_POT.defaultBlockState());
 						l.playSound(null, p, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
-						bv.aggiorna();
+						bv.refresh();
 					}
 					return InteractionResult.SUCCESS;
 				}
@@ -436,7 +436,7 @@ public final class SmallPiles {
 				if (!l.isClientSide()) {
 					l.playSound(null, p, accendi ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
 					if (accendi && !pl.isCreative()) st.hurtAndBreak(1, pl, h);
-					be.aggiorna();
+					be.refresh();
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -452,9 +452,9 @@ public final class SmallPiles {
 			boolean giaGruppetto = s.is(GRUPPETTO);
 			if (!giaGruppetto) {
 				// solo cliccando su una cosa piccola diversa (stesse cose: ci pensa il vanilla, es. altre candele o petali)
-				if (!pavimento(s) && !oggetto(s)) return InteractionResult.PASS;
-				if (s.is(nuovo.getBlock()) && (pavimento(s) || siSommaDaSolo(s))) return InteractionResult.PASS;
-				if (pavimento(s) && pavimento(nuovo)) return InteractionResult.PASS;
+				if (!floorAt(s) && !registerItem(s)) return InteractionResult.PASS;
+				if (s.is(nuovo.getBlock()) && (floorAt(s) || siSommaDaSolo(s))) return InteractionResult.PASS;
+				if (floorAt(s) && floorAt(nuovo)) return InteractionResult.PASS;
 				if (spicchi(s) && s.getValue(quantita(s)) >= 4) return InteractionResult.PASS;
 			}
 			if (!l.isClientSide()) {
@@ -470,24 +470,24 @@ public final class SmallPiles {
 						return InteractionResult.PASS;
 					}
 					be = b;
-					if (pavimento(vecchio)) be.pavimento = vecchio;
+					if (floorAt(vecchio)) be.floorAt = vecchio;
 					else if (spicchi(vecchio)) {
 						// divide i pezzi negli angoli dove già stavano
 						int k = vecchio.getValue(quantita(vecchio));
 						int giri = passi(vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING));
 						be.verso = vecchio.getValue(BlockStateProperties.HORIZONTAL_FACING);
 						for (int i = 0; i < k; i++) {
-							int a = gira(angoloBase(vecchio, i), giri);
+							int a = turn(angoloBase(vecchio, i), giri);
 							be.oggetti[a] = tipo(vecchio) >= 0 ? vecchio.setValue(quantita(vecchio), i + 1) : pezzo(vecchio, a, p, null);
 						}
-					} else be.oggetti[pavimento(nuovo) ? q : 3 - q] = vecchio;
+					} else be.oggetti[floorAt(nuovo) ? q : 3 - q] = vecchio;
 				}
-				if (pavimento(nuovo)) {
-					if (!be.pavimento.isAir()) {
+				if (floorAt(nuovo)) {
+					if (!be.floorAt.isAir()) {
 						semplifica(l, p, be);
 						return InteractionResult.FAIL;
 					}
-					be.pavimento = nuovo;
+					be.floorAt = nuovo;
 				} else {
 					int dove = q;
 					if (!be.oggetti[dove].isAir()) {
@@ -503,7 +503,7 @@ public final class SmallPiles {
 				}
 				l.playSound(null, p, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 0.7F, 1.1F);
 				if (!pl.isCreative()) st.shrink(1);
-				be.aggiorna();
+				be.refresh();
 			}
 			return InteractionResult.SUCCESS;
 		});
@@ -511,7 +511,7 @@ public final class SmallPiles {
 		// rompendo il gruppetto cadono tutti i pezzi
 		PlayerBlockBreakEvents.AFTER.register((l, pl, p, s, be) -> {
 			if (!(be instanceof BE g) || pl.isCreative()) return;
-			if (!g.pavimento.isAir()) Block.dropResources(g.pavimento, l, p, null, pl, pl.getMainHandItem());
+			if (!g.floorAt.isAir()) Block.dropResources(g.floorAt, l, p, null, pl, pl.getMainHandItem());
 			for (BlockState o : g.oggetti) if (!o.isAir()) Block.dropResources(daRompere(o), l, p, null, pl, pl.getMainHandItem());
 		});
 	}

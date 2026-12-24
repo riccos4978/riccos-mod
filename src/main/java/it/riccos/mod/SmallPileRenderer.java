@@ -46,7 +46,7 @@ public class SmallPileRenderer implements BlockEntityRenderer<SmallPiles.BE, Sma
 	public void extractRenderState(SmallPiles.BE be, Stato s, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay crumb) {
 		BlockEntityRenderState.extractBase(be, s, crumb);
 		for (int i = 0; i < 5; i++) {
-			var st = i == 4 ? be.pavimento : be.oggetti[i];
+			var st = i == 4 ? be.floorAt : be.oggetti[i];
 			s.pieno[i] = !st.isAir();
 			s.sposta[i] = SmallPiles.daSpostare(st);
 			if (s.pieno[i]) resolver.update(s.modelli[i], SmallPiles.daDisegnare(st), DisplayRenderer.BLOCK_DISPLAY_CONTEXT);

@@ -16,22 +16,22 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** Il blocco infilato nel tronco cavo (e gli oggetti da ridare quando si rompe). */
 public class HollowLogBlockEntity extends BlockEntity {
-	private BlockState blocco = Blocks.AIR.defaultBlockState();
-	private ItemStack oggetto = ItemStack.EMPTY;
+	private BlockState registerBlock = Blocks.AIR.defaultBlockState();
+	private ItemStack registerItem = ItemStack.EMPTY;
 	private ItemStack extra = ItemStack.EMPTY;
 
 	public HollowLogBlockEntity(BlockPos pos, BlockState state) {
 		super(HollowLogs.BE, pos, state);
 	}
 
-	public BlockState blocco() {
-		return blocco;
+	public BlockState registerBlock() {
+		return registerBlock;
 	}
 
 	/** Mette un blocco dentro; se c'era già il vaso, "extra" è il fiore aggiunto. */
-	public void metti(ItemStack oggetto, BlockState blocco, ItemStack extra) {
-		this.oggetto = oggetto;
-		this.blocco = blocco;
+	public void placeIfFree(ItemStack registerItem, BlockState registerBlock, ItemStack extra) {
+		this.registerItem = registerItem;
+		this.registerBlock = registerBlock;
 		if (!extra.isEmpty()) this.extra = extra;
 		setChanged();
 		if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
@@ -40,16 +40,16 @@ public class HollowLogBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput in) {
 		super.loadAdditional(in);
-		blocco = in.read("blocco", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
-		oggetto = in.read("oggetto", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+		registerBlock = in.read("blocco", BlockState.CODEC).orElse(Blocks.AIR.defaultBlockState());
+		registerItem = in.read("oggetto", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 		extra = in.read("extra", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 	}
 
 	@Override
 	protected void saveAdditional(ValueOutput out) {
 		super.saveAdditional(out);
-		out.store("blocco", BlockState.CODEC, blocco);
-		out.store("oggetto", ItemStack.OPTIONAL_CODEC, oggetto);
+		out.store("blocco", BlockState.CODEC, registerBlock);
+		out.store("oggetto", ItemStack.OPTIONAL_CODEC, registerItem);
 		out.store("extra", ItemStack.OPTIONAL_CODEC, extra);
 	}
 
@@ -67,9 +67,9 @@ public class HollowLogBlockEntity extends BlockEntity {
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		super.preRemoveSideEffects(pos, state);
 		if (level != null && !level.isClientSide()) {
-			if (!oggetto.isEmpty()) Block.popResource(level, pos, oggetto);
+			if (!registerItem.isEmpty()) Block.popResource(level, pos, registerItem);
 			if (!extra.isEmpty()) Block.popResource(level, pos, extra);
-			oggetto = ItemStack.EMPTY;
+			registerItem = ItemStack.EMPTY;
 			extra = ItemStack.EMPTY;
 		}
 	}

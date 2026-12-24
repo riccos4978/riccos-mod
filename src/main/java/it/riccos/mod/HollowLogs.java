@@ -32,7 +32,7 @@ public final class HollowLogs {
 	private HollowLogs() {
 	}
 
-	private static Block blocco(String nome, String base, Set<Block> tutti) {
+	private static Block registerBlock(String nome, String base, Set<Block> tutti) {
 		Identifier i = Names.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, new HollowLogBlock(BlockBehaviour.Properties
 			.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Names.parse(base))).noOcclusion()
@@ -43,13 +43,13 @@ public final class HollowLogs {
 		return b;
 	}
 
-	public static void registra() {
+	public static void register() {
 		Set<Block> tutti = new HashSet<>();
 		for (String[] t : TIPI) {
-			blocco("hollow_" + t[0], t[1], tutti);
-			blocco("stripped_hollow_" + t[0], t[1].replace(":", ":stripped_"), tutti);
+			registerBlock("hollow_" + t[0], t[1], tutti);
+			registerBlock("stripped_hollow_" + t[0], t[1].replace(":", ":stripped_"), tutti);
 		}
-		blocco("hollow_charcoal_log", "riccos:charcoal_log", tutti);
+		registerBlock("hollow_charcoal_log", "riccos:charcoal_log", tutti);
 		BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Names.id("tronco_cavo"),
 			new BlockEntityType<>(HollowLogBlockEntity::new, tutti));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> TAB.forEach(out::accept));

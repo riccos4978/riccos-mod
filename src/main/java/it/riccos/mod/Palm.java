@@ -150,7 +150,7 @@ public final class Palm {
 		}
 	}
 
-	public static void registra() {
+	public static void register() {
 		Identifier ic = id("hanging_coconut");
 		COCCO_APPESO = Registry.register(BuiltInRegistries.BLOCK, ic, new Cocco(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)
 			.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ic))));
@@ -169,7 +169,7 @@ public final class Palm {
 		// froglight colorate (texture di Nekomas Fixed, MIT): come quelle vanilla, una per colore
 		// giallo, verde e viola sono quelle vanilla (ocra, verdastra, perlacea), che qui prendono il nome del colore
 		for (String c : Building.COLORI)
-			if (!c.equals("yellow") && !c.equals("green") && !c.equals("purple")) Mud.blocco(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
+			if (!c.equals("yellow") && !c.equals("green") && !c.equals("purple")) Mud.registerBlock(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
 		Nature2.feature("palme_acqua", Palm::vicinoAcqua);
 		Nature2.feature("oasi", Palm::oasi);
 	}

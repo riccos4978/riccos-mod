@@ -94,7 +94,7 @@ public class TornioMenu extends ItemCombinerMenu {
 		if (eVasoFiori(vaso.getItem())) {
 			if (facce || col.isEmpty()) return ItemStack.EMPTY;
 			Item fiori = col.is(Items.CLAY_BALL) ? Items.FLOWER_POT
-				: BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id("vaso_fiori_" + coloreDelColorante(col.getItem())));
+				: BuiltInRegistries.ITEM.getValue(Nomi.id("vaso_fiori_" + coloreDelColorante(col.getItem())));
 			if (fiori == null || fiori == Items.AIR || fiori == vaso.getItem()) return ItemStack.EMPTY;
 			return new ItemStack(fiori);
 		}
@@ -104,7 +104,7 @@ public class TornioMenu extends ItemCombinerMenu {
 		if (col.is(Items.CLAY_BALL)) {
 			dest = Items.DECORATED_POT;
 		} else if (!col.isEmpty()) {
-			Item colorato = BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.id("vaso_" + coloreDelColorante(col.getItem())));
+			Item colorato = BuiltInRegistries.ITEM.getValue(Nomi.id("vaso_" + coloreDelColorante(col.getItem())));
 			if (colorato == null || colorato == Items.AIR) return ItemStack.EMPTY;
 			dest = colorato;
 		}
@@ -148,7 +148,7 @@ public class TornioMenu extends ItemCombinerMenu {
 				}
 			}
 			if (cocci == 4 && diversi.size() == 4) {
-				var adv = sp.level().getServer().getAdvancements().get(it.riccos.mod.Nomi.id("vasaio/quattro_facce"));
+				var adv = sp.level().getServer().getAdvancements().get(Nomi.id("vasaio/quattro_facce"));
 				if (adv != null) sp.getAdvancements().award(adv, "fatto");
 			}
 		}

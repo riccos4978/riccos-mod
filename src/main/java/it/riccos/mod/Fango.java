@@ -34,7 +34,7 @@ public final class Fango {
 	}
 
 	static Identifier id(String n) {
-		return it.riccos.mod.Nomi.id(n);
+		return Nomi.id(n);
 	}
 
 	static Block blocco(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {

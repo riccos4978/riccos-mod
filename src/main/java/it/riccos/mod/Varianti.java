@@ -46,7 +46,7 @@ public final class Varianti {
 	}
 
 	private static void blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
-		Identifier i = it.riccos.mod.Nomi.id(nome);
+		Identifier i = Nomi.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, i))));
 		dest.add(Registry.register(BuiltInRegistries.ITEM, i,
 			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));

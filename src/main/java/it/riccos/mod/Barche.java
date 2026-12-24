@@ -23,7 +23,7 @@ public final class Barche {
 	}
 
 	private static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	public static void registra() {

@@ -79,7 +79,7 @@ public final class FD {
 	public static BlockEntityType<TagliereBE> TAGLIERE_BE;
 
 	static Identifier id(String s) {
-		return s.contains(":") ? it.riccos.mod.Nomi.parse(s) : it.riccos.mod.Nomi.id(s);
+		return s.contains(":") ? Nomi.parse(s) : Nomi.id(s);
 	}
 
 	static JsonArray leggi(String f) {
@@ -399,7 +399,7 @@ public final class FD {
 						if (level.getRandom().nextFloat() > p) continue;
 						Block.popResource(level, pos.above(), new ItemStack(item(o.get("id").getAsString()), o.get("n").getAsInt()));
 					}
-					SoundEvent snd = t.suono() != null ? BuiltInRegistries.SOUND_EVENT.getValue(it.riccos.mod.Nomi.parse(t.suono())) : SoundEvents.SHEEP_SHEAR;
+					SoundEvent snd = t.suono() != null ? BuiltInRegistries.SOUND_EVENT.getValue(Nomi.parse(t.suono())) : SoundEvents.SHEEP_SHEAR;
 					level.playSound(null, pos, snd != null ? snd : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1F);
 					if (st.isDamageableItem()) st.hurtAndBreak(1, player, hand);
 					be.sopra = ItemStack.EMPTY;
@@ -543,8 +543,8 @@ public final class FD {
 		TAGLIERE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("cutting_board"), new BlockEntityType<>(TagliereBE::new, Set.of(TAGLIERE)));
 
 		// ricette: tolgo le nostre per gli oggetti che ora usano quelle della Farmer's Delight
-		Cucina.PENTOLA.removeIf(r -> SOSTITUITI.contains(it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
-		Cucina.TAGLIERE.removeIf(r -> SOSTITUITI.contains(it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
+		Cucina.PENTOLA.removeIf(r -> SOSTITUITI.contains(Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
+		Cucina.TAGLIERE.removeIf(r -> SOSTITUITI.contains(Nomi.percorso(BuiltInRegistries.ITEM.getKey(r.risultato()))));
 		for (JsonElement el : leggi("pentola.json")) {
 			JsonObject o = el.getAsJsonObject();
 			List<Predicate<ItemStack>> in = new ArrayList<>();
@@ -568,7 +568,7 @@ public final class FD {
 	}
 
 	static void casa(Registry<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> pools, String pool, String nbt, int peso) {
-		var p = pools.getValue(it.riccos.mod.Nomi.parse(pool));
+		var p = pools.getValue(Nomi.parse(pool));
 		if (p == null) return;
 		var el = net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement.single(nbt)
 			.apply(net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID);

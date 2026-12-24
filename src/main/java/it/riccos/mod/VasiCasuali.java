@@ -40,7 +40,7 @@ public class VasiCasuali implements StructureProcessor {
 	}
 
 	public static void registra() {
-		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, it.riccos.mod.Nomi.id("vasi_casuali"), CODEC);
+		Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, Nomi.id("vasi_casuali"), CODEC);
 	}
 
 	static Block b(String ns, String path) {
@@ -62,7 +62,7 @@ public class VasiCasuali implements StructureProcessor {
 	}
 
 	static boolean crudo(Block blocco) {
-		return it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(blocco)).endsWith("_crudo");
+		return Nomi.percorso(BuiltInRegistries.BLOCK.getKey(blocco)).endsWith("_crudo");
 	}
 
 	@Override

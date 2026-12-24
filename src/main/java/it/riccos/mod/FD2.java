@@ -76,7 +76,7 @@ public final class FD2 {
 	public static Block RICH_SOIL, RICH_FARMLAND;
 
 	static Identifier id(String n) {
-		return it.riccos.mod.Nomi.id(n);
+		return Nomi.id(n);
 	}
 
 	static BlockBehaviour.Properties bp(String n, Block base) {

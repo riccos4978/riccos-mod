@@ -23,7 +23,7 @@ public class VasoBlock extends DecoratedPotBlock {
 	public static String colore(BlockState state) {
 		Block b = state.getBlock();
 		if (!(b instanceof VasoBlock)) return null;
-		return it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(b)).substring(5);
+		return Nomi.percorso(BuiltInRegistries.BLOCK.getKey(b)).substring(5);
 	}
 
 	@Override

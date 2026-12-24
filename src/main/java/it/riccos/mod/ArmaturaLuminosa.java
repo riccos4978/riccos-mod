@@ -135,7 +135,7 @@ public class ArmaturaLuminosa extends SimpleSmithingRecipe {
 	}
 
 	public static void registra() {
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, it.riccos.mod.Nomi.id("armatura_luminosa"), SERIALIZER);
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Nomi.id("armatura_luminosa"), SERIALIZER);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(srv -> {
 			for (ServerPlayer p : srv.getPlayerList().getPlayers()) aggiorna(p);
 		});

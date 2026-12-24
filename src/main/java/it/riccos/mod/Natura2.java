@@ -50,7 +50,7 @@ public final class Natura2 {
 	}
 
 	static Identifier id(String n) {
-		return it.riccos.mod.Nomi.id(n);
+		return Nomi.id(n);
 	}
 
 	/** Cache dei blocchi per nome: la generazione li chiede di continuo, colonna per colonna. */
@@ -59,7 +59,7 @@ public final class Natura2 {
 	private static Block cerca(String chiave) {
 		Block b = CACHE.get(chiave);
 		if (b != null) return b;
-		b = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.parse(chiave));
+		b = BuiltInRegistries.BLOCK.getValue(Nomi.parse(chiave));
 		if (b != Blocks.AIR) CACHE.put(chiave, b); // non salvo i blocchi non ancora registrati
 		return b;
 	}
@@ -203,7 +203,7 @@ public final class Natura2 {
 				: BiomeSelectors.includeByKey(Biomes.MUSHROOM_FIELDS));
 		}
 		java.util.Map<String, ResourceKey<Biome>[]> tappeti = new java.util.LinkedHashMap<>();
-		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, it.riccos.mod.Nomi.id("olive_grove"));
+		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Nomi.id("olive_grove"));
 		tappeti.put("red_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
 		tappeti.put("brown_mushroom_carpet", arr(df, tai, Biomes.SWAMP, uliveto));
 		tappeti.put("porcini_carpet", arr(df, ogp, ogs, fo));
@@ -301,7 +301,7 @@ public final class Natura2 {
 
 	private static String coloreFoglie(WorldGenLevel l, BlockPos p) {
 		for (int h = 2; h < 26; h++) {
-			String k = it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(l.getBlockState(p.above(h)).getBlock()));
+			String k = Nomi.percorso(BuiltInRegistries.BLOCK.getKey(l.getBlockState(p.above(h)).getBlock()));
 			if (k.equals("red_poplar_leaves")) return "red";
 			if (k.equals("orange_poplar_leaves")) return "orange";
 			if (k.equals("yellow_poplar_leaves")) return "yellow";
@@ -393,7 +393,7 @@ public final class Natura2 {
 					BlockState sotto = l.getBlockState(p.below());
 					if (!erboso(sotto) && !sotto.is(Blocks.MOSS_BLOCK)) continue;
 					BlockState qui = l.getBlockState(p);
-					if (!qui.isAir() && !qui.is(BlockTags.REPLACEABLE) && !qui.is(Blocks.LEAF_LITTER) && !it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(qui.getBlock())).startsWith("foglie_secche")) continue;
+					if (!qui.isAir() && !qui.is(BlockTags.REPLACEABLE) && !qui.is(Blocks.LEAF_LITTER) && !Nomi.percorso(BuiltInRegistries.BLOCK.getKey(qui.getBlock())).startsWith("foglie_secche")) continue;
 					l.setBlock(p.below(), muschio.defaultBlockState(), 2);
 					float t = r.nextFloat();
 					if (t < 0.28F) l.setBlock(p, tappeto.defaultBlockState(), 2);
@@ -491,7 +491,7 @@ public final class Natura2 {
 		return true;
 	}
 
-	static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, it.riccos.mod.Nomi.id("lavender_fields"));
+	static final ResourceKey<Biome> CAMPI_LAVANDA = ResourceKey.create(Registries.BIOME, Nomi.id("lavender_fields"));
 
 	/** Punti intorno alla colonna per capire quanto si è vicini al bordo del bioma. */
 	private static final int[][] BORDO = {{0, 0}, {4, 0}, {-4, 0}, {0, 4}, {0, -4}, {7, 7}, {-7, 7}, {7, -7}, {-7, -7}, {10, 0}, {-10, 0}, {0, 10}, {0, -10}};
@@ -540,7 +540,7 @@ public final class Natura2 {
 					if (ax == Direction.Axis.Y) break;
 					// palme e baobab hanno tronchi storti e rami orizzontali appoggiati a terra: non sono tronchi caduti
 					if (s.getBlock() == blocco("palm_log") || s.getBlock() == blocco("baobab_log")) break;
-					Block cavo = BuiltInRegistries.BLOCK.getValue(id("hollow_" + it.riccos.mod.Nomi.percorso(BuiltInRegistries.BLOCK.getKey(s.getBlock()))));
+					Block cavo = BuiltInRegistries.BLOCK.getValue(id("hollow_" + Nomi.percorso(BuiltInRegistries.BLOCK.getKey(s.getBlock()))));
 					if (cavo == null || cavo == Blocks.AIR) break;
 					// tutto il tronco caduto, lungo il suo asse
 					Direction avanti = Direction.fromAxisAndDirection(ax, Direction.AxisDirection.POSITIVE);

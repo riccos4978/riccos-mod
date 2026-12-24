@@ -1,5 +1,6 @@
 package it.riccos.mod.mixin;
 
+import it.riccos.mod.Nomi;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -46,7 +47,7 @@ public abstract class DecoratedPotRendererMixin {
 
 	@Unique
 	private static Identifier riccos$tex(String nome) {
-		return it.riccos.mod.Nomi.id("entity/decorated_pot/" + VasoRender.colore + "/" + nome);
+		return Nomi.id("entity/decorated_pot/" + VasoRender.colore + "/" + nome);
 	}
 
 	@Unique

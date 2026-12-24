@@ -53,7 +53,7 @@ public class Geodi {
 			Block lg = Fiori.blocco("large_" + g + "_bud", new AmethystClusterBlock(5.0F, 3.0F, Fiori.pr("large_" + g + "_bud", Blocks.LARGE_AMETHYST_BUD)));
 			Block c = Fiori.blocco(g + "_cluster", new AmethystClusterBlock(7.0F, 3.0F, Fiori.pr(g + "_cluster", Blocks.AMETHYST_CLUSTER)));
 			for (Block x : new Block[]{b, bud, s, m, lg, c}) {
-				String n = it.riccos.mod.Nomi.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(x));
+				String n = Nomi.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(x));
 				oggetti.add(Fiori.oggetto(n, new BlockItem(x, Fiori.ip(n).useBlockDescriptionPrefix())));
 			}
 		}

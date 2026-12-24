@@ -64,7 +64,7 @@ public final class Decorazioni {
 	}
 
 	static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	private static Block blocco(String nome, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
@@ -166,7 +166,7 @@ public final class Decorazioni {
 		}
 
 		static ItemStack oggetto(int i) {
-			return i == 0 ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(it.riccos.mod.Nomi.parse(PIANTE[i])));
+			return i == 0 ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Nomi.parse(PIANTE[i])));
 		}
 
 		@Override

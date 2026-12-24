@@ -62,7 +62,7 @@ public final class Natura3 {
 	}
 
 	static Identifier id(String n) {
-		return it.riccos.mod.Nomi.id(n);
+		return Nomi.id(n);
 	}
 
 	// ======================= muschio colorato =======================

@@ -67,7 +67,7 @@ public final class Cucina {
 	}
 
 	static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	static Item item(String s) {

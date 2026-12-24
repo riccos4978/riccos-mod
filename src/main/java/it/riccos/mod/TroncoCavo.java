@@ -33,9 +33,9 @@ public final class TroncoCavo {
 	}
 
 	private static Block blocco(String nome, String base, Set<Block> tutti) {
-		Identifier i = it.riccos.mod.Nomi.id(nome);
+		Identifier i = Nomi.id(nome);
 		Block b = Registry.register(BuiltInRegistries.BLOCK, i, new TroncoCavoBlock(BlockBehaviour.Properties
-			.ofFullCopy(BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.parse(base))).noOcclusion()
+			.ofFullCopy(BuiltInRegistries.BLOCK.getValue(Nomi.parse(base))).noOcclusion()
 			.lightLevel(s -> s.getValue(TroncoCavoBlock.LIGHT_LEVEL)).setId(ResourceKey.create(Registries.BLOCK, i))));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, i,
 			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix())));
@@ -50,7 +50,7 @@ public final class TroncoCavo {
 			blocco("stripped_hollow_" + t[0], t[1].replace(":", ":stripped_"), tutti);
 		}
 		blocco("hollow_charcoal_log", "riccos:charcoal_log", tutti);
-		BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, it.riccos.mod.Nomi.id("tronco_cavo"),
+		BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Nomi.id("tronco_cavo"),
 			new BlockEntityType<>(TroncoCavoBlockEntity::new, tutti));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> TAB.forEach(out::accept));
 	}

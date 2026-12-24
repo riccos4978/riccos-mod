@@ -42,7 +42,7 @@ public final class Cucina2 {
 	}
 
 	static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	/** Coltura a 4 stadi (come la barbabietola). */
@@ -257,7 +257,7 @@ public final class Cucina2 {
 		});
 
 		// le colture selvatiche non nascono più: si trovano negli orti dei villaggi e dal cuoco
-		TAB.removeIf(i -> it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(i)).contains("selvatic"));
+		TAB.removeIf(i -> Nomi.percorso(BuiltInRegistries.ITEM.getKey(i)).contains("selvatic"));
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(out -> TAB.forEach(out::accept));
 	}

@@ -1,5 +1,6 @@
 package it.riccos.mod.mixin;
 
+import it.riccos.mod.Nomi;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.geom.LayerDefinitions;
@@ -19,8 +20,8 @@ public abstract class LayerDefinitionsMixin {
 	private static void riccos$barche(CallbackInfoReturnable<Map<ModelLayerLocation, LayerDefinition>> cir) {
 		Map<ModelLayerLocation, LayerDefinition> m = new HashMap<>(cir.getReturnValue());
 		for (String w : it.riccos.mod.Barche.LEGNI) {
-			m.put(new ModelLayerLocation(it.riccos.mod.Nomi.id("boat/" + w), "main"), BoatModel.createBoatModel());
-			m.put(new ModelLayerLocation(it.riccos.mod.Nomi.id("chest_boat/" + w), "main"), BoatModel.createChestBoatModel());
+			m.put(new ModelLayerLocation(Nomi.id("boat/" + w), "main"), BoatModel.createBoatModel());
+			m.put(new ModelLayerLocation(Nomi.id("chest_boat/" + w), "main"), BoatModel.createChestBoatModel());
 		}
 		m.put(it.riccos.mod.ManichinoRenderer.LAYER, LayerDefinition.create(net.minecraft.client.model.player.PlayerModel.createMesh(net.minecraft.client.model.geom.builders.CubeDeformation.NONE, false), 64, 64));
 		cir.setReturnValue(Map.copyOf(m));

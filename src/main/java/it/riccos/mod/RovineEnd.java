@@ -23,7 +23,7 @@ public class RovineEnd extends Structure {
 	}
 
 	public static void registra() {
-		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, it.riccos.mod.Nomi.id("end_ruins"), () -> CODEC);
+		TIPO = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Nomi.id("end_ruins"), () -> CODEC);
 	}
 
 	@Override

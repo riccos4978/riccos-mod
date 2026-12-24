@@ -60,7 +60,7 @@ public class RiccosMod implements ModInitializer {
 	public static net.minecraft.world.item.crafting.RecipeBookCategory COTTURA_VARIE;
 	public static LibroCottura COTTURA_TUTTO;
 	public static final ResourceKey<net.minecraft.world.item.crafting.RecipePropertySet> COTTURA_INPUT =
-		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, it.riccos.mod.Nomi.id("cottura_input"));
+		ResourceKey.create(net.minecraft.world.item.crafting.RecipePropertySet.TYPE_KEY, Nomi.id("cottura_input"));
 	public static Block TORNIO;
 	public static net.minecraft.world.inventory.MenuType<TornioMenu> TORNIO_MENU;
 	public static EntityType<CorniceSpettrale> CORNICE;

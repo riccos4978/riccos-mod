@@ -53,11 +53,11 @@ public final class Bottiglie {
 	public static BlockEntityType<BE> TIPO_BE;
 
 	static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	public static int tipo(ItemStack st) {
-		String p = it.riccos.mod.Nomi.percorso(BuiltInRegistries.ITEM.getKey(st.getItem()));
+		String p = Nomi.percorso(BuiltInRegistries.ITEM.getKey(st.getItem()));
 		for (int i = 0; i < TIPI.length; i++) if (TIPI[i].equals(p)) return i;
 		return 0;
 	}

@@ -13,7 +13,7 @@ public final class CucinaScreens {
 	}
 
 	public static class Pentola extends AbstractContainerScreen<Cucina.PentolaMenu> {
-		private static final Identifier TEX = it.riccos.mod.Nomi.id("textures/gui/container/pentola.png");
+		private static final Identifier TEX = Nomi.id("textures/gui/container/pentola.png");
 
 		public Pentola(Cucina.PentolaMenu m, Inventory inv, Component t) {
 			super(m, inv, t);
@@ -30,7 +30,7 @@ public final class CucinaScreens {
 	}
 
 	public static class Tagliere extends AbstractContainerScreen<Cucina.TagliereMenu> {
-		private static final Identifier TEX = it.riccos.mod.Nomi.id("textures/gui/container/tagliere.png");
+		private static final Identifier TEX = Nomi.id("textures/gui/container/tagliere.png");
 
 		public Tagliere(Cucina.TagliereMenu m, Inventory inv, Component t) {
 			super(m, inv, t);

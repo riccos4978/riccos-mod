@@ -215,9 +215,9 @@ public final class AlberiNuovi {
 	}
 
 	static boolean piazza(WorldGenLevel l, BlockPos o, Forma f, String legno) {
-		Block log = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id(legno + "_log"));
-		Block foglie = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id(legno + "_leaves"));
-		Block fiorite = BuiltInRegistries.BLOCK.getOptional(it.riccos.mod.Nomi.id(legno + "_flowering_leaves")).orElse(foglie);
+		Block log = BuiltInRegistries.BLOCK.getValue(Nomi.id(legno + "_log"));
+		Block foglie = BuiltInRegistries.BLOCK.getValue(Nomi.id(legno + "_leaves"));
+		Block fiorite = BuiltInRegistries.BLOCK.getOptional(Nomi.id(legno + "_flowering_leaves")).orElse(foglie);
 		int giro = f.r.nextInt(4);
 		Map<BlockPos, Character> m = new HashMap<>();
 		Map<BlockPos, Direction.Axis> ax = new HashMap<>();
@@ -263,7 +263,7 @@ public final class AlberiNuovi {
 				l.setBlock(p, (e.getValue() == 'G' ? fiorite : foglie).defaultBlockState().setValue(LeavesBlock.DISTANCE, dist.get(p)).setValue(LeavesBlock.PERSISTENT, false), 3);
 		}
 		if (largo) {   // qualche frutto appeso sotto la cupola
-			Block frutto = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("frutto_baobab"));
+			Block frutto = BuiltInRegistries.BLOCK.getValue(Nomi.id("frutto_baobab"));
 			for (var e : m.entrySet())
 				if (e.getValue() == 'F' && f.r.nextInt(12) == 0 && l.getBlockState(e.getKey()).is(foglie) && l.isEmptyBlock(e.getKey().below()))
 					l.setBlock(e.getKey().below(), frutto.defaultBlockState(), 3);
@@ -275,7 +275,7 @@ public final class AlberiNuovi {
 		// terreno dell'End: pietra dell'End coperta da uno strato blu notte e viola, come il nylium del Nether
 		Fango.blocco("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
 		// foglie fiorite del palo verde: in mezzo a quelle verdi, a macchie
-		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("palo_verde_leaves"));
+		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(Nomi.id("palo_verde_leaves"));
 		Block fiorite = Fiori.blocco("palo_verde_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
 			net.minecraft.core.particles.ColorParticleOption.create(net.minecraft.core.particles.ParticleTypes.TINTED_LEAVES, 0xFFE8C640), java.util.Optional.empty(),
 			Fiori.pr("palo_verde_flowering_leaves", pvFoglie)));
@@ -290,7 +290,7 @@ public final class AlberiNuovi {
 		Natura2.feature("albero_void", (l, r, o) -> piazza(l, o, pagoda(r.nextLong()), "void"));
 		// strato di nylium dell'End: una chiazza irregolare sulla pietra dell'End scoperta
 		Natura2.feature("nylium_end", (l, r, o) -> {
-			Block ny = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("void_nylium"));
+			Block ny = BuiltInRegistries.BLOCK.getValue(Nomi.id("void_nylium"));
 			int rag = 4 + r.nextInt(4);
 			boolean fatto = false;
 			for (int x = -rag; x <= rag; x++)
@@ -309,8 +309,8 @@ public final class AlberiNuovi {
 		});
 		// petali caduti: tappeti di fiori viola sotto le chiome delle jacarande
 		Natura2.feature("petali_jacaranda", (l, r, o) -> {
-			Block fiori = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("fiori_viola"));
-			Block foglie = BuiltInRegistries.BLOCK.getValue(it.riccos.mod.Nomi.id("jacaranda_leaves"));
+			Block fiori = BuiltInRegistries.BLOCK.getValue(Nomi.id("fiori_viola"));
+			Block foglie = BuiltInRegistries.BLOCK.getValue(Nomi.id("jacaranda_leaves"));
 			boolean fatto = false;
 			for (int i = 0; i < 64; i++) {
 				BlockPos p = o.offset(r.nextInt(15) - 7, r.nextInt(7) - 3, r.nextInt(15) - 7);
@@ -334,7 +334,7 @@ public final class AlberiNuovi {
 			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS)));
 		aggiungi("alberi_anime", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY));
 		// bosco delle anime nel Nether: il terreno diventa suolo e sabbia delle anime, poi crescono gli alberi
-		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, it.riccos.mod.Nomi.id("spirit_forest"));
+		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Nomi.id("spirit_forest"));
 		Natura2.feature("suolo_anime", (l, r, o) -> {
 			int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 			boolean fatto = false;
@@ -354,11 +354,11 @@ public final class AlberiNuovi {
 			net.minecraft.world.level.biome.Climate.parameters(-0.35F, -0.35F, 0F, 0F, 0F, 0F, 0.05F));
 		// bosco dell'End sulle isole esterne
 		net.fabricmc.fabric.api.biome.v1.TheEndBiomes.addHighlandsBiome(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
-			it.riccos.mod.Nomi.id("void_forest")), 1.0);
+			Nomi.id("void_forest")), 1.0);
 	}
 
 	static void aggiungi(String n, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(sel, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, it.riccos.mod.Nomi.id(n)));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Nomi.id(n)));
 	}
 }

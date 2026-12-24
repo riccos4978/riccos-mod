@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 
 /** Schermata del forno da vasaio, col ricettario (tutto / blocchi / varie). */
 public class FornoScreen extends AbstractFurnaceScreen<FornoMenu> {
-	private static final Identifier TEXTURE = it.riccos.mod.Nomi.id("textures/gui/container/forno_vasaio.png");
+	private static final Identifier TEXTURE = Nomi.id("textures/gui/container/forno_vasaio.png");
 	private static final Identifier FIAMMA = Identifier.withDefaultNamespace("container/blast_furnace/lit_progress");
 	private static final Identifier FRECCIA = Identifier.withDefaultNamespace("container/blast_furnace/burn_progress");
 	private static final Component SOLO_CUOCIBILI = Component.translatable("gui.riccos.recipebook.cottura");

@@ -51,7 +51,7 @@ public final class Marmellate {
 	public static final Map<String, Item[]> LIVELLI = new HashMap<>();
 
 	static Identifier id(String s) {
-		return it.riccos.mod.Nomi.id(s);
+		return Nomi.id(s);
 	}
 
 	static String nome(String g, int liv) {

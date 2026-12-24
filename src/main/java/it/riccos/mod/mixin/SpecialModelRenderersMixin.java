@@ -1,5 +1,6 @@
 package it.riccos.mod.mixin;
 
+import it.riccos.mod.Nomi;
 import com.mojang.serialization.MapCodec;
 import it.riccos.mod.VasoItemRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
@@ -17,6 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SpecialModelRenderersMixin {
 	@Inject(method = "bootstrap", at = @At("TAIL"))
 	private static void riccos$vaso(WritableRegistry<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> reg, CallbackInfo ci) {
-		Registry.register(reg, it.riccos.mod.Nomi.id("vaso"), VasoItemRenderer.Unbaked.MAP_CODEC);
+		Registry.register(reg, Nomi.id("vaso"), VasoItemRenderer.Unbaked.MAP_CODEC);
 	}
 }

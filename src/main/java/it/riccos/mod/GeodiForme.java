@@ -126,8 +126,9 @@ public class GeodiForme {
 			BlockPos p = o.offset(x, y, z);
 			BlockState c = l.getBlockState(p);
 			if (c.is(BlockTags.FEATURES_CANNOT_REPLACE)) continue;
-			if (d < 0) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-			else if (d < 1) { l.setBlock(p, (r.nextFloat() < 0.083F ? bud : gem).defaultBlockState(), 2); pareti.add(p); }
+			boolean grotta = c.isAir() || !c.getFluidState().isEmpty();
+			if (d < 0) { if (!grotta) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2); }
+			else if (d < 1) { if (!grotta) { l.setBlock(p, (r.nextFloat() < 0.083F ? bud : gem).defaultBlockState(), 2); pareti.add(p); } }
 			else if (!c.isAir() && c.getFluidState().isEmpty()) l.setBlock(p, (d < 2 ? Blocks.CALCITE : Blocks.SMOOTH_BASALT).defaultBlockState(), 2);
 		}
 		// cristalli sulle pareti di gemma verso il vuoto
@@ -149,20 +150,26 @@ public class GeodiForme {
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("geode_" + g)));
 	}
 
+	/** Il cristallo del geode dipende dal bioma che c'è in superficie sopra di lui. */
+	static String gemmaDi(WorldGenLevel l, BlockPos o) {
+		int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, o.getX(), o.getZ());
+		var b = l.getBiome(new BlockPos(o.getX(), y, o.getZ()));
+		if (b.is(net.minecraft.world.level.biome.Biomes.MEADOW) || b.is(net.minecraft.world.level.biome.Biomes.CHERRY_GROVE) || b.is(net.minecraft.world.level.biome.Biomes.FLOWER_FOREST)) return "rose_quartz";
+		if (b.is(net.minecraft.world.level.biome.Biomes.DESERT) || b.is(net.minecraft.tags.BiomeTags.IS_BADLANDS)) return "citrine";
+		if (b.is(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.ICE_SPIKES) || b.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)
+			|| b.is(net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES) || b.is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS) || b.is(net.minecraft.world.level.biome.Biomes.FROZEN_OCEAN)
+			|| b.is(net.minecraft.world.level.biome.Biomes.DEEP_FROZEN_OCEAN) || b.is(net.minecraft.world.level.biome.Biomes.COLD_OCEAN) || b.is(net.minecraft.world.level.biome.Biomes.DEEP_COLD_OCEAN)) return "sapphire";
+		return "amethyst";
+	}
+
 	public static void registra() {
-		for (String g : Geodi.GEMME) Natura2.feature("geode_" + g, (l, r, o) -> genera(g, l, r, o));
-		// il geode d'ametista vanilla viene sostituito da quello con le forme nuove, in tutti i biomi
-		Natura2.feature("geode_amethyst", (l, r, o) -> genera("amethyst", l, r, o));
+		// il geode d'ametista vanilla viene sostituito da quello con le forme nuove, con la stessa frequenza
+		Natura2.feature("geode_amethyst", (l, r, o) -> genera(gemmaDi(l, o), l, r, o));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(Fiori.id("via_geode_vanilla")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(), ctx -> ctx.getGenerationSettings().removeFeature(
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("amethyst_geode"))));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Fiori.id("geode_amethyst")));
-		aggiungi("rose_quartz", net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.CHERRY_GROVE, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST);
-		aggiungi("citrine", net.minecraft.world.level.biome.Biomes.DESERT, net.minecraft.world.level.biome.Biomes.BADLANDS, net.minecraft.world.level.biome.Biomes.ERODED_BADLANDS, net.minecraft.world.level.biome.Biomes.WOODED_BADLANDS);
-		aggiungi("sapphire", net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS, net.minecraft.world.level.biome.Biomes.ICE_SPIKES, net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA,
-			net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES, net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS, net.minecraft.world.level.biome.Biomes.FROZEN_OCEAN,
-			net.minecraft.world.level.biome.Biomes.DEEP_FROZEN_OCEAN, net.minecraft.world.level.biome.Biomes.COLD_OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_COLD_OCEAN);
 	}
 }

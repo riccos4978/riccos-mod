@@ -246,7 +246,9 @@ public final class Flowers {
 			var st = pl.getItemInHand(h);
 			if (!st.is(net.minecraft.world.item.Items.BONE_MEAL)) return net.minecraft.world.InteractionResult.PASS;
 			BlockState s = l.getBlockState(hit.getBlockPos());
-			if (!(s.getBlock() instanceof FlowerBlock) || s.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock) return net.minecraft.world.InteractionResult.PASS;
+			// la rosa avvizzita no: moltiplicarla con la farina d'ossa sarebbe troppo facile
+			if (!(s.getBlock() instanceof FlowerBlock) || s.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock
+				|| s.is(Blocks.WITHER_ROSE)) return net.minecraft.world.InteractionResult.PASS;
 			if (!l.isClientSide()) {
 				Block.popResource(l, hit.getBlockPos(), new net.minecraft.world.item.ItemStack(s.getBlock()));
 				l.levelEvent(1505, hit.getBlockPos(), 15);

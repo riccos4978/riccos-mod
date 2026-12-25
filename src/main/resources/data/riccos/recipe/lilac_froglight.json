@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:crafting_transmute",
+ "category": "misc",
+ "group": "froglight",
+ "input": "#riccos:froglights",
+ "material": "riccos:lilac_dye",
+ "result": {
+  "id": "riccos:lilac_froglight"
+ }
+}

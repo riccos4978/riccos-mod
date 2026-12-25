@@ -3166,5 +3166,9 @@
  "block.riccos.aquamarine_stained_gridded_glass": "Vetro acqua marina a quadretti",
  "block.riccos.aquamarine_stained_gridded_glass_pane": "Vetrata acqua marina a quadretti",
  "item.riccos.aquamarine_item_frame": "Cyan Item Frame",
- "item.riccos.aquamarine_glow_item_frame": "Cyan Glow Item Frame"
+ "item.riccos.aquamarine_glow_item_frame": "Cyan Glow Item Frame",
+ "block.riccos.bordeaux_froglight": "Luce di rana bordeaux",
+ "block.riccos.coral_froglight": "Luce di rana corallo",
+ "block.riccos.sage_froglight": "Luce di rana salvia",
+ "block.riccos.ochre_froglight": "Luce di rana ocra scura"
 }

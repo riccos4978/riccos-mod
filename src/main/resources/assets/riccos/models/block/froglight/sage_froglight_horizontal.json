@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "riccos:block/froglight/sage_froglight_top",
+  "side": "riccos:block/froglight/sage_froglight_side"
+ }
+}

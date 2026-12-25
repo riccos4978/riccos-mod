@@ -3216,5 +3216,9 @@
  "block.riccos.aquamarine_stained_gridded_glass": "Aquamarine Stained Gridded Glass",
  "block.riccos.aquamarine_stained_gridded_glass_pane": "Aquamarine Stained Gridded Glass Pane",
  "item.riccos.aquamarine_item_frame": "Aquamarine Item Frame",
- "item.riccos.aquamarine_glow_item_frame": "Aquamarine Glow Item Frame"
+ "item.riccos.aquamarine_glow_item_frame": "Aquamarine Glow Item Frame",
+ "block.riccos.bordeaux_froglight": "Bordeaux Froglight",
+ "block.riccos.coral_froglight": "Coral Froglight",
+ "block.riccos.sage_froglight": "Sage Froglight",
+ "block.riccos.ochre_froglight": "Dark Ochre Froglight"
 }

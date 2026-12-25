@@ -66,6 +66,17 @@ public final class Connessioni {
 		return s.getBlock() instanceof WallBlock || s.getBlock() instanceof IronBarsBlock && !vetro(s);
 	}
 
+	/**
+	 * Come fa il gioco: il muretto senza pilastro va bene solo se è un tratto dritto (due lati opposti e basta).
+	 * Così quando stacchi un lato il pilastro spunta da solo e non resta un pezzo di muro monco.
+	 */
+	static BlockState pilastro(BlockState s) {
+		boolean n = s.getValue(WallBlock.NORTH) != WallSide.NONE, so = s.getValue(WallBlock.SOUTH) != WallSide.NONE,
+			e = s.getValue(WallBlock.EAST) != WallSide.NONE, w = s.getValue(WallBlock.WEST) != WallSide.NONE;
+		boolean dritto = n && so && !e && !w || e && w && !n && !so;
+		return s.setValue(WallBlock.UP, !dritto);
+	}
+
 	/** Gira il lato d del blocco e mette d'accordo il vicino dello stesso tipo. */
 	static void cambia(Level l, BlockPos pos, BlockState s, Direction d) {
 		BlockPos vp = pos.relative(d);
@@ -77,13 +88,13 @@ public final class Connessioni {
 				l.setBlock(vp, v.setValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()), ora), FLAG);
 		} else if (s.getBlock() instanceof WallBlock) {
 			WallSide ora = s.getValue(WallBlock.PROPERTY_BY_DIRECTION.get(d)) == WallSide.NONE ? WallSide.LOW : WallSide.NONE;
-			l.setBlock(pos, s.setValue(WallBlock.PROPERTY_BY_DIRECTION.get(d), ora), FLAG);
+			l.setBlock(pos, pilastro(s.setValue(WallBlock.PROPERTY_BY_DIRECTION.get(d), ora)), FLAG);
 			if (v.getBlock() instanceof WallBlock) {
 				var p = WallBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite());
 				WallSide vs = v.getValue(p);
 				if (ora == WallSide.NONE) vs = WallSide.NONE;
 				else if (vs == WallSide.NONE) vs = WallSide.LOW;
-				l.setBlock(vp, v.setValue(p, vs), FLAG);
+				l.setBlock(vp, pilastro(v.setValue(p, vs)), FLAG);
 			}
 		}
 	}

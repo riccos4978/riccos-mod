@@ -1,0 +1,42 @@
+name: coloritest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server e prove dei colori
+        run: |
+          mkdir -p run/world/datapacks/t/data/t/function run/world/datapacks/t/data/minecraft/tags/function && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nfunction-permission-level=4\n' > run/server.properties
+          D=run/world/datapacks/t
+          echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
+          echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
+          printf 'schedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          F=$D/data/t/function/prova.mcfunction
+          cat > $F <<'EOF'
+          forceload add 0 0 16 16
+          setblock 2 100 2 riccos:bordeaux_banner
+          data merge block 2 100 2 {patterns:[{pattern:"minecraft:stripe_top",color:"coral"},{pattern:"minecraft:cross",color:"sage"},{pattern:"minecraft:border",color:"ochre"},{pattern:"minecraft:circle",color:"bordeaux"},{pattern:"minecraft:flower",color:"red"},{pattern:"minecraft:bricks",color:"blue"},{pattern:"minecraft:creeper",color:"black"},{pattern:"minecraft:skull",color:"white"}]}
+          data get block 2 100 2
+          setblock 4 100 2 riccos:coral_wall_banner
+          setblock 6 100 2 riccos:sage_stained_glass
+          setblock 7 100 2 riccos:ochre_stained_glass_pane
+          setblock 8 100 2 riccos:bordeaux_carpet
+          summon minecraft:wolf 2 101 4 {CollarColor:17b,Tags:["lupo"]}
+          data get entity @e[tag=lupo,limit=1] CollarColor
+          summon minecraft:sheep 4 101 4 {Color:18b,Tags:["pecora"]}
+          data get entity @e[tag=pecora,limit=1] Color
+          loot spawn 2 102 2 mine 2 100 2 minecraft:diamond_pickaxe
+          data get entity @e[type=item,limit=1,sort=nearest,x=2,y=102,z=2] Item
+          say FINE
+          stop
+          EOF
+          sed -i 's/^          //' $F
+          timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
+          grep -E "Server\]|ERROR|Exception|Caused|Mixin|mixin|riccos|colori|Unknown|FINE" /tmp/server.log | grep -v "^\s*at " | head -120

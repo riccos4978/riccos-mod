@@ -3029,5 +3029,17 @@
  "block.riccos.sage_banner": "Sage Banner",
  "block.riccos.sage_wall_banner": "Sage Banner",
  "block.riccos.ochre_banner": "Ochre Banner",
- "block.riccos.ochre_wall_banner": "Ochre Banner"
+ "block.riccos.ochre_wall_banner": "Ochre Banner",
+ "block.riccos.bordeaux_bed": "Bordeaux Bed",
+ "block.riccos.bordeaux_shulker_box": "Bordeaux Shulker Box",
+ "block.riccos.bordeaux_candle_cake": "Cake with Bordeaux Candle",
+ "block.riccos.coral_bed": "Coral Bed",
+ "block.riccos.coral_shulker_box": "Coral Shulker Box",
+ "block.riccos.coral_candle_cake": "Cake with Coral Candle",
+ "block.riccos.sage_bed": "Sage Bed",
+ "block.riccos.sage_shulker_box": "Sage Shulker Box",
+ "block.riccos.sage_candle_cake": "Cake with Sage Candle",
+ "block.riccos.ochre_bed": "Ochre Bed",
+ "block.riccos.ochre_shulker_box": "Ochre Shulker Box",
+ "block.riccos.ochre_candle_cake": "Cake with Ochre Candle"
 }

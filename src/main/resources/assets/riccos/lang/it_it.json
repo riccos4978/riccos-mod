@@ -2979,5 +2979,17 @@
  "block.riccos.sage_banner": "Stendardo salvia",
  "block.riccos.sage_wall_banner": "Stendardo salvia",
  "block.riccos.ochre_banner": "Stendardo ocra",
- "block.riccos.ochre_wall_banner": "Stendardo ocra"
+ "block.riccos.ochre_wall_banner": "Stendardo ocra",
+ "block.riccos.bordeaux_bed": "Letto bordeaux",
+ "block.riccos.bordeaux_shulker_box": "Scatola di shulker bordeaux",
+ "block.riccos.bordeaux_candle_cake": "Torta con candela bordeaux",
+ "block.riccos.coral_bed": "Letto corallo",
+ "block.riccos.coral_shulker_box": "Scatola di shulker corallo",
+ "block.riccos.coral_candle_cake": "Torta con candela corallo",
+ "block.riccos.sage_bed": "Letto salvia",
+ "block.riccos.sage_shulker_box": "Scatola di shulker salvia",
+ "block.riccos.sage_candle_cake": "Torta con candela salvia",
+ "block.riccos.ochre_bed": "Letto ocra",
+ "block.riccos.ochre_shulker_box": "Scatola di shulker ocra",
+ "block.riccos.ochre_candle_cake": "Torta con candela ocra"
 }

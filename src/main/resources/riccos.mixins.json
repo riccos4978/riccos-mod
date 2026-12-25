@@ -45,6 +45,7 @@
   "SpecialModelRenderersMixin",
   "ClientRecipeBookMixin",
   "ItemFrameRendererMixin",
-  "ContainerScreenAccessor"
+  "ContainerScreenAccessor",
+  "SheetsShulkerMixin"
  ]
 }

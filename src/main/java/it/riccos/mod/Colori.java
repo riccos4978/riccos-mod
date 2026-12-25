@@ -94,7 +94,7 @@ public final class Colori {
 			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, v("white_glazed_terracotta"));
 			registra(c + "_stained_glass", p -> new StainedGlassBlock(dc, p), v("white_stained_glass"));
 			registra(c + "_stained_glass_pane", p -> new StainedGlassPaneBlock(dc, p), v("white_stained_glass_pane"));
-			registra(c + "_candle", CandleBlock::new, v("white_candle"));
+			Block candela = registra(c + "_candle", CandleBlock::new, v("white_candle"));
 			Identifier bi = Names.id(c + "_banner"), wi = Names.id(c + "_wall_banner");
 			Block banner = Registry.register(BuiltInRegistries.BLOCK, bi, new BannerBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_banner")).setId(ResourceKey.create(Registries.BLOCK, bi))));
 			Block wall = Registry.register(BuiltInRegistries.BLOCK, wi, new WallBannerBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_wall_banner"))
@@ -103,6 +103,17 @@ public final class Colori {
 				.stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).useBlockDescriptionPrefix()));
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(banner);
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(wall);
+			// letto, scatola di shulker, torta con candela
+			Identifier li = Names.id(c + "_bed");
+			Block letto = Registry.register(BuiltInRegistries.BLOCK, li, new net.minecraft.world.level.block.BedBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_bed")).setId(ResourceKey.create(Registries.BLOCK, li))));
+			Registry.register(BuiltInRegistries.ITEM, li, new net.minecraft.world.item.BedItem(letto, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, li)).stacksTo(1).useBlockDescriptionPrefix()));
+			Identifier si = Names.id(c + "_shulker_box");
+			Block shulker = Registry.register(BuiltInRegistries.BLOCK, si, new net.minecraft.world.level.block.ShulkerBoxBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_shulker_box")).setId(ResourceKey.create(Registries.BLOCK, si))));
+			Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(shulker, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).stacksTo(1)
+				.component(DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY).useBlockDescriptionPrefix()));
+			net.minecraft.world.level.block.entity.BlockEntityTypes.SHULKER_BOX.addValidBlock(shulker);
+			Identifier ti = Names.id(c + "_candle_cake");
+			Registry.register(BuiltInRegistries.BLOCK, ti, new net.minecraft.world.level.block.CandleCakeBlock(candela, BlockBehaviour.Properties.ofFullCopy(v("white_candle_cake")).setId(ResourceKey.create(Registries.BLOCK, ti))) {});
 		}
 	}
 }

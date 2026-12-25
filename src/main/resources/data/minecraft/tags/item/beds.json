@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_bed",
+  "riccos:sage_bed",
+  "riccos:bordeaux_bed",
+  "riccos:coral_bed"
+ ]
+}

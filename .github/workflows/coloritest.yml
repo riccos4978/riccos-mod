@@ -33,6 +33,10 @@ jobs:
           setblock 6 100 2 riccos:sage_stained_glass
           setblock 7 100 2 riccos:ochre_stained_glass_pane
           setblock 8 100 2 riccos:bordeaux_carpet
+          summon minecraft:sheep 6 101 4 {Color:19b,Sheared:1b,Tags:["pecora2"]}
+          setblock 10 100 2 riccos:coral_shulker_box
+          setblock 12 100 2 riccos:sage_bed[part=head]
+          setblock 14 100 2 riccos:ochre_candle_cake
           summon minecraft:wolf 2 101 4 {CollarColor:17b,Tags:["lupo"]}
           execute if entity @e[tag=lupo] run say LUPO_ESISTE
           execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say COLLARE_CORALLO_OK
@@ -57,6 +61,11 @@ jobs:
           execute if entity @e[type=item,nbt={Item:{components:{"minecraft:banner_patterns":[{color:"sage"}]}}}] run say DOPO_DROP_CON_MOTIVI_OK
           execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say DOPO_COLLARE_CORALLO_OK
           execute if entity @e[tag=pecora] run say DOPO_PECORA_ESISTE
+          execute if entity @e[tag=pecora,nbt={Color:18b,Sheared:0b}] run say DOPO_PECORA_SALVIA_OK
+          execute if entity @e[tag=pecora2,nbt={Color:19b,Sheared:1b}] run say DOPO_PECORA_OCRA_TOSATA_OK
+          execute if block 10 100 2 riccos:coral_shulker_box run say SHULKER_OK
+          execute if block 12 100 2 riccos:sage_bed run say LETTO_OK
+          execute if block 14 100 2 riccos:ochre_candle_cake run say TORTA_OK
           say FINE
           stop
           EOF

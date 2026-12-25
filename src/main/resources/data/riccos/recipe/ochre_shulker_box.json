@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "group": "shulker_box_dye",
+  "input": "#minecraft:shulker_boxes",
+  "material": "riccos:ochre_dye",
+  "result": {
+    "id": "riccos:ochre_shulker_box"
+  }
+}

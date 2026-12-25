@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_bed_foot",
+  "textures": {
+    "east": "riccos:block/sage_bed_foot_east",
+    "south": "riccos:block/sage_bed_foot_south",
+    "up": "riccos:block/sage_bed_foot_up",
+    "west": "riccos:block/sage_bed_foot_west"
+  }
+}

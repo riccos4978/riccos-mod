@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_bed_head",
+  "textures": {
+    "east": "riccos:block/ochre_bed_head_east",
+    "up": "riccos:block/ochre_bed_head_up",
+    "west": "riccos:block/ochre_bed_head_west"
+  }
+}

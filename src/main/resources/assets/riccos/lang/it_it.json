@@ -2991,5 +2991,13 @@
  "block.riccos.sage_candle_cake": "Torta con candela salvia",
  "block.riccos.ochre_bed": "Letto ocra",
  "block.riccos.ochre_shulker_box": "Scatola di shulker ocra",
- "block.riccos.ochre_candle_cake": "Torta con candela ocra"
+ "block.riccos.ochre_candle_cake": "Torta con candela ocra",
+ "item.riccos.bordeaux_bundle": "Sacchetto bordeaux",
+ "item.riccos.bordeaux_cushion": "Cuscino bordeaux",
+ "item.riccos.coral_bundle": "Sacchetto corallo",
+ "item.riccos.coral_cushion": "Cuscino corallo",
+ "item.riccos.sage_bundle": "Sacchetto salvia",
+ "item.riccos.sage_cushion": "Cuscino salvia",
+ "item.riccos.ochre_bundle": "Sacchetto ocra",
+ "item.riccos.ochre_cushion": "Cuscino ocra"
 }

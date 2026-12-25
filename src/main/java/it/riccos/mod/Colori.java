@@ -85,7 +85,11 @@ public final class Colori {
 			Block lana = registra(c + "_wool", Block::new, v("white_wool"));
 			registra(c + "_wool_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_wool"));
 			registra(c + "_wool_stairs", p -> new net.minecraft.world.level.block.StairBlock(lana.defaultBlockState(), p) {}, v("white_wool"));
-			registra(c + "_carpet", p -> new WoolCarpetBlock(dc, p), v("white_carpet"));
+			// tappeto: si mette anche sui lama, con la texture entity/equipment/llama_body/<colore>.png
+			Identifier ti0 = Names.id(c + "_carpet");
+			Block tappeto = Registry.register(BuiltInRegistries.BLOCK, ti0, new WoolCarpetBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_carpet")).setId(ResourceKey.create(Registries.BLOCK, ti0))));
+			Registry.register(BuiltInRegistries.ITEM, ti0, new BlockItem(tappeto, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ti0))
+				.component(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.llamaSwag(dc)).useBlockDescriptionPrefix()));
 			Block cemento = registra(c + "_concrete", Block::new, v("white_concrete"));
 			registra(c + "_concrete_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_concrete"));
 			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, v("white_concrete"));
@@ -103,6 +107,13 @@ public final class Colori {
 				.stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).useBlockDescriptionPrefix()));
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(banner);
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(wall);
+			// bundle e cuscino
+			Identifier bu = Names.id(c + "_bundle");
+			Registry.register(BuiltInRegistries.ITEM, bu, new net.minecraft.world.item.BundleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bu)).stacksTo(1)
+				.component(DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)));
+			Identifier cu = Names.id(c + "_cushion");
+			Registry.register(BuiltInRegistries.ITEM, cu, new net.minecraft.world.item.CushionItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, cu)).stacksTo(16)
+				.component(DataComponents.CUSHION_COLOR, dc)));
 			// letto, scatola di shulker, torta con candela
 			Identifier li = Names.id(c + "_bed");
 			Block letto = Registry.register(BuiltInRegistries.BLOCK, li, new net.minecraft.world.level.block.BedBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_bed")).setId(ResourceKey.create(Registries.BLOCK, li))));

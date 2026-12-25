@@ -3041,5 +3041,13 @@
  "block.riccos.sage_candle_cake": "Cake with Sage Candle",
  "block.riccos.ochre_bed": "Ochre Bed",
  "block.riccos.ochre_shulker_box": "Ochre Shulker Box",
- "block.riccos.ochre_candle_cake": "Cake with Ochre Candle"
+ "block.riccos.ochre_candle_cake": "Cake with Ochre Candle",
+ "item.riccos.bordeaux_bundle": "Bordeaux Bundle",
+ "item.riccos.bordeaux_cushion": "Bordeaux Cushion",
+ "item.riccos.coral_bundle": "Coral Bundle",
+ "item.riccos.coral_cushion": "Coral Cushion",
+ "item.riccos.sage_bundle": "Sage Bundle",
+ "item.riccos.sage_cushion": "Sage Cushion",
+ "item.riccos.ochre_bundle": "Ochre Bundle",
+ "item.riccos.ochre_cushion": "Ochre Cushion"
 }

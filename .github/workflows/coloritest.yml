@@ -37,6 +37,7 @@ jobs:
           setblock 10 100 2 riccos:coral_shulker_box
           setblock 12 100 2 riccos:sage_bed[part=head]
           setblock 14 100 2 riccos:ochre_candle_cake
+          summon minecraft:llama 8 101 6 {Tame:1b,equipment:{body:{id:"riccos:bordeaux_carpet",count:1}},Tags:["lama"]}
           summon minecraft:wolf 2 101 4 {CollarColor:17b,Tags:["lupo"]}
           execute if entity @e[tag=lupo] run say LUPO_ESISTE
           execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say COLLARE_CORALLO_OK
@@ -66,6 +67,7 @@ jobs:
           execute if block 10 100 2 riccos:coral_shulker_box run say SHULKER_OK
           execute if block 12 100 2 riccos:sage_bed run say LETTO_OK
           execute if block 14 100 2 riccos:ochre_candle_cake run say TORTA_OK
+          execute if entity @e[tag=lama,nbt={equipment:{body:{id:"riccos:bordeaux_carpet"}}}] run say DOPO_LAMA_TAPPETO_OK
           say FINE
           stop
           EOF

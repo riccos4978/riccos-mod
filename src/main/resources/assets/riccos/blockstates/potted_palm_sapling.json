@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_palm_sapling"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_palm_sapling"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_palm_sapling"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_palm_sapling"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_palm_sapling"
   }
  }
 }

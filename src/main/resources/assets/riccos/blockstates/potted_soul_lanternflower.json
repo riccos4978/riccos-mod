@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_soul_lanternflower"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_soul_lanternflower"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_soul_lanternflower"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_soul_lanternflower"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_soul_lanternflower"
   }
  }
 }

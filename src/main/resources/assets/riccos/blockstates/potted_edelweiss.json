@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_stella_alpina"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_stella_alpina"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_stella_alpina"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_stella_alpina"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_stella_alpina"
   }
  }
 }

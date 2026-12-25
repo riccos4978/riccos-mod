@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_ciclamino"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_ciclamino"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_ciclamino"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_ciclamino"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_ciclamino"
   }
  }
 }

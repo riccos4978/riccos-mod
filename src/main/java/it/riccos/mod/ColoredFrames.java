@@ -82,7 +82,7 @@ public final class ColoredFrames {
 
 	/** Blocco finto che tiene i 32 modelli delle cornici colorate. */
 	public static class Modello extends Block {
-		public static final IntegerProperty C = IntegerProperty.create("colore", 1, ColoriDati.MAX);
+		public static final IntegerProperty C = IntegerProperty.create("colore", 1, ColoriDati.VANILLA + ColoriDati.NOMI.length);
 		public static final BooleanProperty LUMINOSA = BooleanProperty.create("luminosa");
 
 		public Modello(BlockBehaviour.Properties p) {

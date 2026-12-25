@@ -200,7 +200,7 @@ public final class Nature2 {
 			BlockPos c = groundAt(l, o);
 			if (!l.getBlockState(c.below()).is(BlockTags.SAND)) return false;
 			int rag = 1 + r.nextInt(2);
-			Block[] pietre = {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.TERRACOTTA, Blocks.ORANGE_TERRACOTTA, Blocks.RED_TERRACOTTA, Blocks.GRANITE};
+			Block[] pietre = {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.TERRACOTTA, cerca("minecraft:orange_terracotta"), cerca("minecraft:red_terracotta"), Blocks.GRANITE};
 			for (int x = -rag; x <= rag; x++)
 				for (int y = -1; y <= rag; y++)
 					for (int z = -rag; z <= rag; z++)

@@ -1,12 +1,12 @@
 {
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "group": "white_dye",
+ "group": "cream_dye",
  "ingredients": [
   "riccos:sea_daffodil"
  ],
  "result": {
-  "id": "minecraft:white_dye",
+  "id": "riccos:cream_dye",
   "count": 1
  }
 }

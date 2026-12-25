@@ -1,12 +1,12 @@
 {
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "group": "magenta_dye",
+ "group": "forest_dye",
  "ingredients": [
-  "riccos:mallow"
+  "minecraft:fern"
  ],
  "result": {
-  "id": "minecraft:magenta_dye",
+  "id": "riccos:forest_dye",
   "count": 1
  }
 }

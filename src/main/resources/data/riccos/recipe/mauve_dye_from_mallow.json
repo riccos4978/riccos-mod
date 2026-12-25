@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "mauve_dye",
+ "ingredients": [
+  "riccos:mallow"
+ ],
+ "result": {
+  "id": "riccos:mauve_dye",
+  "count": 1
+ }
+}

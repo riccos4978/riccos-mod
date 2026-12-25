@@ -77,6 +77,8 @@ public final class Colori {
 	}
 
 	/** I blocchi di base e i coloranti dei 4 colori nuovi: vanno registrati prima di tutto quello che li colora. */
+	static final java.util.Set<String> SENZA_SMALTATA = java.util.Set.of("forest");
+
 	public static void register() {
 		for (String c : NUOVI) {
 			Identifier di = Names.id(c + "_dye");
@@ -95,7 +97,8 @@ public final class Colori {
 			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, v("white_concrete"));
 			registra(c + "_concrete_powder", p -> new ConcretePowderBlock(cemento, p), v("white_concrete_powder"));
 			registra(c + "_terracotta", Block::new, v("white_terracotta"));
-			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, v("white_glazed_terracotta"));
+			// la smaltata verde bosco non c'è ancora: Riccardo deve scegliere il disegno
+			if (!SENZA_SMALTATA.contains(c)) registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, v("white_glazed_terracotta"));
 			registra(c + "_stained_glass", p -> new StainedGlassBlock(dc, p), v("white_stained_glass"));
 			registra(c + "_stained_glass_pane", p -> new StainedGlassPaneBlock(dc, p), v("white_stained_glass_pane"));
 			Block candela = registra(c + "_candle", CandleBlock::new, v("white_candle"));

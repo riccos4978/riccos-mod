@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "forest_dye",
+ "ingredients": [
+  "minecraft:large_fern"
+ ],
+ "result": {
+  "id": "riccos:forest_dye",
+  "count": 2
+ }
+}

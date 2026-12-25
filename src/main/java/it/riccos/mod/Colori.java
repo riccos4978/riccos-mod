@@ -65,24 +65,28 @@ public final class Colori {
 		return b;
 	}
 
+	static Block v(String n) {
+		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(n));
+	}
+
 	/** I blocchi di base e i coloranti dei 4 colori nuovi: vanno registrati prima di tutto quello che li colora. */
 	public static void register() {
 		for (String c : NUOVI) {
 			Identifier di = Names.id(c + "_dye");
 			Registry.register(BuiltInRegistries.ITEM, di, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, di))));
-			Block lana = registra(c + "_wool", Block::new, Blocks.WHITE_WOOL);
-			registra(c + "_wool_slab", net.minecraft.world.level.block.SlabBlock::new, Blocks.WHITE_WOOL);
-			registra(c + "_wool_stairs", p -> new net.minecraft.world.level.block.StairBlock(lana.defaultBlockState(), p) {}, Blocks.WHITE_WOOL);
-			registra(c + "_carpet", CarpetBlock::new, Blocks.WHITE_CARPET);
-			Block cemento = registra(c + "_concrete", Block::new, Blocks.WHITE_CONCRETE);
-			registra(c + "_concrete_slab", net.minecraft.world.level.block.SlabBlock::new, Blocks.WHITE_CONCRETE);
-			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, Blocks.WHITE_CONCRETE);
-			registra(c + "_concrete_powder", p -> new ConcretePowderBlock(cemento, p), Blocks.WHITE_CONCRETE_POWDER);
-			registra(c + "_terracotta", Block::new, Blocks.WHITE_TERRACOTTA);
-			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, Blocks.WHITE_GLAZED_TERRACOTTA);
-			registra(c + "_stained_glass", p -> new TransparentBlock(p) {}, Blocks.WHITE_STAINED_GLASS);
-			registra(c + "_stained_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.WHITE_STAINED_GLASS_PANE);
-			registra(c + "_candle", CandleBlock::new, Blocks.WHITE_CANDLE);
+			Block lana = registra(c + "_wool", Block::new, v("white_wool"));
+			registra(c + "_wool_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_wool"));
+			registra(c + "_wool_stairs", p -> new net.minecraft.world.level.block.StairBlock(lana.defaultBlockState(), p) {}, v("white_wool"));
+			registra(c + "_carpet", CarpetBlock::new, v("white_carpet"));
+			Block cemento = registra(c + "_concrete", Block::new, v("white_concrete"));
+			registra(c + "_concrete_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_concrete"));
+			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, v("white_concrete"));
+			registra(c + "_concrete_powder", p -> new ConcretePowderBlock(cemento, p), v("white_concrete_powder"));
+			registra(c + "_terracotta", Block::new, v("white_terracotta"));
+			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, v("white_glazed_terracotta"));
+			registra(c + "_stained_glass", p -> new TransparentBlock(p) {}, v("white_stained_glass"));
+			registra(c + "_stained_glass_pane", p -> new IronBarsBlock(p) {}, v("white_stained_glass_pane"));
+			registra(c + "_candle", CandleBlock::new, v("white_candle"));
 		}
 	}
 }

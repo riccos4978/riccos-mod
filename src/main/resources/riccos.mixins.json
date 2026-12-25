@@ -23,7 +23,9 @@
   "PaintingAccessor",
   "BeardifierMixin",
   "RegistryMixin",
-  "DefaultedRegistryMixin"
+  "DefaultedRegistryMixin",
+  "BannerLimitMixin",
+  "BannerDuplicateLimitMixin"
  ],
  "injectors": {
   "defaultRequire": 1

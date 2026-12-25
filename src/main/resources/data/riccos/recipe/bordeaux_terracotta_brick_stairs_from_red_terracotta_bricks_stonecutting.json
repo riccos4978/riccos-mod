@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:bordeaux_terracotta_bricks",
+  "result": {
+    "id": "riccos:bordeaux_terracotta_brick_stairs"
+  }
+}

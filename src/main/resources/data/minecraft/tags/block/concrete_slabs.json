@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_concrete_slab",
+  "riccos:sage_concrete_slab",
+  "riccos:bordeaux_concrete_slab",
+  "riccos:coral_concrete_slab"
+ ]
+}

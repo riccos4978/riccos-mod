@@ -62,8 +62,7 @@ public final class Mud {
 
 	public static void register() {
 		for (String f : FORME) COLORATI.put(f, new HashMap<>());
-		for (DyeColor dc : DyeColor.values()) {
-			String c = dc.getSerializedName();
+		for (String c : Colori.SCHEDA) {
 			String n = c + "_mud_bricks";
 			Block pieno = registerBlock(n, Block::new, Blocks.MUD_BRICKS);
 			COLORATI.get("").put(c, pieno);
@@ -72,8 +71,7 @@ public final class Mud {
 			COLORATI.get("_wall").put(c, registerBlock(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
 		}
 		// mattoni colorati classici (16 colori), si fanno col pennello sui mattoni vanilla o con 8 mattoni e un colorante
-		for (DyeColor dc : DyeColor.values()) {
-			String c = dc.getSerializedName();
+		for (String c : Colori.SCHEDA) {
 			Block pieno = registerBlock(c + "_bricks", Block::new, Blocks.BRICKS);
 			registerBlock(c + "_brick_stairs", q -> new StairBlock(pieno.defaultBlockState(), q) {}, Blocks.BRICK_STAIRS);
 			registerBlock(c + "_brick_slab", SlabBlock::new, Blocks.BRICK_SLAB);
@@ -81,7 +79,7 @@ public final class Mud {
 		}
 		// mattoni di terracotta (naturale e 16 colori) e di argilla cruda, con scale, lastre e muretti
 		java.util.List<String> pre = new java.util.ArrayList<>(java.util.List.of("terracotta", "clay"));
-		for (DyeColor dc : DyeColor.values()) pre.add(dc.getSerializedName() + "_terracotta");
+		for (String c : Colori.SCHEDA) pre.add(c + "_terracotta");
 		for (String p : pre) {
 			Block base = p.equals("clay") ? Blocks.MUD_BRICKS : Blocks.BRICKS;
 			Block pieno = registerBlock(p + "_bricks", Block::new, base);
@@ -90,8 +88,8 @@ public final class Mud {
 			registerBlock(p + "_brick_wall", WallBlock::new, p.equals("clay") ? Blocks.MUD_BRICK_WALL : Blocks.BRICK_WALL);
 		}
 		// pennelli colorati nostri (16): pennello + colorante
-		for (DyeColor dc : DyeColor.values()) {
-			String n = "pennello_" + dc.getSerializedName();
+		for (String c : Colori.SCHEDA) {
+			String n = "pennello_" + c;
 			Registry.register(BuiltInRegistries.ITEM, id(n), new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n))).durability(64)));
 		}
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
@@ -102,7 +100,7 @@ public final class Mud {
 			BlockState s = level.getBlockState(pos);
 			// vasi da fiori (vanilla, anche con la pianta): il colore è una proprietà
 			if (s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock && s.hasProperty(FlowerPots.COLORE)) {
-				int v = DyeColor.byName(colore, DyeColor.WHITE).getId() + 1;
+				int v = Colori.indice(colore) + 1;
 				if (s.getValue(FlowerPots.COLORE) == v) return InteractionResult.PASS;
 				if (!level.isClientSide()) {
 					level.setBlockAndUpdate(pos, s.setValue(FlowerPots.COLORE, v));
@@ -176,7 +174,7 @@ public final class Mud {
 	static {
 		// prima i nomi lunghi, così "light_blue" non viene letto come "blue"
 		java.util.List<String> l = new java.util.ArrayList<>();
-		for (DyeColor dc : DyeColor.values()) l.add(dc.getSerializedName());
+		for (String c : Colori.ORDINE) l.add(c);
 		l.sort((a, b) -> b.length() - a.length());
 		COLORI = l.toArray(new String[0]);
 	}

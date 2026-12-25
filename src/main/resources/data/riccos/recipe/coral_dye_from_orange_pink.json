@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "coral_dye",
+ "ingredients": [
+  "minecraft:orange_dye",
+  "minecraft:pink_dye"
+ ],
+ "result": {
+  "id": "riccos:coral_dye",
+  "count": 2
+ }
+}

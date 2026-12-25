@@ -1,0 +1,7 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:coral_concrete",
+ "result": {
+  "id": "riccos:coral_concrete_wall"
+ }
+}

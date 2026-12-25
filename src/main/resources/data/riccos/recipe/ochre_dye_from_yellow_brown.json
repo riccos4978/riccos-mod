@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "ochre_dye",
+ "ingredients": [
+  "minecraft:yellow_dye",
+  "minecraft:brown_dye"
+ ],
+ "result": {
+  "id": "riccos:ochre_dye",
+  "count": 2
+ }
+}

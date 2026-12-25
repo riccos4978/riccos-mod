@@ -16,6 +16,10 @@
   "riccos:brown_item_frame",
   "riccos:green_item_frame",
   "riccos:red_item_frame",
-  "riccos:black_item_frame"
+  "riccos:black_item_frame",
+  "riccos:ochre_item_frame",
+  "riccos:sage_item_frame",
+  "riccos:bordeaux_item_frame",
+  "riccos:coral_item_frame"
  ]
 }

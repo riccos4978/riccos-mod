@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:bordeaux_terracotta",
+ "result": {
+  "id": "riccos:bordeaux_terracotta_bricks",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_candle",
+  "riccos:sage_candle",
+  "riccos:bordeaux_candle",
+  "riccos:coral_candle"
+ ]
+}

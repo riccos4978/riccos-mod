@@ -117,7 +117,7 @@ public final class Building {
 
 	/** Otto schede: costruzione, colorati, legna, natura, cucina, ceramica, decorazioni, luci e fuochi. */
 	static Block FERRUGINOSA;
-	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_.*";
+	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|bordeaux|coral|sage|ochre)_.*";
 
 	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
 
@@ -280,7 +280,7 @@ public final class Building {
 		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
 	static final String[] GRUPPI_CERAMICA = {
 		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori|agricolo).*", "vaso_fiori_.*", "vaso_agricolo.*", "fioriera.*"};
-	static final String[] COLORI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+	static final String[] COLORI = Colori.SCHEDA;
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
 	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "stripped_baobab_log", "stripped_baobab_wood", "stripped_palm_log", "stripped_palm_wood", "stripped_olive_log", "stripped_olive_wood", "stripped_jacaranda_log", "stripped_jacaranda_wood", "stripped_beech_log", "stripped_beech_wood", "stripped_palo_verde_log", "stripped_palo_verde_wood", "stripped_spirit_log", "stripped_spirit_wood", "stripped_void_log", "stripped_void_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
@@ -381,8 +381,8 @@ public final class Building {
 	public static void register() {
 		registerBlock("sabuulum_slate", Sablum::new, ingredient(Blocks.SMOOTH_SANDSTONE), TAB);
 		registerBlock("terracotta_panels", Pannelli::new, ingredient(Blocks.TERRACOTTA), TAB);
-		for (String c : new String[] {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"})
-			registerBlock(c + "_terracotta_panels", Pannelli::new, ingredient(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(c + "_terracotta"))), TAB);
+		for (String c : Colori.SCHEDA)
+			registerBlock(c + "_terracotta_panels", Pannelli::new, ingredient(Colori.blocco(c, "_terracotta")), TAB);
 		Block paglia = registerBlock("thatch", Block::new, ingredient(Blocks.HAY_BLOCK), TAB);
 		registerBlock("thatch_stairs", p -> new StairBlock(paglia.defaultBlockState(), p) {}, ingredient(Blocks.HAY_BLOCK), TAB);
 		registerBlock("thatch_slab", SlabBlock::new, ingredient(Blocks.HAY_BLOCK), TAB);

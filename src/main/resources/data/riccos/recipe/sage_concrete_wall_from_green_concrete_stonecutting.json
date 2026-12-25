@@ -1,0 +1,7 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:sage_concrete",
+ "result": {
+  "id": "riccos:sage_concrete_wall"
+ }
+}

@@ -345,9 +345,9 @@ public final class Vases2 {
 		for (String tipo : new String[] {"vaso_agricolo", "fioriera"}) {
 			boolean agr = tipo.equals("vaso_agricolo");
 			BLOCCHI.add(registerBlock(tipo, new Vaso(pr(tipo, Blocks.TERRACOTTA), agr)));
-			for (DyeColor dc : DyeColor.values()) {
-				String n = tipo + "_" + dc.getSerializedName();
-				BLOCCHI.add(registerBlock(n, new Vaso(pr(n, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(dc.getSerializedName() + "_terracotta"))), agr)));
+			for (String c : Colori.SCHEDA) {
+				String n = tipo + "_" + c;
+				BLOCCHI.add(registerBlock(n, new Vaso(pr(n, Colori.blocco(c, "_terracotta")), agr)));
 			}
 			// crudo: argilla da cuocere nel forno da vasaio
 			registerBlock(tipo + "_crudo", new Vaso(pr(tipo + "_crudo", Blocks.CLAY), agr) {

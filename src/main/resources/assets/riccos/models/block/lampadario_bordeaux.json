@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/lampadario_template",
+ "textures": {
+  "c": "riccos:block/bordeaux_candle"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:coral_terracotta",
+ "result": {
+  "id": "riccos:coral_terracotta_stairs"
+ }
+}

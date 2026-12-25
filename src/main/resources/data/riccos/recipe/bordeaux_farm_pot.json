@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "vaso_agricolo_colore",
+ "ingredients": [
+  "riccos:farm_pot",
+  "riccos:bordeaux_dye"
+ ],
+ "result": {
+  "id": "riccos:bordeaux_farm_pot"
+ }
+}

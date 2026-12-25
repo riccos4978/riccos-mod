@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "concrete_slab",
+ "key": {
+  "#": "riccos:sage_terracotta"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:sage_terracotta_slab"
+ }
+}

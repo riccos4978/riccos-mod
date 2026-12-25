@@ -79,6 +79,7 @@ public final class Canvas {
 		segno("green_", "canvas_green");
 		segno("red_", "canvas_red");
 		segno("black_", "canvas_black");
+		for (String c : Colori.NUOVI) segno(c + "_", "canvas_" + c);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> TAB.forEach(out::accept));
 	}
 }

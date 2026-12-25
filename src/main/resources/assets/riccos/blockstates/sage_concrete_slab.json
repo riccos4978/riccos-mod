@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/sage_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/sage_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/sage_concrete_slab_top"
+    }
+  }
+}

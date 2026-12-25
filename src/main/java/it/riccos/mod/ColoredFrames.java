@@ -32,13 +32,13 @@ public final class ColoredFrames {
 		.buildAndRegister(Mud.id("colore_cornice"));
 	public static Block MODELLO;
 	/** [colore 1..16][0 normale, 1 luminosa] */
-	public static final Item[][] ITEM = new Item[17][2];
+	public static final Item[][] ITEM = new Item[21][2];
 
 	/** Colore (1..16) di un colorante, 0 se non lo è. */
 	static int colore(Item it) {
 		String p = Names.percorso(BuiltInRegistries.ITEM.getKey(it));
 		if (!p.endsWith("_dye")) return 0;
-		for (DyeColor d : DyeColor.values()) if (p.equals(d.getSerializedName() + "_dye")) return d.getId() + 1;
+		for (int i = 0; i < Colori.ORDINE.length; i++) if (p.equals(Colori.ORDINE[i] + "_dye")) return i + 1;
 		return 0;
 	}
 
@@ -82,7 +82,7 @@ public final class ColoredFrames {
 
 	/** Blocco finto che tiene i 32 modelli delle cornici colorate. */
 	public static class Modello extends Block {
-		public static final IntegerProperty C = IntegerProperty.create("colore", 1, 16);
+		public static final IntegerProperty C = IntegerProperty.create("colore", 1, 20);
 		public static final BooleanProperty LUMINOSA = BooleanProperty.create("luminosa");
 
 		public Modello(BlockBehaviour.Properties p) {
@@ -103,18 +103,18 @@ public final class ColoredFrames {
 	public static void register() {
 		var id = Mud.id("modello_cornice_colorata");
 		MODELLO = Registry.register(BuiltInRegistries.BLOCK, id, new Modello(BlockBehaviour.Properties.of().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id))));
-		for (DyeColor d : DyeColor.values())
+		for (int ci = 0; ci < Colori.ORDINE.length; ci++)
 			for (int g = 0; g < 2; g++) {
-				var iid = Mud.id(d.getSerializedName() + (g == 1 ? "_glow_item_frame" : "_item_frame"));
-				ITEM[d.getId() + 1][g] = Registry.register(BuiltInRegistries.ITEM, iid,
-					new Oggetto(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, iid)), d.getId() + 1, g == 1));
+				var iid = Mud.id(Colori.ORDINE[ci] + (g == 1 ? "_glow_item_frame" : "_item_frame"));
+				ITEM[ci + 1][g] = Registry.register(BuiltInRegistries.ITEM, iid,
+					new Oggetto(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, iid)), ci + 1, g == 1));
 			}
 		UseEntityCallback.EVENT.register((pl, l, h, e, hit) -> {
 			if (!(e instanceof ItemFrame f) || e instanceof SpectralFrame) return InteractionResult.PASS;
 			var st = pl.getItemInHand(h);
 			String cp = Mud.colorePennello(st.getItem());
 			boolean pennello = cp != null;
-			int c = pennello ? DyeColor.byName(cp, DyeColor.WHITE).getId() + 1 : pl.isShiftKeyDown() ? colore(st.getItem()) : 0;
+			int c = pennello ? Colori.indice(cp) + 1 : pl.isShiftKeyDown() ? colore(st.getItem()) : 0;
 			if (c == 0) return InteractionResult.PASS;
 			if (Integer.valueOf(c).equals(f.getAttached(COLORE))) return InteractionResult.PASS;
 			if (!l.isClientSide()) {

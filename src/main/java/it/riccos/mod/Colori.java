@@ -1,0 +1,88 @@
+package it.riccos.mod;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.ConcretePowderBlock;
+import net.minecraft.world.level.block.GlazedTerracottaBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+/**
+ * I colori della mod: i 16 vanilla più i 4 nuovi (bordeaux, corallo, salvia, ocra).
+ * L'ordine di {@link #ORDINE} è quello degli id vanilla (DyeColor.getId) con i nuovi in fondo: serve alle proprietà
+ * "colore" (vasi da fiori, cornici), dove 1 = bianco ... 16 = nero, 17 = bordeaux ... 20 = ocra.
+ * Per i colori nuovi i blocchi "vanilla" (lana, cemento, terracotta, vetro, candele...) sono della mod.
+ */
+public final class Colori {
+	public static final String[] VANILLA = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
+	public static final String[] NUOVI = {"bordeaux", "coral", "sage", "ochre"};
+	public static final String[] ORDINE;
+	/** Tutti i colori nell'ordine della scheda creativa: i nuovi accanto al colore vanilla più vicino. */
+	public static final String[] SCHEDA = {"white", "light_gray", "gray", "black", "brown", "ochre", "red", "bordeaux", "orange", "coral", "yellow",
+		"lime", "green", "sage", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+
+	static {
+		ORDINE = new String[VANILLA.length + NUOVI.length];
+		System.arraycopy(VANILLA, 0, ORDINE, 0, VANILLA.length);
+		System.arraycopy(NUOVI, 0, ORDINE, VANILLA.length, NUOVI.length);
+	}
+
+	private Colori() {
+	}
+
+	public static boolean vanilla(String c) {
+		for (String v : VANILLA) if (v.equals(c)) return true;
+		return false;
+	}
+
+	/** Posizione del colore in ORDINE (0..19), -1 se non è un colore. */
+	public static int indice(String c) {
+		for (int i = 0; i < ORDINE.length; i++) if (ORDINE[i].equals(c)) return i;
+		return -1;
+	}
+
+	/** Il blocco colorato "vanilla" (lana, cemento, terracotta...): di Minecraft per i 16 colori, della mod per i nuovi. */
+	public static Block blocco(String c, String suffisso) {
+		Identifier i = vanilla(c) ? Identifier.withDefaultNamespace(c + suffisso) : Names.id(c + suffisso);
+		return BuiltInRegistries.BLOCK.getValue(i);
+	}
+
+	static Block registra(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f, Block base) {
+		Identifier i = Names.id(n);
+		Block b = Registry.register(BuiltInRegistries.BLOCK, i, f.apply(BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK, i))));
+		Registry.register(BuiltInRegistries.ITEM, i, new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, i)).useBlockDescriptionPrefix()));
+		return b;
+	}
+
+	/** I blocchi di base e i coloranti dei 4 colori nuovi: vanno registrati prima di tutto quello che li colora. */
+	public static void register() {
+		for (String c : NUOVI) {
+			Identifier di = Names.id(c + "_dye");
+			Registry.register(BuiltInRegistries.ITEM, di, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, di))));
+			Block lana = registra(c + "_wool", Block::new, Blocks.WHITE_WOOL);
+			registra(c + "_wool_slab", net.minecraft.world.level.block.SlabBlock::new, Blocks.WHITE_WOOL);
+			registra(c + "_wool_stairs", p -> new net.minecraft.world.level.block.StairBlock(lana.defaultBlockState(), p) {}, Blocks.WHITE_WOOL);
+			registra(c + "_carpet", CarpetBlock::new, Blocks.WHITE_CARPET);
+			Block cemento = registra(c + "_concrete", Block::new, Blocks.WHITE_CONCRETE);
+			registra(c + "_concrete_slab", net.minecraft.world.level.block.SlabBlock::new, Blocks.WHITE_CONCRETE);
+			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, Blocks.WHITE_CONCRETE);
+			registra(c + "_concrete_powder", p -> new ConcretePowderBlock(cemento, p), Blocks.WHITE_CONCRETE_POWDER);
+			registra(c + "_terracotta", Block::new, Blocks.WHITE_TERRACOTTA);
+			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, Blocks.WHITE_GLAZED_TERRACOTTA);
+			registra(c + "_stained_glass", p -> new TransparentBlock(p) {}, Blocks.WHITE_STAINED_GLASS);
+			registra(c + "_stained_glass_pane", p -> new IronBarsBlock(p) {}, Blocks.WHITE_STAINED_GLASS_PANE);
+			registra(c + "_candle", CandleBlock::new, Blocks.WHITE_CANDLE);
+		}
+	}
+}

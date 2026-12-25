@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": "riccos:prickly_pear",
+ "result": {
+  "id": "riccos:sage_dye"
+ },
+ "experience": 1.0,
+ "cookingtime": 200
+}

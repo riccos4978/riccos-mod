@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "riccos:block/bordeaux_wool",
+    "side": "riccos:block/bordeaux_wool",
+    "top": "riccos:block/bordeaux_wool"
+  }
+}

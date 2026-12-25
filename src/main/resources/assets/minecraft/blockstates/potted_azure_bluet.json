@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_azure_bluet"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_azure_bluet"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_azure_bluet"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_azure_bluet"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_azure_bluet"
   }
  }
 }

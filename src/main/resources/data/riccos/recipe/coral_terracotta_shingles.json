@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "riccos:coral_terracotta"
+ },
+ "result": {
+  "id": "riccos:coral_terracotta_shingles",
+  "count": 2
+ }
+}

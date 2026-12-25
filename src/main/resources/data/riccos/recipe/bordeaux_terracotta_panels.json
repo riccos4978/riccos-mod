@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": "riccos:bordeaux_terracotta"
+ },
+ "result": {
+  "id": "riccos:bordeaux_terracotta_panels",
+  "count": 2
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "riccos:ochre_terracotta",
+  "result": {
+    "id": "riccos:ochre_glazed_terracotta"
+  }
+}

@@ -16,8 +16,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Scale, lastre e muretti di terracotta; muretti di cemento. */
 public final class MissingVariants {
-	private static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
-		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
+	private static final String[] COLORI = Colori.SCHEDA;
 	private static final List<Item> TAB = new ArrayList<>(), MANC = new ArrayList<>();
 	/** blocco vanilla, nome base, t=scale s=lastra w=muretto */
 	private static final String[][] MANCANTI = {
@@ -60,12 +59,12 @@ public final class MissingVariants {
 		List<String> terr = new ArrayList<>(List.of("terracotta"));
 		for (String c : COLORI) terr.add(c + "_terracotta");
 		for (String t : terr) {
-			Block base = vanilla(t);
+			Block base = t.equals("terracotta") ? vanilla(t) : Colori.blocco(t.substring(0, t.length() - "_terracotta".length()), "_terracotta");
 			registerBlock(t + "_stairs", p -> new StairBlock(base.defaultBlockState(), p) {}, base);
 			registerBlock(t + "_slab", SlabBlock::new, base);
 			registerBlock(t + "_wall", WallBlock::new, base);
 		}
-		for (String c : COLORI) registerBlock(c + "_concrete_wall", WallBlock::new, vanilla(c + "_concrete"));
+		for (String c : COLORI) registerBlock(c + "_concrete_wall", WallBlock::new, Colori.blocco(c, "_concrete"));
 		dest = MANC;
 		for (String[] v : MANCANTI) {
 			Block base = vanilla(v[0]);

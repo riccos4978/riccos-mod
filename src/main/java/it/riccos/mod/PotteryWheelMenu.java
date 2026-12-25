@@ -71,7 +71,7 @@ public class PotteryWheelMenu extends ItemCombinerMenu {
 	/** "red" per minecraft:red_dye, null se non è un colorante. */
 	static String coloreDelColorante(Item item) {
 		var id = BuiltInRegistries.ITEM.getKey(item);
-		return id.getNamespace().equals("minecraft") && id.getPath().endsWith("_dye") ? id.getPath().substring(0, id.getPath().length() - 4) : null;
+		return (id.getNamespace().equals("minecraft") || id.getNamespace().equals("riccos") && java.util.Arrays.asList(Colori.NUOVI).contains(id.getPath().replace("_dye", ""))) && id.getPath().endsWith("_dye") ? id.getPath().substring(0, id.getPath().length() - 4) : null;
 	}
 
 	private static Optional<ItemStackTemplate> faccia(ItemStack nuovo, Optional<ItemStackTemplate> vecchio) {

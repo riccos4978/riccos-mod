@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "concrete_stairs",
+ "key": {
+  "#": "riccos:bordeaux_terracotta"
+ },
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "result": {
+  "count": 4,
+  "id": "riccos:bordeaux_terracotta_stairs"
+ }
+}

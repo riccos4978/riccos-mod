@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "sage_dye",
+ "ingredients": [
+  "minecraft:green_dye",
+  "minecraft:light_gray_dye"
+ ],
+ "result": {
+  "id": "riccos:sage_dye",
+  "count": 2
+ }
+}

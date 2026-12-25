@@ -9,8 +9,7 @@ public final class Stones {
 		{"granite", "polished_granite"}, {"diorite", "polished_diorite"}, {"andesite", "polished_andesite"}, {"dripstone", "dripstone_block"},
 		{"sandstone", "cut_sandstone"}, {"red_sandstone", "cut_red_sandstone"}, {"basalt", "smooth_basalt"}};
 
-	static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
-		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
+	static final String[] COLORI = Colori.SCHEDA;
 	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "crimson", "warped"};
 
 	static final String[] PILASTRI = {"stone", "granite", "diorite", "andesite", "deepslate", "tuff", "dripstone", "blackstone", "sandstone", "red_sandstone",
@@ -82,7 +81,7 @@ public final class Stones {
 		set("polished_packed_mud", "polished_packed_mud", Blocks.PACKED_MUD);
 		Mud.registerBlock("chiseled_mud_bricks", Block::new, Blocks.MUD_BRICKS);
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
-		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", v(c + "_terracotta"));
+		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", Colori.blocco(c, "_terracotta"));
 		for (String w : LEGNI) Mud.registerBlock("carved_" + w, Block::new, v(w + "_planks"));
 		Mud.registerBlock("carved_bamboo", Block::new, Blocks.BAMBOO_PLANKS);
 		Mud.registerBlock("carved_poplar", Block::new, v("poplar_planks"));

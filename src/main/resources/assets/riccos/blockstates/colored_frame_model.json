@@ -95,6 +95,30 @@
   },
   "colore=16,luminosa=true": {
    "model": "riccos:block/cornici/black_luminosa"
+  },
+  "colore=17,luminosa=false": {
+   "model": "riccos:block/cornici/bordeaux"
+  },
+  "colore=17,luminosa=true": {
+   "model": "riccos:block/cornici/bordeaux_luminosa"
+  },
+  "colore=18,luminosa=false": {
+   "model": "riccos:block/cornici/coral"
+  },
+  "colore=18,luminosa=true": {
+   "model": "riccos:block/cornici/coral_luminosa"
+  },
+  "colore=19,luminosa=false": {
+   "model": "riccos:block/cornici/sage"
+  },
+  "colore=19,luminosa=true": {
+   "model": "riccos:block/cornici/sage_luminosa"
+  },
+  "colore=20,luminosa=false": {
+   "model": "riccos:block/cornici/ochre"
+  },
+  "colore=20,luminosa=true": {
+   "model": "riccos:block/cornici/ochre_luminosa"
   }
  }
 }

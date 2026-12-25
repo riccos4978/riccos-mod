@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "concrete_stairs",
+ "key": {
+  "#": "riccos:sage_terracotta"
+ },
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "result": {
+  "count": 4,
+  "id": "riccos:sage_terracotta_stairs"
+ }
+}

@@ -49,8 +49,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Lampadari, vaso pensile, orologio da parete, manichino, barattolo vuoto. */
 public final class Decorations {
 	public static final List<Item> TAB = new ArrayList<>();
-	public static final String[] COLORI = {"", "white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green",
-		"cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+	public static final String[] COLORI;
+	static {
+		COLORI = new String[Colori.SCHEDA.length + 1];
+		COLORI[0] = "";
+		System.arraycopy(Colori.SCHEDA, 0, COLORI, 1, Colori.SCHEDA.length);
+	}
 	/** Piante del vaso pensile: id oggetto (lo 0 è vuoto). */
 	public static final String[] PIANTE = {"", "minecraft:dandelion", "minecraft:poppy", "minecraft:blue_orchid", "minecraft:allium",
 		"minecraft:azure_bluet", "minecraft:red_tulip", "minecraft:orange_tulip", "minecraft:white_tulip", "minecraft:pink_tulip",

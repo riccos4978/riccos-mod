@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:bordeaux_candelabra",
+  "minecraft:iron_chain"
+ ],
+ "result": {
+  "id": "riccos:bordeaux_chandelier"
+ }
+}

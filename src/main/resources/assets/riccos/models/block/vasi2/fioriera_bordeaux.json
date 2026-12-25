@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/vasi2/template_fioriera",
+ "textures": {
+  "t": "riccos:block/bordeaux_terracotta"
+ }
+}

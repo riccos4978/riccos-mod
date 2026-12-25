@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/ochre_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/ochre_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/ochre_concrete_slab_top"
+    }
+  }
+}

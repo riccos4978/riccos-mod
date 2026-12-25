@@ -28,8 +28,8 @@ public class RandomVases implements StructureProcessor {
 			Codec.FLOAT.optionalFieldOf("colorati", 0.65F).forGetter(p -> p.colorati)
 	).apply(i, RandomVases::new));
 
-	static final String[] COLORI = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
-			"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
+	// l'ordine conta: è quello della proprietà colore dei vasi da fiori (1 = bianco ... 20 = ocra)
+	static final String[] COLORI = Colori.ORDINE;
 
 	final float crudiCrudi, cottiCotti, colorati;
 

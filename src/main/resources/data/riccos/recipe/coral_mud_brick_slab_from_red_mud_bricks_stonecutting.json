@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:coral_mud_bricks",
+  "result": {
+    "count": 2,
+    "id": "riccos:coral_mud_brick_slab"
+  }
+}

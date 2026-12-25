@@ -73,8 +73,7 @@ public class RiccosMod implements ModInitializer {
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose", "fragole"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
-	public static final String[] COLORI_VASI = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
-		"lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+	public static final String[] COLORI_VASI = Colori.SCHEDA;
 	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
 		"campana", "ancora", "stella", "chiave", "smeraldo",
 		"rana", "conchiglia", "anfora", "bussola", "lanterna", "vette", "libro", "scudo", "occhio", "chorus"};
@@ -115,9 +114,9 @@ public class RiccosMod implements ModInitializer {
 		EndHarbor.register();
 		EndRuins.register();
 		Burrows.register();
-		String[] nomi = {"candelabro", "candelabro_white", "candelabro_light_gray", "candelabro_gray", "candelabro_black",
-			"candelabro_brown", "candelabro_red", "candelabro_orange", "candelabro_yellow", "candelabro_lime", "candelabro_green",
-			"candelabro_cyan", "candelabro_light_blue", "candelabro_blue", "candelabro_purple", "candelabro_magenta", "candelabro_pink"};
+		java.util.List<String> nomiL = new java.util.ArrayList<>(java.util.List.of("candelabro"));
+		for (String c : Colori.SCHEDA) nomiL.add("candelabro_" + c);
+		String[] nomi = nomiL.toArray(new String[0]);
 		List<Item> items = new ArrayList<>();
 		for (String nome : nomi) {
 			Identifier cid = id(nome);
@@ -350,6 +349,7 @@ public class RiccosMod implements ModInitializer {
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
+		Colori.register();
 		Woods.register();
 		Palm.register();
 		Olive.register();
@@ -418,10 +418,10 @@ public class RiccosMod implements ModInitializer {
 
 		// Vases da fiori colorati: piazzano il vaso da fiori vanilla con la proprietà "colore"
 		List<Item> vasiFiori = new ArrayList<>();
-		for (net.minecraft.world.item.DyeColor dc : net.minecraft.world.item.DyeColor.values()) {
-			Identifier fid2 = id("vaso_fiori_" + dc.getSerializedName());
-			Item it = Registry.register(BuiltInRegistries.ITEM, fid2, new FlowerPotItem(new Item.Properties().setId(ik(fid2)), dc.getId() + 1));
-			FlowerPots.ITEM[dc.getId()] = it;
+		for (int ci = 0; ci < Colori.ORDINE.length; ci++) {
+			Identifier fid2 = id("vaso_fiori_" + Colori.ORDINE[ci]);
+			Item it = Registry.register(BuiltInRegistries.ITEM, fid2, new FlowerPotItem(new Item.Properties().setId(ik(fid2)), ci + 1));
+			FlowerPots.ITEM[ci] = it;
 			vasiFiori.add(it);
 		}
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> vasiFiori.forEach(out::accept));

@@ -7,9 +7,9 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /** Vases da fiori colorati: il colore è una proprietà di tutti i vasi da fiori vanilla (0 = normale, 1-16 = colore+1). */
 public final class FlowerPots {
-	public static final IntegerProperty COLORE = IntegerProperty.create("colore", 0, 16);
+	public static final IntegerProperty COLORE = IntegerProperty.create("colore", 0, 20);
 	/** Item del vaso da fiori per ogni colore, indice = DyeColor.getId(). */
-	public static final Item[] ITEM = new Item[16];
+	public static final Item[] ITEM = new Item[20];
 
 	private FlowerPots() {
 	}
@@ -21,6 +21,6 @@ public final class FlowerPots {
 	}
 
 	public static String nome(int colore) {
-		return DyeColor.byId(colore - 1).getSerializedName();
+		return Colori.ORDINE[colore - 1];
 	}
 }

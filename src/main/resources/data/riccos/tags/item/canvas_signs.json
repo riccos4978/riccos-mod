@@ -1,21 +1,25 @@
 {
-  "values": [
-    "riccos:canvas_sign",
-    "riccos:white_canvas_sign",
-    "riccos:orange_canvas_sign",
-    "riccos:magenta_canvas_sign",
-    "riccos:light_blue_canvas_sign",
-    "riccos:yellow_canvas_sign",
-    "riccos:lime_canvas_sign",
-    "riccos:pink_canvas_sign",
-    "riccos:gray_canvas_sign",
-    "riccos:light_gray_canvas_sign",
-    "riccos:cyan_canvas_sign",
-    "riccos:purple_canvas_sign",
-    "riccos:blue_canvas_sign",
-    "riccos:brown_canvas_sign",
-    "riccos:green_canvas_sign",
-    "riccos:red_canvas_sign",
-    "riccos:black_canvas_sign"
-  ]
+ "values": [
+  "riccos:canvas_sign",
+  "riccos:white_canvas_sign",
+  "riccos:orange_canvas_sign",
+  "riccos:magenta_canvas_sign",
+  "riccos:light_blue_canvas_sign",
+  "riccos:yellow_canvas_sign",
+  "riccos:lime_canvas_sign",
+  "riccos:pink_canvas_sign",
+  "riccos:gray_canvas_sign",
+  "riccos:light_gray_canvas_sign",
+  "riccos:cyan_canvas_sign",
+  "riccos:purple_canvas_sign",
+  "riccos:blue_canvas_sign",
+  "riccos:brown_canvas_sign",
+  "riccos:green_canvas_sign",
+  "riccos:red_canvas_sign",
+  "riccos:black_canvas_sign",
+  "riccos:ochre_canvas_sign",
+  "riccos:sage_canvas_sign",
+  "riccos:bordeaux_canvas_sign",
+  "riccos:coral_canvas_sign"
+ ]
 }

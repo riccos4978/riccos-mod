@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_terracotta",
+  "riccos:sage_terracotta",
+  "riccos:bordeaux_terracotta",
+  "riccos:coral_terracotta"
+ ]
+}

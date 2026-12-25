@@ -16,6 +16,10 @@
   "riccos:brown_glow_item_frame",
   "riccos:green_glow_item_frame",
   "riccos:red_glow_item_frame",
-  "riccos:black_glow_item_frame"
+  "riccos:black_glow_item_frame",
+  "riccos:ochre_glow_item_frame",
+  "riccos:sage_glow_item_frame",
+  "riccos:bordeaux_glow_item_frame",
+  "riccos:coral_glow_item_frame"
  ]
 }

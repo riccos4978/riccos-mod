@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/fango/ochre_mud_brick_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/fango/ochre_mud_bricks"
+    },
+    "type=top": {
+      "model": "riccos:block/fango/ochre_mud_brick_slab_top"
+    }
+  }
+}

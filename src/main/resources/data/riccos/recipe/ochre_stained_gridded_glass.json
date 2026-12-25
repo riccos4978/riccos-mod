@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["GG", "GG"], "key": {"G": "riccos:ochre_stained_glass"}, "result": {"id": "riccos:ochre_stained_gridded_glass", "count": 4}}

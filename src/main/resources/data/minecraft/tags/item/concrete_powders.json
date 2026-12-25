@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_concrete_powder",
+  "riccos:sage_concrete_powder",
+  "riccos:bordeaux_concrete_powder",
+  "riccos:coral_concrete_powder"
+ ]
+}

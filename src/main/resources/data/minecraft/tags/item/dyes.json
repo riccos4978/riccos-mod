@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:ochre_dye",
+  "riccos:sage_dye",
+  "riccos:bordeaux_dye",
+  "riccos:coral_dye"
+ ]
+}

@@ -50,6 +50,18 @@
   },
   "colore=16": {
    "model": "riccos:block/vasi_fiori/black/potted_red_mushroom"
+  },
+  "colore=20": {
+   "model": "riccos:block/vasi_fiori/ochre/potted_red_mushroom"
+  },
+  "colore=19": {
+   "model": "riccos:block/vasi_fiori/sage/potted_red_mushroom"
+  },
+  "colore=17": {
+   "model": "riccos:block/vasi_fiori/bordeaux/potted_red_mushroom"
+  },
+  "colore=18": {
+   "model": "riccos:block/vasi_fiori/coral/potted_red_mushroom"
   }
  }
 }

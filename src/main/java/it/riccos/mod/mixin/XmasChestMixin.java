@@ -16,14 +16,13 @@ public class XmasChestMixin {
 	@Inject(method = "chooseSprite", at = @At("HEAD"), cancellable = true)
 	private static void riccos$regalo(ChestRenderState.ChestMaterialType tipo, ChestType lato, CallbackInfoReturnable<SpriteId> cir) {
 		if (!Natale.oggi()) return;
-		String nome = switch (tipo) {
-			case COPPER_UNAFFECTED -> "copper";
-			case COPPER_EXPOSED -> "copper_exposed";
-			case COPPER_WEATHERED -> "copper_weathered";
-			case COPPER_OXIDIZED -> "copper_oxidized";
-			case ENDER_CHEST -> "ender";
-			default -> null;
-		};
+		// niente switch sull'enum: nei mixin creerebbe una classe interna
+		String t = tipo.name(), nome = null;
+		if (t.equals("COPPER_UNAFFECTED")) nome = "copper";
+		else if (t.equals("COPPER_EXPOSED")) nome = "copper_exposed";
+		else if (t.equals("COPPER_WEATHERED")) nome = "copper_weathered";
+		else if (t.equals("COPPER_OXIDIZED")) nome = "copper_oxidized";
+		else if (t.equals("ENDER_CHEST")) nome = "ender";
 		if (nome == null) return;
 		String suf = tipo == ChestRenderState.ChestMaterialType.ENDER_CHEST ? "" : lato == ChestType.LEFT ? "_left" : lato == ChestType.RIGHT ? "_right" : "";
 		cir.setReturnValue(Sheets.CHEST_MAPPER.defaultNamespaceApply("christmas_" + nome + suf));

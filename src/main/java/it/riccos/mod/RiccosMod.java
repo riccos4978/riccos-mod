@@ -402,6 +402,8 @@ public class RiccosMod implements ModInitializer {
 		Trowel.register();
 		BuildersBag.register();
 		ToolBelt.register();
+		Connessioni.register();
+		Metro.register();
 		FD.register();
 		FD2.register();
 		FD3.register();

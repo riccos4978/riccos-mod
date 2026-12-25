@@ -3486,5 +3486,9 @@
  "block.riccos.mauve_stained_gridded_glass": "Vetro malva a quadretti",
  "block.riccos.mauve_stained_gridded_glass_pane": "Vetrata malva a quadretti",
  "item.riccos.mauve_item_frame": "Pink Item Frame",
- "item.riccos.mauve_glow_item_frame": "Pink Glow Item Frame"
+ "item.riccos.mauve_glow_item_frame": "Pink Glow Item Frame",
+ "item.riccos.measuring_rod": "Metro",
+ "item.riccos.measuring_rod.first": "Primo punto: %s %s %s. Ora clicca il secondo blocco",
+ "item.riccos.measuring_rod.result": "%s × %s × %s (lungo × alto × largo) · %s blocchi in tutto · distanza %s",
+ "item.riccos.measuring_rod.reset": "Misura azzerata"
 }

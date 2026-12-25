@@ -25,7 +25,11 @@
    "riccos:sage_harness",
    "riccos:ochre_harness",
    "riccos:lilac_harness",
-   "riccos:aquamarine_harness"
+   "riccos:aquamarine_harness",
+   "riccos:forest_harness",
+   "riccos:cream_harness",
+   "riccos:teal_harness",
+   "riccos:mauve_harness"
   ]
  ],
  "result": {

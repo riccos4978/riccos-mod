@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:mauve_terracotta",
+  "result": {
+    "id": "riccos:mauve_terracotta_shingle_wall",
+    "count": 1
+  }
+}

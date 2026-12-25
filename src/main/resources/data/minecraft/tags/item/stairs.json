@@ -140,6 +140,26 @@
   "riccos:aquamarine_brick_stairs",
   "riccos:lilac_brick_stairs",
   "riccos:aquamarine_terracotta_shingle_stairs",
-  "riccos:lilac_terracotta_shingle_stairs"
+  "riccos:lilac_terracotta_shingle_stairs",
+  "riccos:cream_terracotta_stairs",
+  "riccos:mauve_terracotta_stairs",
+  "riccos:teal_terracotta_stairs",
+  "riccos:forest_terracotta_stairs",
+  "riccos:cream_mud_brick_stairs",
+  "riccos:mauve_mud_brick_stairs",
+  "riccos:teal_mud_brick_stairs",
+  "riccos:forest_mud_brick_stairs",
+  "riccos:cream_terracotta_brick_stairs",
+  "riccos:mauve_terracotta_brick_stairs",
+  "riccos:teal_terracotta_brick_stairs",
+  "riccos:forest_terracotta_brick_stairs",
+  "riccos:cream_brick_stairs",
+  "riccos:mauve_brick_stairs",
+  "riccos:teal_brick_stairs",
+  "riccos:forest_brick_stairs",
+  "riccos:cream_terracotta_shingle_stairs",
+  "riccos:mauve_terracotta_shingle_stairs",
+  "riccos:teal_terracotta_shingle_stairs",
+  "riccos:forest_terracotta_shingle_stairs"
  ]
 }

@@ -131,6 +131,30 @@
   },
   "colore=22,luminosa=true": {
    "model": "riccos:block/cornici/aquamarine_luminosa"
+  },
+  "colore=23,luminosa=false": {
+   "model": "riccos:block/cornici/forest"
+  },
+  "colore=23,luminosa=true": {
+   "model": "riccos:block/cornici/forest_luminosa"
+  },
+  "colore=24,luminosa=false": {
+   "model": "riccos:block/cornici/cream"
+  },
+  "colore=24,luminosa=true": {
+   "model": "riccos:block/cornici/cream_luminosa"
+  },
+  "colore=25,luminosa=false": {
+   "model": "riccos:block/cornici/teal"
+  },
+  "colore=25,luminosa=true": {
+   "model": "riccos:block/cornici/teal_luminosa"
+  },
+  "colore=26,luminosa=false": {
+   "model": "riccos:block/cornici/mauve"
+  },
+  "colore=26,luminosa=true": {
+   "model": "riccos:block/cornici/mauve_luminosa"
   }
  }
 }

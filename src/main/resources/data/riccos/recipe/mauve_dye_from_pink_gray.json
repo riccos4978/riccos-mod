@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "mauve_dye",
+ "ingredients": [
+  "minecraft:pink_dye",
+  "minecraft:gray_dye"
+ ],
+ "result": {
+  "id": "riccos:mauve_dye",
+  "count": 2
+ }
+}

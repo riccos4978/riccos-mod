@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CCC",
+  "III",
+  " I "
+ ],
+ "key": {
+  "C": "riccos:teal_candle",
+  "I": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "riccos:teal_candelabra",
+  "count": 1
+ }
+}

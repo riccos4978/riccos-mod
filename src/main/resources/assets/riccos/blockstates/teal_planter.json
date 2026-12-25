@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,terra=0": {
+   "model": "riccos:block/vasi2/fioriera_teal"
+  },
+  "facing=north,terra=1": {
+   "model": "riccos:block/vasi2/fioriera_teal"
+  },
+  "facing=north,terra=2": {
+   "model": "riccos:block/vasi2/fioriera_teal"
+  },
+  "facing=east,terra=0": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 90
+  },
+  "facing=east,terra=1": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 90
+  },
+  "facing=east,terra=2": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 90
+  },
+  "facing=south,terra=0": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 180
+  },
+  "facing=south,terra=1": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 180
+  },
+  "facing=south,terra=2": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 180
+  },
+  "facing=west,terra=0": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 270
+  },
+  "facing=west,terra=1": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 270
+  },
+  "facing=west,terra=2": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 270
+  },
+  "facing=north,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_teal"
+  },
+  "facing=east,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 90
+  },
+  "facing=south,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 180
+  },
+  "facing=west,terra=3": {
+   "model": "riccos:block/vasi2/fioriera_teal",
+   "y": 270
+  }
+ }
+}

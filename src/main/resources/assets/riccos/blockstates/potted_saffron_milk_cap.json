@@ -68,6 +68,18 @@
   },
   "colore=22": {
    "model": "riccos:block/vasi_fiori/aquamarine/potted_saffron_milk_cap"
+  },
+  "colore=23": {
+   "model": "riccos:block/vasi_fiori/forest/potted_saffron_milk_cap"
+  },
+  "colore=24": {
+   "model": "riccos:block/vasi_fiori/cream/potted_saffron_milk_cap"
+  },
+  "colore=25": {
+   "model": "riccos:block/vasi_fiori/teal/potted_saffron_milk_cap"
+  },
+  "colore=26": {
+   "model": "riccos:block/vasi_fiori/mauve/potted_saffron_milk_cap"
   }
  }
 }

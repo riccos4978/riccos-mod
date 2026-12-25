@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:cream_terracotta",
+  "result": {
+    "id": "riccos:cream_terracotta_shingle_stairs",
+    "count": 1
+  }
+}

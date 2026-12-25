@@ -117,7 +117,7 @@ public final class Building {
 
 	/** Otto schede: costruzione, colorati, legna, natura, cucina, ceramica, decorazioni, luci e fuochi. */
 	static Block FERRUGINOSA;
-	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|bordeaux|coral|sage|ochre|lilac|aquamarine)_.*";
+	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|bordeaux|coral|sage|ochre|lilac|aquamarine|forest|cream|teal|mauve)_.*";
 
 	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
 

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "riccos:block/mauve_terracotta",
+  "side": "riccos:block/mauve_terracotta",
+  "top": "riccos:block/mauve_terracotta"
+ }
+}

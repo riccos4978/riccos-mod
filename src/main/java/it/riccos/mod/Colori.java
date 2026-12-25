@@ -25,9 +25,9 @@ import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
- * I colori della mod: i 16 vanilla più quelli nuovi (bordeaux, corallo, salvia, ocra, lilla, acqua marina).
+ * I colori della mod: i 16 vanilla più quelli nuovi (bordeaux, corallo, salvia, ocra, lilla, acqua marina, verde bosco, crema, turchese, malva).
  * L'ordine di {@link #ORDINE} è quello degli id vanilla (DyeColor.getId) con i nuovi in fondo: serve alle proprietà
- * "colore" (vasi da fiori, cornici), dove 1 = bianco ... 16 = nero, 17 = bordeaux ... 22 = acqua marina.
+ * "colore" (vasi da fiori, cornici), dove 1 = bianco ... 16 = nero, 17 = bordeaux ... 26 = malva.
  * Per i colori nuovi i blocchi "vanilla" (lana, cemento, terracotta, vetro, candele...) sono della mod.
  */
 public final class Colori {
@@ -36,8 +36,8 @@ public final class Colori {
 	public static final String[] NUOVI = ColoriDati.NOMI;
 	public static final String[] ORDINE;
 	/** Tutti i colori nell'ordine della scheda creativa: i nuovi accanto al colore vanilla più vicino. */
-	public static final String[] SCHEDA = {"white", "light_gray", "gray", "black", "brown", "ochre", "red", "bordeaux", "orange", "coral", "yellow",
-		"lime", "green", "sage", "cyan", "aquamarine", "light_blue", "blue", "purple", "lilac", "magenta", "pink"};
+	public static final String[] SCHEDA = {"white", "cream", "light_gray", "gray", "black", "brown", "ochre", "red", "bordeaux", "orange", "coral", "yellow",
+		"lime", "green", "forest", "sage", "cyan", "teal", "aquamarine", "light_blue", "blue", "purple", "lilac", "magenta", "pink", "mauve"};
 
 	static {
 		ORDINE = new String[VANILLA.length + NUOVI.length];

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "riccos:block/mattoni/teal_terracotta_bricks"
+  }
+}

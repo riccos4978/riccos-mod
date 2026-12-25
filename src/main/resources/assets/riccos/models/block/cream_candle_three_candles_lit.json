@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_three_candles",
+  "textures": {
+    "all": "riccos:block/cream_candle_lit",
+    "particle": "riccos:block/cream_candle_lit"
+  }
+}

@@ -68,6 +68,18 @@
   },
   "colore=22": {
    "model": "riccos:block/vasi_fiori/aquamarine/potted_torchflower"
+  },
+  "colore=23": {
+   "model": "riccos:block/vasi_fiori/forest/potted_torchflower"
+  },
+  "colore=24": {
+   "model": "riccos:block/vasi_fiori/cream/potted_torchflower"
+  },
+  "colore=25": {
+   "model": "riccos:block/vasi_fiori/teal/potted_torchflower"
+  },
+  "colore=26": {
+   "model": "riccos:block/vasi_fiori/mauve/potted_torchflower"
   }
  }
 }

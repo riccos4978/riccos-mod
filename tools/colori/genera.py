@@ -10,10 +10,10 @@ R='/home/claude/riccos-mod/src/main/resources/'
 VD='/tmp/vd/'                       # dati e modelli vanilla estratti dal jar
 VT='/home/claude/jar264/assets/minecraft/textures/'
 QUI=os.path.dirname(os.path.abspath(__file__))+'/'
-RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan'}
+RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan','forest':'green','cream':'yellow','teal':'cyan','mauve':'pink'}
 _solo=os.environ.get('SOLO'); RIF={k:v for k,v in RIF.items() if not _solo or k in _solo.split(',')}
-IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra','lilac':'lilla','aquamarine':'acqua marina'}
-EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre','lilac':'Lilac','aquamarine':'Aquamarine'}
+IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra','lilac':'lilla','aquamarine':'acqua marina','forest':'verde bosco','cream':'crema','teal':'turchese','mauve':'malva'}
+EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre','lilac':'Lilac','aquamarine':'Aquamarine','forest':'Forest Green','cream':'Cream','teal':'Teal','mauve':'Mauve'}
 VAN_TIPI=['wool','wool_slab','wool_stairs','carpet','concrete','concrete_slab','concrete_stairs','concrete_powder','terracotta',
           'glazed_terracotta','stained_glass','stained_glass_pane','candle']
 MOD_TIPI=['brick_slab','brick_stairs','brick_wall','bricks','candelabra','canvas_sign','canvas_wall_sign','hanging_canvas_sign','wall_hanging_canvas_sign',
@@ -65,7 +65,7 @@ for n,r in RIF.items():
             rel=tex.split('/textures/')[1]
             if t=='glazed_terracotta': continue
             if t in ('concrete','terracotta','wool','stained_glass') and re.search(r'_(powder|pane|glazed)',rel.replace(f'{r}_{t}','')): continue
-            scrivi(f'{R}assets/riccos/textures/'+sost(rel,r,n),trasforma(Image.open(tex),n))
+            scrivi(f'{R}assets/riccos/textures/'+sost(rel,r,n),trasforma(Image.open(tex),n,tex))
     shutil.copy(QUI+f'{n}_glazed_terracotta.png',f'{R}assets/riccos/textures/block/{n}_glazed_terracotta.png')
     shutil.copy(QUI+f'{n}_dye.png',f'{R}assets/riccos/textures/item/{n}_dye.png')
     scrivi(f'{R}assets/riccos/items/{n}_dye.json',json.dumps({"model":{"type":"minecraft:model","model":f"riccos:item/{n}_dye"}},indent=1))
@@ -81,7 +81,7 @@ for n,r in RIF.items():
         if '/lang/' in f or not appartiene(f,r): continue
         q=nome_file(f,r,n)
         if q==f or os.path.exists(q) and q in creati: continue
-        if f.endswith('.png'): scrivi(q,trasforma(Image.open(f),n))
+        if f.endswith('.png'): scrivi(q,trasforma(Image.open(f),n,f))
         else: scrivi(q,sost(open(f).read(),r,n))
 print('file creati',len(creati))
 json.dump(creati,open(QUI+'creati_'+(_solo or 'tutti').replace(',','_')+'.json','w'))

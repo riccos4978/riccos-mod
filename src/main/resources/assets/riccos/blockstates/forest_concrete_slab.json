@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/forest_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/forest_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/forest_concrete_slab_top"
+    }
+  }
+}

@@ -24,7 +24,11 @@
    "riccos:sage_bed",
    "riccos:ochre_bed",
    "riccos:lilac_bed",
-   "riccos:aquamarine_bed"
+   "riccos:aquamarine_bed",
+   "riccos:forest_bed",
+   "riccos:cream_bed",
+   "riccos:teal_bed",
+   "riccos:mauve_bed"
   ]
  ],
  "result": {

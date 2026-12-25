@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "riccos:cream_terracotta",
+  "result": {
+    "id": "riccos:cream_glazed_terracotta"
+  }
+}

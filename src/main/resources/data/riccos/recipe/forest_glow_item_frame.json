@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "cornici_colorate",
+ "ingredients": [
+  "#riccos:cornici_luminose_colorabili",
+  "riccos:forest_dye"
+ ],
+ "result": {
+  "id": "riccos:forest_glow_item_frame",
+  "count": 1
+ }
+}

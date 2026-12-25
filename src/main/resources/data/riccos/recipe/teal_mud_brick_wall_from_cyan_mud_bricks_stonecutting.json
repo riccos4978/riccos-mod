@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:teal_mud_bricks",
+  "result": {
+    "id": "riccos:teal_mud_brick_wall"
+  }
+}

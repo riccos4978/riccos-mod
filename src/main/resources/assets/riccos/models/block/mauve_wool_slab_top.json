@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/mauve_wool",
+    "side": "riccos:block/mauve_wool",
+    "top": "riccos:block/mauve_wool"
+  }
+}

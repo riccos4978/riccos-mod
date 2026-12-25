@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "riccos:block/mattoni/cream_bricks",
+    "side": "riccos:block/mattoni/cream_bricks",
+    "top": "riccos:block/mattoni/cream_bricks"
+  }
+}

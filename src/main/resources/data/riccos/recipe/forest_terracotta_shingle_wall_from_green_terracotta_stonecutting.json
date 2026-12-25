@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:forest_terracotta",
+  "result": {
+    "id": "riccos:forest_terracotta_shingle_wall",
+    "count": 1
+  }
+}

@@ -8,11 +8,11 @@ package it.riccos.mod;
 public final class ColoriDati {
 	public static final int MAX = 32;
 	public static final int VANILLA = 16;
-	public static final String[] NOMI = {"bordeaux", "coral", "sage", "ochre", "lilac", "aquamarine"};
+	public static final String[] NOMI = {"bordeaux", "coral", "sage", "ochre", "lilac", "aquamarine", "forest", "cream", "teal", "mauve"};
 	/** Colore vanilla usato quando un pezzo di Minecraft non ha una versione nel colore nuovo (letti, shulker...). */
-	public static final String[] BASE = {"red", "red", "green", "yellow", "purple", "cyan"};
+	public static final String[] BASE = {"red", "red", "green", "yellow", "purple", "cyan", "green", "yellow", "cyan", "pink"};
 	/** Colore di tinta (stendardi, armature di pelle, fuochi d'artificio, scritte dei cartelli, collari, raggio del faro). */
-	public static final int[] RGB = {0x7A1E30, 0xE8705A, 0x7E946C, 0xC48A2C, 0xB696D4, 0x5CC8B4};
+	public static final int[] RGB = {0x7A1E30, 0xE8705A, 0x7E946C, 0xC48A2C, 0xB696D4, 0x5CC8B4, 0x1E462E, 0xECE2C4, 0x10A6A8, 0xAA6E84};
 
 	private ColoriDati() {
 	}

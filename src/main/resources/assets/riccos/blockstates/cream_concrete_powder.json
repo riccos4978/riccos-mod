@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "riccos:block/cream_concrete_powder"
+      },
+      {
+        "model": "riccos:block/cream_concrete_powder",
+        "y": 90
+      },
+      {
+        "model": "riccos:block/cream_concrete_powder",
+        "y": 180
+      },
+      {
+        "model": "riccos:block/cream_concrete_powder",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -68,6 +68,18 @@
   },
   "colore=22": {
    "model": "riccos:block/vasi_fiori/aquamarine/flower_pot"
+  },
+  "colore=23": {
+   "model": "riccos:block/vasi_fiori/forest/flower_pot"
+  },
+  "colore=24": {
+   "model": "riccos:block/vasi_fiori/cream/flower_pot"
+  },
+  "colore=25": {
+   "model": "riccos:block/vasi_fiori/teal/flower_pot"
+  },
+  "colore=26": {
+   "model": "riccos:block/vasi_fiori/mauve/flower_pot"
   }
  }
 }

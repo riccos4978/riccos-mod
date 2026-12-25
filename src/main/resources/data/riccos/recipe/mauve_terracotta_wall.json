@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": "riccos:mauve_terracotta"
+ },
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "result": {
+  "count": 6,
+  "id": "riccos:mauve_terracotta_wall"
+ }
+}

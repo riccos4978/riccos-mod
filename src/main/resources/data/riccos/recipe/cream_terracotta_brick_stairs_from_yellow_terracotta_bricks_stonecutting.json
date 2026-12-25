@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:cream_terracotta_bricks",
+  "result": {
+    "id": "riccos:cream_terracotta_brick_stairs"
+  }
+}

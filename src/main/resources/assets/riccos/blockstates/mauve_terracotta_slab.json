@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/mauve_terracotta_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/doppie/mauve_terracotta_slab_double"
+    },
+    "type=top": {
+      "model": "riccos:block/mauve_terracotta_slab_top"
+    }
+  }
+}

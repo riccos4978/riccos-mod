@@ -4,10 +4,10 @@ from ricolora import trasforma
 from PIL import Image
 R='/home/claude/riccos-mod/src/main/resources/'
 VD='/tmp/vd/'; VT='/home/claude/jar264/assets/minecraft/textures/'
-RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan'}
+RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan','forest':'green','cream':'yellow','teal':'cyan','mauve':'pink'}
 import os as _os
 _solo=_os.environ.get('SOLO'); RIF={k:v for k,v in RIF.items() if not _solo or k in _solo.split(',')}
-ORD=['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black','bordeaux','coral','sage','ochre','lilac','aquamarine']
+ORD=['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black','bordeaux','coral','sage','ochre','lilac','aquamarine','forest','cream','teal','mauve']
 ns=lambda c:'minecraft' if ORD.index(c)<16 else 'riccos'
 def sost(s,r,n):
     s=re.sub(r'minecraft:(item/)?'+r+r'_(bundle|cushion|wool_slab|dye)(?![a-z])',lambda m:'riccos:'+(m.group(1) or '')+n+'_'+m.group(2),s)
@@ -41,8 +41,8 @@ for k in ('bundles','cushions'):
         x=f'riccos:{n}_{k[:-1]}'
         if x not in d['values']: d['values'].append(x)
     w(p,json.dumps(d,indent=1))
-IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra','lilac':'lilla','aquamarine':'acqua marina'}
-EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre','lilac':'Lilac','aquamarine':'Aquamarine'}
+IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra','lilac':'lilla','aquamarine':'acqua marina','forest':'verde bosco','cream':'crema','teal':'turchese','mauve':'malva'}
+EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre','lilac':'Lilac','aquamarine':'Aquamarine','forest':'Forest Green','cream':'Cream','teal':'Teal','mauve':'Mauve'}
 for lang in ('it_it','en_us'):
     p=f'{R}assets/riccos/lang/{lang}.json'; d=json.load(open(p))
     for n in RIF:

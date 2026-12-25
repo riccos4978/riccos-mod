@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "cream_dye",
+ "ingredients": [
+  "minecraft:yellow_dye",
+  "minecraft:white_dye"
+ ],
+ "result": {
+  "id": "riccos:cream_dye",
+  "count": 2
+ }
+}

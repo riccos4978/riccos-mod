@@ -68,6 +68,18 @@
   },
   "colore=22": {
    "model": "riccos:block/vasi_fiori/aquamarine/potted_sea_daffodil"
+  },
+  "colore=23": {
+   "model": "riccos:block/vasi_fiori/forest/potted_sea_daffodil"
+  },
+  "colore=24": {
+   "model": "riccos:block/vasi_fiori/cream/potted_sea_daffodil"
+  },
+  "colore=25": {
+   "model": "riccos:block/vasi_fiori/teal/potted_sea_daffodil"
+  },
+  "colore=26": {
+   "model": "riccos:block/vasi_fiori/mauve/potted_sea_daffodil"
   }
  }
 }

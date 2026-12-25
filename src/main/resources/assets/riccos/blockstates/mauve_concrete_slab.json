@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/mauve_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/mauve_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/mauve_concrete_slab_top"
+    }
+  }
+}

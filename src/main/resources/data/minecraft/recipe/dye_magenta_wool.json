@@ -25,7 +25,11 @@
    "riccos:sage_wool",
    "riccos:ochre_wool",
    "riccos:lilac_wool",
-   "riccos:aquamarine_wool"
+   "riccos:aquamarine_wool",
+   "riccos:forest_wool",
+   "riccos:cream_wool",
+   "riccos:teal_wool",
+   "riccos:mauve_wool"
   ]
  ],
  "result": {

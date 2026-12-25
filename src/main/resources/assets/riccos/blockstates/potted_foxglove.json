@@ -68,6 +68,18 @@
   },
   "colore=22": {
    "model": "riccos:block/vasi_fiori/aquamarine/potted_foxglove"
+  },
+  "colore=23": {
+   "model": "riccos:block/vasi_fiori/forest/potted_foxglove"
+  },
+  "colore=24": {
+   "model": "riccos:block/vasi_fiori/cream/potted_foxglove"
+  },
+  "colore=25": {
+   "model": "riccos:block/vasi_fiori/teal/potted_foxglove"
+  },
+  "colore=26": {
+   "model": "riccos:block/vasi_fiori/mauve/potted_foxglove"
   }
  }
 }

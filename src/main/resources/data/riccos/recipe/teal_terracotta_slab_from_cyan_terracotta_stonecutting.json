@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:teal_terracotta",
+ "result": {
+  "count": 2,
+  "id": "riccos:teal_terracotta_slab"
+ }
+}

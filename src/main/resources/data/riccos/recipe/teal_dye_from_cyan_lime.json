@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "teal_dye",
+ "ingredients": [
+  "minecraft:cyan_dye",
+  "minecraft:lime_dye"
+ ],
+ "result": {
+  "id": "riccos:teal_dye",
+  "count": 2
+ }
+}

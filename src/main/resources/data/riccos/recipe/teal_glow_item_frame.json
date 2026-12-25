@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "cornici_colorate",
+ "ingredients": [
+  "#riccos:cornici_luminose_colorabili",
+  "riccos:teal_dye"
+ ],
+ "result": {
+  "id": "riccos:teal_glow_item_frame",
+  "count": 1
+ }
+}

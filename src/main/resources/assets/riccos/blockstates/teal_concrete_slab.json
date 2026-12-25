@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/teal_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/teal_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/teal_concrete_slab_top"
+    }
+  }
+}

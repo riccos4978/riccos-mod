@@ -144,7 +144,11 @@ public final class Shutters {
 		}
 
 		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+		protected VoxelShape getShape(BlockState s0, BlockGetter l, BlockPos p, CollisionContext c) {
+			return Forme.di(s0, Persiana::forma);
+		}
+
+		static VoxelShape forma(BlockState s) {
 			Direction f = s.getValue(FACING);
 			Doppia d = s.getValue(DOPPIA);
 			return switch (s.getValue(OPEN)) {

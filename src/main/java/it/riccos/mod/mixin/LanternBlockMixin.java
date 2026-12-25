@@ -73,7 +73,7 @@ public abstract class LanternBlockMixin extends Block {
 	private void riccos$formaMuro(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx, CallbackInfoReturnable<VoxelShape> cir) {
 		if (state.getValue(MURO)) {
 			Direction f = state.getValue(HORIZONTAL_FACING);
-			cir.setReturnValue(Shapes.or(CandleHolderBlock.box(f, 5, 2, 5, 11, 11, 11), CandleHolderBlock.box(f, 7, 11, 7, 9, 15, 16)));
+			cir.setReturnValue(it.riccos.mod.Forme.di(state, st -> Shapes.or(CandleHolderBlock.box(f, 5, 2, 5, 11, 11, 11), CandleHolderBlock.box(f, 7, 11, 7, 9, 15, 16))));
 		}
 	}
 }

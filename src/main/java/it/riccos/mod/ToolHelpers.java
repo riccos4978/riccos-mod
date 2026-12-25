@@ -1,7 +1,6 @@
 package it.riccos.mod;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.Rotations;
 import net.minecraft.sounds.SoundEvents;
@@ -13,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Cambio attrezzo automatico (l'attrezzo giusto della hotbar quando rompi un blocco) e armor stand con braccia e pose come nella Bedrock. */
+/** Attrezzi: quanto è buono un attrezzo per un blocco (lo usa la cintura) e armor stand con braccia e pose come nella Bedrock. */
 public final class ToolHelpers {
 
 	private ToolHelpers() {
@@ -36,30 +35,6 @@ public final class ToolHelpers {
 		{{-4, 67, 0}, {0, 8, 0}, {16, 32, -8}, {-99, 63, 0}, {0, -75, -8}, {4, -32, -8}}       // eroe
 	};
 
-	/** Cambio attrezzo acceso o spento (pulsante nell'inventario), salvato in config/riccos_cambio_attrezzo.txt. */
-	public static boolean attivo = true;
-	static long ultimoCambio;
-
-	static java.nio.file.Path file() {
-		return net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("riccos_cambio_attrezzo.txt");
-	}
-
-	public static void carica() {
-		try {
-			if (java.nio.file.Files.exists(file())) attivo = !java.nio.file.Files.readString(file()).trim().equals("false");
-		} catch (Exception e) {
-			attivo = true;
-		}
-	}
-
-	public static void cambia() {
-		attivo = !attivo;
-		try {
-			java.nio.file.Files.writeString(file(), Boolean.toString(attivo));
-		} catch (Exception ignored) {
-		}
-	}
-
 	static boolean uguale(Rotations r, float[] v) {
 		return Math.abs(r.x() - v[0]) < 0.5F && Math.abs(r.y() - v[1]) < 0.5F && Math.abs(r.z() - v[2]) < 0.5F;
 	}
@@ -79,7 +54,6 @@ public final class ToolHelpers {
 	}
 
 	public static void register() {
-		carica();
 		// solo per i test: elenca le fonti di luce della mod (per le luci colorate)
 		if (System.getenv("RICCOS_LUCI") != null) net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(srv -> {
 			for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {

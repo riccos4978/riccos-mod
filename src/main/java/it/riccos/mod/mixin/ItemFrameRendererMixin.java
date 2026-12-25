@@ -21,7 +21,7 @@ public abstract class ItemFrameRendererMixin {
 	private void riccos$colore(ItemFrame f, ItemFrameRenderState s, float pt, CallbackInfo ci) {
 		if (s.isInvisible || s.mapId != null) return;
 		Integer c = f.getAttached(ColoredFrames.COLORE);
-		if (c == null || c < 1 || c > 16) return;
+		if (c == null || c < 1 || c > it.riccos.mod.ColoriDati.VANILLA + it.riccos.mod.ColoriDati.NOMI.length) return;
 		blockModelResolver.update(s.frameModel, ColoredFrames.stato(c, s.isGlowFrame), ItemFrameRenderer.BLOCK_DISPLAY_CONTEXT);
 	}
 }

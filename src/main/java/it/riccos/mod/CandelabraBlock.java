@@ -70,7 +70,7 @@ public class CandelabraBlock extends CandleHolderBlock {
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
 		Direction f = state.getValue(FACING);
-		if (state.getValue(MURO)) return Shapes.or(box(f, 1, 7, 6, 15, 16, 10), box(f, 6, 4, 10, 10, 11, 16));
+		if (state.getValue(MURO)) return Forme.di(state, st -> Shapes.or(box(f, 1, 7, 6, 15, 16, 10), box(f, 6, 4, 10, 10, 11, 16)));
 		return f.getAxis() == Direction.Axis.Z ? SHAPE_NS : SHAPE_EW;
 	}
 

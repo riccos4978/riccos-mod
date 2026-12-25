@@ -28,7 +28,7 @@ public class SkullCandleWallBlock extends CandleHolderBlock {
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
 		Direction f = state.getValue(FACING);
-		return Shapes.or(box(f, 4, 4, 8, 12, 12, 16), box(f, 7, 12, 11, 9, 16, 13));
+		return Forme.di(state, st -> Shapes.or(box(f, 4, 4, 8, 12, 12, 16), box(f, 7, 12, 11, 9, 16, 13)));
 	}
 
 	@Override

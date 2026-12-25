@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 public class RiccosModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// tinte dei colori nuovi (stendardi, scritte, collari...): a gioco avviato, quando le classi di rendering ci sono tutte
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(mc -> ColoriEstesi.collegaClient());
 		// riquadro della cazzuola quando ci passi sopra col mouse
 		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : null);
 		// tasto per ordinare bauli, barili e shulker

@@ -350,6 +350,7 @@ public class RiccosMod implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> crudi.forEach(out::accept));
 
 		Colori.register();
+		ColoriEstesi.collega();
 		Woods.register();
 		Palm.register();
 		Olive.register();

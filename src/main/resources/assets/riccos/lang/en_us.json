@@ -3021,5 +3021,13 @@
  "block.riccos.ochre_stained_gridded_glass": "Ochre Stained Gridded Glass",
  "block.riccos.ochre_stained_gridded_glass_pane": "Ochre Stained Gridded Glass Pane",
  "item.riccos.ochre_item_frame": "Ochre Item Frame",
- "item.riccos.ochre_glow_item_frame": "Ochre Glow Item Frame"
+ "item.riccos.ochre_glow_item_frame": "Ochre Glow Item Frame",
+ "block.riccos.bordeaux_banner": "Bordeaux Banner",
+ "block.riccos.bordeaux_wall_banner": "Bordeaux Banner",
+ "block.riccos.coral_banner": "Coral Banner",
+ "block.riccos.coral_wall_banner": "Coral Banner",
+ "block.riccos.sage_banner": "Sage Banner",
+ "block.riccos.sage_wall_banner": "Sage Banner",
+ "block.riccos.ochre_banner": "Ochre Banner",
+ "block.riccos.ochre_wall_banner": "Ochre Banner"
 }

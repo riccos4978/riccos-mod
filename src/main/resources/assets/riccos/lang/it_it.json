@@ -2971,5 +2971,13 @@
  "block.riccos.ochre_stained_gridded_glass": "Vetro ocra a quadretti",
  "block.riccos.ochre_stained_gridded_glass_pane": "Vetrata ocra a quadretti",
  "item.riccos.ochre_item_frame": "Yellow Item Frame",
- "item.riccos.ochre_glow_item_frame": "Yellow Glow Item Frame"
+ "item.riccos.ochre_glow_item_frame": "Yellow Glow Item Frame",
+ "block.riccos.bordeaux_banner": "Stendardo bordeaux",
+ "block.riccos.bordeaux_wall_banner": "Stendardo bordeaux",
+ "block.riccos.coral_banner": "Stendardo corallo",
+ "block.riccos.coral_wall_banner": "Stendardo corallo",
+ "block.riccos.sage_banner": "Stendardo salvia",
+ "block.riccos.sage_wall_banner": "Stendardo salvia",
+ "block.riccos.ochre_banner": "Stendardo ocra",
+ "block.riccos.ochre_wall_banner": "Stendardo ocra"
 }

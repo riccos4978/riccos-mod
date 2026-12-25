@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:bordeaux_banner",
+  "riccos:bordeaux_wall_banner",
+  "riccos:coral_banner",
+  "riccos:coral_wall_banner",
+  "riccos:sage_banner",
+  "riccos:sage_wall_banner",
+  "riccos:ochre_banner",
+  "riccos:ochre_wall_banner"
+ ]
+}

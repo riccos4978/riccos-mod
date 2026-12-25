@@ -76,6 +76,7 @@ public final class Cauldrons {
 	/** Il colore di una tinta, o -1 se l'oggetto non è una tinta. */
 	static int coloreTinta(ItemStack st) {
 		String p = Names.percorso(BuiltInRegistries.ITEM.getKey(st.getItem()));
+		if (p.endsWith("_dye") && ColoriDati.indice(p.substring(0, p.length() - 4)) >= 0) return ColoriDati.RGB[ColoriDati.indice(p.substring(0, p.length() - 4))];
 		if (!p.endsWith("_dye") || !BuiltInRegistries.ITEM.getKey(st.getItem()).getNamespace().equals("minecraft")) return -1;
 		DyeColor d = DyeColor.byName(p.substring(0, p.length() - 4), null);
 		return d == null ? -1 : COLORI[d.getId()];

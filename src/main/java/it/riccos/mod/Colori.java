@@ -10,11 +10,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
-import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.ConcretePowderBlock;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.block.StainedGlassPaneBlock;
+import net.minecraft.world.level.block.BannerBlock;
+import net.minecraft.world.level.block.WallBannerBlock;
+import net.minecraft.world.level.block.WoolCarpetBlock;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.BannerItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
@@ -26,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public final class Colori {
 	public static final String[] VANILLA = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
 		"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
-	public static final String[] NUOVI = {"bordeaux", "coral", "sage", "ochre"};
+	public static final String[] NUOVI = ColoriDati.NOMI;
 	public static final String[] ORDINE;
 	/** Tutti i colori nell'ordine della scheda creativa: i nuovi accanto al colore vanilla più vicino. */
 	public static final String[] SCHEDA = {"white", "light_gray", "gray", "black", "brown", "ochre", "red", "bordeaux", "orange", "coral", "yellow",
@@ -73,20 +81,29 @@ public final class Colori {
 	public static void register() {
 		for (String c : NUOVI) {
 			Identifier di = Names.id(c + "_dye");
-			Registry.register(BuiltInRegistries.ITEM, di, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, di))));
+			DyeColor dc = DyeColor.byName(c, null);
+			Registry.register(BuiltInRegistries.ITEM, di, new DyeItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, di)).component(DataComponents.DYE, dc)));
 			Block lana = registra(c + "_wool", Block::new, v("white_wool"));
 			registra(c + "_wool_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_wool"));
 			registra(c + "_wool_stairs", p -> new net.minecraft.world.level.block.StairBlock(lana.defaultBlockState(), p) {}, v("white_wool"));
-			registra(c + "_carpet", CarpetBlock::new, v("white_carpet"));
+			registra(c + "_carpet", p -> new WoolCarpetBlock(dc, p), v("white_carpet"));
 			Block cemento = registra(c + "_concrete", Block::new, v("white_concrete"));
 			registra(c + "_concrete_slab", net.minecraft.world.level.block.SlabBlock::new, v("white_concrete"));
 			registra(c + "_concrete_stairs", p -> new net.minecraft.world.level.block.StairBlock(cemento.defaultBlockState(), p) {}, v("white_concrete"));
 			registra(c + "_concrete_powder", p -> new ConcretePowderBlock(cemento, p), v("white_concrete_powder"));
 			registra(c + "_terracotta", Block::new, v("white_terracotta"));
 			registra(c + "_glazed_terracotta", GlazedTerracottaBlock::new, v("white_glazed_terracotta"));
-			registra(c + "_stained_glass", p -> new TransparentBlock(p) {}, v("white_stained_glass"));
-			registra(c + "_stained_glass_pane", p -> new IronBarsBlock(p) {}, v("white_stained_glass_pane"));
+			registra(c + "_stained_glass", p -> new StainedGlassBlock(dc, p), v("white_stained_glass"));
+			registra(c + "_stained_glass_pane", p -> new StainedGlassPaneBlock(dc, p), v("white_stained_glass_pane"));
 			registra(c + "_candle", CandleBlock::new, v("white_candle"));
+			Identifier bi = Names.id(c + "_banner"), wi = Names.id(c + "_wall_banner");
+			Block banner = Registry.register(BuiltInRegistries.BLOCK, bi, new BannerBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_banner")).setId(ResourceKey.create(Registries.BLOCK, bi))));
+			Block wall = Registry.register(BuiltInRegistries.BLOCK, wi, new WallBannerBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_wall_banner"))
+				.overrideLootTable(banner.getLootTable()).overrideDescription(banner.getDescriptionId()).setId(ResourceKey.create(Registries.BLOCK, wi))));
+			Registry.register(BuiltInRegistries.ITEM, bi, new BannerItem(banner, wall, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bi))
+				.stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).useBlockDescriptionPrefix()));
+			BlockEntityType.BANNER.addValidBlock(banner);
+			BlockEntityType.BANNER.addValidBlock(wall);
 		}
 	}
 }

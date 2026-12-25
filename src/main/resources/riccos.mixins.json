@@ -25,7 +25,12 @@
   "RegistryMixin",
   "DefaultedRegistryMixin",
   "BannerLimitMixin",
-  "BannerDuplicateLimitMixin"
+  "BannerDuplicateLimitMixin",
+  "DyeColorInvoker",
+  "DyeColorMixin",
+  "ColorCollectionMixin",
+  "SheepColorMixin",
+  "MapBannerMixin"
  ],
  "injectors": {
   "defaultRequire": 1

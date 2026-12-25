@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:bordeaux_harness",
+  "riccos:coral_harness",
+  "riccos:sage_harness",
+  "riccos:ochre_harness"
+ ]
+}

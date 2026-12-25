@@ -107,6 +107,10 @@ public final class Colori {
 				.stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).useBlockDescriptionPrefix()));
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(banner);
 			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(wall);
+			// finimenti del ghast felice
+			Identifier fi = Names.id(c + "_harness");
+			Registry.register(BuiltInRegistries.ITEM, fi, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, fi)).stacksTo(1)
+				.delayedComponent(DataComponents.EQUIPPABLE, ctx -> net.minecraft.world.item.equipment.Equippable.harness(ctx, dc))));
 			// bundle e cuscino
 			Identifier bu = Names.id(c + "_bundle");
 			Registry.register(BuiltInRegistries.ITEM, bu, new net.minecraft.world.item.BundleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bu)).stacksTo(1)

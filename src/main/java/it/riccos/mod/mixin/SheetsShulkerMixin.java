@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class SheetsShulkerMixin {
 	@Inject(method = "getShulkerBoxSprite", at = @At("HEAD"), cancellable = true)
 	private static void riccos$shulker(DyeColor colore, CallbackInfoReturnable<SpriteId> cir) {
-		if (colore.ordinal() >= ColoriDati.VANILLA) cir.setReturnValue(Sheets.createShulkerSprite(colore));
+		if (it.riccos.mod.Natale.oggi()) cir.setReturnValue(Sheets.SHULKER_MAPPER.defaultNamespaceApply("shulker_gift_" + colore.getName()));
+		else if (colore.ordinal() >= ColoriDati.VANILLA) cir.setReturnValue(Sheets.createShulkerSprite(colore));
 	}
 }

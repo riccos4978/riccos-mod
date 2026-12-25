@@ -3004,5 +3004,9 @@
  "item.riccos.builders_bag.pickup_on": "Raccolta automatica: accesa (shift + tasto destro)",
  "item.riccos.builders_bag.pickup_off": "Raccolta automatica: spenta (shift + tasto destro)",
  "item.riccos.tool_belt": "Cintura degli attrezzi",
- "item.riccos.tool_belt.how": "Quando scavi prende l'attrezzo giusto, poi lo rimette (accovacciato no)"
+ "item.riccos.tool_belt.how": "Quando scavi prende l'attrezzo giusto, poi lo rimette (accovacciato no)",
+ "item.riccos.bordeaux_harness": "Finimenti bordeaux",
+ "item.riccos.coral_harness": "Finimenti corallo",
+ "item.riccos.sage_harness": "Finimenti salvia",
+ "item.riccos.ochre_harness": "Finimenti ocra"
 }

@@ -50,6 +50,8 @@
   "ClientRecipeBookMixin",
   "ItemFrameRendererMixin",
   "ContainerScreenAccessor",
-  "SheetsShulkerMixin"
+  "SheetsShulkerMixin",
+  "XmasChestMixin",
+  "XmasItemMixin"
  ]
 }

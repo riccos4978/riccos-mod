@@ -106,7 +106,7 @@ public final class Colori {
 			// letto, scatola di shulker, torta con candela
 			Identifier li = Names.id(c + "_bed");
 			Block letto = Registry.register(BuiltInRegistries.BLOCK, li, new net.minecraft.world.level.block.BedBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_bed")).setId(ResourceKey.create(Registries.BLOCK, li))));
-			Registry.register(BuiltInRegistries.ITEM, li, new net.minecraft.world.item.BedItem(letto, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, li)).stacksTo(1).useBlockDescriptionPrefix()));
+			Registry.register(BuiltInRegistries.ITEM, li, new BlockItem(letto, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, li)).stacksTo(1).useBlockDescriptionPrefix()));
 			Identifier si = Names.id(c + "_shulker_box");
 			Block shulker = Registry.register(BuiltInRegistries.BLOCK, si, new net.minecraft.world.level.block.ShulkerBoxBlock(dc, BlockBehaviour.Properties.ofFullCopy(v("white_shulker_box")).setId(ResourceKey.create(Registries.BLOCK, si))));
 			Registry.register(BuiltInRegistries.ITEM, si, new BlockItem(shulker, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, si)).stacksTo(1)

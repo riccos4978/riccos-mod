@@ -22,7 +22,6 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
@@ -102,8 +101,8 @@ public final class Colori {
 				.overrideLootTable(banner.getLootTable()).overrideDescription(banner.getDescriptionId()).setId(ResourceKey.create(Registries.BLOCK, wi))));
 			Registry.register(BuiltInRegistries.ITEM, bi, new BannerItem(banner, wall, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bi))
 				.stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).useBlockDescriptionPrefix()));
-			BlockEntityType.BANNER.addValidBlock(banner);
-			BlockEntityType.BANNER.addValidBlock(wall);
+			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(banner);
+			net.minecraft.world.level.block.entity.BlockEntityTypes.BANNER.addValidBlock(wall);
 		}
 	}
 }

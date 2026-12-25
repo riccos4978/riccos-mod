@@ -33,7 +33,8 @@
   "MapBannerMixin",
   "PickFromBagMixin",
   "BagPickupMixin",
-  "ServerPlayerGameModeAccessor"
+  "ServerPlayerGameModeAccessor",
+  "ShulkerOpenMixin"
  ],
  "injectors": {
   "defaultRequire": 1

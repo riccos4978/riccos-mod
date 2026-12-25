@@ -20,8 +20,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Ascia e piccone come il bastone del debug, ma solo per i collegamenti:
  * tasto destro su un lato di una staccionata o di un vetro a griglia (ascia), di un muretto o di sbarre di metallo (piccone)
- * attacca o stacca quel lato, e anche il lato del blocco vicino, così restano d'accordo.
- * Sul muretto, cliccando in cima al centro si toglie o rimette il pilastro.
+ * stacca quel lato, e anche il lato del blocco vicino, così restano d'accordo. Non attacca mai niente:
+ * per tornare com'era si rompe e si ripiazza il blocco. Cliccando in cima al centro non succede niente (il pilastro resta).
  * Il blocco viene cambiato senza avvisare i vicini, quindi resta così finché non cambia il blocco accanto da quel lato.
  */
 public final class Connessioni {
@@ -38,16 +38,13 @@ public final class Connessioni {
 			BlockPos pos = hit.getBlockPos();
 			BlockState s = l.getBlockState(pos);
 			if (!(ascia ? perAscia(s) : perPiccone(s))) return InteractionResult.PASS;
-			Direction d = hit.getDirection();
-			boolean pilastro = false;
-			if (!d.getAxis().isHorizontal()) {
-				Vec3 v = hit.getLocation().subtract(Vec3.atCenterOf(pos));
-				if (s.getBlock() instanceof WallBlock && Math.abs(v.x) < 0.19 && Math.abs(v.z) < 0.19) pilastro = true;
-				else d = Math.abs(v.x) > Math.abs(v.z) ? (v.x > 0 ? Direction.EAST : Direction.WEST) : (v.z > 0 ? Direction.SOUTH : Direction.NORTH);
-			}
+			// il lato si sceglie da dove hai cliccato rispetto al centro, così vale anche cliccando sul fianco di un braccio
+			Vec3 v = hit.getLocation().subtract(Vec3.atCenterOf(pos));
+			if (Math.abs(v.x) < 0.19 && Math.abs(v.z) < 0.19) return InteractionResult.PASS;   // sul pilastro: niente
+			Direction d = Math.abs(v.x) > Math.abs(v.z) ? (v.x > 0 ? Direction.EAST : Direction.WEST) : (v.z > 0 ? Direction.SOUTH : Direction.NORTH);
+			if (!collegato(s, d)) return InteractionResult.PASS;   // si stacca soltanto, non si creano lati nuovi
 			if (!l.isClientSide()) {
-				if (pilastro) l.setBlock(pos, s.setValue(WallBlock.UP, !s.getValue(WallBlock.UP)), FLAG);
-				else cambia(l, pos, s, d);
+				cambia(l, pos, s, d);
 				s.getSounds(l).placeSound().ifPresent(h2 -> l.playSound(null, pos, h2.value(), SoundSource.BLOCKS, 0.8F, 1.2F));
 			}
 			return InteractionResult.SUCCESS;
@@ -77,24 +74,26 @@ public final class Connessioni {
 		return s.setValue(WallBlock.UP, !dritto);
 	}
 
-	/** Gira il lato d del blocco e mette d'accordo il vicino dello stesso tipo. */
+	static boolean collegato(BlockState s, Direction d) {
+		if (s.getBlock() instanceof CrossCollisionBlock) return s.getValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d));
+		return s.getValue(WallBlock.PROPERTY_BY_DIRECTION.get(d)) != WallSide.NONE;
+	}
+
+	/** Stacca il lato d del blocco e mette d'accordo il vicino dello stesso tipo. */
 	static void cambia(Level l, BlockPos pos, BlockState s, Direction d) {
 		BlockPos vp = pos.relative(d);
 		BlockState v = l.getBlockState(vp);
 		if (s.getBlock() instanceof CrossCollisionBlock) {
-			boolean ora = !s.getValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d));
+			boolean ora = false;
 			l.setBlock(pos, s.setValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d), ora), FLAG);
-			if (v.getBlock() instanceof CrossCollisionBlock && (perAscia(v) == perAscia(s)))
+			if (v.getBlock() instanceof CrossCollisionBlock && perAscia(v) == perAscia(s))
 				l.setBlock(vp, v.setValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()), ora), FLAG);
 		} else if (s.getBlock() instanceof WallBlock) {
-			WallSide ora = s.getValue(WallBlock.PROPERTY_BY_DIRECTION.get(d)) == WallSide.NONE ? WallSide.LOW : WallSide.NONE;
+			WallSide ora = WallSide.NONE;
 			l.setBlock(pos, pilastro(s.setValue(WallBlock.PROPERTY_BY_DIRECTION.get(d), ora)), FLAG);
 			if (v.getBlock() instanceof WallBlock) {
 				var p = WallBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite());
-				WallSide vs = v.getValue(p);
-				if (ora == WallSide.NONE) vs = WallSide.NONE;
-				else if (vs == WallSide.NONE) vs = WallSide.LOW;
-				l.setBlock(vp, pilastro(v.setValue(p, vs)), FLAG);
+				if (v.getValue(p) != WallSide.NONE) l.setBlock(vp, pilastro(v.setValue(p, WallSide.NONE)), FLAG);
 			}
 		}
 	}

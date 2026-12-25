@@ -13,7 +13,7 @@ import net.minecraft.world.item.context.UseOnContext;
 
 /**
  * Metro: tasto destro su un blocco prende il primo punto, sul secondo dice quanto misura lo spazio tra i due
- * (i due blocchi compresi): lunghezza, altezza, larghezza, blocchi in tutto e distanza in linea d'aria.
+ * (i due blocchi compresi): quanti blocchi in tutto.
  * Accovacciato azzera la misura.
  */
 public class Metro extends Item {
@@ -41,12 +41,10 @@ public class Metro extends Item {
 				BlockPos a = PRIMO.remove(p.getUUID());
 				if (a == null) {
 					PRIMO.put(p.getUUID(), pos.immutable());
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.first", pos.getX(), pos.getY(), pos.getZ()));
+					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.first"));
 				} else {
 					int x = Math.abs(pos.getX() - a.getX()) + 1, y = Math.abs(pos.getY() - a.getY()) + 1, z = Math.abs(pos.getZ() - a.getZ()) + 1;
-					double dist = Math.sqrt(a.distSqr(pos));
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.result", x, y, z, (long) x * y * z,
-						String.format(java.util.Locale.ROOT, "%.1f", dist)));
+					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.result", (long) x * y * z));
 				}
 			}
 		}

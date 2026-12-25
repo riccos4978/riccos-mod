@@ -3538,7 +3538,7 @@
  "item.riccos.mauve_item_frame": "Mauve Item Frame",
  "item.riccos.mauve_glow_item_frame": "Mauve Glow Item Frame",
  "item.riccos.measuring_rod": "Measuring Rod",
- "item.riccos.measuring_rod.first": "First point: %s %s %s. Now click the second block",
- "item.riccos.measuring_rod.result": "%s × %s × %s (length × height × width) · %s blocks total · distance %s",
+ "item.riccos.measuring_rod.first": "First point set: now click the second block",
+ "item.riccos.measuring_rod.result": "%s blocks",
  "item.riccos.measuring_rod.reset": "Measure cleared"
 }

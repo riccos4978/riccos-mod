@@ -75,6 +75,7 @@ public final class CrystalCaves {
 
 	public static void register() {
 		// solo nel bioma delle caverne di cristallo (TerraBlenderBiomes), non più sparsi in tutte le grotte
+		// le caverne di cristallo sono state tolte: la feature resta registrata ma nessun bioma la usa
 		Nature2.feature("caverna_cristalli", CrystalCaves::grotta);
 	}
 }

@@ -42,7 +42,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
 		Regions.register(new Regione(Names.id("prateria"), 2, PRATERIA_TRIFOGLI, true));
 		// sotto terra: in una regione metà delle caverne di gocciolatoi diventa caverne di cristallo
-		Regions.register(new Regione(Names.id("cristalli"), 2, CAVERNE_CRISTALLI, java.util.Set.of(Biomes.DRIPSTONE_CAVES)));
+		// niente più caverne di cristallo: le grotte vanilla restano tutte com'erano
 		// End: TerraBlender si prende la scelta dei biomi dell'End, quindi il bosco del vuoto va registrato qui
 		// (con l'API di Fabric non compariva). peso 10 come gli altopiani vanilla: circa metà degli altopiani esterni; la grandezza la decide highlands_biome_size nel config di TerraBlender
 		terrablender.api.EndBiomeRegistry.registerHighlandsBiome(ResourceKey.create(Registries.BIOME, Names.id("void_forest")), 10);

@@ -25,6 +25,27 @@ jobs:
           printf 'say INIZIO\nforceload add 2000 2000 2255 2255\nforceload add 2256 2000 2511 2255\nforceload add 2000 2256 2255 2511\nforceload add 2256 2256 2511 2511\nschedule function t:guarda 20t\n' > $D/data/t/function/via.mcfunction
           printf 'execute if loaded 2511 64 2511 if loaded 2000 64 2511 if loaded 2511 64 2000 if loaded 2000 64 2000 if loaded 2255 64 2255 if loaded 2300 64 2400 run function t:fine\nexecute unless loaded 2511 64 2511 run schedule function t:guarda 20t\nexecute unless loaded 2000 64 2511 run schedule function t:guarda 20t replace\n' > $D/data/t/function/guarda.mcfunction
           printf 'say FINE\nstop\n' > $D/data/t/function/fine.mcfunction
-          (timeout 1500 gradle runServer > /tmp/server.log 2>&1 || true)
+          (JAVA_TOOL_OPTIONS='-XX:StartFlightRecording=filename=/tmp/rec-%p.jfr,settings=profile,dumponexit=true' timeout 1500 gradle runServer > /tmp/server.log 2>&1 || true)
           grep -E "INIZIO|FINE|Can't keep up|ERROR" /tmp/server.log | head -20
           echo "MEMORIA:"; grep -i "heap\|memory" /tmp/server.log | head -3
+      - name: profilo
+        run: |
+          ls -la /tmp/rec-*.jfr || true
+          for f in /tmp/rec-*.jfr; do jfr print --events jdk.ExecutionSample "$f" > "$f.txt" 2>/dev/null || true; done
+          python3 - <<'PY2'
+          import glob,re,collections
+          top=collections.Counter(); mod=collections.Counter(); tot=0
+          for f in glob.glob('/tmp/rec-*.jfr.txt'):
+              testo=open(f,errors='replace').read()
+              for ev in testo.split('jdk.ExecutionSample')[1:]:
+                  fr=re.findall(r'^\s+([\w.$<>]+)\(',ev,re.M)
+                  if not fr: continue
+                  tot+=1; top[fr[0]]+=1
+                  r=[x for x in fr if x.startswith('it.riccos')]
+                  if r: mod[r[0]]+=1
+          print('campioni',tot)
+          print('--- metodi della mod (primo frame della mod nello stack) ---')
+          for k,v in mod.most_common(30): print(v,k)
+          print('--- in cima allo stack ---')
+          for k,v in top.most_common(20): print(v,k)
+          PY2

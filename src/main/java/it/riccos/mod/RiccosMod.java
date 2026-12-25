@@ -398,7 +398,6 @@ public class RiccosMod implements ModInitializer {
 		Seabed.register();
 		NewFlowers.register();
 		Trowel.register();
-		CrystalCaves.register();
 		FD.register();
 		FD2.register();
 		FD3.register();

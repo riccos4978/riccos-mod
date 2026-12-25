@@ -203,7 +203,8 @@ public class GeodeShapes {
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(), ctx -> ctx.getGenerationSettings().removeFeature(
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("amethyst_geode"))));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
-			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
+			// dopo minerali, miniere e decorazioni di grotta: prima il guscio veniva bucato sopra e sotto da quello che si generava dopo
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_DECORATION,
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("geode_amethyst")));
 	}
 }

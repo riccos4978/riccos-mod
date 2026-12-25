@@ -38,6 +38,7 @@ jobs:
           setblock 12 100 2 riccos:sage_bed[part=head]
           setblock 14 100 2 riccos:ochre_candle_cake
           summon minecraft:llama 8 101 6 {Tame:1b,equipment:{body:{id:"riccos:bordeaux_carpet",count:1}},Tags:["lama"]}
+          summon minecraft:item 10 101 8 {Item:{id:"riccos:builders_bag",count:1,components:{"minecraft:container":[{slot:0,item:{id:"minecraft:stone",count:64}}],"minecraft:custom_model_data":{flags:[false,false,true]}}},Tags:["borsa"],PickupDelay:32767}
           summon minecraft:wolf 2 101 4 {CollarColor:17b,Tags:["lupo"]}
           execute if entity @e[tag=lupo] run say LUPO_ESISTE
           execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say COLLARE_CORALLO_OK
@@ -68,6 +69,7 @@ jobs:
           execute if block 12 100 2 riccos:sage_bed run say LETTO_OK
           execute if block 14 100 2 riccos:ochre_candle_cake run say TORTA_OK
           execute if entity @e[tag=lama,nbt={equipment:{body:{id:"riccos:bordeaux_carpet"}}}] run say DOPO_LAMA_TAPPETO_OK
+          execute if entity @e[tag=borsa,nbt={Item:{id:"riccos:builders_bag",components:{"minecraft:container":[{item:{id:"minecraft:stone"}}]}}}] run say DOPO_BORSA_OK
           say FINE
           stop
           EOF

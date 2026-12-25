@@ -58,7 +58,7 @@ def shulker_regalo(colore, src):
         metti(x,y,c)
     return Image.fromarray((a*255).astype(np.uint8),'RGBA')
 COLORI=['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black']
-NUOVI=['bordeaux','coral','sage','ochre']
+NUOVI=['bordeaux','coral','sage','ochre','lilac','aquamarine']
 def shulker_regali():
     out={'shulker_gift':shulker_regalo('', SH+'shulker.png')}
     for c in COLORI: out[f'shulker_gift_{c}']=shulker_regalo(c, SH+f'shulker_{c}.png')

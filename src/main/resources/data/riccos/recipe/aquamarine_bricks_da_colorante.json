@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "group": "mattoni_colorati",
+ "key": {
+  "#": "minecraft:bricks",
+  "C": "riccos:aquamarine_dye"
+ },
+ "pattern": [
+  "###",
+  "#C#",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:aquamarine_bricks",
+  "count": 8
+ }
+}

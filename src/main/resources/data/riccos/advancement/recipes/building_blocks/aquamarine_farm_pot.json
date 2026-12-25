@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:aquamarine_farm_pot"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:farm_pot"
+     }
+    ]
+   }
+  },
+  "has_item_1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:aquamarine_dye"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0",
+   "has_item_1"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:aquamarine_farm_pot"
+  ]
+ }
+}

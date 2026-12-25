@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/lilac_wool_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/lilac_wool"
+    },
+    "type=top": {
+      "model": "riccos:block/lilac_wool_slab_top"
+    }
+  }
+}

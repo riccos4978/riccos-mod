@@ -23,7 +23,9 @@
    "minecraft:black_wool",
    "riccos:bordeaux_wool",
    "riccos:sage_wool",
-   "riccos:ochre_wool"
+   "riccos:ochre_wool",
+   "riccos:lilac_wool",
+   "riccos:aquamarine_wool"
   ]
  ],
  "result": {

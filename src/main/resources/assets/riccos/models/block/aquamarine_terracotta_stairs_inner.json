@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "riccos:block/aquamarine_terracotta",
+  "side": "riccos:block/aquamarine_terracotta",
+  "top": "riccos:block/aquamarine_terracotta"
+ }
+}

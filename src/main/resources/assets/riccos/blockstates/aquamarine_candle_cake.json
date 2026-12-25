@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "riccos:block/aquamarine_candle_cake"
+    },
+    "lit=true": {
+      "model": "riccos:block/aquamarine_candle_cake_lit"
+    }
+  }
+}

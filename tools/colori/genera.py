@@ -10,16 +10,17 @@ R='/home/claude/riccos-mod/src/main/resources/'
 VD='/tmp/vd/'                       # dati e modelli vanilla estratti dal jar
 VT='/home/claude/jar264/assets/minecraft/textures/'
 QUI=os.path.dirname(os.path.abspath(__file__))+'/'
-RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow'}
-IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra'}
-EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre'}
+RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan'}
+_solo=os.environ.get('SOLO'); RIF={k:v for k,v in RIF.items() if not _solo or k in _solo.split(',')}
+IT={'bordeaux':'bordeaux','coral':'corallo','sage':'salvia','ochre':'ocra','lilac':'lilla','aquamarine':'acqua marina'}
+EN={'bordeaux':'Bordeaux','coral':'Coral','sage':'Sage','ochre':'Ochre','lilac':'Lilac','aquamarine':'Aquamarine'}
 VAN_TIPI=['wool','wool_slab','wool_stairs','carpet','concrete','concrete_slab','concrete_stairs','concrete_powder','terracotta',
           'glazed_terracotta','stained_glass','stained_glass_pane','candle']
 MOD_TIPI=['brick_slab','brick_stairs','brick_wall','bricks','candelabra','canvas_sign','canvas_wall_sign','hanging_canvas_sign','wall_hanging_canvas_sign',
           'chandelier','concrete_wall','farm_pot','flower_pot','glow_item_frame','item_frame','mud_brick_slab','mud_brick_stairs','mud_brick_wall','mud_bricks',
           'paintbrush','planter','stained_gridded_glass','stained_gridded_glass_pane','terracotta_brick_slab','terracotta_brick_stairs','terracotta_brick_wall',
           'terracotta_bricks','terracotta_panels','terracotta_shingle_slab','terracotta_shingle_stairs','terracotta_shingle_wall','terracotta_shingles',
-          'terracotta_slab','terracotta_stairs','terracotta_wall','vase']
+          'terracotta_slab','terracotta_stairs','terracotta_wall','vase','froglight']
 ITA_PRE=['candelabro','lampadario','pennello','vaso_agricolo','fioriera','vaso_fiori','vaso','canvas']
 CARTELLE=['vasi_fiori','decorated_pot']
 creati=[]
@@ -83,4 +84,4 @@ for n,r in RIF.items():
         if f.endswith('.png'): scrivi(q,trasforma(Image.open(f),n))
         else: scrivi(q,sost(open(f).read(),r,n))
 print('file creati',len(creati))
-json.dump(creati,open(QUI+'creati.json','w'))
+json.dump(creati,open(QUI+'creati_'+(_solo or 'tutti').replace(',','_')+'.json','w'))

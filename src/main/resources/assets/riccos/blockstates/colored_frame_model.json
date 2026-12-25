@@ -119,6 +119,18 @@
   },
   "colore=20,luminosa=true": {
    "model": "riccos:block/cornici/ochre_luminosa"
+  },
+  "colore=21,luminosa=false": {
+   "model": "riccos:block/cornici/lilac"
+  },
+  "colore=21,luminosa=true": {
+   "model": "riccos:block/cornici/lilac_luminosa"
+  },
+  "colore=22,luminosa=false": {
+   "model": "riccos:block/cornici/aquamarine"
+  },
+  "colore=22,luminosa=true": {
+   "model": "riccos:block/cornici/aquamarine_luminosa"
   }
  }
 }

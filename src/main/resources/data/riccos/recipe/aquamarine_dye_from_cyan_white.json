@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "aquamarine_dye",
+ "ingredients": [
+  "minecraft:cyan_dye",
+  "minecraft:white_dye"
+ ],
+ "result": {
+  "id": "riccos:aquamarine_dye",
+  "count": 2
+ }
+}

@@ -62,6 +62,12 @@
   },
   "colore=18": {
    "model": "riccos:block/vasi_fiori/coral/potted_lavanda"
+  },
+  "colore=21": {
+   "model": "riccos:block/vasi_fiori/lilac/potted_lavanda"
+  },
+  "colore=22": {
+   "model": "riccos:block/vasi_fiori/aquamarine/potted_lavanda"
   }
  }
 }

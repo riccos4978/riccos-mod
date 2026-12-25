@@ -6,7 +6,9 @@ from PIL import Image
 R='/home/claude/riccos-mod/src/main/resources/'
 VD='/tmp/vd/'
 VT='/home/claude/jar264/assets/minecraft/textures/'
-RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow'}
+RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan'}
+import os as _os
+_solo=_os.environ.get('SOLO'); RIF={k:v for k,v in RIF.items() if not _solo or k in _solo.split(',')}
 TIPI=['bed','shulker_box','candle_cake']
 def sost(s,r,n):
     s=re.sub(r'minecraft:(block/|item/)?'+r+r'_(bed|shulker_box|candle_cake|candle|wool|dye)(?![a-z])',lambda m:'riccos:'+(m.group(1) or '')+n+'_'+m.group(2),s)

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "riccos:lilac_dye"
+ ],
+ "result": {
+  "id": "riccos:lilac_paintbrush"
+ }
+}

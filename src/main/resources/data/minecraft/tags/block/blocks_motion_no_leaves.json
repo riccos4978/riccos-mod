@@ -8,6 +8,10 @@
   "riccos:ochre_stained_glass_pane",
   "riccos:sage_stained_glass_pane",
   "riccos:bordeaux_stained_glass_pane",
-  "riccos:coral_stained_glass_pane"
+  "riccos:coral_stained_glass_pane",
+  "riccos:aquamarine_stained_glass",
+  "riccos:lilac_stained_glass",
+  "riccos:aquamarine_stained_glass_pane",
+  "riccos:lilac_stained_glass_pane"
  ]
 }

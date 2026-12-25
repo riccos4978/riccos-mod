@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:aquamarine_terracotta_bricks",
+  "result": {
+    "id": "riccos:aquamarine_terracotta_brick_wall"
+  }
+}

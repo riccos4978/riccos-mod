@@ -62,6 +62,12 @@
   },
   "colore=18": {
    "model": "riccos:block/vasi_fiori/coral/potted_onion_flower"
+  },
+  "colore=21": {
+   "model": "riccos:block/vasi_fiori/lilac/potted_onion_flower"
+  },
+  "colore=22": {
+   "model": "riccos:block/vasi_fiori/aquamarine/potted_onion_flower"
   }
  }
 }

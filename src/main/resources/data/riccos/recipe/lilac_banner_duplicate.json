@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_special_bannerduplicate",
+  "banner": "riccos:lilac_banner",
+  "result": {
+    "id": "riccos:lilac_banner"
+  }
+}

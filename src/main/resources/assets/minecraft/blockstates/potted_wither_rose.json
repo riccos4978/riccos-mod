@@ -62,6 +62,12 @@
   },
   "colore=18": {
    "model": "riccos:block/vasi_fiori/coral/potted_wither_rose"
+  },
+  "colore=21": {
+   "model": "riccos:block/vasi_fiori/lilac/potted_wither_rose"
+  },
+  "colore=22": {
+   "model": "riccos:block/vasi_fiori/aquamarine/potted_wither_rose"
   }
  }
 }

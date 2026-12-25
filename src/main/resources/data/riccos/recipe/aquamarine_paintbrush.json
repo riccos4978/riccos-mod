@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "group": "pennello",
+ "ingredients": [
+  "minecraft:brush",
+  "riccos:aquamarine_dye"
+ ],
+ "result": {
+  "id": "riccos:aquamarine_paintbrush"
+ }
+}

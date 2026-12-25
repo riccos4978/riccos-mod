@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "lilac_dye",
+ "ingredients": [
+  "riccos:tall_lavender"
+ ],
+ "result": {
+  "id": "riccos:lilac_dye",
+  "count": 2
+ }
+}

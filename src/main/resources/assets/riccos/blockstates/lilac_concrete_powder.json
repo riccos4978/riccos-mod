@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "riccos:block/lilac_concrete_powder"
+      },
+      {
+        "model": "riccos:block/lilac_concrete_powder",
+        "y": 90
+      },
+      {
+        "model": "riccos:block/lilac_concrete_powder",
+        "y": 180
+      },
+      {
+        "model": "riccos:block/lilac_concrete_powder",
+        "y": 270
+      }
+    ]
+  }
+}

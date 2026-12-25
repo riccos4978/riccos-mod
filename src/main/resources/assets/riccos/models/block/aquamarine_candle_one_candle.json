@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_candle",
+  "textures": {
+    "all": "riccos:block/aquamarine_candle",
+    "particle": "riccos:block/aquamarine_candle"
+  }
+}

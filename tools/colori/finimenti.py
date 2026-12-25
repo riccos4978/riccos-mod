@@ -5,7 +5,9 @@ sys.path.insert(0, '/home/claude/riccos-mod/tools/colori')
 from ricolora import trasforma
 from PIL import Image
 J='/home/claude/jar264/assets/minecraft/textures/'
-RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow'}
+RIF={'bordeaux':'red','coral':'red','sage':'green','ochre':'yellow','lilac':'purple','aquamarine':'cyan'}
+import os as _os
+_solo=_os.environ.get('SOLO'); RIF={k:v for k,v in RIF.items() if not _solo or k in _solo.split(',')}
 def fai(rel, n):
     r=RIF[n]
     a=np.array(Image.open(J+rel.format(r)).convert('RGBA')); b=np.array(Image.open(J+rel.format('blue')).convert('RGBA'))

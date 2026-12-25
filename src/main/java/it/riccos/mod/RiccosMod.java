@@ -229,7 +229,8 @@ public class RiccosMod implements ModInitializer {
 		Item modello = Registry.register(BuiltInRegistries.ITEM, mc, new Item(new Item.Properties().setId(ik(mc))));
 		Identifier cp = id("cappello_paglia");
 		Item mushroomCap = Registry.register(BuiltInRegistries.ITEM, cp, new Item(new Item.Properties().setId(ik(cp)).stacksTo(1)
-			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build())));
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+				.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, cp)).build())));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> {
 			corone.forEach(out::accept);
 			out.accept(mushroomCap);

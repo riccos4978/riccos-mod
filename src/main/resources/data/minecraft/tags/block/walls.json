@@ -185,6 +185,18 @@
   "riccos:ochre_terracotta_shingle_wall",
   "riccos:sage_terracotta_shingle_wall",
   "riccos:bordeaux_terracotta_shingle_wall",
-  "riccos:coral_terracotta_shingle_wall"
+  "riccos:coral_terracotta_shingle_wall",
+  "riccos:aquamarine_terracotta_wall",
+  "riccos:lilac_terracotta_wall",
+  "riccos:aquamarine_concrete_wall",
+  "riccos:lilac_concrete_wall",
+  "riccos:aquamarine_mud_brick_wall",
+  "riccos:lilac_mud_brick_wall",
+  "riccos:aquamarine_terracotta_brick_wall",
+  "riccos:lilac_terracotta_brick_wall",
+  "riccos:aquamarine_brick_wall",
+  "riccos:lilac_brick_wall",
+  "riccos:aquamarine_terracotta_shingle_wall",
+  "riccos:lilac_terracotta_shingle_wall"
  ]
 }

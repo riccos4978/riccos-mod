@@ -127,6 +127,16 @@
   "riccos:ochre_terracotta_shingle_slab",
   "riccos:sage_terracotta_shingle_slab",
   "riccos:bordeaux_terracotta_shingle_slab",
-  "riccos:coral_terracotta_shingle_slab"
+  "riccos:coral_terracotta_shingle_slab",
+  "riccos:aquamarine_terracotta_slab",
+  "riccos:lilac_terracotta_slab",
+  "riccos:aquamarine_mud_brick_slab",
+  "riccos:lilac_mud_brick_slab",
+  "riccos:aquamarine_terracotta_brick_slab",
+  "riccos:lilac_terracotta_brick_slab",
+  "riccos:aquamarine_brick_slab",
+  "riccos:lilac_brick_slab",
+  "riccos:aquamarine_terracotta_shingle_slab",
+  "riccos:lilac_terracotta_shingle_slab"
  ]
 }

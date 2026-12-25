@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "lilac_dye",
+ "ingredients": [
+  "minecraft:purple_dye",
+  "minecraft:light_gray_dye"
+ ],
+ "result": {
+  "id": "riccos:lilac_dye",
+  "count": 2
+ }
+}

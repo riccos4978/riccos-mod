@@ -527,5 +527,19 @@
  "pennello_ochre": "ochre_paintbrush",
  "vaso_agricolo_ochre": "ochre_farm_pot",
  "vaso_fiori_ochre": "ochre_flower_pot",
- "vaso_ochre": "ochre_vase"
+ "vaso_ochre": "ochre_vase",
+ "candelabro_lilac": "lilac_candelabra",
+ "fioriera_lilac": "lilac_planter",
+ "lampadario_lilac": "lilac_chandelier",
+ "pennello_lilac": "lilac_paintbrush",
+ "vaso_agricolo_lilac": "lilac_farm_pot",
+ "vaso_fiori_lilac": "lilac_flower_pot",
+ "vaso_lilac": "lilac_vase",
+ "candelabro_aquamarine": "aquamarine_candelabra",
+ "fioriera_aquamarine": "aquamarine_planter",
+ "lampadario_aquamarine": "aquamarine_chandelier",
+ "pennello_aquamarine": "aquamarine_paintbrush",
+ "vaso_agricolo_aquamarine": "aquamarine_farm_pot",
+ "vaso_fiori_aquamarine": "aquamarine_flower_pot",
+ "vaso_aquamarine": "aquamarine_vase"
 }

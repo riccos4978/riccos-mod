@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "riccos:lilac_terracotta",
+  "result": {
+    "id": "riccos:lilac_glazed_terracotta"
+  }
+}

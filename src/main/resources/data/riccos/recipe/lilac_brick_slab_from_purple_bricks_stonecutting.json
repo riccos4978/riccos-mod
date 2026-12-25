@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:lilac_bricks",
+  "result": {
+    "count": 2,
+    "id": "riccos:lilac_brick_slab"
+  }
+}

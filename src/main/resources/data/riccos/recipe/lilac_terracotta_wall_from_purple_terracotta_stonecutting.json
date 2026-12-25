@@ -1,0 +1,7 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:lilac_terracotta",
+ "result": {
+  "id": "riccos:lilac_terracotta_wall"
+ }
+}

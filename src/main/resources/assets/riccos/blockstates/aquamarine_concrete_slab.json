@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riccos:block/aquamarine_concrete_slab"
+    },
+    "type=double": {
+      "model": "riccos:block/aquamarine_concrete"
+    },
+    "type=top": {
+      "model": "riccos:block/aquamarine_concrete_slab_top"
+    }
+  }
+}

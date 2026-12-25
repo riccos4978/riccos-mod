@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "riccos:aquamarine_terracotta",
+  "result": {
+    "id": "riccos:aquamarine_terracotta_shingles",
+    "count": 1
+  }
+}

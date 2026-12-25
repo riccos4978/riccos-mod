@@ -48,7 +48,7 @@ public final class Connessioni {
 			if (!l.isClientSide()) {
 				if (pilastro) l.setBlock(pos, s.setValue(WallBlock.UP, !s.getValue(WallBlock.UP)), FLAG);
 				else cambia(l, pos, s, d);
-				l.playSound(null, pos, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.2F);
+				s.getSounds(l).placeSound().ifPresent(h2 -> l.playSound(null, pos, h2.value(), SoundSource.BLOCKS, 0.8F, 1.2F));
 			}
 			return InteractionResult.SUCCESS;
 		});

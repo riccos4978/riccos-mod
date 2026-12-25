@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "riccos:block/forest_glazed_terracotta",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "riccos:block/forest_glazed_terracotta",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "riccos:block/forest_glazed_terracotta"
+    },
+    "facing=west": {
+      "model": "riccos:block/forest_glazed_terracotta",
+      "y": 90
+    }
+  }
+}

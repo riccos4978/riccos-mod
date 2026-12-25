@@ -1,0 +1,15 @@
+{
+ "values": [
+  "#minecraft:pickaxes",
+  "#minecraft:axes",
+  "#minecraft:shovels",
+  "#minecraft:hoes",
+  "#minecraft:swords",
+  "minecraft:shears",
+  "riccos:copper_sickle",
+  "riccos:iron_sickle",
+  "riccos:golden_sickle",
+  "riccos:diamond_sickle",
+  "riccos:netherite_sickle"
+ ]
+}

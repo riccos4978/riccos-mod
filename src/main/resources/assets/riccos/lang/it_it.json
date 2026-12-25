@@ -3002,5 +3002,7 @@
  "item.riccos.ochre_cushion": "Cuscino ocra",
  "item.riccos.builders_bag": "Borsa da cantiere",
  "item.riccos.builders_bag.pickup_on": "Raccolta automatica: accesa (shift + tasto destro)",
- "item.riccos.builders_bag.pickup_off": "Raccolta automatica: spenta (shift + tasto destro)"
+ "item.riccos.builders_bag.pickup_off": "Raccolta automatica: spenta (shift + tasto destro)",
+ "item.riccos.tool_belt": "Cintura degli attrezzi",
+ "item.riccos.tool_belt.how": "Quando scavi prende l'attrezzo giusto, poi lo rimette (accovacciato no)"
 }

@@ -3052,5 +3052,7 @@
  "item.riccos.ochre_cushion": "Ochre Cushion",
  "item.riccos.builders_bag": "Builder's Bag",
  "item.riccos.builders_bag.pickup_on": "Auto pickup: on (sneak + right click)",
- "item.riccos.builders_bag.pickup_off": "Auto pickup: off (sneak + right click)"
+ "item.riccos.builders_bag.pickup_off": "Auto pickup: off (sneak + right click)",
+ "item.riccos.tool_belt": "Tool Belt",
+ "item.riccos.tool_belt.how": "Picks the right tool when you dig, then puts it back (not while sneaking)"
 }

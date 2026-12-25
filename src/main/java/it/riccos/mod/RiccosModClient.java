@@ -10,7 +10,7 @@ public class RiccosModClient implements ClientModInitializer {
 		// tinte dei colori nuovi (stendardi, scritte, collari...): a gioco avviato, quando le classi di rendering ci sono tutte
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(mc -> ColoriEstesi.collegaClient());
 		// riquadro della cazzuola quando ci passi sopra col mouse
-		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : c instanceof BuildersBag.Contenuto b ? new BagTooltip(b) : null);
+		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : c instanceof BuildersBag.Contenuto b ? new BagTooltip(b) : c instanceof ToolBelt.Contenuto t2 ? new BeltTooltip(t2) : null);
 		// tasto per ordinare bauli, barili e shulker
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
 			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !ChestSorting.ordinabile(cs.getMenu())) return;
@@ -19,21 +19,6 @@ public class RiccosModClient implements ClientModInitializer {
 				.builder(net.minecraft.network.chat.Component.literal("A-Z"), b -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new ChestSorting.Richiesta()))
 				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 30, a.riccos$alto() + 3, 24, 12)
 				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Sort A-Z")))
-				.build());
-		});
-		// pulsante nell'inventario per accendere e spegnere il cambio attrezzo automatico
-		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
-			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen inv)) return;
-			var a = (it.riccos.mod.mixin.ContainerScreenAccessor) inv;
-			java.util.function.Supplier<net.minecraft.network.chat.Component> testo = () -> net.minecraft.network.chat.Component.literal(ToolHelpers.attivo ? "Auto ON" : "Auto OFF")
-				.withStyle(ToolHelpers.attivo ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.GRAY);
-			net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(schermo).add(net.minecraft.client.gui.components.Button
-				.builder(testo.get(), b -> {
-					ToolHelpers.cambia();
-					b.setMessage(testo.get());
-				})
-				.bounds(a.riccos$sinistra() + a.riccos$larghezza() - 52, a.riccos$alto() - 16, 52, 14)
-				.tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.literal("Auto tool swap: picks the right tool from your hotbar when you start breaking a block (hold Shift to skip)")))
 				.build());
 		});
 		// foglie del baobab: grigie nella texture, prendono il verde delle foglie del bioma come le querce

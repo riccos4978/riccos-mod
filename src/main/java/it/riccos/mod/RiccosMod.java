@@ -400,6 +400,7 @@ public class RiccosMod implements ModInitializer {
 		NewFlowers.register();
 		Trowel.register();
 		BuildersBag.register();
+		ToolBelt.register();
 		FD.register();
 		FD2.register();
 		FD3.register();

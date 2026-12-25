@@ -32,7 +32,8 @@
   "SheepColorMixin",
   "MapBannerMixin",
   "PickFromBagMixin",
-  "BagPickupMixin"
+  "BagPickupMixin",
+  "ServerPlayerGameModeAccessor"
  ],
  "injectors": {
   "defaultRequire": 1

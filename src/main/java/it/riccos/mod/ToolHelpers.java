@@ -89,29 +89,7 @@ public final class ToolHelpers {
 				if (max > 0) org.slf4j.LoggerFactory.getLogger("riccos").info("LUCE {} {}", k, max);
 			}
 		});
-		// quando cominci a rompere un blocco prende l'attrezzo migliore della hotbar (e non torna indietro);
-		// da accovacciati no, così si può usare apposta un altro attrezzo
-		AttackBlockCallback.EVENT.register((pl, l, h, pos, dir) -> {
-			if (!l.isClientSide() || pl.isCreative() || pl.isSpectator() || pl.isShiftKeyDown() || !attivo) return InteractionResult.PASS;
-			BlockState s = l.getBlockState(pos);
-			if (s.isAir() || s.getDestroySpeed(l, pos) <= 0) return InteractionResult.PASS; // si rompe subito o non si rompe: niente cambio
-			Inventory inv = pl.getInventory();
-			int sel = inv.getSelectedSlot(), migliore = sel;
-			float v = valore(inv.getItem(sel), s);
-			for (int i = 0; i < 9; i++) {
-				float w = valore(inv.getItem(i), s);
-				if (w > v + 0.01F) {
-					v = w;
-					migliore = i;
-				}
-			}
-			// mezzo secondo fra un cambio e l'altro, così la mano non salta avanti e indietro
-			if (migliore != sel && System.currentTimeMillis() - ultimoCambio >= 500) {
-				inv.setSelectedSlot(migliore);
-				ultimoCambio = System.currentTimeMillis();
-			}
-			return InteractionResult.PASS;
-		});
+		// il cambio attrezzo automatico ora lo fa la cintura degli attrezzi (ToolBelt)
 
 		// armor stand: braccia sempre, come nella Bedrock
 		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> {

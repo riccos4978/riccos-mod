@@ -81,8 +81,7 @@ public final class Woods {
 		var part = net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, particelle);
 		Block leaves = registerBlock(w + "_leaves", w.equals("palm") ? p -> new Palm.Foglie(0.01F, part, p)
 			: w.equals("olive") ? p -> new OliveLeaves(false, 0.01F, part, p)
-			// le jacarande perdono petali viola di continuo, come i ciliegi
-			: p -> new UntintedParticleLeavesBlock(w.equals("jacaranda") ? 0.1F : 0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
+			: p -> new UntintedParticleLeavesBlock(0.01F, part, java.util.Optional.empty(), p), come(Blocks.OAK_LEAVES), NATURA);
 		ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> albero = ResourceKey.create(Registries.FEATURE, id(w));
 		// il baobab nasce solo da quattro alberelli messi a quadrato (come la quercia scura)
 		TreeGrower grower = w.equals("baobab") ? new TreeGrower(WeightedList.of(), WeightedList.of(albero), WeightedList.of(), albero)

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "riccos:sapphire_block",
-  "result": {
-    "id": "riccos:sapphire_bricks",
-    "count": 1
-  }
-}

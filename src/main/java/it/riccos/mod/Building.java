@@ -168,7 +168,7 @@ public final class Building {
 		set("stone", "stone"), set("granite", "granite"), set("diorite", "diorite"), set("andesite", "andesite"),
 		set("deepslate", "deepslate"), set("tuff", "tuff"), set("dripstone", "dripstone"),
 		set("jade", "jade"), set("lapis", "lapis"), set("salt", "salt"), set("porphyry", "porphyry"), set("olivine", "olivine"),
-		set("amethyst", "amethyst"), set("citrine", "citrine"), set("rose_quartz", "rose_quartz"), set("sapphire", "sapphire"),
+		set("amethyst", "amethyst"),
 		set("amber", "amber_block") + "|amber_glass|amber_glass_pane",
 		set("sandstone", "sandstone"), set("red_sandstone", "red_sandstone"),
 		set("netherrack", "netherrack"), set("basalt", "basalt"), set("blackstone", "blackstone"), set("cinnabar", "cinnabar"), set("sulfur", "sulfur"),

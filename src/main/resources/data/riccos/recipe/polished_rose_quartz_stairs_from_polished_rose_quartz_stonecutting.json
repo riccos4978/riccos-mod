@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "riccos:polished_rose_quartz",
-  "result": {
-    "id": "riccos:polished_rose_quartz_stairs",
-    "count": 1
-  }
-}

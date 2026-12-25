@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "riccos:citrine_block",
-  "result": {
-    "id": "riccos:polished_citrine_slab",
-    "count": 2
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "riccos:block/pietre/sapphire_bricks",
-    "side": "riccos:block/pietre/sapphire_bricks",
-    "top": "riccos:block/pietre/sapphire_bricks"
-  }
-}

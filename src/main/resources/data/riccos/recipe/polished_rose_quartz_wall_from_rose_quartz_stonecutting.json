@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "riccos:rose_quartz_block",
-  "result": {
-    "id": "riccos:polished_rose_quartz_wall",
-    "count": 1
-  }
-}

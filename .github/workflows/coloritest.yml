@@ -77,3 +77,4 @@ jobs:
           sed -i 's/^          //' $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
           grep -E "Server\]|WARN.*(riccos|Colori|colori)|ERROR|Exception|Caused|Mixin|mixin|riccos|colori|Unknown|FINE" /tmp/server.log | grep -v "^\s*at " | head -120
+          echo ===== CODA; grep -v "^\s*at " /tmp/server.log | tail -60

@@ -3049,5 +3049,8 @@
  "item.riccos.sage_bundle": "Sage Bundle",
  "item.riccos.sage_cushion": "Sage Cushion",
  "item.riccos.ochre_bundle": "Ochre Bundle",
- "item.riccos.ochre_cushion": "Ochre Cushion"
+ "item.riccos.ochre_cushion": "Ochre Cushion",
+ "item.riccos.builders_bag": "Builder's Bag",
+ "item.riccos.builders_bag.pickup_on": "Auto pickup: on (sneak + right click)",
+ "item.riccos.builders_bag.pickup_off": "Auto pickup: off (sneak + right click)"
 }

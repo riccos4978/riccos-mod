@@ -10,7 +10,7 @@ public class RiccosModClient implements ClientModInitializer {
 		// tinte dei colori nuovi (stendardi, scritte, collari...): a gioco avviato, quando le classi di rendering ci sono tutte
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(mc -> ColoriEstesi.collegaClient());
 		// riquadro della cazzuola quando ci passi sopra col mouse
-		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : null);
+		net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(c -> c instanceof Trowel.Contenuto t ? new TrowelTooltip(t) : c instanceof BuildersBag.Contenuto b ? new BagTooltip(b) : null);
 		// tasto per ordinare bauli, barili e shulker
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, schermo, w, h) -> {
 			if (!(schermo instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !ChestSorting.ordinabile(cs.getMenu())) return;

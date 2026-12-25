@@ -2999,5 +2999,8 @@
  "item.riccos.sage_bundle": "Sacchetto salvia",
  "item.riccos.sage_cushion": "Cuscino salvia",
  "item.riccos.ochre_bundle": "Sacchetto ocra",
- "item.riccos.ochre_cushion": "Cuscino ocra"
+ "item.riccos.ochre_cushion": "Cuscino ocra",
+ "item.riccos.builders_bag": "Borsa da cantiere",
+ "item.riccos.builders_bag.pickup_on": "Raccolta automatica: accesa (shift + tasto destro)",
+ "item.riccos.builders_bag.pickup_off": "Raccolta automatica: spenta (shift + tasto destro)"
 }

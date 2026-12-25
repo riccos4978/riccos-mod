@@ -30,7 +30,9 @@
   "DyeColorMixin",
   "ColorCollectionMixin",
   "SheepColorMixin",
-  "MapBannerMixin"
+  "MapBannerMixin",
+  "PickFromBagMixin",
+  "BagPickupMixin"
  ],
  "injectors": {
   "defaultRequire": 1

@@ -52,7 +52,8 @@ public class Trowel extends Item {
 			ItemStack s = inv.getItem(i);
 			if (ItemStack.isSameItemSameComponents(s, campione)) n += s.getCount();
 		}
-		return n;
+		// anche i blocchi nelle borse da cantiere
+		return n + BuildersBag.contaNelleBorse(inv, campione);
 	}
 
 	/** Tasto destro con un blocco sopra la cazzuola: lo mette come campione. A mano vuota: riprendi l'ultimo. */
@@ -86,17 +87,30 @@ public class Trowel extends Item {
 		if (c.getLevel().isClientSide()) return InteractionResult.SUCCESS;
 		ItemStack scelto = pronti.get(c.getLevel().getRandom().nextInt(pronti.size()));
 		ItemStack daUsare = scelto.copy();
+		boolean dallaBorsa = false;
 		if (!p.hasInfiniteMaterials()) {
 			Inventory inv = p.getInventory();
+			boolean trovato = false;
 			for (int i = 0; i < inv.getContainerSize(); i++)
 				if (ItemStack.isSameItemSameComponents(inv.getItem(i), scelto)) {
 					daUsare = inv.getItem(i);
+					trovato = true;
 					break;
 				}
+			// non è nell'inventario: lo prendo da una borsa da cantiere
+			if (!trovato) {
+				daUsare = BuildersBag.prendiDalleBorse(inv, scelto, 1);
+				dallaBorsa = true;
+				if (daUsare.isEmpty()) return InteractionResult.PASS;
+			}
 		}
 		BlockHitResult colpo = new BlockHitResult(c.getClickLocation(), c.getClickedFace(), c.getClickedPos(), c.isInside());
 		// BlockItem.place toglie da solo il blocco dalla pila che gli passo
-		return ((BlockItem) daUsare.getItem()).place(new BlockPlaceContext(p, c.getHand(), daUsare, colpo));
+		InteractionResult r = ((BlockItem) daUsare.getItem()).place(new BlockPlaceContext(p, c.getHand(), daUsare, colpo));
+		// se non l'ha piazzato, il blocco preso dalla borsa torna nella borsa
+		if (dallaBorsa && !daUsare.isEmpty()) for (ItemStack b : BuildersBag.borse(p.getInventory())) if (BuildersBag.metti(b, daUsare, true) > 0 && daUsare.isEmpty()) break;
+		if (dallaBorsa && !daUsare.isEmpty()) p.getInventory().placeItemBackInInventory(daUsare, net.minecraft.util.Prediction.SERVER_ONLY);
+		return r;
 	}
 
 	@Override

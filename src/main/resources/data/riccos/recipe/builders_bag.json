@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "R": "riccos:rope",
+  "L": "minecraft:leather",
+  "B": "minecraft:barrel",
+  "W": "#minecraft:wool"
+ },
+ "pattern": [
+  " R ",
+  "LBL",
+  "WWW"
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:builders_bag"
+ }
+}

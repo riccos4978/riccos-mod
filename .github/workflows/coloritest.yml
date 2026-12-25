@@ -17,10 +17,12 @@ jobs:
           D=run/world/datapacks/t
           echo '{"pack":{"description":"t","min_format":[100,0],"max_format":[999,0],"pack_format":100}}' > $D/pack.mcmeta
           echo '{"values":["t:avvio"]}' > $D/data/minecraft/tags/function/load.json
-          printf 'schedule function t:prova 100t\n' > $D/data/t/function/avvio.mcfunction
+          printf 'schedule function t:prova 100t\nschedule function t:fine 140t\n' > $D/data/t/function/avvio.mcfunction
           F=$D/data/t/function/prova.mcfunction
           cat > $F <<'EOF'
           forceload add 0 0 16 16
+          fill 0 99 0 16 110 16 air
+          fill 0 99 0 16 99 16 stone
           setblock 2 100 2 riccos:bordeaux_banner
           data merge block 2 100 2 {patterns:[{pattern:"minecraft:stripe_top",color:"coral"},{pattern:"minecraft:cross",color:"sage"},{pattern:"minecraft:border",color:"ochre"},{pattern:"minecraft:circle",color:"bordeaux"},{pattern:"minecraft:flower",color:"red"},{pattern:"minecraft:bricks",color:"blue"},{pattern:"minecraft:creeper",color:"black"},{pattern:"minecraft:skull",color:"white"}]}
           execute if block 2 100 2 riccos:bordeaux_banner run say STENDARDO_PIAZZATO
@@ -32,18 +34,33 @@ jobs:
           setblock 7 100 2 riccos:ochre_stained_glass_pane
           setblock 8 100 2 riccos:bordeaux_carpet
           summon minecraft:wolf 2 101 4 {CollarColor:17b,Tags:["lupo"]}
+          execute if entity @e[tag=lupo] run say LUPO_ESISTE
           execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say COLLARE_CORALLO_OK
+          execute if entity @e[tag=lupo,nbt={CollarColor:14b}] run say COLLARE_ROSSO
+          execute if entity @e[tag=lupo,nbt={CollarColor:0b}] run say COLLARE_BIANCO
           summon minecraft:sheep 4 101 4 {Color:18b,Tags:["pecora"]}
+          execute if entity @e[tag=pecora] run say PECORA_ESISTE
           execute if entity @e[tag=pecora,nbt={Color:0b}] run say PECORA_RESTA_BIANCA_OK
           execute if entity @e[tag=pecora,nbt={Color:18b}] run say PECORA_SALVIA
           loot spawn 2 102 2 mine 2 100 2 minecraft:diamond_pickaxe
+          execute if entity @e[type=item] run say QUALCHE_ITEM
+          setblock 2 100 2 air destroy
           execute if entity @e[type=item,nbt={Item:{id:"riccos:bordeaux_banner"}}] run say STENDARDO_DROPPATO_OK
           execute if entity @e[type=item,nbt={Item:{components:{"minecraft:banner_patterns":[{color:"sage"}]}}}] run say DROP_CON_MOTIVI_OK
           execute if block 6 100 2 riccos:sage_stained_glass run say VETRO_OK
           execute if block 8 100 2 riccos:bordeaux_carpet run say TAPPETO_OK
+          EOF
+          sed -i 's/^          //' $F
+          G=$D/data/t/function/fine.mcfunction
+          cat > $G <<'EOF'
+          execute if entity @e[type=item,nbt={Item:{id:"riccos:bordeaux_banner"}}] run say DOPO_STENDARDO_DROPPATO_OK
+          execute if entity @e[type=item,nbt={Item:{components:{"minecraft:banner_patterns":[{color:"sage"}]}}}] run say DOPO_DROP_CON_MOTIVI_OK
+          execute if entity @e[tag=lupo,nbt={CollarColor:17b}] run say DOPO_COLLARE_CORALLO_OK
+          execute if entity @e[tag=pecora] run say DOPO_PECORA_ESISTE
           say FINE
           stop
           EOF
+          sed -i 's/^          //' $G
           sed -i 's/^          //' $F
           timeout 900 gradle runServer > /tmp/server.log 2>&1 || true
           grep -E "Server\]|WARN.*(riccos|Colori|colori)|ERROR|Exception|Caused|Mixin|mixin|riccos|colori|Unknown|FINE" /tmp/server.log | grep -v "^\s*at " | head -120

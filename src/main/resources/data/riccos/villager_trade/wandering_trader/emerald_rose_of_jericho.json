@@ -1,0 +1,10 @@
+{
+ "gives": {
+  "id": "riccos:rose_of_jericho"
+ },
+ "max_uses": 12,
+ "reputation_discount": 0.05,
+ "wants": {
+  "id": "minecraft:emerald"
+ }
+}

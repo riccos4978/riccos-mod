@@ -283,9 +283,39 @@ public final class Nature2 {
 			.and(BiomeSelectors.excludeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("olive_grove")),
 				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("palo_verde_scrub")))));
 		addTo("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+		// foglie secche in più nelle foreste vanilla che le hanno già (stessa macchia vanilla, una volta in più)
+		addTo("foglie_secche_extra", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST));
+		// faggeta: sentieri di terra brulla, una striscia storta e interrotta invece delle chiazze tonde
+		feature("sentieri_faggeta", Nature2::sentiero);
+		addTo("sentieri_faggeta", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+			BiomeSelectors.includeByKey(ResourceKey.create(Registries.BIOME, id("beech_forest"))));
 		addTo("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
 		addTo("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
+	}
+
+	/** Sentiero: parte dal punto del chunk e cammina storto per 14-26 passi; dove passa l'erba diventa terra brulla,
+	 *  con qualche buco e ogni tanto un pixel di lato, così sembra un sentiero battuto e non una chiazza. */
+	static boolean sentiero(WorldGenLevel l, RandomSource r, BlockPos o) {
+		double x = o.getX() + 0.5, z = o.getZ() + 0.5, a = r.nextDouble() * Math.PI * 2;
+		boolean fatto = false;
+		for (int k = 14 + r.nextInt(13); k > 0; k--) {
+			a += (r.nextDouble() - 0.5) * 0.7;
+			x += Math.cos(a); z += Math.sin(a);
+			if (Math.abs(x - o.getX()) > 14 || Math.abs(z - o.getZ()) > 14) break;   // resto nei chunk vicini
+			if (r.nextFloat() < 0.25F) continue;                                       // buco nel sentiero
+			BlockPos q = groundAt(l, BlockPos.containing(x, 0, z)).below();
+			if (calpesta(l, q, r)) fatto = true;
+			if (r.nextFloat() < 0.35F) calpesta(l, q.offset(r.nextBoolean() ? 1 : -1, 0, r.nextBoolean() ? 1 : 0), r);
+		}
+		return fatto;
+	}
+
+	private static boolean calpesta(WorldGenLevel l, BlockPos q, RandomSource r) {
+		q = groundAt(l, q).below();
+		if (!l.getBlockState(q).is(Blocks.GRASS_BLOCK)) return false;
+		l.setBlock(q, (r.nextInt(6) == 0 ? Blocks.DIRT : Blocks.COARSE_DIRT).defaultBlockState(), 2);
+		return true;
 	}
 
 	interface Piazza {

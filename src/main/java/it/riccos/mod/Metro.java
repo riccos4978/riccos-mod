@@ -36,15 +36,15 @@ public class Metro extends Item {
 			BlockPos pos = ctx.getClickedPos();
 			if (p.isShiftKeyDown()) {
 				PRIMO.remove(p.getUUID());
-				p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.reset"));
+				p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.reset").withStyle(net.minecraft.ChatFormatting.RED));
 			} else {
 				BlockPos a = PRIMO.remove(p.getUUID());
 				if (a == null) {
 					PRIMO.put(p.getUUID(), pos.immutable());
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.first"));
+					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.first").withStyle(net.minecraft.ChatFormatting.RED));
 				} else {
 					int x = Math.abs(pos.getX() - a.getX()) + 1, y = Math.abs(pos.getY() - a.getY()) + 1, z = Math.abs(pos.getZ() - a.getZ()) + 1;
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.result", (long) x * y * z));
+					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.result", (long) x * y * z).withStyle(net.minecraft.ChatFormatting.RED));
 				}
 			}
 		}

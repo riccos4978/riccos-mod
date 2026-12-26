@@ -118,7 +118,11 @@ public final class NewTrees {
 		Forma f = new Forma(s);
 		var l = forme(woodSet);
 		Map<BlockPos, String> scelta = l.get(f.r.nextInt(l.size()));
-		if (woodSet.equals("beech")) scelta = faggioGrande(scelta, f.r);
+		if (woodSet.equals("beech")) {
+			// altezze diverse, così la chioma non fa un soffitto piatto: tronco più corto, normale o più lungo
+			float h = f.r.nextFloat();
+			scelta = faggioGrande(scelta, f.r, h < 0.3F ? 0 : h < 0.55F ? 1 : h < 0.85F ? 2 : 4);
+		}
 		for (var e : scelta.entrySet()) {
 			BlockPos p = e.getKey(); String t = e.getValue();
 			if (t.startsWith("L")) f.log(p.getX(), p.getY(), p.getZ(), t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
@@ -132,11 +136,16 @@ public final class NewTrees {
 	 * e la chioma si infittisce, con foglie in più attaccate di lato e sotto a quelle disegnate.
 	 */
 	static Map<BlockPos, String> faggioGrande(Map<BlockPos, String> forma, Random r) {
+		return faggioGrande(forma, r, 2);
+	}
+
+	/** alzata: di quanti blocchi sale tutto quello dal terzo strato in su (il tronco in mezzo si allunga di tanto) */
+	static Map<BlockPos, String> faggioGrande(Map<BlockPos, String> forma, Random r, int alzata) {
 		Map<BlockPos, String> m = new HashMap<>();
 		for (var e : forma.entrySet()) {
 			BlockPos p = e.getKey();
-			if (p.getY() >= 2) m.put(p.above(2), e.getValue()); else m.put(p, e.getValue());
-			if (p.getY() == 2 && e.getValue().equals("Ly")) { m.put(p, "Ly"); m.put(p.above(), "Ly"); }
+			if (p.getY() >= 2) m.put(p.above(alzata), e.getValue()); else m.put(p, e.getValue());
+			if (p.getY() == 2 && e.getValue().equals("Ly")) for (int k = 0; k < alzata; k++) m.put(p.above(k), "Ly");
 		}
 		java.util.List<BlockPos> foglie = new java.util.ArrayList<>();
 		for (var e : m.entrySet()) if (e.getValue().equals("F")) foglie.add(e.getKey());

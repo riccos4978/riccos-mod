@@ -288,6 +288,11 @@ public final class NewTrees {
 			ax.put(q, a);
 		}
 		boolean largo = woodSet.equals("baobab");
+		// faggio: sotto ogni pezzo di tronco della base (anche le radici storte di lato) ci vuole terra vera,
+		// così non nasce sul bordo di un dirupo con il tronco sospeso o i monconi nel vuoto
+		if (woodSet.equals("beech"))
+			for (var e : m.entrySet())
+				if (e.getValue() == 'L' && e.getKey().getY() <= o.getY() && !l.getBlockState(e.getKey().below()).is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD)) return false;
 		for (var e : m.entrySet()) {
 			if (e.getValue() != 'L' || e.getKey().equals(o) || isFree(l, e.getKey())) continue;
 			BlockState c = l.getBlockState(e.getKey());

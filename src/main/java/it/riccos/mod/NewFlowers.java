@@ -180,7 +180,7 @@ public final class NewFlowers {
 		gruppo("fiori_macchia", sabbia, new String[]{"aloe", "rose_of_jericho"}, b("palo_verde_scrub"));
 		gruppo("rose_di_gerico", sabbia, new String[]{"rose_of_jericho"}, Biomes.DESERT);
 		gruppo("fiori_savana", sabbia, new String[]{"aloe", "helenium"}, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
-		gruppo("gigli_di_mare", sabbia, new String[]{"sea_daffodil"}, Biomes.BEACH);
+		// il giglio di mare non nasce più sulle spiagge (Riccardo l'ha tolto); il blocco resta per i mondi dove c'è già
 		gruppo("fiori_faggeta", terra, new String[]{"foxglove", "columbine", "bells_of_ireland"}, b("beech_forest"));
 		gruppo("fiori_pianura", terra, new String[]{"mallow", "mullein", "aster"}, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
 		gruppo("fiori_prati_alti", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);

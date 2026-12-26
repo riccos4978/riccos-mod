@@ -40,7 +40,8 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli
 		// (le pianure sono grandi e comuni, quindi lo diventano anche questi due biomi)
 		// le pianure di lavanda diventano foreste di jacaranda con la lavanda a chiazze
-		Regions.register(new Regione(Names.id("campi"), 2, JACARANDA, false).intero());
+		// metà del jacarandeto lascia il posto a betulle (clima temperato) e taiga (clima più fresco)
+		Regions.register(new Regione(Names.id("campi"), 2, JACARANDA, false).intero().metaBoschi());
 		// nella sua regione tutta la foresta diventa faggeta: grande come una foresta vera
 		Regions.register(new Regione(Names.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero().allargata());
 		// nella sua regione tutto il deserto diventa macchia di palo verde
@@ -64,6 +65,9 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		/** true = prima allarga le foreste come nel mondo vanilla della mod, poi mette il bioma */
 		boolean allargata;
 		Regione allargata() { allargata = true; return this; }
+		/** true = metà del bioma (a chiazze, tagliando la weirdness) diventa betulle o taiga, secondo la temperatura */
+		boolean metaBoschi;
+		Regione metaBoschi() { metaBoschi = true; return this; }
 
 		Regione(Identifier id, int peso, ResourceKey<Biome> bioma, boolean ancheIPrati) {
 			this(id, peso, bioma, ancheIPrati ? java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW) : java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
@@ -87,6 +91,16 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 				var b = coppia.getSecond();
 				boolean pianura = sorgenti.contains(b);
 				if (!pianura) { mapper.accept(coppia); continue; }
+				if (intero && metaBoschi) {
+					long t = p.temperature().min();
+					ResourceKey<Biome> bosco = t == q(-0.15F) ? Biomes.BIRCH_FOREST : t == q(-0.45F) ? Biomes.TAIGA : b;
+					long mn = p.weirdness().min(), mx = p.weirdness().max(), mm = (mn + mx) / 2;
+					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
+						p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(mn, mm), p.offset()), bioma));
+					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
+						p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(mm, mx), p.offset()), bosco));
+					continue;
+				}
 				if (intero) { mapper.accept(com.mojang.datafixers.util.Pair.of(p, bioma)); continue; }
 				long min = p.weirdness().min(), max = p.weirdness().max(), meta = (min + max) / 2;
 				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),

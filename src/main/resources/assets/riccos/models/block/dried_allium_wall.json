@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/ladder",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "texture": "riccos:block/dried_allium_bunch",
+  "particle": "riccos:block/dried_allium_bunch"
+ }
+}

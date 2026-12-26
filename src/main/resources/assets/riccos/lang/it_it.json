@@ -594,7 +594,6 @@
  "block.riccos.shepherds_pie_block": "Pasticcio di patate",
  "item.riccos.shepherds_pie": "Piatto di pasticcio di patate",
  "block.riccos.rice_roll_medley_block": "Rotoli di riso misti",
- "item.riccos.dog_food": "Cibo per cani",
  "effect.riccos.nourishment": "Nutrimento",
  "effect.riccos.comfort": "Benessere",
  "item.riccos.wooden_knife": "Coltello di Legno",
@@ -3490,5 +3489,11 @@
  "item.riccos.measuring_rod": "Metro",
  "item.riccos.measuring_rod.first": "Primo punto preso: ora clicca il secondo blocco",
  "item.riccos.measuring_rod.result": "%s blocchi",
- "item.riccos.measuring_rod.reset": "Misura azzerata"
+ "item.riccos.measuring_rod.reset": "Misura azzerata",
+ "block.riccos.dried_allium": "Mazzo di allium essiccato",
+ "block.riccos.dried_chamomile": "Mazzo di camomilla essiccata",
+ "block.riccos.dried_cornflower": "Mazzo di fiordaliso essiccato",
+ "block.riccos.dried_daisy": "Mazzo di margherita essiccata",
+ "block.riccos.dried_dandelion": "Mazzo di dente di leone essiccato",
+ "block.riccos.dried_poppy": "Mazzo di papavero essiccato"
 }

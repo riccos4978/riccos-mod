@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:copper_helmet",
+ "addition": "riccos:citrine_shard",
+ "result": {
+  "id": "riccos:copper_crown",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "citrino"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_rame_citrino",
+    "equip_sound": "minecraft:item.armor.equip_copper"
+   }
+  }
+ }
+}

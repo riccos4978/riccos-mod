@@ -1,0 +1,31 @@
+{
+ "variants": {
+  "hanging=false,facing=north": {
+   "model": "riccos:block/dried_allium_wall"
+  },
+  "hanging=false,facing=east": {
+   "model": "riccos:block/dried_allium_wall",
+   "y": 90
+  },
+  "hanging=false,facing=south": {
+   "model": "riccos:block/dried_allium_wall",
+   "y": 180
+  },
+  "hanging=false,facing=west": {
+   "model": "riccos:block/dried_allium_wall",
+   "y": 270
+  },
+  "hanging=true,facing=north": {
+   "model": "riccos:block/dried_allium_hanging"
+  },
+  "hanging=true,facing=east": {
+   "model": "riccos:block/dried_allium_hanging"
+  },
+  "hanging=true,facing=south": {
+   "model": "riccos:block/dried_allium_hanging"
+  },
+  "hanging=true,facing=west": {
+   "model": "riccos:block/dried_allium_hanging"
+  }
+ }
+}

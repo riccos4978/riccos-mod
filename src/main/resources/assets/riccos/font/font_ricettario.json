@@ -1,0 +1,1138 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/allium_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/apple_cider.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/apple_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/apple_pie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/apple_pie_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/bacon.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue005"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/bacon_and_eggs.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue006"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/baked_cod_stew.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue007"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/baobab_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue008"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/barbecue_stick.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue009"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/beef_patty.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/blueberry_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/blueberry_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/bone_broth.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/braised_beef.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/bread_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue00f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cabbage_rolls.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cake_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/carrot_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/carrot_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chamomile_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chicken_cuts.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chicken_salad.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chicken_sandwich_with_egg_and_tomato.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue017"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chicken_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue018"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chocolate_pie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue019"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chocolate_pie_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chocolate_popsicle.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/chorus_fruit_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cod_roll.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cod_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_bacon.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue01f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_chicken_cuts.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue020"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_cod_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue021"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_mutton_chops.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue022"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_rice_with_beef.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue023"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_rice_with_chicken_cuts.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue024"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_rice_with_porkchop.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue025"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cooked_salmon_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue026"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/cornflower_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue027"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/creamy_pasta_with_chicken_cuts.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue028"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/creamy_pasta_with_ham.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue029"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/daisy_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/dandelion_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/diced_potatoes.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/diced_potatoes_with_beef.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/diced_potatoes_with_chicken_cuts.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/diced_potatoes_with_egg_and_tomato.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue02f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/diced_potatoes_with_porkchop.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue030"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/dough.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue031"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/dumplings.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue032"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/egg_sandwich.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue033"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/egg_with_bacon_sandwich.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue034"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/fish_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue035"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/fried_egg.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue036"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/fried_rice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue037"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/gleaming_salad.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue038"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/gleaming_salad_block.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue039"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/glow_berry_custard.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/glow_berry_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/grilled_salmon.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/ham.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/hamburger_with_egg.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/honey_cookie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue03f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/honey_glazed_ham.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue040"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/hot_chocolate.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue041"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/kelp_roll.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue042"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/kelp_roll_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue043"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/lettuce.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue044"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/loaded_hamburger.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue045"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/mashed_potatoes.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue046"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/meatballs_in_sauce.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue047"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/melon_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue048"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/melon_popsicle.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue049"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/milk_bottle.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/minced_beef.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/mixed_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/mutton_chops.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/mutton_stew.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/nether_salad.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue04f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/noodle_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue050"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/onion.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue051"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/onion_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue052"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pasta_with_mutton_chop.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue053"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pie_crust.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue054"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/poppy_tea.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue055"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/porkchop_sandwich.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue056"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/potato_salad.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue057"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/prickly_pear_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue058"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pumpkin_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue059"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pumpkin_pie_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pumpkin_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/pumpkin_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/ratatouille.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/raw_pasta.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/rice_roll_medley_block.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue05f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/roast_chicken.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue060"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/roasted_mutton_chops.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue061"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/salmon_roll.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue062"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/salmon_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue063"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sea_urchin_pasta.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue064"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/shepherds_pie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue065"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/shepherds_pie_block.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue066"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/simple_hamburger.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue067"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/smoked_ham.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue068"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/squid_ink_pasta.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue069"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/steak_and_potatoes.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/steak_sandwich.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/strawberry_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/strawberry_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/strawberry_smoothie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/stuffed_pumpkin.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue06f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sweet_berry_cheesecake.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue070"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sweet_berry_cheesecake_slice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue071"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sweet_berry_cookie.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue072"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sweet_berry_jam.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue073"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/sweet_berry_juice.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue074"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/toast.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue075"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/toast_with_chocolate.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue076"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/toast_with_egg.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue077"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/tomato.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue078"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/tomato_sandwich.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue079"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/tomato_sauce.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue07a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/tomato_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue07b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/vegetable_noodles.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue07c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/ricettario/vegetable_soup.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue07d"
+   ]
+  }
+ ]
+}

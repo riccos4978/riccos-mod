@@ -598,7 +598,6 @@
  "block.riccos.gleaming_salad_block": "Gleaming Salad",
  "item.riccos.gleaming_salad": "Bowl of Gleaming Salad",
  "block.riccos.rice_roll_medley_block": "Rice Roll Medley",
- "item.riccos.dog_food": "Dog Food",
  "effect.riccos.nourishment": "Nourishment",
  "effect.riccos.comfort": "Comfort",
  "item.riccos.wooden_knife": "Wooden Knife",
@@ -3540,5 +3539,11 @@
  "item.riccos.measuring_rod": "Measuring Rod",
  "item.riccos.measuring_rod.first": "First point set: now click the second block",
  "item.riccos.measuring_rod.result": "%s blocks",
- "item.riccos.measuring_rod.reset": "Measure cleared"
+ "item.riccos.measuring_rod.reset": "Measure cleared",
+ "block.riccos.dried_allium": "Bunch of Dried Allium",
+ "block.riccos.dried_chamomile": "Bunch of Dried Chamomile",
+ "block.riccos.dried_cornflower": "Bunch of Dried Cornflower",
+ "block.riccos.dried_daisy": "Bunch of Dried Oxeye Daisy",
+ "block.riccos.dried_dandelion": "Bunch of Dried Dandelion",
+ "block.riccos.dried_poppy": "Bunch of Dried Poppy"
 }

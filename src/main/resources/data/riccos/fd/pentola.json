@@ -58,17 +58,6 @@
  },
  {
   "ingr": [
-   "minecraft:rotten_flesh",
-   "minecraft:bone_meal",
-   "#c:foods/raw_meat",
-   "#c:crops/rice"
-  ],
-  "out": "riccos:dog_food",
-  "n": 1,
-  "tempo": 200
- },
- {
-  "ingr": [
    "minecraft:brown_mushroom",
    "minecraft:red_mushroom"
   ],

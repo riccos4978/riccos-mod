@@ -273,7 +273,7 @@ public final class Building {
 		"barattolo_vuoto|bottiglia_allungata|marmellata_.*|barattolo_.*",
 		"salsa_pomodoro|succo_.*|frullato_.*|sidro_mele|cioccolata_calda|te_.*",
 		"zuppa.*|.*_soup|.*_stew|bone_broth|noodle_soup|risotto.*|riso_.*|.*rice.*|ratatouille|.*pasta.*|vegetable_noodles|dumplings|maiale_brasato|manzo_umido|polpette_salsa|spezzatino.*",
-		"pure_patate|mashed_potatoes|diced_potatoes.*|steak_and_potatoes|patata_ripiena|uovo_tegamino|frittata|omelette|bacon_and_eggs|grilled_salmon|roasted_mutton_chops|carne_secca|cabbage_rolls|.*_roll|kelp_roll.*|dog_food",
+		"pure_patate|mashed_potatoes|diced_potatoes.*|steak_and_potatoes|patata_ripiena|uovo_tegamino|frittata|omelette|bacon_and_eggs|grilled_salmon|roasted_mutton_chops|carne_secca|cabbage_rolls|.*_roll|kelp_roll.*",
 		"bruschetta|focaccia|toast.*|pane_.*|panino_.*|.*sandwich.*|.*hamburger.*",
 		"insalata_.*|.*_salad|involt.*|spiedino_.*|barbecue_stick|macedonia|piatto_formaggi",
 		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",

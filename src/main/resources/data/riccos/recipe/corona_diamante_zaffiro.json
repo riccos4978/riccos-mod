@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:diamond_helmet",
+ "addition": "riccos:sapphire_shard",
+ "result": {
+  "id": "riccos:diamond_crown",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "zaffiro"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:corona_diamante_zaffiro",
+    "equip_sound": "minecraft:item.armor.equip_diamond"
+   }
+  }
+ }
+}

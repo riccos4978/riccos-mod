@@ -244,17 +244,6 @@
   "kind": "knife"
  },
  {
-  "id": "dog_food",
-  "kind": "item",
-  "food": {
-   "n": 4,
-   "s": 0.2,
-   "always": false,
-   "eff": []
-  },
-  "resto": "minecraft:bowl"
- },
- {
   "id": "dumplings",
   "kind": "item",
   "food": {

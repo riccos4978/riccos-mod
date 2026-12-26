@@ -498,7 +498,10 @@ public final class FD {
 			String n = o.get("id").getAsString(), k = o.get("kind").getAsString();
 			if (o.has("resto")) resti.put("riccos:" + n, o.get("resto").getAsString());
 			switch (k) {
-				case "item" -> reg(n, n.equals("milk_bottle") ? new Bottles.Bottiglia(proprieta(n, o)) : new Item(proprieta(n, o)));
+				case "item" -> reg(n, n.equals("milk_bottle") ? new Bottles.Bottiglia(proprieta(n, o))
+					// il pomodoro marcio si lancia come una palla di neve (la palla mostra l'oggetto lanciato, quindi si vede il pomodoro)
+					: n.equals("rotten_tomato") ? new net.minecraft.world.item.SnowballItem(proprieta(n, o).stacksTo(16))
+					: new Item(proprieta(n, o)));
 				case "knife" -> {
 					ToolMaterial m = n.startsWith("flint") ? ToolMaterial.STONE : n.startsWith("golden") ? ToolMaterial.GOLD
 						: n.startsWith("diamond") ? ToolMaterial.DIAMOND : n.startsWith("netherite") ? ToolMaterial.NETHERITE : ToolMaterial.IRON;

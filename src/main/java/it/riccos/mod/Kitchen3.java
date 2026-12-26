@@ -309,8 +309,24 @@ public final class Kitchen3 {
 		return new ItemStack(i).getHoverName().getString();
 	}
 
+	/** Disegni a matita dei piatti: oggetto -> carattere del font riccos:ricettario (tools/schizzi/genera_disegni.py). */
+	static java.util.Map<String, Integer> DISEGNI;
+
+	static java.util.Map<String, Integer> disegni() {
+		if (DISEGNI == null) {
+			DISEGNI = new java.util.HashMap<>();
+			for (var e : FD.readJson("disegni.json")) DISEGNI.put(e.getAsJsonArray().get(0).getAsString(), e.getAsJsonArray().get(1).getAsInt());
+		}
+		return DISEGNI;
+	}
+
 	static MutableComponent pagina(Item risultato, int quanti, List<Predicate<ItemStack>> ingr, Item contenitore) {
-		MutableComponent c = Component.empty().append(Component.literal(nome(risultato) + (quanti > 1 ? " x" + quanti : "")).withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED));
+		MutableComponent c = Component.empty();
+		// in cima il disegno del piatto (un carattere alto 32 pixel, centrato con gli spazi), sotto la ricetta
+		Integer cp = disegni().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(risultato).getPath());
+		if (cp != null) c.append(Component.literal("          ")).append(Component.literal(new String(Character.toChars(cp)))
+			.withStyle(st -> st.withFont(new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "font_ricettario"))))).append("\n\n\n\n");
+		c.append(Component.literal(nome(risultato) + (quanti > 1 ? " x" + quanti : "")).withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_RED));
 		c.append("\n");
 		FoodProperties f = new ItemStack(risultato).get(DataComponents.FOOD);
 		if (f != null) c.append(Component.literal((f.nutrition() / 2f) + " cosce, sat. " + Math.round(f.saturation() * 10) / 10f + "\n").withStyle(ChatFormatting.DARK_GRAY));
@@ -471,7 +487,10 @@ public final class Kitchen3 {
 		Item[] secchi = new Item[tisane.length];
 		for (int k = 0; k < tisane.length; k++) {
 			Object[] t = tisane[k];
-			Item secco = reg("fiore_secco_" + t[0], new Item(ip("fiore_secco_" + t[0])));
+			// il fiore secco si piazza: mazzo appeso sotto un blocco o al muro
+			String ns = "fiore_secco_" + t[0];
+			Block mazzo = registerBlock(ns, new MazzoSecco(pr(ns, Blocks.TORCH).lightLevel(st -> 0).noOcclusion()));
+			Item secco = reg(ns, new net.minecraft.world.item.BlockItem(mazzo, ip(ns).useItemDescriptionPrefix()));
 			secchi[k] = secco;
 			@SuppressWarnings("unchecked")
 			Item tea = te("te_" + t[0], (net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>) t[1], (Integer) t[2]);

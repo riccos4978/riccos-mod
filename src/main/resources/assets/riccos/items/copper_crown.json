@@ -45,6 +45,27 @@
      "type": "minecraft:model",
      "model": "riccos:item/corona_rame_rubino"
     }
+   },
+   {
+    "when": "citrino",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_rame_citrino"
+    }
+   },
+   {
+    "when": "zaffiro",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_rame_zaffiro"
+    }
+   },
+   {
+    "when": "quarzo_rosa",
+    "model": {
+     "type": "minecraft:model",
+     "model": "riccos:item/corona_rame_quarzo_rosa"
+    }
    }
   ],
   "fallback": {

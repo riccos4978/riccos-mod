@@ -45,7 +45,8 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		// nella sua regione tutta la foresta diventa faggeta: grande come una foresta vera
 		Regions.register(new Regione(Names.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero().allargata());
 		// nella sua regione tutto il deserto diventa macchia di palo verde
-		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
+		// la macchia prende solo metà del deserto della sua regione (a chiazze): più piccola di prima
+		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero().metaBoschi());
 		Regions.register(new Regione(Names.id("prateria"), 2, PRATERIA_TRIFOGLI, true));
 		// sotto terra: in una regione metà delle caverne di gocciolatoi diventa caverne di cristallo
 		// niente più caverne di cristallo: le grotte vanilla restano tutte com'erano
@@ -65,7 +66,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		/** true = prima allarga le foreste come nel mondo vanilla della mod, poi mette il bioma */
 		boolean allargata;
 		Regione allargata() { allargata = true; return this; }
-		/** true = metà del bioma (a chiazze, tagliando la weirdness) diventa betulle o taiga, secondo la temperatura */
+		/** true = metà del bioma (a chiazze, tagliando la weirdness) diventa betulle o taiga secondo la temperatura; dove fa più caldo resta il bioma vanilla */
 		boolean metaBoschi;
 		Regione metaBoschi() { metaBoschi = true; return this; }
 

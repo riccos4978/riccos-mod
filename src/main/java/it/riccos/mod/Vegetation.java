@@ -124,7 +124,7 @@ public final class Vegetation {
 		registerWithItem("rhododendron", rododendro);
 		vaso("rhododendron", rododendro);
 
-		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(6) == 0 ? AGAVE_FIORITA : AGAVE));
+		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(3) == 0 ? AGAVE_FIORITA : AGAVE));
 		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> ciclamino));
 		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> cisto));
 		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> iris));

@@ -116,6 +116,11 @@ public final class Nature {
 		if (Config.camomillaNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("olive_grove"))),
 				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_camomilla"));
+		// taighe antiche più fitte: 5 alberi in più per chunk oltre ai 10 vanilla
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_SPRUCE_TAIGA), net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "alberi_taiga_antica_abete")));
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA), net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "alberi_taiga_antica_pino")));
 		if (Config.saleNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),
 				GenerationStep.Decoration.UNDERGROUND_ORES, pf("ore_salgemma"));

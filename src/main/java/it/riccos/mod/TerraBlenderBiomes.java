@@ -30,13 +30,19 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 
 	@Override
 	public void onTerraBlenderInitialized() {
+		// il mondo vanilla di TerraBlender lo sostituisco con lo stesso mondo ma con le foreste più larghe (vedi allarga),
+		// con lo stesso peso, così i biomi della mod restano comuni come prima
+		int peso = 10;
+		for (Region r : new java.util.ArrayList<>(Regions.get(RegionType.OVERWORLD)))
+			if (r.getName().getNamespace().equals("minecraft")) { peso = r.getWeight(); Regions.remove(RegionType.OVERWORLD, r.getName()); RiccosMod.LOGGER.info("[riccos] regione {} sostituita dalle foreste grandi (peso {})", r.getName(), peso); }
+		Regions.register(new RegioneForesteGrandi(Identifier.fromNamespaceAndPath("riccos", "foreste_grandi"), peso));
 		Regions.register(new RegioneUliveto(Names.id("uliveto"), 2));
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli
 		// (le pianure sono grandi e comuni, quindi lo diventano anche questi due biomi)
 		// le pianure di lavanda diventano foreste di jacaranda con la lavanda a chiazze
 		Regions.register(new Regione(Names.id("campi"), 2, JACARANDA, false).intero());
 		// nella sua regione tutta la foresta diventa faggeta: grande come una foresta vera
-		Regions.register(new Regione(Names.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero());
+		Regions.register(new Regione(Names.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero().allargata());
 		// nella sua regione tutto il deserto diventa macchia di palo verde
 		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero());
 		Regions.register(new Regione(Names.id("prateria"), 2, PRATERIA_TRIFOGLI, true));
@@ -55,6 +61,9 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		boolean intero;
 
 		Regione intero() { intero = true; return this; }
+		/** true = prima allarga le foreste come nel mondo vanilla della mod, poi mette il bioma */
+		boolean allargata;
+		Regione allargata() { allargata = true; return this; }
 
 		Regione(Identifier id, int peso, ResourceKey<Biome> bioma, boolean ancheIPrati) {
 			this(id, peso, bioma, ancheIPrati ? java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW) : java.util.Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
@@ -72,6 +81,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 			// come il mondo vanilla, ma solo metà di ogni zona di pianura diventa il nostro bioma:
 			// divido l'intervallo di "weirdness" (che cambia in fretta) in due, così le chiazze vengono più piccole
 			var vanilla = new terrablender.api.ModifiedVanillaOverworldBuilder().build();
+			if (allargata) vanilla = allarga(vanilla);
 			for (var coppia : vanilla) {
 				var p = coppia.getFirst();
 				var b = coppia.getSecond();
@@ -103,6 +113,49 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 					mapper.accept(com.mojang.datafixers.util.Pair.of(p, ULIVETO));
 				else mapper.accept(coppia);
 			}
+		}
+	}
+
+	static long q(float f) { return net.minecraft.world.level.biome.Climate.quantizeCoord(f); }
+
+	/**
+	 * Foreste più larghe (Riccardo: ci si deve perdere dentro). Nel mondo vanilla l'umidità è divisa in 5 fasce
+	 * (-1, -0.35, -0.1, 0.1, 0.3, 1) e la temperatura anche (-1, -0.45, -0.15, 0.2, 0.55, 1):
+	 * - la foresta (temperatura 1-2, umidità 2) si prende le pianure della fascia di umidità accanto (1);
+	 * - la foresta di quercia scura (temperatura 2, umidità 4) si prende metà delle betulle accanto (umidità 3);
+	 * - la taiga antica (temperatura 1, umidità 4) si prende metà della taiga accanto (umidità 3).
+	 * Betulle, taiga e jacarande restano grandi come prima o quasi. La forma del terreno non cambia: dipende dal rumore, non dal bioma.
+	 */
+	static java.util.List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> allarga(
+			java.util.List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> vanilla) {
+		var out = new java.util.ArrayList<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>>();
+		for (var c : vanilla) {
+			var p = c.getFirst(); var b = c.getSecond();
+			long t = p.temperature().min(), u = p.humidity().min();
+			boolean temperato = t == q(-0.45F) || t == q(-0.15F);
+			if ((b.equals(Biomes.PLAINS) || b.equals(Biomes.SUNFLOWER_PLAINS)) && temperato && u == q(-0.35F)) { out.add(com.mojang.datafixers.util.Pair.of(p, Biomes.FOREST)); continue; }
+			ResourceKey<Biome> meta = null;
+			if (b.equals(Biomes.BIRCH_FOREST) && t == q(-0.15F) && u == q(0.1F)) meta = Biomes.DARK_FOREST;
+			if (b.equals(Biomes.TAIGA) && t == q(-0.45F) && u == q(0.1F)) meta = p.weirdness().max() > 0 ? Biomes.OLD_GROWTH_PINE_TAIGA : Biomes.OLD_GROWTH_SPRUCE_TAIGA;
+			if (meta == null) { out.add(c); continue; }
+			// metà sì e metà no, tagliando la "weirdness" (cambia in fretta): il bioma accanto resta, a chiazze più piccole
+			long min = p.weirdness().min(), max = p.weirdness().max(), m = (min + max) / 2;
+			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
+				p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(min, m), p.offset()), meta));
+			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
+				p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(m, max), p.offset()), b));
+		}
+		return out;
+	}
+
+	/** Il mondo vanilla con le foreste allargate: prende il posto della regione vanilla di TerraBlender. */
+	static class RegioneForesteGrandi extends Region {
+		RegioneForesteGrandi(Identifier id, int peso) { super(id, RegionType.OVERWORLD, peso); }
+
+		@Override
+		public void addBiomes(net.minecraft.core.Registry<Biome> registro,
+				java.util.function.Consumer<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+			allarga(new terrablender.api.ModifiedVanillaOverworldBuilder().build()).forEach(mapper);
 		}
 	}
 }

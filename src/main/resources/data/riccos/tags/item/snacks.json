@@ -6,10 +6,6 @@
    "required": false
   },
   {
-   "id": "riccos:egg_sandwich",
-   "required": false
-  },
-  {
    "id": "riccos:chicken_veggie_sandwich",
    "required": false
   },

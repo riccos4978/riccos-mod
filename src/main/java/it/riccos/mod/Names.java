@@ -22,6 +22,8 @@ public final class Names {
 
 	private static final Map<String, String> NUOVI = new HashMap<>();
 	private static final Map<String, String> VECCHI = new HashMap<>();
+	/** oggetti tolti perché doppioni: diventano quello che è rimasto (data/riccos/oggetti_uniti.json) */
+	private static final Map<String, String> UNITI = new HashMap<>();
 
 	static {
 		try (var in = Names.class.getResourceAsStream("/data/riccos/nomi_vecchi.json")) {
@@ -33,11 +35,19 @@ public final class Names {
 		} catch (java.io.IOException e) {
 			throw new RuntimeException("Tabella dei nomi illeggibile", e);
 		}
+		try (var in = Names.class.getResourceAsStream("/data/riccos/oggetti_uniti.json")) {
+			if (in != null)
+				for (var e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().entrySet())
+					UNITI.put(e.getKey(), e.getValue().getAsString());
+		} catch (java.io.IOException e) {
+			throw new RuntimeException("Tabella degli oggetti uniti illeggibile", e);
+		}
 	}
 
 	/** Il nome inglese di un nome italiano; gli altri nomi restano come sono. */
 	public static String nuovo(String nome) {
-		return NUOVI.getOrDefault(nome, nome);
+		String n = NUOVI.getOrDefault(nome, nome);
+		return UNITI.getOrDefault(n, n);
 	}
 
 	/** Il nome italiano di prima, per il codice che riconosce gli oggetti dal nome. */

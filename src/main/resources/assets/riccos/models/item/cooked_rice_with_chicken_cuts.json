@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "riccos:item/fd/cooked_rice_with_chicken_cuts"
- }
-}

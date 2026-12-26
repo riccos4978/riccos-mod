@@ -454,8 +454,7 @@ public final class Kitchen3 {
 			{"panino_montone", Items.COOKED_MUTTON, 3.5F}, {"panino_pollo", Items.COOKED_CHICKEN, 3F}};
 		for (Object[] p : panini) {
 			float c = (Float) p[2];
-			Item pan = dish((String) p[0], c, c * 2, null, 16);
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta), Kitchen.ingredient((Item) p[1])), pan, 2));
+			// il panino semplice non c'è più: resta solo quello con le verdure (i vecchi diventano questo, vedi oggetti_uniti.json)
 			Item ver = dish(p[0] + "_verdure", c + 0.5F, c * 2 + 1, null, 16);
 			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta), Kitchen.ingredient((Item) p[1]), Kitchen.ingredient(lattuga), Kitchen.ingredient(pomodoro)), ver, 2));
 		}
@@ -469,10 +468,8 @@ public final class Kitchen3 {
 			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(m), Kitchen.ingredient(sale)), carneSecca, 2));
 		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(fetta)), dish("pane_formaggio", 3.5F, 7, null, 16), 1));
 		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(RiccosMod.BARATTOLO_MIELE_ITEM)), dish("pane_miele", 3.5F, 7, null, 16), 1));
-		for (String g : RiccosMod.MARMELLATE)
-			T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BREAD), Kitchen.ingredient(java.util.Arrays.copyOfRange(Jams.LIVELLI.get(g), 1, 5))), g.equals("chorus") ? reg("pane_marmellata_chorus", new Item(ip("pane_marmellata_chorus").stacksTo(16).food(food(3.5F, 7),
-				net.minecraft.world.item.component.Consumable.builder().onConsume(new net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect(Config.raggioChorus, true)).build())))
-				: dish("pane_marmellata_" + g, 3.5F, 7, null, 16), 1));
+		// i pani con la marmellata non ci sono più (diventano pane col miele, vedi oggetti_uniti.json)
+
 		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO), Kitchen.ingredient(Items.BAKED_POTATO),
 			Kitchen.ingredient(fetta), Kitchen.ingredient(Items.COOKED_BEEF)), dish("patata_ripiena", 3.5F, 7, null, 16), 4));
 		T.add(new Kitchen.RicettaTagliere(List.of(Kitchen.ingredient(Items.BOWL), Kitchen.ingredient(fetta), Kitchen.ingredient(fetta), Kitchen.ingredient(Items.APPLE), Kitchen.ingredient(Items.SWEET_BERRIES)),

@@ -34,7 +34,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		// con lo stesso peso, così i biomi della mod restano comuni come prima
 		int peso = 10;
 		for (Region r : new java.util.ArrayList<>(Regions.get(RegionType.OVERWORLD)))
-			if (r.getName().getNamespace().equals("minecraft")) { peso = r.getWeight(); Regions.remove(RegionType.OVERWORLD, r.getName()); RiccosMod.LOGGER.info("[riccos] regione {} sostituita dalle foreste grandi (peso {})", r.getName(), peso); }
+			if (r.getName().getNamespace().equals("minecraft")) { peso = r.getWeight(); Regions.remove(RegionType.OVERWORLD, r.getName()); org.slf4j.LoggerFactory.getLogger("riccos").info("[riccos] regione {} sostituita dalle foreste grandi (peso {})", r.getName(), peso); }
 		Regions.register(new RegioneForesteGrandi(Identifier.fromNamespaceAndPath("riccos", "foreste_grandi"), peso));
 		Regions.register(new RegioneUliveto(Names.id("uliveto"), 2));
 		// due regioni del mondo vanilla: in una le pianure diventano campi di lavanda, nell'altra prateria di trifogli

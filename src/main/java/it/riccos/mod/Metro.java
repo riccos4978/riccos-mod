@@ -24,8 +24,27 @@ public class Metro extends Item {
 		super(p.stacksTo(1));
 	}
 
+	/** scritta da tenere sopra la barra: la barra vanilla la tiene circa 3 secondi, quindi la si rimanda ogni secondo per 6 */
+	record Scritta(Component testo, int fine) {}
+	static final Map<UUID, Scritta> SCRITTE = new HashMap<>();
+	static final int DURATA = 120;   // 6 secondi
+
+	static void mostra(Player p, Component c) {
+		p.sendOverlayMessage(c);
+		if (p.level().getServer() != null) SCRITTE.put(p.getUUID(), new Scritta(c, p.level().getServer().getTickCount() + DURATA));
+	}
+
 	public static void register() {
 		Flowers.registerItem("measuring_rod", new Metro(Flowers.ip("measuring_rod")));
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(srv -> {
+			if (SCRITTE.isEmpty() || srv.getTickCount() % 20 != 0) return;
+			SCRITTE.entrySet().removeIf(e -> {
+				var pl = srv.getPlayerList().getPlayer(e.getKey());
+				if (pl == null || srv.getTickCount() >= e.getValue().fine()) return true;
+				pl.sendOverlayMessage(e.getValue().testo());
+				return false;
+			});
+		});
 	}
 
 	@Override
@@ -36,15 +55,15 @@ public class Metro extends Item {
 			BlockPos pos = ctx.getClickedPos();
 			if (p.isShiftKeyDown()) {
 				PRIMO.remove(p.getUUID());
-				p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.reset").withStyle(net.minecraft.ChatFormatting.RED));
+				mostra(p, Component.translatable("item.riccos.measuring_rod.reset").withStyle(net.minecraft.ChatFormatting.RED));
 			} else {
 				BlockPos a = PRIMO.remove(p.getUUID());
 				if (a == null) {
 					PRIMO.put(p.getUUID(), pos.immutable());
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.first").withStyle(net.minecraft.ChatFormatting.RED));
+					mostra(p, Component.translatable("item.riccos.measuring_rod.first").withStyle(net.minecraft.ChatFormatting.RED));
 				} else {
 					int x = Math.abs(pos.getX() - a.getX()) + 1, y = Math.abs(pos.getY() - a.getY()) + 1, z = Math.abs(pos.getZ() - a.getZ()) + 1;
-					p.sendOverlayMessage(Component.translatable("item.riccos.measuring_rod.result", (long) x * y * z).withStyle(net.minecraft.ChatFormatting.RED));
+					mostra(p, Component.translatable("item.riccos.measuring_rod.result", (long) x * y * z).withStyle(net.minecraft.ChatFormatting.RED));
 				}
 			}
 		}

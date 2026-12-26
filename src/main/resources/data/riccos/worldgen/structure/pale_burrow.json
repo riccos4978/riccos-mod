@@ -1,6 +1,6 @@
 {
-  "type": "riccos:tana",
-  "biomes": "#riccos:has_structure/tana_pale",
+  "type": "riccos:burrow",
+  "biomes": "#riccos:has_structure/pale_burrow",
   "spawn_overrides": {},
   "step": "underground_structures",
   "terrain_adaptation": "none",

@@ -1,13 +1,13 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
-    "salt": 51894057,
-    "separation": 2,
-    "spacing": 6
+    "salt": 51901976,
+    "separation": 1,
+    "spacing": 4
   },
   "structures": [
     {
-      "structure": "riccos:tana_deserto",
+      "structure": "riccos:pale_burrow",
       "weight": 1
     }
   ]

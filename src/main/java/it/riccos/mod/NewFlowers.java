@@ -81,7 +81,6 @@ public final class NewFlowers {
 		// giro di prima
 		new Fiore("aloe", MobEffects.REGENERATION, 4, Blocks.ALLIUM),
 		new Fiore("crocus", MobEffects.SPEED, 5, Blocks.ALLIUM),
-		new Fiore("sea_daffodil", MobEffects.WATER_BREATHING, 6, Blocks.OXEYE_DAISY),
 		new Fiore("foxglove", MobEffects.POISON, 6, Blocks.ALLIUM),
 		new Fiore("wild_carnation", MobEffects.STRENGTH, 4, Blocks.POPPY),
 		new Fiore("columbine", MobEffects.JUMP_BOOST, 5, Blocks.ALLIUM),
@@ -114,8 +113,8 @@ public final class NewFlowers {
 
 	public static void register() {
 		for (Fiore f : FIORI) {
-			// il giglio di mare e l'aloe stanno anche sulla sabbia
-			boolean sabbia = f.nome().equals("sea_daffodil") || f.nome().equals("aloe");
+			// l'aloe sta anche sulla sabbia
+			boolean sabbia = f.nome().equals("aloe");
 			Block b = sabbia ? new Flowers.FioreDeserto(f.effetto(), f.secondi(), Flowers.pr(f.nome(), f.base()))
 				: new Flowers.FioreBonemeal(f.effetto(), f.secondi(), Flowers.pr(f.nome(), f.base()));
 			conVaso(f.nome(), Flowers.registerBlock(f.nome(), b));
@@ -180,7 +179,6 @@ public final class NewFlowers {
 		gruppo("fiori_macchia", sabbia, new String[]{"aloe", "rose_of_jericho"}, b("palo_verde_scrub"));
 		gruppo("rose_di_gerico", sabbia, new String[]{"rose_of_jericho"}, Biomes.DESERT);
 		gruppo("fiori_savana", sabbia, new String[]{"aloe", "helenium"}, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
-		// il giglio di mare non nasce più sulle spiagge (Riccardo l'ha tolto); il blocco resta per i mondi dove c'è già
 		gruppo("fiori_faggeta", terra, new String[]{"foxglove", "columbine", "bells_of_ireland"}, b("beech_forest"));
 		gruppo("fiori_pianura", terra, new String[]{"mallow", "mullein", "aster"}, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
 		gruppo("fiori_prati_alti", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);

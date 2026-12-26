@@ -60,8 +60,9 @@ public class Burrows extends Structure {
 		var tpl = c.structureTemplateManager().get(Names.id("tane/" + nome));
 		if (tpl.isEmpty()) return Optional.empty();
 		var dim = tpl.get().getSize();
-		// provo qualche colonna del chunk: serve terreno piatto e asciutto
-		for (int prova = 0; prova < 6; prova++) {
+		// provo qualche colonna del chunk: serve terreno quasi piatto e asciutto (nei boschi collinosi come la faggeta
+		// con la regola di prima, dislivello massimo 1, non nascevano quasi mai)
+		for (int prova = 0; prova < 12; prova++) {
 			int x = c.chunkPos().getMinBlockX() + 4 + r.nextInt(8), z = c.chunkPos().getMinBlockZ() + 4 + r.nextInt(8);
 			int y = h(c, x, z, Heightmap.Types.WORLD_SURFACE_WG);
 			if (y != h(c, x, z, Heightmap.Types.OCEAN_FLOOR_WG)) continue; // sott'acqua no
@@ -69,7 +70,7 @@ public class Burrows extends Structure {
 			BlockPos base = new BlockPos(x, y - 3, z);
 			for (BlockPos k : new BlockPos[]{new BlockPos(0, 0, 0), new BlockPos(dim.getX() - 1, 0, 0), new BlockPos(0, 0, dim.getZ() - 1), new BlockPos(dim.getX() - 1, 0, dim.getZ() - 1)}) {
 				BlockPos q = base.offset(StructureTemplate.transform(k, Mirror.NONE, rot, BlockPos.ZERO));
-				if (Math.abs(h(c, q.getX(), q.getZ(), Heightmap.Types.WORLD_SURFACE_WG) - y) > 1) { dish = false; break; }
+				if (Math.abs(h(c, q.getX(), q.getZ(), Heightmap.Types.WORLD_SURFACE_WG) - y) > 2) { dish = false; break; }
 			}
 			if (!dish) continue;
 			BlockPos pos = new BlockPos(x, y, z);

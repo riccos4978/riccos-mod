@@ -973,5 +973,215 @@
    255,
    110
   ]
+ },
+ "riccos:aquamarine_froglight": {
+  "color": [
+   90,
+   255,
+   210
+  ]
+ },
+ "riccos:bordeaux_froglight": {
+  "color": [
+   220,
+   30,
+   80
+  ]
+ },
+ "riccos:coral_froglight": {
+  "color": [
+   255,
+   110,
+   90
+  ]
+ },
+ "riccos:cream_froglight": {
+  "color": [
+   255,
+   225,
+   160
+  ]
+ },
+ "riccos:forest_froglight": {
+  "color": [
+   60,
+   200,
+   90
+  ]
+ },
+ "riccos:lilac_froglight": {
+  "color": [
+   190,
+   140,
+   255
+  ]
+ },
+ "riccos:mauve_froglight": {
+  "color": [
+   230,
+   120,
+   200
+  ]
+ },
+ "riccos:ochre_froglight": {
+  "color": [
+   255,
+   180,
+   40
+  ]
+ },
+ "riccos:sage_froglight": {
+  "color": [
+   170,
+   230,
+   140
+  ]
+ },
+ "riccos:teal_froglight": {
+  "color": [
+   0,
+   200,
+   180
+  ]
+ },
+ "riccos:aquamarine_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:aquamarine_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:bordeaux_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:bordeaux_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:coral_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:coral_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:cream_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:cream_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:forest_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:forest_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lilac_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:lilac_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:mauve_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:mauve_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:ochre_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:ochre_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:sage_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:sage_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:teal_candelabra": {
+  "color": [
+   255,
+   190,
+   110
+  ]
+ },
+ "riccos:teal_chandelier": {
+  "color": [
+   255,
+   190,
+   110
+  ]
  }
 }

@@ -121,7 +121,7 @@ public final class NewTrees {
 		if (woodSet.equals("beech")) {
 			// altezze diverse, così la chioma non fa un soffitto piatto: tronco più corto, normale o più lungo
 			float h = f.r.nextFloat();
-			scelta = faggioGrande(scelta, f.r, h < 0.3F ? 0 : h < 0.55F ? 1 : h < 0.85F ? 2 : 4);
+			scelta = faggioGrande(scelta, f.r, h < 0.2F ? -2 : h < 0.4F ? -1 : h < 0.6F ? 0 : h < 0.75F ? 1 : h < 0.9F ? 2 : 4);
 		}
 		for (var e : scelta.entrySet()) {
 			BlockPos p = e.getKey(); String t = e.getValue();
@@ -144,6 +144,12 @@ public final class NewTrees {
 		Map<BlockPos, String> m = new HashMap<>();
 		for (var e : forma.entrySet()) {
 			BlockPos p = e.getKey();
+			if (alzata < 0) {
+				// più basso del disegno: tolgo gli strati 2..(1-alzata) e abbasso quello che sta sopra
+				if (p.getY() < 2) m.put(p, e.getValue());
+				else if (p.getY() >= 2 - alzata) m.put(p.above(alzata), e.getValue());
+				continue;
+			}
 			if (p.getY() >= 2) m.put(p.above(alzata), e.getValue()); else m.put(p, e.getValue());
 			if (p.getY() == 2 && e.getValue().equals("Ly")) for (int k = 0; k < alzata; k++) m.put(p.above(k), "Ly");
 		}
@@ -178,15 +184,44 @@ public final class NewTrees {
 		for (var e : base.entrySet()) if (e.getKey().getY() == 1 && e.getValue().equals("Ly")) { cx += e.getKey().getX(); cz += e.getKey().getZ(); n++; }
 		if (n > 0) { cx /= n; cz /= n; }
 		double k = 1.5;
+		final double fcx = cx, fcz = cz;
+		java.util.function.DoubleUnaryOperator sx = v -> Math.round((v - fcx) * k + fcx), sz = v -> Math.round((v - fcz) * k + fcz);
 		for (int x = (int) Math.floor((minX - cx) * k + cx) - 1; x <= (int) Math.ceil((maxX - cx) * k + cx) + 1; x++)
 			for (int z = (int) Math.floor((minZ - cz) * k + cz) - 1; z <= (int) Math.ceil((maxZ - cz) * k + cz) + 1; z++)
 				for (int y = minY; y <= (int) Math.ceil(maxY * k) + 1; y++) {
 					BlockPos src = new BlockPos((int) Math.floor((x - cx) / k + cx + 0.5), y <= 0 ? y : (int) Math.floor(y / k + 0.5), (int) Math.floor((z - cz) / k + cz + 0.5));
 					String t = base.get(src);
 					if (t == null) continue;
-					if (t.startsWith("L")) f.log(x, y, z, t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
+					if (t.startsWith("L")) {
+						// il tronco 2x2 diventa 3x3; i rami no: restano larghi un blocco (solo nella loro direzione si allungano)
+						boolean tronco = t.equals("Ly") && Math.abs(src.getX() - cx) <= 0.6 && Math.abs(src.getZ() - cz) <= 0.6;
+						if (!tronco) {
+							boolean okx = t.equals("Lx") || x == sx.applyAsDouble(src.getX());
+							boolean okz = t.equals("Lz") || z == sz.applyAsDouble(src.getZ());
+							boolean oky = t.equals("Ly") || y == Math.round(src.getY() * k);
+							if (!(okx && okz && oky)) continue;
+						}
+						f.log(x, y, z, t.equals("Lx") ? Direction.Axis.X : t.equals("Lz") ? Direction.Axis.Z : Direction.Axis.Y);
+					}
 					else f.v.putIfAbsent(new BlockPos(x, y, z), t.charAt(0));
 				}
+		// rami sparsi in più: corti, larghi un blocco, dal tronco verso fuori, ognuno con un ciuffo di foglie in punta
+		int cima = 0;
+		for (var e : f.v.entrySet()) if (e.getValue() == 'L' && Math.abs(e.getKey().getX() - cx) <= 1.5 && Math.abs(e.getKey().getZ() - cz) <= 1.5) cima = Math.max(cima, e.getKey().getY());
+		Direction[] lati = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+		for (int n2 = 3 + f.r.nextInt(4); n2 > 0 && cima > 6; n2--) {
+			Direction d = lati[f.r.nextInt(4)];
+			int y = 4 + f.r.nextInt(Math.max(1, cima - 6));
+			int x = (int) Math.round(cx) + d.getStepX(), z = (int) Math.round(cz) + d.getStepZ();
+			int lung = 2 + f.r.nextInt(3);
+			for (int i = 0; i < lung; i++) {
+				x += d.getStepX(); z += d.getStepZ();
+				if (i == lung - 1 && f.r.nextBoolean()) y++;   // la punta sale un po'
+				f.log(x, y, z, d.getAxis());
+			}
+			for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) for (int dy = 0; dy <= 1; dy++)
+				if (Math.abs(dx) + Math.abs(dz) + dy <= 2 && f.r.nextFloat() < 0.85F) f.leaf(x + dx, y + dy, z + dz);
+		}
 		return f;
 	}
 

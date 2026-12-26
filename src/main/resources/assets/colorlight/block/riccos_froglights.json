@@ -1,0 +1,163 @@
+{
+ "riccos:aquamarine_froglight": {
+  "color": [
+   90,
+   255,
+   210
+  ]
+ },
+ "riccos:black_froglight": {
+  "color": [
+   120,
+   90,
+   200
+  ]
+ },
+ "riccos:blue_froglight": {
+  "color": [
+   50,
+   80,
+   255
+  ]
+ },
+ "riccos:bordeaux_froglight": {
+  "color": [
+   220,
+   30,
+   80
+  ]
+ },
+ "riccos:brown_froglight": {
+  "color": [
+   255,
+   150,
+   70
+  ]
+ },
+ "riccos:coral_froglight": {
+  "color": [
+   255,
+   110,
+   90
+  ]
+ },
+ "riccos:cream_froglight": {
+  "color": [
+   255,
+   225,
+   160
+  ]
+ },
+ "riccos:cyan_froglight": {
+  "color": [
+   0,
+   230,
+   230
+  ]
+ },
+ "riccos:forest_froglight": {
+  "color": [
+   60,
+   200,
+   90
+  ]
+ },
+ "riccos:gray_froglight": {
+  "color": [
+   180,
+   185,
+   200
+  ]
+ },
+ "riccos:light_blue_froglight": {
+  "color": [
+   90,
+   190,
+   255
+  ]
+ },
+ "riccos:light_gray_froglight": {
+  "color": [
+   220,
+   225,
+   235
+  ]
+ },
+ "riccos:lilac_froglight": {
+  "color": [
+   190,
+   140,
+   255
+  ]
+ },
+ "riccos:lime_froglight": {
+  "color": [
+   150,
+   255,
+   40
+  ]
+ },
+ "riccos:magenta_froglight": {
+  "color": [
+   240,
+   50,
+   230
+  ]
+ },
+ "riccos:mauve_froglight": {
+  "color": [
+   230,
+   120,
+   200
+  ]
+ },
+ "riccos:ochre_froglight": {
+  "color": [
+   255,
+   180,
+   40
+  ]
+ },
+ "riccos:orange_froglight": {
+  "color": [
+   255,
+   130,
+   20
+  ]
+ },
+ "riccos:pink_froglight": {
+  "color": [
+   255,
+   120,
+   190
+  ]
+ },
+ "riccos:red_froglight": {
+  "color": [
+   255,
+   40,
+   30
+  ]
+ },
+ "riccos:sage_froglight": {
+  "color": [
+   170,
+   230,
+   140
+  ]
+ },
+ "riccos:teal_froglight": {
+  "color": [
+   0,
+   200,
+   180
+  ]
+ },
+ "riccos:white_froglight": {
+  "color": [
+   255,
+   255,
+   255
+  ]
+ }
+}

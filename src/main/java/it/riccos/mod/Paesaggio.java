@@ -242,8 +242,8 @@ public final class Paesaggio {
 	/** siepe: una fila storta di cespugli di foglie, alta 1-2, con qualche fiore ai piedi */
 	static boolean siepe(WorldGenLevel l, RandomSource r, BlockPos o) {
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-		int lun = 6 + r.nextInt(9);
-		BlockPos p = o;
+		int lun = 6 + r.nextInt(7);
+		BlockPos p = new BlockPos((o.getX() & ~15) + 8, o.getY(), (o.getZ() & ~15) + 8).relative(d.getOpposite(), lun / 2);
 		BlockState foglia = Blocks.OAK_LEAVES.defaultBlockState().setValue(BlockStateProperties.PERSISTENT, true);
 		for (int i = 0; i < lun; i++) {
 			if (r.nextInt(4) == 0) p = p.relative(d.getClockWise(), r.nextBoolean() ? 1 : -1);
@@ -552,8 +552,9 @@ public final class Paesaggio {
 
 	/** salici vicino all'acqua: cerca la riva nel chunk e ne mette 2-3 */
 	static boolean saliciAllAcqua(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos c0 = new BlockPos(o.getX() & ~15, o.getY(), o.getZ() & ~15);
 		for (int t = 0; t < 20; t++) {
-			BlockPos g = suolo(l, o.offset(r.nextInt(16), 0, r.nextInt(16)));
+			BlockPos g = suolo(l, c0.offset(3 + r.nextInt(10), 0, 3 + r.nextInt(10)));
 			if (!l.getBlockState(g).is(Blocks.GRASS_BLOCK) && !l.getBlockState(g).is(Blocks.MUD)) continue;
 			boolean acqua = false;
 			for (int dx = -3; dx <= 3 && !acqua; dx++)

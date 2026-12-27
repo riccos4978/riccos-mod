@@ -10,14 +10,6 @@
    "required": false
   },
   {
-   "id": "riccos:diamond_knife",
-   "required": false
-  },
-  {
-   "id": "riccos:golden_knife",
-   "required": false
-  },
-  {
    "id": "riccos:netherite_knife",
    "required": false
   }

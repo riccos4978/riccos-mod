@@ -2,10 +2,6 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:milk_bottle",
-   "required": false
-  },
-  {
    "id": "riccos:apple_cider",
    "required": false
   },

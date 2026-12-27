@@ -1,7 +1,7 @@
 {
  "type": "minecraft:smithing_transform",
  "addition": "minecraft:netherite_ingot",
- "base": "riccos:diamond_knife",
+ "base": "riccos:iron_knife",
  "result": {
   "count": 1,
   "id": "riccos:netherite_knife"

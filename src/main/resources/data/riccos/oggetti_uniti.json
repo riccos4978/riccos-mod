@@ -22,5 +22,9 @@
  "prickly_pear_jam_bread": "honey_bread",
  "pumpkin_jam_bread": "honey_bread",
  "strawberry_jam_bread": "honey_bread",
- "sweet_berry_jam_bread": "honey_bread"
+ "sweet_berry_jam_bread": "honey_bread",
+ "wooden_knife": "flint_knife",
+ "stone_knife": "flint_knife",
+ "golden_knife": "iron_knife",
+ "diamond_knife": "iron_knife"
 }

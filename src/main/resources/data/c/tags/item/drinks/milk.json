@@ -2,7 +2,7 @@
  "replace": false,
  "values": [
   {
-   "id": "riccos:milk_bottle",
+   "id": "minecraft:milk_bucket",
    "required": false
   }
  ]

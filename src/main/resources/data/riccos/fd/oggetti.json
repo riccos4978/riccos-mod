@@ -240,10 +240,6 @@
   "kind": "cutting_board"
  },
  {
-  "id": "diamond_knife",
-  "kind": "knife"
- },
- {
   "id": "dumplings",
   "kind": "item",
   "food": {
@@ -302,10 +298,6 @@
     ]
    ]
   }
- },
- {
-  "id": "golden_knife",
-  "kind": "knife"
  },
  {
   "id": "grilled_salmon",
@@ -382,13 +374,6 @@
    "always": true,
    "eff": []
   }
- },
- {
-  "id": "milk_bottle",
-  "kind": "item",
-  "drink": true,
-  "resto": "minecraft:glass_bottle",
-  "milk": true
  },
  {
   "id": "minced_beef",
@@ -707,14 +692,6 @@
    "eff": []
   },
   "resto": "minecraft:bowl"
- },
- {
-  "id": "wooden_knife",
-  "kind": "knife"
- },
- {
-  "id": "stone_knife",
-  "kind": "knife"
  },
  {
   "id": "diced_potatoes",

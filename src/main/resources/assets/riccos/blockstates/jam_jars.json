@@ -1,0 +1,740 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "g1": "1",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "1",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "1",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "1",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "1",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "1",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "1",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "1",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "1",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "1"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mirtilli_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "2",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "2",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "2",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "2",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "2",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "2",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "2",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "2",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "2",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "2"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "3",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "3",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "3",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "3",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "3",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "3",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "3",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "3",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "3",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "3"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_bacche_luminose_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "4",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "4",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "4",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "4",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "4",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "4",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "4",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "4",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "4",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "4"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_mele_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "5",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "5",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "5",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "5",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "5",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "5",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "5",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "5",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "5",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "5"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_zucca_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "6",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "6",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "6",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "6",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "6",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "6",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "6",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "6",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "6",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "6"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_chorus_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "7",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "7",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "7",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "7",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "7",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "7",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "7",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "7",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "7",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "7"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fragole_43"
+   }
+  },
+  {
+   "when": {
+    "g1": "8",
+    "g2": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_10"
+   }
+  },
+  {
+   "when": {
+    "g1": "8",
+    "g2": "1|2|3|4|5|6|7|8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_20"
+   }
+  },
+  {
+   "when": {
+    "g2": "8",
+    "g3": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_21"
+   }
+  },
+  {
+   "when": {
+    "g1": "8",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_30"
+   }
+  },
+  {
+   "when": {
+    "g2": "8",
+    "g3": "1|2|3|4|5|6|7|8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_31"
+   }
+  },
+  {
+   "when": {
+    "g3": "8",
+    "g4": "0"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_32"
+   }
+  },
+  {
+   "when": {
+    "g1": "8",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_40"
+   }
+  },
+  {
+   "when": {
+    "g2": "8",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_41"
+   }
+  },
+  {
+   "when": {
+    "g3": "8",
+    "g4": "1|2|3|4|5|6|7|8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_42"
+   }
+  },
+  {
+   "when": {
+    "g4": "8"
+   },
+   "apply": {
+    "model": "riccos:block/vasetti_fichi_43"
+   }
+  }
+ ]
+}

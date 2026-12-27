@@ -30,3 +30,6 @@ java {
 loom {
 	accessWidenerPath = file("src/main/resources/riccos.accesswidener")
 }
+
+// per i test: il server legge i comandi da stdin
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }

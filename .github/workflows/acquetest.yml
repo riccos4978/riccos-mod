@@ -35,6 +35,7 @@ jobs:
           done < /tmp/punti
           echo "save-all flush" >&3; sleep 20; echo "stop" >&3; sleep 30
           cp /tmp/punti run/world/punti.txt
-          grep -iE "ERROR|Exception|nearest|forceload|Saved" /tmp/server.log | grep -v "^\s*at " | head -40
+          grep -iE "ERROR|Exception|nearest|forceload|Saved|Done" /tmp/server.log | grep -v "^\s*at " | head -40
+          echo ===== CODA; tail -30 /tmp/server.log
       - uses: actions/upload-artifact@v4
         with: { name: mondo, path: "run/world/region\nrun/world/punti.txt" }

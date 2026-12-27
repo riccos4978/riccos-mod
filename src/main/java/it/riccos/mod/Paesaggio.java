@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.material.Fluids;
 import java.util.function.Predicate;
 
@@ -171,10 +170,10 @@ public final class Paesaggio {
 	}
 
 	static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos p, String feature) {
-		var reg = l.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
-		var h = reg.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, net.minecraft.resources.Identifier.parse(feature)));
+		var reg = l.registryAccess().lookupOrThrow(Registries.FEATURE);
+		var h = reg.get(ResourceKey.create(Registries.FEATURE, net.minecraft.resources.Identifier.parse(feature)));
 		if (h.isEmpty()) return false;
-		ConfiguredFeature<?, ?> f = h.get().value();
+		net.minecraft.world.level.levelgen.feature.Feature f = h.get().value();
 		return f.place(l, l.getLevel().getChunkSource().getGenerator(), r, p);
 	}
 

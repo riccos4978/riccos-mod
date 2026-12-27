@@ -399,6 +399,7 @@ public class RiccosMod implements ModInitializer {
 		Api.register();
 		Laghi.register();
 		Fiumi.register();
+		Paesaggio.register();
 		Kitchen4.register();
 		Seabed.register();
 		NewFlowers.register();

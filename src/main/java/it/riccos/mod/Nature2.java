@@ -629,7 +629,7 @@ public final class Nature2 {
 	}
 
 	/** Albero caduto: un tronco sdraiato di 4-6 blocchi appoggiato a terra, con un po' di muschio o funghi sopra. */
-	private static boolean troncoCaduto(WorldGenLevel l, RandomSource r, BlockPos o, Block log) {
+	static boolean troncoCaduto(WorldGenLevel l, RandomSource r, BlockPos o, Block log) {
 		BlockPos base = groundAt(l, o);
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 		int lun = 4 + r.nextInt(3);
@@ -932,7 +932,7 @@ public final class Nature2 {
 			l.setBlock(p, s, 2);
 	}
 
-	private static boolean massi(WorldGenLevel l, RandomSource r, BlockPos o) {
+	static boolean massi(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos base = realGround(l, o);
 		BlockState sotto = l.getBlockState(base);
 		if (!(isGrassy(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;

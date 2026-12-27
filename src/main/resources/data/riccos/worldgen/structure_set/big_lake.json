@@ -1,0 +1,14 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "salt": 73120911,
+  "separation": 8,
+  "spacing": 24
+ },
+ "structures": [
+  {
+   "structure": "riccos:big_lake",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "type": "riccos:lake",
+ "biomes": "#riccos:has_structure/muddy_oasis",
+ "spawn_overrides": {},
+ "step": "lakes",
+ "terrain_adaptation": "none",
+ "tipo": "oasi",
+ "raggio_min": 5,
+ "raggio_max": 9
+}

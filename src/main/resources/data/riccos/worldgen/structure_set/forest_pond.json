@@ -1,0 +1,14 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "salt": 41927733,
+  "separation": 3,
+  "spacing": 9
+ },
+ "structures": [
+  {
+   "structure": "riccos:forest_pond",
+   "weight": 1
+  }
+ ]
+}

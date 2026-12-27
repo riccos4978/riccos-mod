@@ -1,0 +1,10 @@
+{
+ "type": "riccos:lake",
+ "biomes": "#riccos:has_structure/forest_pond",
+ "spawn_overrides": {},
+ "step": "lakes",
+ "terrain_adaptation": "none",
+ "tipo": "stagno",
+ "raggio_min": 6,
+ "raggio_max": 11
+}

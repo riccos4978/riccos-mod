@@ -1,0 +1,10 @@
+{
+ "type": "riccos:lake",
+ "biomes": "#riccos:has_structure/big_lake",
+ "spawn_overrides": {},
+ "step": "lakes",
+ "terrain_adaptation": "none",
+ "tipo": "lago",
+ "raggio_min": 22,
+ "raggio_max": 48
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_red_mushroom",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/forest",
+  "particle": "riccos:block/flowers_vases/forest"
+ }
+}

@@ -1,85 +1,85 @@
 {
  "variants": {
   "colore=0": {
-   "model": "riccos:block/potted_fiore_deserto_bianco"
+   "model": "riccos:block/white_desert_flower_potted"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/white/white_desert_flower_potted"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/orange/white_desert_flower_potted"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/magenta/white_desert_flower_potted"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/light_blue/white_desert_flower_potted"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/yellow/white_desert_flower_potted"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/lime/white_desert_flower_potted"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/pink/white_desert_flower_potted"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/gray/white_desert_flower_potted"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/light_gray/white_desert_flower_potted"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/cyan/white_desert_flower_potted"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/purple/white_desert_flower_potted"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/blue/white_desert_flower_potted"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/brown/white_desert_flower_potted"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/green/white_desert_flower_potted"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/red/white_desert_flower_potted"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/black/white_desert_flower_potted"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/ochre/white_desert_flower_potted"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/sage/white_desert_flower_potted"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/bordeaux/white_desert_flower_potted"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/coral/white_desert_flower_potted"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/lilac/white_desert_flower_potted"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/aquamarine/white_desert_flower_potted"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/forest/white_desert_flower_potted"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/cream/white_desert_flower_potted"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/teal/white_desert_flower_potted"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_fiore_deserto_bianco"
+   "model": "riccos:block/flowers_vases/mauve/white_desert_flower_potted"
   }
  }
 }

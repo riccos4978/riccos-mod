@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_rose_of_jericho"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/white/potted_rose_of_jericho"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/orange/potted_rose_of_jericho"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/magenta/potted_rose_of_jericho"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/light_blue/potted_rose_of_jericho"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/yellow/potted_rose_of_jericho"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/lime/potted_rose_of_jericho"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/pink/potted_rose_of_jericho"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/gray/potted_rose_of_jericho"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/light_gray/potted_rose_of_jericho"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/cyan/potted_rose_of_jericho"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/purple/potted_rose_of_jericho"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/blue/potted_rose_of_jericho"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/brown/potted_rose_of_jericho"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/green/potted_rose_of_jericho"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/red/potted_rose_of_jericho"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/black/potted_rose_of_jericho"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/ochre/potted_rose_of_jericho"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/sage/potted_rose_of_jericho"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_rose_of_jericho"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/coral/potted_rose_of_jericho"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/lilac/potted_rose_of_jericho"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_rose_of_jericho"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/forest/potted_rose_of_jericho"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/cream/potted_rose_of_jericho"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/teal/potted_rose_of_jericho"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_rose_of_jericho"
+   "model": "riccos:block/flowers_vases/mauve/potted_rose_of_jericho"
   }
  }
 }

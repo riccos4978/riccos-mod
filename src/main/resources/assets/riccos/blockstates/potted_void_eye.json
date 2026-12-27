@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_void_eye"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_void_eye"
+   "model": "riccos:block/flowers_vases/white/potted_void_eye"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_void_eye"
+   "model": "riccos:block/flowers_vases/orange/potted_void_eye"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_void_eye"
+   "model": "riccos:block/flowers_vases/magenta/potted_void_eye"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_void_eye"
+   "model": "riccos:block/flowers_vases/light_blue/potted_void_eye"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_void_eye"
+   "model": "riccos:block/flowers_vases/yellow/potted_void_eye"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_void_eye"
+   "model": "riccos:block/flowers_vases/lime/potted_void_eye"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_void_eye"
+   "model": "riccos:block/flowers_vases/pink/potted_void_eye"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_void_eye"
+   "model": "riccos:block/flowers_vases/gray/potted_void_eye"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_void_eye"
+   "model": "riccos:block/flowers_vases/light_gray/potted_void_eye"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_void_eye"
+   "model": "riccos:block/flowers_vases/cyan/potted_void_eye"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_void_eye"
+   "model": "riccos:block/flowers_vases/purple/potted_void_eye"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_void_eye"
+   "model": "riccos:block/flowers_vases/blue/potted_void_eye"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_void_eye"
+   "model": "riccos:block/flowers_vases/brown/potted_void_eye"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_void_eye"
+   "model": "riccos:block/flowers_vases/green/potted_void_eye"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_void_eye"
+   "model": "riccos:block/flowers_vases/red/potted_void_eye"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_void_eye"
+   "model": "riccos:block/flowers_vases/black/potted_void_eye"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_void_eye"
+   "model": "riccos:block/flowers_vases/ochre/potted_void_eye"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_void_eye"
+   "model": "riccos:block/flowers_vases/sage/potted_void_eye"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_void_eye"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_void_eye"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_void_eye"
+   "model": "riccos:block/flowers_vases/coral/potted_void_eye"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_void_eye"
+   "model": "riccos:block/flowers_vases/lilac/potted_void_eye"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_void_eye"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_void_eye"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_void_eye"
+   "model": "riccos:block/flowers_vases/forest/potted_void_eye"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_void_eye"
+   "model": "riccos:block/flowers_vases/cream/potted_void_eye"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_void_eye"
+   "model": "riccos:block/flowers_vases/teal/potted_void_eye"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_void_eye"
+   "model": "riccos:block/flowers_vases/mauve/potted_void_eye"
   }
  }
 }

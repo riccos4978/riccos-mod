@@ -1,1 +1,1 @@
-{"parent": "minecraft:block/flower_pot_cross", "render_type": "minecraft:cutout", "textures": {"plant": "riccos:block/funghi/sanguinello"}}
+{"parent": "minecraft:block/flower_pot_cross", "render_type": "minecraft:cutout", "textures": {"plant": "riccos:block/mushrooms/saffron_milk_cap"}}

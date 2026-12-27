@@ -2,7 +2,7 @@
  "multipart": [
   {
    "apply": {
-    "model": "riccos:block/natura/nido_base"
+    "model": "riccos:block/nature/nest_base"
    }
   },
   {
@@ -10,7 +10,7 @@
     "uovo_1": "bianco"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_1_bianco"
+    "model": "riccos:block/nature/white_egg_nest_1"
    }
   },
   {
@@ -18,7 +18,7 @@
     "uovo_1": "marrone"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_1_marrone"
+    "model": "riccos:block/nature/brown_egg_nest_1"
    }
   },
   {
@@ -26,7 +26,7 @@
     "uovo_1": "blu"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_1_blu"
+    "model": "riccos:block/nature/blue_egg_nest_1"
    }
   },
   {
@@ -34,7 +34,7 @@
     "uovo_2": "bianco"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_2_bianco"
+    "model": "riccos:block/nature/white_egg_nest_2"
    }
   },
   {
@@ -42,7 +42,7 @@
     "uovo_2": "marrone"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_2_marrone"
+    "model": "riccos:block/nature/brown_egg_nest_2"
    }
   },
   {
@@ -50,7 +50,7 @@
     "uovo_2": "blu"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_2_blu"
+    "model": "riccos:block/nature/blue_egg_nest_2"
    }
   },
   {
@@ -58,7 +58,7 @@
     "uovo_3": "bianco"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_3_bianco"
+    "model": "riccos:block/nature/white_egg_nest_3"
    }
   },
   {
@@ -66,7 +66,7 @@
     "uovo_3": "marrone"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_3_marrone"
+    "model": "riccos:block/nature/brown_egg_nest_3"
    }
   },
   {
@@ -74,7 +74,7 @@
     "uovo_3": "blu"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_3_blu"
+    "model": "riccos:block/nature/blue_egg_nest_3"
    }
   },
   {
@@ -82,7 +82,7 @@
     "uovo_4": "bianco"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_4_bianco"
+    "model": "riccos:block/nature/white_egg_nest_4"
    }
   },
   {
@@ -90,7 +90,7 @@
     "uovo_4": "marrone"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_4_marrone"
+    "model": "riccos:block/nature/brown_egg_nest_4"
    }
   },
   {
@@ -98,7 +98,7 @@
     "uovo_4": "blu"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_uovo_4_blu"
+    "model": "riccos:block/nature/blue_egg_nest_4"
    }
   },
   {
@@ -106,7 +106,7 @@
     "piume": "1|2|3"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_piuma_1"
+    "model": "riccos:block/nature/feather_nest_1"
    }
   },
   {
@@ -114,7 +114,7 @@
     "piume": "2|3"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_piuma_2"
+    "model": "riccos:block/nature/feather_nest_2"
    }
   },
   {
@@ -122,7 +122,7 @@
     "piume": "3"
    },
    "apply": {
-    "model": "riccos:block/natura/nido_piuma_3"
+    "model": "riccos:block/nature/feather_nest_3"
    }
   }
  ]

@@ -3,8 +3,8 @@
   {
    "element": {
     "element_type": "minecraft:single_pool_element",
-    "location": "riccos:village/plains/houses/casa_vasaio1",
-    "processors": "riccos:vasaio_plains",
+    "location": "riccos:village/plains/houses/potter1_house",
+    "processors": "riccos:potter_plains",
     "projection": "rigid"
    },
    "weight": 40

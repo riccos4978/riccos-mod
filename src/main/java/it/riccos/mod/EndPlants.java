@@ -153,7 +153,7 @@ public final class EndPlants {
 
 		// ---------- generazione ----------
 		// sottobosco: erba, muschio e fiori sparsi sul nylium
-		Nature2.feature("piante_end", (l, r, o) -> {
+		Nature2.feature("plants_end", (l, r, o) -> {
 			boolean fatto = false;
 			for (int i = 0; i < 40; i++) {
 				BlockPos p = o.offset(r.nextInt(13) - 6, r.nextInt(7) - 3, r.nextInt(13) - 6);
@@ -166,7 +166,7 @@ public final class EndPlants {
 			return fatto;
 		});
 		// liane appese sotto le foglie degli alberi a pagoda
-		Nature2.feature("liane_end", (l, r, o) -> {
+		Nature2.feature("vines_end", (l, r, o) -> {
 			Block foglie = BuiltInRegistries.BLOCK.getValue(Flowers.id("void_leaves"));
 			boolean fatto = false;
 			for (int i = 0; i < 24; i++) {
@@ -187,7 +187,7 @@ public final class EndPlants {
 			return fatto;
 		});
 		// lichene sui fianchi e sotto la pietra dell'End, anche fuori dal bosco
-		Nature2.feature("lichene_end", (l, r, o) -> {
+		Nature2.feature("lichen_end", (l, r, o) -> {
 			boolean fatto = false;
 			for (int i = 0; i < 48; i++) {
 				BlockPos p = o.offset(r.nextInt(11) - 5, r.nextInt(17) - 10, r.nextInt(11) - 5);
@@ -204,7 +204,7 @@ public final class EndPlants {
 			return fatto;
 		});
 		// chiazze di muschio stellato sul nylium del bosco del vuoto, col tappeto sopra qua e là
-		Nature2.feature("muschio_end", (l, r, o) -> {
+		Nature2.feature("moss_end", (l, r, o) -> {
 			boolean fatto = false;
 			int rad = 2 + r.nextInt(3);
 			for (int dx = -rad; dx <= rad; dx++)
@@ -226,9 +226,9 @@ public final class EndPlants {
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("void_forest"))),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("muschio_end")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("moss_end")));
 		var fine = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
 			net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Flowers.id("void_forest")));
-		NewTrees.addTo("lichene_end", fine);
+		NewTrees.addTo("lichen_end", fine);
 	}
 }

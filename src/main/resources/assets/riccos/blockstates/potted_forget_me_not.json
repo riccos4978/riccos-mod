@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_forget_me_not"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/white/potted_forget_me_not"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/orange/potted_forget_me_not"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/magenta/potted_forget_me_not"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/light_blue/potted_forget_me_not"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/yellow/potted_forget_me_not"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/lime/potted_forget_me_not"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/pink/potted_forget_me_not"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/gray/potted_forget_me_not"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/light_gray/potted_forget_me_not"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/cyan/potted_forget_me_not"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/purple/potted_forget_me_not"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/blue/potted_forget_me_not"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/brown/potted_forget_me_not"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/green/potted_forget_me_not"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/red/potted_forget_me_not"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/black/potted_forget_me_not"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/ochre/potted_forget_me_not"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/sage/potted_forget_me_not"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_forget_me_not"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/coral/potted_forget_me_not"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/lilac/potted_forget_me_not"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_forget_me_not"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/forest/potted_forget_me_not"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/cream/potted_forget_me_not"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/teal/potted_forget_me_not"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_forget_me_not"
+   "model": "riccos:block/flowers_vases/mauve/potted_forget_me_not"
   }
  }
 }

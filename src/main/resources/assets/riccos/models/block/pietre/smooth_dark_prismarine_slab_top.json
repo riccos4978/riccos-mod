@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "riccos:block/pietre/smooth_dark_prismarine",
-    "side": "riccos:block/pietre/smooth_dark_prismarine",
-    "top": "riccos:block/pietre/smooth_dark_prismarine"
-  }
-}

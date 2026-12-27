@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "riccos:empty_carrots_crate"
+   }
+  },
+  "has_item_0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "riccos:carrot_crate"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item_0"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "riccos:empty_carrots_crate"
+  ]
+ }
+}

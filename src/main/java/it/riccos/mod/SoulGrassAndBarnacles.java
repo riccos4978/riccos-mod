@@ -112,7 +112,7 @@ public final class SoulGrassAndBarnacles {
 		registerWithItem("barnacles", balani);
 
 		// erba delle anime nel bosco delle anime: più bassa che alta
-		Nature2.feature("erba_anime", (l, r, o) -> {
+		Nature2.feature("spirit_grass", (l, r, o) -> {
 			boolean fatto = false;
 			for (int i = 0; i < 40; i++) {
 				BlockPos p = o.offset(r.nextInt(13) - 6, r.nextInt(7) - 3, r.nextInt(13) - 6);
@@ -123,7 +123,7 @@ public final class SoulGrassAndBarnacles {
 			return fatto;
 		});
 		// balani sugli scogli, intorno al livello del mare: di lato e sotto la roccia, anche in acqua
-		Nature2.feature("balani", (l, r, o) -> {
+		Nature2.feature("barnacles", (l, r, o) -> {
 			boolean fatto = false;
 			int mare = l.getSeaLevel();
 			for (int i = 0; i < 64; i++) {
@@ -142,7 +142,7 @@ public final class SoulGrassAndBarnacles {
 			}
 			return fatto;
 		});
-		NewTrees.addTo("balani", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE,
+		NewTrees.addTo("barnacles", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE,
 			net.minecraft.world.level.biome.Biomes.BEACH, net.minecraft.world.level.biome.Biomes.SNOWY_BEACH));
 	}
 }

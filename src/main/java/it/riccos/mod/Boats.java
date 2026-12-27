@@ -16,7 +16,7 @@ import net.minecraft.world.item.Item;
 
 /** Barca e barca con baule di salice. */
 public final class Boats {
-	public static final String[] LEGNI = {"willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde"};
+	public static final String[] LEGNI = {"willow", "baobab", "palm", "olive", "jacaranda", "beech", "greenbark"};
 	private static final java.util.List<Item> ITEMS = new java.util.ArrayList<>();
 
 	private Boats() {

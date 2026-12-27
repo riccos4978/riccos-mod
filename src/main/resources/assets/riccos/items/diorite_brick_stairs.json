@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/pietre/diorite_brick_stairs"
+    "model": "riccos:block/stones/diorite_brick_stairs"
   }
 }

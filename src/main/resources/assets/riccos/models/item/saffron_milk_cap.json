@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/funghi/sanguinello"
+  "layer0": "riccos:block/mushrooms/saffron_milk_cap"
  }
 }

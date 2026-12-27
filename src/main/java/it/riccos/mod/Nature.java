@@ -111,22 +111,22 @@ public final class Nature {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(camI, b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 			new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW))));
 
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, Names.id("rampicanti"), Rampicanti.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, Names.id("climbers"), Rampicanti.CODEC);
 
 		if (Config.camomillaNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("olive_grove"))),
-				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_camomilla"));
+				GenerationStep.Decoration.VEGETAL_DECORATION, pf("patch_chamomile"));
 		// taighe antiche più fitte: 5 alberi in più per chunk oltre ai 10 vanilla
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_SPRUCE_TAIGA), net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "alberi_taiga_antica_abete")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "trees_taiga_old_growth_spruce")));
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA), net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "alberi_taiga_antica_pino")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("riccos", "trees_taiga_old_growth_pine")));
 		if (Config.saleNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE).or(BiomeSelectors.tag(BiomeTags.IS_OCEAN)),
-				GenerationStep.Decoration.UNDERGROUND_ORES, pf("ore_salgemma"));
+				GenerationStep.Decoration.UNDERGROUND_ORES, pf("ore_rock_salt"));
 		// i trifogli adesso nascono solo nella prateria di trifogli (bioma con TerraBlender)
 		if (Config.rampicantiNelMondo)
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST),
-				GenerationStep.Decoration.VEGETAL_DECORATION, pf("rampicanti_fioriti"));
+				GenerationStep.Decoration.VEGETAL_DECORATION, pf("flowering_climbers"));
 	}
 }

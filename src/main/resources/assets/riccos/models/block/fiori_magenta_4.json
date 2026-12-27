@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/flowerbed_4",
- "render_type": "minecraft:cutout",
- "textures": {
-  "flowerbed": "riccos:block/fiori_magenta",
-  "stem": "riccos:block/fiori_stem"
- }
-}

@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_aster"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_aster"
+   "model": "riccos:block/flowers_vases/white/potted_aster"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_aster"
+   "model": "riccos:block/flowers_vases/orange/potted_aster"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_aster"
+   "model": "riccos:block/flowers_vases/magenta/potted_aster"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_aster"
+   "model": "riccos:block/flowers_vases/light_blue/potted_aster"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_aster"
+   "model": "riccos:block/flowers_vases/yellow/potted_aster"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_aster"
+   "model": "riccos:block/flowers_vases/lime/potted_aster"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_aster"
+   "model": "riccos:block/flowers_vases/pink/potted_aster"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_aster"
+   "model": "riccos:block/flowers_vases/gray/potted_aster"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_aster"
+   "model": "riccos:block/flowers_vases/light_gray/potted_aster"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_aster"
+   "model": "riccos:block/flowers_vases/cyan/potted_aster"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_aster"
+   "model": "riccos:block/flowers_vases/purple/potted_aster"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_aster"
+   "model": "riccos:block/flowers_vases/blue/potted_aster"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_aster"
+   "model": "riccos:block/flowers_vases/brown/potted_aster"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_aster"
+   "model": "riccos:block/flowers_vases/green/potted_aster"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_aster"
+   "model": "riccos:block/flowers_vases/red/potted_aster"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_aster"
+   "model": "riccos:block/flowers_vases/black/potted_aster"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_aster"
+   "model": "riccos:block/flowers_vases/ochre/potted_aster"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_aster"
+   "model": "riccos:block/flowers_vases/sage/potted_aster"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_aster"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_aster"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_aster"
+   "model": "riccos:block/flowers_vases/coral/potted_aster"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_aster"
+   "model": "riccos:block/flowers_vases/lilac/potted_aster"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_aster"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_aster"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_aster"
+   "model": "riccos:block/flowers_vases/forest/potted_aster"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_aster"
+   "model": "riccos:block/flowers_vases/cream/potted_aster"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_aster"
+   "model": "riccos:block/flowers_vases/teal/potted_aster"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_aster"
+   "model": "riccos:block/flowers_vases/mauve/potted_aster"
   }
  }
 }

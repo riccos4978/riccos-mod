@@ -12,14 +12,14 @@
    {
     "chance": 0.25,
     "feature": {
-     "feature": "riccos:willow_grande",
+     "feature": "riccos:willow_big",
      "placement": []
     }
    },
    {
     "chance": 0.45,
     "feature": {
-     "feature": "riccos:willow_piccolo",
+     "feature": "riccos:willow_small",
      "placement": []
     }
    },

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_azure_bluet",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/aquamarine",
+  "particle": "riccos:block/flowers_vases/aquamarine"
+ }
+}

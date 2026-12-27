@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/blue_terracotta_shingle_slab"
+      "model": "riccos:block/stones/blue_terracotta_shingle_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/blue_terracotta_shingle_slab_top"
+      "model": "riccos:block/stones/blue_terracotta_shingle_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/pietre/blue_terracotta_shingles"
+      "model": "riccos:block/stones/blue_terracotta_shingles"
     }
   }
 }

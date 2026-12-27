@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/double/jade_slab_side",
+    "top": "riccos:block/stones/jade",
+    "bottom": "riccos:block/stones/jade"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "riccos:block/stage2_blueberries_bush"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "riccos:block/greenbark_log",
+  "side": "riccos:block/greenbark_log"
+ }
+}

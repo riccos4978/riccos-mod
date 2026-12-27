@@ -1,13 +1,13 @@
 {
  "variants": {
   "barattoli=1": {
-   "model": "riccos:block/barattolo_fiori_papavero_1"
+   "model": "riccos:block/poppy_flowers_jar_1"
   },
   "barattoli=2": {
-   "model": "riccos:block/barattolo_fiori_papavero_2"
+   "model": "riccos:block/poppy_flowers_jar_2"
   },
   "barattoli=3": {
-   "model": "riccos:block/barattolo_fiori_papavero_3"
+   "model": "riccos:block/poppy_flowers_jar_3"
   }
  }
 }

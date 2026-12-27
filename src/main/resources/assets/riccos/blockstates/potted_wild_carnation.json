@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_wild_carnation"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/white/potted_wild_carnation"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/orange/potted_wild_carnation"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/magenta/potted_wild_carnation"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/light_blue/potted_wild_carnation"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/yellow/potted_wild_carnation"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/lime/potted_wild_carnation"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/pink/potted_wild_carnation"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/gray/potted_wild_carnation"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/light_gray/potted_wild_carnation"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/cyan/potted_wild_carnation"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/purple/potted_wild_carnation"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/blue/potted_wild_carnation"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/brown/potted_wild_carnation"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/green/potted_wild_carnation"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/red/potted_wild_carnation"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/black/potted_wild_carnation"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/ochre/potted_wild_carnation"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/sage/potted_wild_carnation"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_wild_carnation"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/coral/potted_wild_carnation"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/lilac/potted_wild_carnation"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_wild_carnation"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/forest/potted_wild_carnation"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/cream/potted_wild_carnation"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/teal/potted_wild_carnation"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_wild_carnation"
+   "model": "riccos:block/flowers_vases/mauve/potted_wild_carnation"
   }
  }
 }

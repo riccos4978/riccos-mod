@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/wall_inventory",
  "textures": {
-  "wall": "riccos:block/ambra/amber_block"
+  "wall": "riccos:block/amber/amber_block"
  }
 }

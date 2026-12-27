@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_black_tulip"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/white/potted_black_tulip"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/orange/potted_black_tulip"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/magenta/potted_black_tulip"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/light_blue/potted_black_tulip"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/yellow/potted_black_tulip"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/lime/potted_black_tulip"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/pink/potted_black_tulip"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/gray/potted_black_tulip"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/light_gray/potted_black_tulip"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/cyan/potted_black_tulip"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/purple/potted_black_tulip"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/blue/potted_black_tulip"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/brown/potted_black_tulip"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/green/potted_black_tulip"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/red/potted_black_tulip"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/black/potted_black_tulip"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/ochre/potted_black_tulip"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/sage/potted_black_tulip"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_black_tulip"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/coral/potted_black_tulip"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/lilac/potted_black_tulip"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_black_tulip"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/forest/potted_black_tulip"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/cream/potted_black_tulip"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/teal/potted_black_tulip"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_black_tulip"
+   "model": "riccos:block/flowers_vases/mauve/potted_black_tulip"
   }
  }
 }

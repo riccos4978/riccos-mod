@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/mattoni/white_terracotta_bricks"
+    "model": "riccos:block/bricks/white_terracotta_bricks"
   }
 }

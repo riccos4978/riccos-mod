@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/cornici/forest_item_frame"
+  "model": "riccos:item/frames/forest_item_frame"
  }
 }

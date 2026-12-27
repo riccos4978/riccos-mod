@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/smooth_dark_prismarine"
+      "model": "riccos:block/stones/smooth_dark_prismarine"
     }
   }
 }

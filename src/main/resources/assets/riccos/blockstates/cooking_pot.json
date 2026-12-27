@@ -1,33 +1,33 @@
 {
  "variants": {
   "facing=north,supporto=false": {
-   "model": "riccos:block/pentola"
+   "model": "riccos:block/pot"
   },
   "facing=north,supporto=true": {
-   "model": "riccos:block/pentola_supporto"
+   "model": "riccos:block/stand_pot"
   },
   "facing=east,supporto=false": {
-   "model": "riccos:block/pentola",
+   "model": "riccos:block/pot",
    "y": 90
   },
   "facing=east,supporto=true": {
-   "model": "riccos:block/pentola_supporto",
+   "model": "riccos:block/stand_pot",
    "y": 90
   },
   "facing=south,supporto=false": {
-   "model": "riccos:block/pentola",
+   "model": "riccos:block/pot",
    "y": 180
   },
   "facing=south,supporto=true": {
-   "model": "riccos:block/pentola_supporto",
+   "model": "riccos:block/stand_pot",
    "y": 180
   },
   "facing=west,supporto=false": {
-   "model": "riccos:block/pentola",
+   "model": "riccos:block/pot",
    "y": 270
   },
   "facing=west,supporto=true": {
-   "model": "riccos:block/pentola_supporto",
+   "model": "riccos:block/stand_pot",
    "y": 270
   }
  }

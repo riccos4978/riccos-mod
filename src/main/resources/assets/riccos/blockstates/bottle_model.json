@@ -1,40 +1,40 @@
 {
  "variants": {
   "tipo=0": {
-   "model": "riccos:block/bottiglia/bottiglia_allungata"
+   "model": "riccos:block/bottle/long_bottle"
   },
   "tipo=1": {
-   "model": "riccos:block/bottiglia/salsa_pomodoro"
+   "model": "riccos:block/bottle/tomato_sauce"
   },
   "tipo=2": {
-   "model": "riccos:block/bottiglia/salsa_pomodoro_3"
+   "model": "riccos:block/bottle/tomato_sauce_3"
   },
   "tipo=3": {
-   "model": "riccos:block/bottiglia/salsa_pomodoro_2"
+   "model": "riccos:block/bottle/tomato_sauce_2"
   },
   "tipo=4": {
-   "model": "riccos:block/bottiglia/salsa_pomodoro_1"
+   "model": "riccos:block/bottle/tomato_sauce_1"
   },
   "tipo=5": {
-   "model": "riccos:block/bottiglia/succo_anguria"
+   "model": "riccos:block/bottle/melon_juice"
   },
   "tipo=6": {
-   "model": "riccos:block/bottiglia/sidro_mele"
+   "model": "riccos:block/bottle/apples_cider"
   },
   "tipo=7": {
-   "model": "riccos:block/bottiglia/succo_bacche"
+   "model": "riccos:block/bottle/berries_juice"
   },
   "tipo=8": {
-   "model": "riccos:block/bottiglia/succo_mirtilli"
+   "model": "riccos:block/bottle/blueberries_juice"
   },
   "tipo=9": {
-   "model": "riccos:block/bottiglia/succo_carota"
+   "model": "riccos:block/bottle/carrot_juice"
   },
   "tipo=10": {
-   "model": "riccos:block/bottiglia/milk_bottle"
+   "model": "riccos:block/bottle/milk_bottle"
   },
   "tipo=12": {
-   "model": "riccos:block/bottiglia/succo_baobab"
+   "model": "riccos:block/bottle/juice_baobab"
   }
  }
 }

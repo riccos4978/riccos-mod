@@ -2,6 +2,6 @@
  "parent": "minecraft:block/template_lantern",
  "render_type": "minecraft:cutout",
  "textures": {
-  "lantern": "riccos:block/ambra/sulfur_lantern"
+  "lantern": "riccos:block/amber/sulfur_lantern"
  }
 }

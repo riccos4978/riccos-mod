@@ -1,13 +1,13 @@
 {
  "variants": {
   "barattoli=1": {
-   "model": "riccos:block/barattolo_miele_1"
+   "model": "riccos:block/honey_jar_1"
   },
   "barattoli=2": {
-   "model": "riccos:block/barattolo_miele_2"
+   "model": "riccos:block/honey_jar_2"
   },
   "barattoli=3": {
-   "model": "riccos:block/barattolo_miele_3"
+   "model": "riccos:block/honey_jar_3"
   }
  }
 }

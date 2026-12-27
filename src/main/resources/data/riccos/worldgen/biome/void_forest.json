@@ -39,9 +39,9 @@
     [],
     [
       "minecraft:chorus_plant",
-      "riccos:alberi_end",
-      "riccos:piante_end",
-      "riccos:liane_end"
+      "riccos:trees_end",
+      "riccos:plants_end",
+      "riccos:vines_end"
     ]
   ],
   "has_precipitation": false,

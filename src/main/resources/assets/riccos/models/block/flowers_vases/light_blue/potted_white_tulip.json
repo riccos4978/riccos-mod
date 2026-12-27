@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_white_tulip",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/light_blue",
+  "particle": "riccos:block/flowers_vases/light_blue"
+ }
+}

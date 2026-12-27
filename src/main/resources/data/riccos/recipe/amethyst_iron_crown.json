@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:iron_helmet",
+ "addition": "minecraft:amethyst_shard",
+ "result": {
+  "id": "riccos:iron_crown",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "ametista"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:amethyst_iron_crown",
+    "equip_sound": "minecraft:item.armor.equip_iron"
+   }
+  }
+ }
+}

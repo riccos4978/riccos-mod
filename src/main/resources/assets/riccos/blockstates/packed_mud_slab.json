@@ -4,7 +4,7 @@
       "model": "riccos:block/packed_mud_slab"
     },
     "type=double": {
-      "model": "riccos:block/doppie/packed_mud_slab_double"
+      "model": "riccos:block/double/packed_mud_slab_double"
     },
     "type=top": {
       "model": "riccos:block/packed_mud_slab_top"

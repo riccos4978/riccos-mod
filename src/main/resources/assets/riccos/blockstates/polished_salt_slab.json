@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/polished_salt_slab"
+      "model": "riccos:block/stones/polished_salt_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/polished_salt_slab_top"
+      "model": "riccos:block/stones/polished_salt_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/polished_salt_slab_double"
+      "model": "riccos:block/double/polished_salt_slab_double"
     }
   }
 }

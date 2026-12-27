@@ -1,124 +1,124 @@
 {
  "variants": {
   "rotation=0,lit=false": {
-   "model": "riccos:block/teschio_candela"
+   "model": "riccos:block/candle_skull"
   },
   "rotation=0,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso"
+   "model": "riccos:block/lit_candle_skull"
   },
   "rotation=1,lit=false": {
-   "model": "riccos:block/teschio_candela_rm22_5"
+   "model": "riccos:block/rm22_candle_skull_5"
   },
   "rotation=1,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm22_5"
+   "model": "riccos:block/rm22_lit_candle_skull_5"
   },
   "rotation=2,lit=false": {
-   "model": "riccos:block/teschio_candela_rm45_0"
+   "model": "riccos:block/rm45_candle_skull_0"
   },
   "rotation=2,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm45_0"
+   "model": "riccos:block/rm45_lit_candle_skull_0"
   },
   "rotation=3,lit=false": {
-   "model": "riccos:block/teschio_candela_r22_5",
+   "model": "riccos:block/r22_candle_skull_5",
    "y": 90
   },
   "rotation=3,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "model": "riccos:block/r22_lit_candle_skull_5",
    "y": 90
   },
   "rotation=4,lit=false": {
-   "model": "riccos:block/teschio_candela",
+   "model": "riccos:block/candle_skull",
    "y": 90
   },
   "rotation=4,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso",
+   "model": "riccos:block/lit_candle_skull",
    "y": 90
   },
   "rotation=5,lit=false": {
-   "model": "riccos:block/teschio_candela_rm22_5",
+   "model": "riccos:block/rm22_candle_skull_5",
    "y": 90
   },
   "rotation=5,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "model": "riccos:block/rm22_lit_candle_skull_5",
    "y": 90
   },
   "rotation=6,lit=false": {
-   "model": "riccos:block/teschio_candela_rm45_0",
+   "model": "riccos:block/rm45_candle_skull_0",
    "y": 90
   },
   "rotation=6,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "model": "riccos:block/rm45_lit_candle_skull_0",
    "y": 90
   },
   "rotation=7,lit=false": {
-   "model": "riccos:block/teschio_candela_r22_5",
+   "model": "riccos:block/r22_candle_skull_5",
    "y": 180
   },
   "rotation=7,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "model": "riccos:block/r22_lit_candle_skull_5",
    "y": 180
   },
   "rotation=8,lit=false": {
-   "model": "riccos:block/teschio_candela",
+   "model": "riccos:block/candle_skull",
    "y": 180
   },
   "rotation=8,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso",
+   "model": "riccos:block/lit_candle_skull",
    "y": 180
   },
   "rotation=9,lit=false": {
-   "model": "riccos:block/teschio_candela_rm22_5",
+   "model": "riccos:block/rm22_candle_skull_5",
    "y": 180
   },
   "rotation=9,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "model": "riccos:block/rm22_lit_candle_skull_5",
    "y": 180
   },
   "rotation=10,lit=false": {
-   "model": "riccos:block/teschio_candela_rm45_0",
+   "model": "riccos:block/rm45_candle_skull_0",
    "y": 180
   },
   "rotation=10,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "model": "riccos:block/rm45_lit_candle_skull_0",
    "y": 180
   },
   "rotation=11,lit=false": {
-   "model": "riccos:block/teschio_candela_r22_5",
+   "model": "riccos:block/r22_candle_skull_5",
    "y": 270
   },
   "rotation=11,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_r22_5",
+   "model": "riccos:block/r22_lit_candle_skull_5",
    "y": 270
   },
   "rotation=12,lit=false": {
-   "model": "riccos:block/teschio_candela",
+   "model": "riccos:block/candle_skull",
    "y": 270
   },
   "rotation=12,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso",
+   "model": "riccos:block/lit_candle_skull",
    "y": 270
   },
   "rotation=13,lit=false": {
-   "model": "riccos:block/teschio_candela_rm22_5",
+   "model": "riccos:block/rm22_candle_skull_5",
    "y": 270
   },
   "rotation=13,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm22_5",
+   "model": "riccos:block/rm22_lit_candle_skull_5",
    "y": 270
   },
   "rotation=14,lit=false": {
-   "model": "riccos:block/teschio_candela_rm45_0",
+   "model": "riccos:block/rm45_candle_skull_0",
    "y": 270
   },
   "rotation=14,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_rm45_0",
+   "model": "riccos:block/rm45_lit_candle_skull_0",
    "y": 270
   },
   "rotation=15,lit=false": {
-   "model": "riccos:block/teschio_candela_r22_5"
+   "model": "riccos:block/r22_candle_skull_5"
   },
   "rotation=15,lit=true": {
-   "model": "riccos:block/teschio_candela_acceso_r22_5"
+   "model": "riccos:block/r22_lit_candle_skull_5"
   }
  }
 }

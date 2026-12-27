@@ -1,25 +1,25 @@
 {
  "variants": {
   "bites=0": {
-   "model": "riccos:block/torta_biscotto"
+   "model": "riccos:block/cookie_cake"
   },
   "bites=1": {
-   "model": "riccos:block/torta_biscotto_slice1"
+   "model": "riccos:block/slice1_cookie_cake"
   },
   "bites=2": {
-   "model": "riccos:block/torta_biscotto_slice2"
+   "model": "riccos:block/slice2_cookie_cake"
   },
   "bites=3": {
-   "model": "riccos:block/torta_biscotto_slice3"
+   "model": "riccos:block/slice3_cookie_cake"
   },
   "bites=4": {
-   "model": "riccos:block/torta_biscotto_slice4"
+   "model": "riccos:block/slice4_cookie_cake"
   },
   "bites=5": {
-   "model": "riccos:block/torta_biscotto_slice5"
+   "model": "riccos:block/slice5_cookie_cake"
   },
   "bites=6": {
-   "model": "riccos:block/torta_biscotto_slice6"
+   "model": "riccos:block/slice6_cookie_cake"
   }
  }
 }

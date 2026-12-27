@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "riccos:block/cassa_pomodori"
+   "model": "riccos:block/tomatoes_crate"
   }
  }
 }

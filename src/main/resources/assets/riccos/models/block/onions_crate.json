@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "riccos:block/crate_onions_side",
+  "top": "riccos:block/crate_onions_top",
+  "bottom": "riccos:block/bottom_crate"
+ }
+}

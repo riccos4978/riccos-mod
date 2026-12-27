@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/ferruginous_mud_brick_slab"
+      "model": "riccos:block/stones/ferruginous_mud_brick_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/ferruginous_mud_brick_slab_top"
+      "model": "riccos:block/stones/ferruginous_mud_brick_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/pietre/ferruginous_mud_bricks"
+      "model": "riccos:block/stones/ferruginous_mud_bricks"
     }
   }
 }

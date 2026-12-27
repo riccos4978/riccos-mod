@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/vases2/template_planter",
+ "textures": {
+  "t": "minecraft:block/cyan_terracotta"
+ }
+}

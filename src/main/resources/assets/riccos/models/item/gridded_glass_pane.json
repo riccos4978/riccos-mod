@@ -1,1 +1,1 @@
-{"parent": "minecraft:item/generated", "textures": {"layer0": "riccos:block/vetro_quadretti/gridded_glass"}}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "riccos:block/checkered_glass/gridded_glass"}}

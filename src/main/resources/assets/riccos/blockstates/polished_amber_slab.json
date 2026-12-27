@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/polished_amber_slab"
+      "model": "riccos:block/stones/polished_amber_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/polished_amber_slab_top"
+      "model": "riccos:block/stones/polished_amber_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/polished_amber_slab_double"
+      "model": "riccos:block/double/polished_amber_slab_double"
     }
   }
 }

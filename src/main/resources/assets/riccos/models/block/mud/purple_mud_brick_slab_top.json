@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/mud/purple_mud_bricks",
+    "side": "riccos:block/mud/purple_mud_bricks",
+    "top": "riccos:block/mud/purple_mud_bricks"
+  }
+}

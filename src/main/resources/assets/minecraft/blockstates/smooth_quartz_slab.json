@@ -7,7 +7,7 @@
       "model": "minecraft:block/smooth_quartz_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/smooth_quartz_slab_double"
+      "model": "riccos:block/double/smooth_quartz_slab_double"
     }
   }
 }

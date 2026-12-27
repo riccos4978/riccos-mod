@@ -26,6 +26,14 @@ public final class Names {
 	private static final Map<String, String> UNITI = new HashMap<>();
 
 	static {
+		// percorsi dei file rinominati in inglese (modelli, texture, ricette, worldgen...): solo vecchio -> nuovo
+		try (var in = Names.class.getResourceAsStream("/data/riccos/percorsi_vecchi.json")) {
+			if (in != null)
+				for (var e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().entrySet())
+					NUOVI.put(e.getKey(), e.getValue().getAsString());
+		} catch (java.io.IOException e) {
+			throw new RuntimeException("Tabella dei percorsi illeggibile", e);
+		}
 		try (var in = Names.class.getResourceAsStream("/data/riccos/nomi_vecchi.json")) {
 			if (in != null)
 				for (var e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {

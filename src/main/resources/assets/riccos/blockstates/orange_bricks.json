@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/mattoni/orange_bricks"
+      "model": "riccos:block/bricks/orange_bricks"
     }
   }
 }

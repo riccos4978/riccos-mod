@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "riccos:block/greenbark_slab"
+  },
+  "type=double": {
+   "model": "riccos:block/greenbark_planks"
+  },
+  "type=top": {
+   "model": "riccos:block/greenbark_slab_top"
+  }
+ }
+}

@@ -3,8 +3,8 @@
  "textures": {
   "particle": "#texture",
   "texture": "minecraft:block/chiseled_bookshelf_occupied",
-  "colore": "riccos:block/libreria_libri_colorati",
-  "dettagli": "riccos:block/libreria_libri_dettagli"
+  "colore": "riccos:block/colored_books_bookshelf",
+  "dettagli": "riccos:block/details_books_bookshelf"
  },
  "elements": [
   {

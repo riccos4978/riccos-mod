@@ -129,7 +129,7 @@ public final class Building {
 		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit|frutto_baobab|succo_baobab|sea_urchin_roe|sea_urchin_pasta")) return "cucina";
 		if (n.matches(".*campfire|candelabro.*|lampadario.*|teschio_candela|(amber|sulfur)_(torch|lantern)")) return "luci";
 		if (n.matches("aloe|crocus|sea_daffodil|foxglove|wild_carnation|columbine|mallow|mullein|thistle|calendula|pale_bellflower|pale_lily_of_the_valley|black_iris|black_tulip|black_hollyhock|spurge|bells_of_ireland|lime_tulip|green_gladiolus|green_orchid|morning_glory|aster|forget_me_not|blue_tulip|borage|moonbloom|soul_lanternflower|helenium|rose_of_jericho|rhododendron|sea_urchin|.*_sea_sponge|void_nylium|void_grass|starry_moss_block|starry_moss_carpet|end_bellflower|void_eye|void_vines|end_lichen|soul_grass|tall_soul_grass|barnacles|prickly_pear|desert_rose.*|ocotillo|agave|flowering_agave|ciclamino|cisto|iris|rose_quartz_block|budding_rose_quartz|small_rose_quartz_bud|medium_rose_quartz_bud|large_rose_quartz_bud|rose_quartz_cluster|rose_quartz_shard|citrine_block|budding_citrine|small_citrine_bud|medium_citrine_bud|large_citrine_bud|citrine_cluster|citrine_shard|sapphire_block|budding_sapphire|small_sapphire_bud|medium_sapphire_bud|large_sapphire_bud|sapphire_cluster|sapphire_shard")) return "natura";
-		if (n.matches(".*_shutter|cancello_largo_.*|.*(jacaranda|beech|palo_verde|spirit|void).*")) return "legna";
+		if (n.matches(".*_shutter|cancello_largo_.*|.*(jacaranda|beech|(?:palo_verde|greenbark)|spirit|void).*")) return "legna";
 		if (n.matches(".*(coccio|sherd).*")) return "ceramica";
 		if (n.matches("cappello_cuoco|grembiule|credenza_.*")) return "cucina";
 		if (n.matches(".*(corona|_shutter|candelabro|lampadario|teschio_candela|cornice_|manichino|cappello|grembiule|canvas_sign|basket).*")
@@ -209,8 +209,8 @@ public final class Building {
 		"jacaranda_(leaves|sapling)",
 		"(stripped_)?beech_(log|wood)|beech_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"beech_(leaves|sapling)",
-		"(stripped_)?palo_verde_(log|wood)|palo_verde_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
-		"palo_verde_(leaves|flowering_leaves|sapling)",
+		"(stripped_)?(?:palo_verde|greenbark)_(log|wood)|(?:palo_verde|greenbark)_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
+		"(?:palo_verde|greenbark)_(leaves|flowering_leaves|sapling)",
 		"(stripped_)?spirit_(log|wood)|spirit_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"spirit_(leaves|sapling)",
 		"(stripped_)?void_(log|wood)|void_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
@@ -284,9 +284,9 @@ public final class Building {
 	static final String[] GRUPPI_CERAMICA = {
 		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori|agricolo).*", "vaso_fiori_.*", "vaso_agricolo.*", "fioriera.*"};
 	static final String[] COLORI = Colori.SCHEDA;
-	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void", "charcoal",
+	static final String[] LEGNI = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "greenbark", "spirit", "void", "charcoal",
 		"copper", "exposed_copper", "weathered_copper", "oxidized_copper", "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"};
-	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "stripped_baobab_log", "stripped_baobab_wood", "stripped_palm_log", "stripped_palm_wood", "stripped_olive_log", "stripped_olive_wood", "stripped_jacaranda_log", "stripped_jacaranda_wood", "stripped_beech_log", "stripped_beech_wood", "stripped_palo_verde_log", "stripped_palo_verde_wood", "stripped_spirit_log", "stripped_spirit_wood", "stripped_void_log", "stripped_void_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
+	static final String[] FORME = {"log", "wood", "stripped_willow_log", "stripped_willow_wood", "stripped_baobab_log", "stripped_baobab_wood", "stripped_palm_log", "stripped_palm_wood", "stripped_olive_log", "stripped_olive_wood", "stripped_jacaranda_log", "stripped_jacaranda_wood", "stripped_beech_log", "stripped_beech_wood", "stripped_greenbark_log", "stripped_greenbark_wood", "stripped_spirit_log", "stripped_spirit_wood", "stripped_void_log", "stripped_void_wood", "planks", "stairs", "slab", "wall", "fence", "fence_gate", "door", "trapdoor",
 		"pressure_plate", "button", "sign", "hanging_sign", "shelf", "boat", "chest_boat", "leaves", "sapling", "fronds"};
 
 	/** Posizione dentro il gruppo: l'ordine delle voci scritte nel gruppo (coltelli dal più povero al più ricco, ecc.). */
@@ -374,7 +374,7 @@ public final class Building {
 	/** Foglie, arboscello, tralci, trifogli e rampicanti nel compostiera (30%, come le foglie vanilla). */
 	public static void compostabili() {
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> {
-			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "baobab_leaves", "baobab_sapling", "palm_leaves", "palm_sapling", "olive_leaves", "fruiting_olive_leaves", "olive_sapling", "void_nylium", "jacaranda_leaves", "jacaranda_sapling", "beech_leaves", "beech_sapling", "palo_verde_leaves", "palo_verde_sapling", "spirit_leaves", "spirit_sapling", "void_leaves", "void_sapling", "coconut", "coconut_slice", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
+			for (String n : new String[] {"willow_leaves", "willow_sapling", "willow_fronds", "baobab_leaves", "baobab_sapling", "palm_leaves", "palm_sapling", "olive_leaves", "fruiting_olive_leaves", "olive_sapling", "void_nylium", "jacaranda_leaves", "jacaranda_sapling", "beech_leaves", "beech_sapling", "greenbark_leaves", "greenbark_sapling", "spirit_leaves", "spirit_sapling", "void_leaves", "void_sapling", "coconut", "coconut_slice", "clovers", "flowering_vines", "semi_pomodoro", "semi_lattuga"})
 				ctx.modify(BuiltInRegistries.ITEM.getValue(Names.id(n)),
 					b -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE,
 						new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW)));

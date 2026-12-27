@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/chiseled_mud_bricks"
+      "model": "riccos:block/stones/chiseled_mud_bricks"
     }
   }
 }

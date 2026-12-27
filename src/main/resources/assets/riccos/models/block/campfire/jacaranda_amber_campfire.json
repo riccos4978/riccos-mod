@@ -5,7 +5,7 @@
   "log_1": "riccos:block/campfire/jacaranda_campfire_log_1",
   "particle": "riccos:block/campfire/jacaranda_campfire_log_1",
   "campfire_ember": "riccos:block/campfire/amber_campfire_ember",
-  "fire": "riccos:block/ambra/amber_campfire_fire",
+  "fire": "riccos:block/amber/amber_campfire_fire",
   "log_2": "riccos:block/campfire/jacaranda_campfire_log_2"
  }
 }

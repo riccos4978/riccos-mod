@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/polished_jade"
+      "model": "riccos:block/stones/polished_jade"
     }
   }
 }

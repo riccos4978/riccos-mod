@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/cancello_largo_oak"
+  "model": "riccos:item/gate_wide_oak"
  }
 }

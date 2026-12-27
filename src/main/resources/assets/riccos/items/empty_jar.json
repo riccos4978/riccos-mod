@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/barattolo_vuoto"
+  "model": "riccos:item/empty_jar"
  }
 }

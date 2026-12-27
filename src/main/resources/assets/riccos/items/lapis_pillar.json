@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/pilastri/lapis_pillar"
+    "model": "riccos:block/pillars/lapis_pillar"
   }
 }

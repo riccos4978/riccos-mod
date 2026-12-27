@@ -1,0 +1,50 @@
+{
+ "textures": {
+  "p": "riccos:block/nature/feather",
+  "particle": "riccos:block/nature/feather"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    3.2,
+    6
+   ],
+   "to": [
+    9,
+    3.2,
+    13
+   ],
+   "rotation": {
+    "angle": 22.5,
+    "axis": "y",
+    "origin": [
+     5.5,
+     3,
+     9.5
+    ]
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

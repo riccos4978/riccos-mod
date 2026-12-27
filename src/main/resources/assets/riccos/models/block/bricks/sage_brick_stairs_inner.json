@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "riccos:block/bricks/sage_bricks",
+    "side": "riccos:block/bricks/sage_bricks",
+    "top": "riccos:block/bricks/sage_bricks"
+  }
+}

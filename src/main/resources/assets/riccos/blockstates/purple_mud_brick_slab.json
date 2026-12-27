@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/fango/purple_mud_brick_slab"
+      "model": "riccos:block/mud/purple_mud_brick_slab"
     },
     "type=double": {
-      "model": "riccos:block/fango/purple_mud_bricks"
+      "model": "riccos:block/mud/purple_mud_bricks"
     },
     "type=top": {
-      "model": "riccos:block/fango/purple_mud_brick_slab_top"
+      "model": "riccos:block/mud/purple_mud_brick_slab_top"
     }
   }
 }

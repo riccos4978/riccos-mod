@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/fango/cream_mud_bricks"
+    "model": "riccos:block/mud/cream_mud_bricks"
   }
 }

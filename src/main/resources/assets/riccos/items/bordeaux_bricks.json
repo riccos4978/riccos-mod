@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/mattoni/bordeaux_bricks"
+    "model": "riccos:block/bricks/bordeaux_bricks"
   }
 }

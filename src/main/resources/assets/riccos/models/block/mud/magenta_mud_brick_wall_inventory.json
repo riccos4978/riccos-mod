@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "riccos:block/mud/magenta_mud_bricks"
+  }
+}

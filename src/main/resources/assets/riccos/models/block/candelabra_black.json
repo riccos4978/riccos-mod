@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/candelabra",
+ "textures": {
+  "c": "minecraft:block/black_candle"
+ }
+}

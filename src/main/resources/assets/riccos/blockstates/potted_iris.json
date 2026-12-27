@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_iris"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_iris"
+   "model": "riccos:block/flowers_vases/white/potted_iris"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_iris"
+   "model": "riccos:block/flowers_vases/orange/potted_iris"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_iris"
+   "model": "riccos:block/flowers_vases/magenta/potted_iris"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_iris"
+   "model": "riccos:block/flowers_vases/light_blue/potted_iris"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_iris"
+   "model": "riccos:block/flowers_vases/yellow/potted_iris"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_iris"
+   "model": "riccos:block/flowers_vases/lime/potted_iris"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_iris"
+   "model": "riccos:block/flowers_vases/pink/potted_iris"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_iris"
+   "model": "riccos:block/flowers_vases/gray/potted_iris"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_iris"
+   "model": "riccos:block/flowers_vases/light_gray/potted_iris"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_iris"
+   "model": "riccos:block/flowers_vases/cyan/potted_iris"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_iris"
+   "model": "riccos:block/flowers_vases/purple/potted_iris"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_iris"
+   "model": "riccos:block/flowers_vases/blue/potted_iris"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_iris"
+   "model": "riccos:block/flowers_vases/brown/potted_iris"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_iris"
+   "model": "riccos:block/flowers_vases/green/potted_iris"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_iris"
+   "model": "riccos:block/flowers_vases/red/potted_iris"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_iris"
+   "model": "riccos:block/flowers_vases/black/potted_iris"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_iris"
+   "model": "riccos:block/flowers_vases/ochre/potted_iris"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_iris"
+   "model": "riccos:block/flowers_vases/sage/potted_iris"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_iris"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_iris"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_iris"
+   "model": "riccos:block/flowers_vases/coral/potted_iris"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_iris"
+   "model": "riccos:block/flowers_vases/lilac/potted_iris"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_iris"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_iris"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_iris"
+   "model": "riccos:block/flowers_vases/forest/potted_iris"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_iris"
+   "model": "riccos:block/flowers_vases/cream/potted_iris"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_iris"
+   "model": "riccos:block/flowers_vases/teal/potted_iris"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_iris"
+   "model": "riccos:block/flowers_vases/mauve/potted_iris"
   }
  }
 }

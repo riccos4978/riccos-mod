@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/cake_slice5",
+ "textures": {
+  "particle": "riccos:block/cakes/strawberries_side",
+  "bottom": "riccos:block/cakes/strawberries_bottom",
+  "top": "riccos:block/cakes/strawberries_top",
+  "side": "riccos:block/cakes/strawberries_side",
+  "inside": "riccos:block/cakes/strawberries_inner"
+ }
+}

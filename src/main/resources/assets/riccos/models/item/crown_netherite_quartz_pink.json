@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "riccos:item/crown_netherite",
+  "layer1": "riccos:item/pink_quartz_gem"
+ }
+}

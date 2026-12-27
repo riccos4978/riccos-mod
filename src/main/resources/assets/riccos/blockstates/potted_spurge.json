@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_spurge"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_spurge"
+   "model": "riccos:block/flowers_vases/white/potted_spurge"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_spurge"
+   "model": "riccos:block/flowers_vases/orange/potted_spurge"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_spurge"
+   "model": "riccos:block/flowers_vases/magenta/potted_spurge"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_spurge"
+   "model": "riccos:block/flowers_vases/light_blue/potted_spurge"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_spurge"
+   "model": "riccos:block/flowers_vases/yellow/potted_spurge"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_spurge"
+   "model": "riccos:block/flowers_vases/lime/potted_spurge"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_spurge"
+   "model": "riccos:block/flowers_vases/pink/potted_spurge"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_spurge"
+   "model": "riccos:block/flowers_vases/gray/potted_spurge"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_spurge"
+   "model": "riccos:block/flowers_vases/light_gray/potted_spurge"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_spurge"
+   "model": "riccos:block/flowers_vases/cyan/potted_spurge"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_spurge"
+   "model": "riccos:block/flowers_vases/purple/potted_spurge"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_spurge"
+   "model": "riccos:block/flowers_vases/blue/potted_spurge"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_spurge"
+   "model": "riccos:block/flowers_vases/brown/potted_spurge"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_spurge"
+   "model": "riccos:block/flowers_vases/green/potted_spurge"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_spurge"
+   "model": "riccos:block/flowers_vases/red/potted_spurge"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_spurge"
+   "model": "riccos:block/flowers_vases/black/potted_spurge"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_spurge"
+   "model": "riccos:block/flowers_vases/ochre/potted_spurge"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_spurge"
+   "model": "riccos:block/flowers_vases/sage/potted_spurge"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_spurge"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_spurge"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_spurge"
+   "model": "riccos:block/flowers_vases/coral/potted_spurge"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_spurge"
+   "model": "riccos:block/flowers_vases/lilac/potted_spurge"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_spurge"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_spurge"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_spurge"
+   "model": "riccos:block/flowers_vases/forest/potted_spurge"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_spurge"
+   "model": "riccos:block/flowers_vases/cream/potted_spurge"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_spurge"
+   "model": "riccos:block/flowers_vases/teal/potted_spurge"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_spurge"
+   "model": "riccos:block/flowers_vases/mauve/potted_spurge"
   }
  }
 }

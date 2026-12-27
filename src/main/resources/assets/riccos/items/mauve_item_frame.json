@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/cornici/mauve_item_frame"
+  "model": "riccos:item/frames/mauve_item_frame"
  }
 }

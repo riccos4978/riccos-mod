@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_mangrove_propagule",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/black",
+  "particle": "riccos:block/flowers_vases/black"
+ }
+}

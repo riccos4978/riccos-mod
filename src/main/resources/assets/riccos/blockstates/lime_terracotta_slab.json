@@ -4,7 +4,7 @@
       "model": "riccos:block/lime_terracotta_slab"
     },
     "type=double": {
-      "model": "riccos:block/doppie/lime_terracotta_slab_double"
+      "model": "riccos:block/double/lime_terracotta_slab_double"
     },
     "type=top": {
       "model": "riccos:block/lime_terracotta_slab_top"

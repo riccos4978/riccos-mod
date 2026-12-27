@@ -1,160 +1,160 @@
 {
  "variants": {
   "colore=1,luminosa=false": {
-   "model": "riccos:block/cornici/white"
+   "model": "riccos:block/frames/white"
   },
   "colore=1,luminosa=true": {
-   "model": "riccos:block/cornici/white_luminosa"
+   "model": "riccos:block/frames/white_glowing"
   },
   "colore=2,luminosa=false": {
-   "model": "riccos:block/cornici/orange"
+   "model": "riccos:block/frames/orange"
   },
   "colore=2,luminosa=true": {
-   "model": "riccos:block/cornici/orange_luminosa"
+   "model": "riccos:block/frames/orange_glowing"
   },
   "colore=3,luminosa=false": {
-   "model": "riccos:block/cornici/magenta"
+   "model": "riccos:block/frames/magenta"
   },
   "colore=3,luminosa=true": {
-   "model": "riccos:block/cornici/magenta_luminosa"
+   "model": "riccos:block/frames/magenta_glowing"
   },
   "colore=4,luminosa=false": {
-   "model": "riccos:block/cornici/light_blue"
+   "model": "riccos:block/frames/light_blue"
   },
   "colore=4,luminosa=true": {
-   "model": "riccos:block/cornici/light_blue_luminosa"
+   "model": "riccos:block/frames/light_blue_glowing"
   },
   "colore=5,luminosa=false": {
-   "model": "riccos:block/cornici/yellow"
+   "model": "riccos:block/frames/yellow"
   },
   "colore=5,luminosa=true": {
-   "model": "riccos:block/cornici/yellow_luminosa"
+   "model": "riccos:block/frames/yellow_glowing"
   },
   "colore=6,luminosa=false": {
-   "model": "riccos:block/cornici/lime"
+   "model": "riccos:block/frames/lime"
   },
   "colore=6,luminosa=true": {
-   "model": "riccos:block/cornici/lime_luminosa"
+   "model": "riccos:block/frames/lime_glowing"
   },
   "colore=7,luminosa=false": {
-   "model": "riccos:block/cornici/pink"
+   "model": "riccos:block/frames/pink"
   },
   "colore=7,luminosa=true": {
-   "model": "riccos:block/cornici/pink_luminosa"
+   "model": "riccos:block/frames/pink_glowing"
   },
   "colore=8,luminosa=false": {
-   "model": "riccos:block/cornici/gray"
+   "model": "riccos:block/frames/gray"
   },
   "colore=8,luminosa=true": {
-   "model": "riccos:block/cornici/gray_luminosa"
+   "model": "riccos:block/frames/gray_glowing"
   },
   "colore=9,luminosa=false": {
-   "model": "riccos:block/cornici/light_gray"
+   "model": "riccos:block/frames/light_gray"
   },
   "colore=9,luminosa=true": {
-   "model": "riccos:block/cornici/light_gray_luminosa"
+   "model": "riccos:block/frames/light_gray_glowing"
   },
   "colore=10,luminosa=false": {
-   "model": "riccos:block/cornici/cyan"
+   "model": "riccos:block/frames/cyan"
   },
   "colore=10,luminosa=true": {
-   "model": "riccos:block/cornici/cyan_luminosa"
+   "model": "riccos:block/frames/cyan_glowing"
   },
   "colore=11,luminosa=false": {
-   "model": "riccos:block/cornici/purple"
+   "model": "riccos:block/frames/purple"
   },
   "colore=11,luminosa=true": {
-   "model": "riccos:block/cornici/purple_luminosa"
+   "model": "riccos:block/frames/purple_glowing"
   },
   "colore=12,luminosa=false": {
-   "model": "riccos:block/cornici/blue"
+   "model": "riccos:block/frames/blue"
   },
   "colore=12,luminosa=true": {
-   "model": "riccos:block/cornici/blue_luminosa"
+   "model": "riccos:block/frames/blue_glowing"
   },
   "colore=13,luminosa=false": {
-   "model": "riccos:block/cornici/brown"
+   "model": "riccos:block/frames/brown"
   },
   "colore=13,luminosa=true": {
-   "model": "riccos:block/cornici/brown_luminosa"
+   "model": "riccos:block/frames/brown_glowing"
   },
   "colore=14,luminosa=false": {
-   "model": "riccos:block/cornici/green"
+   "model": "riccos:block/frames/green"
   },
   "colore=14,luminosa=true": {
-   "model": "riccos:block/cornici/green_luminosa"
+   "model": "riccos:block/frames/green_glowing"
   },
   "colore=15,luminosa=false": {
-   "model": "riccos:block/cornici/red"
+   "model": "riccos:block/frames/red"
   },
   "colore=15,luminosa=true": {
-   "model": "riccos:block/cornici/red_luminosa"
+   "model": "riccos:block/frames/red_glowing"
   },
   "colore=16,luminosa=false": {
-   "model": "riccos:block/cornici/black"
+   "model": "riccos:block/frames/black"
   },
   "colore=16,luminosa=true": {
-   "model": "riccos:block/cornici/black_luminosa"
+   "model": "riccos:block/frames/black_glowing"
   },
   "colore=17,luminosa=false": {
-   "model": "riccos:block/cornici/bordeaux"
+   "model": "riccos:block/frames/bordeaux"
   },
   "colore=17,luminosa=true": {
-   "model": "riccos:block/cornici/bordeaux_luminosa"
+   "model": "riccos:block/frames/bordeaux_glowing"
   },
   "colore=18,luminosa=false": {
-   "model": "riccos:block/cornici/coral"
+   "model": "riccos:block/frames/coral"
   },
   "colore=18,luminosa=true": {
-   "model": "riccos:block/cornici/coral_luminosa"
+   "model": "riccos:block/frames/coral_glowing"
   },
   "colore=19,luminosa=false": {
-   "model": "riccos:block/cornici/sage"
+   "model": "riccos:block/frames/sage"
   },
   "colore=19,luminosa=true": {
-   "model": "riccos:block/cornici/sage_luminosa"
+   "model": "riccos:block/frames/sage_glowing"
   },
   "colore=20,luminosa=false": {
-   "model": "riccos:block/cornici/ochre"
+   "model": "riccos:block/frames/ochre"
   },
   "colore=20,luminosa=true": {
-   "model": "riccos:block/cornici/ochre_luminosa"
+   "model": "riccos:block/frames/ochre_glowing"
   },
   "colore=21,luminosa=false": {
-   "model": "riccos:block/cornici/lilac"
+   "model": "riccos:block/frames/lilac"
   },
   "colore=21,luminosa=true": {
-   "model": "riccos:block/cornici/lilac_luminosa"
+   "model": "riccos:block/frames/lilac_glowing"
   },
   "colore=22,luminosa=false": {
-   "model": "riccos:block/cornici/aquamarine"
+   "model": "riccos:block/frames/aquamarine"
   },
   "colore=22,luminosa=true": {
-   "model": "riccos:block/cornici/aquamarine_luminosa"
+   "model": "riccos:block/frames/aquamarine_glowing"
   },
   "colore=23,luminosa=false": {
-   "model": "riccos:block/cornici/forest"
+   "model": "riccos:block/frames/forest"
   },
   "colore=23,luminosa=true": {
-   "model": "riccos:block/cornici/forest_luminosa"
+   "model": "riccos:block/frames/forest_glowing"
   },
   "colore=24,luminosa=false": {
-   "model": "riccos:block/cornici/cream"
+   "model": "riccos:block/frames/cream"
   },
   "colore=24,luminosa=true": {
-   "model": "riccos:block/cornici/cream_luminosa"
+   "model": "riccos:block/frames/cream_glowing"
   },
   "colore=25,luminosa=false": {
-   "model": "riccos:block/cornici/teal"
+   "model": "riccos:block/frames/teal"
   },
   "colore=25,luminosa=true": {
-   "model": "riccos:block/cornici/teal_luminosa"
+   "model": "riccos:block/frames/teal_glowing"
   },
   "colore=26,luminosa=false": {
-   "model": "riccos:block/cornici/mauve"
+   "model": "riccos:block/frames/mauve"
   },
   "colore=26,luminosa=true": {
-   "model": "riccos:block/cornici/mauve_luminosa"
+   "model": "riccos:block/frames/mauve_glowing"
   }
  }
 }

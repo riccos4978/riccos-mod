@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/chandelier_template",
+ "textures": {
+  "c": "minecraft:block/gray_candle"
+ }
+}

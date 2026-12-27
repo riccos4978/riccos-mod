@@ -7,7 +7,7 @@
       "model": "minecraft:block/blackstone_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/blackstone_slab_double"
+      "model": "riccos:block/double/blackstone_slab_double"
     }
   }
 }

@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/template_lantern_wall",
+ "textures": {
+  "lantern": "minecraft:block/soul_lantern"
+ }
+}

@@ -7,7 +7,7 @@
       "model": "minecraft:block/cinnabar_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/cinnabar_slab_double"
+      "model": "riccos:block/double/cinnabar_slab_double"
     }
   }
 }

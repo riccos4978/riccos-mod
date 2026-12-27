@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:greenbark_planks",
+ "result": {
+  "id": "riccos:greenbark_fence",
+  "count": 1
+ }
+}

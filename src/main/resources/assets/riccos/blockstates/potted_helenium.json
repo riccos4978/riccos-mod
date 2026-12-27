@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_helenium"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_helenium"
+   "model": "riccos:block/flowers_vases/white/potted_helenium"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_helenium"
+   "model": "riccos:block/flowers_vases/orange/potted_helenium"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_helenium"
+   "model": "riccos:block/flowers_vases/magenta/potted_helenium"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_helenium"
+   "model": "riccos:block/flowers_vases/light_blue/potted_helenium"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_helenium"
+   "model": "riccos:block/flowers_vases/yellow/potted_helenium"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_helenium"
+   "model": "riccos:block/flowers_vases/lime/potted_helenium"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_helenium"
+   "model": "riccos:block/flowers_vases/pink/potted_helenium"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_helenium"
+   "model": "riccos:block/flowers_vases/gray/potted_helenium"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_helenium"
+   "model": "riccos:block/flowers_vases/light_gray/potted_helenium"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_helenium"
+   "model": "riccos:block/flowers_vases/cyan/potted_helenium"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_helenium"
+   "model": "riccos:block/flowers_vases/purple/potted_helenium"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_helenium"
+   "model": "riccos:block/flowers_vases/blue/potted_helenium"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_helenium"
+   "model": "riccos:block/flowers_vases/brown/potted_helenium"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_helenium"
+   "model": "riccos:block/flowers_vases/green/potted_helenium"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_helenium"
+   "model": "riccos:block/flowers_vases/red/potted_helenium"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_helenium"
+   "model": "riccos:block/flowers_vases/black/potted_helenium"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_helenium"
+   "model": "riccos:block/flowers_vases/ochre/potted_helenium"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_helenium"
+   "model": "riccos:block/flowers_vases/sage/potted_helenium"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_helenium"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_helenium"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_helenium"
+   "model": "riccos:block/flowers_vases/coral/potted_helenium"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_helenium"
+   "model": "riccos:block/flowers_vases/lilac/potted_helenium"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_helenium"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_helenium"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_helenium"
+   "model": "riccos:block/flowers_vases/forest/potted_helenium"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_helenium"
+   "model": "riccos:block/flowers_vases/cream/potted_helenium"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_helenium"
+   "model": "riccos:block/flowers_vases/teal/potted_helenium"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_helenium"
+   "model": "riccos:block/flowers_vases/mauve/potted_helenium"
   }
  }
 }

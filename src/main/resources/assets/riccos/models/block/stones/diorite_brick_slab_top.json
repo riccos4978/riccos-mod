@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/stones/diorite_bricks",
+    "side": "riccos:block/stones/diorite_bricks",
+    "top": "riccos:block/stones/diorite_bricks"
+  }
+}

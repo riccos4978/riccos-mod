@@ -7,7 +7,7 @@
       "model": "minecraft:block/cobbled_deepslate_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/cobbled_deepslate_slab_double"
+      "model": "riccos:block/double/cobbled_deepslate_slab_double"
     }
   }
 }

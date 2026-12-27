@@ -1,0 +1,8 @@
+{
+ "parent": "riccos:block/template_bricks_cube",
+ "textures": {
+  "side": "riccos:block/stones/ferruginous_mud_bricks",
+  "top": "riccos:block/stones/ferruginous_mud_bricks",
+  "bottom": "riccos:block/stones/ferruginous_mud_bricks"
+ }
+}

@@ -7,7 +7,7 @@
       "model": "minecraft:block/purpur_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/purpur_slab_double"
+      "model": "riccos:block/double/purpur_slab_double"
     }
   }
 }

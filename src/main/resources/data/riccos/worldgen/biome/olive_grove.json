@@ -138,7 +138,7 @@
   ],
   [
    "minecraft:amethyst_geode",
-   "riccos:uliveto_massi"
+   "riccos:boulders_olive_grove"
   ],
   [
    "minecraft:monster_room",
@@ -183,15 +183,15 @@
   [
    "minecraft:glow_lichen",
    "minecraft:patch_tall_grass",
-   "riccos:uliveto_terra",
-   "riccos:uliveto_alberi",
+   "riccos:dirt_olive_grove",
+   "riccos:trees_olive_grove",
    "minecraft:flower_warm",
    "minecraft:patch_grass_savanna",
    "minecraft:brown_mushroom_normal",
    "minecraft:patch_sugar_cane",
    "minecraft:patch_firefly_bush_near_water",
-   "riccos:cisti_uliveto",
-   "riccos:tronchi_caduti_olive"
+   "riccos:olive_grove_rockroses",
+   "riccos:logs_fallen_olive"
   ],
   [
    "minecraft:freeze_top_layer"

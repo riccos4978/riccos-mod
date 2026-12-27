@@ -1,63 +1,63 @@
 {
  "variants": {
   "facing=north,terra=0": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_vuoto"
+   "model": "riccos:block/vases2/vase_farming_cyan_empty"
   },
   "facing=north,terra=1": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_terra"
+   "model": "riccos:block/vases2/vase_farming_cyan_dirt"
   },
   "facing=north,terra=2": {
-   "model": "riccos:block/vasi2/vaso_agricolo_aquamarine"
+   "model": "riccos:block/vases2/vase_farming_aquamarine"
   },
   "facing=east,terra=0": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_vuoto",
+   "model": "riccos:block/vases2/vase_farming_cyan_empty",
    "y": 90
   },
   "facing=east,terra=1": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_terra",
+   "model": "riccos:block/vases2/vase_farming_cyan_dirt",
    "y": 90
   },
   "facing=east,terra=2": {
-   "model": "riccos:block/vasi2/vaso_agricolo_aquamarine",
+   "model": "riccos:block/vases2/vase_farming_aquamarine",
    "y": 90
   },
   "facing=south,terra=0": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_vuoto",
+   "model": "riccos:block/vases2/vase_farming_cyan_empty",
    "y": 180
   },
   "facing=south,terra=1": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_terra",
+   "model": "riccos:block/vases2/vase_farming_cyan_dirt",
    "y": 180
   },
   "facing=south,terra=2": {
-   "model": "riccos:block/vasi2/vaso_agricolo_aquamarine",
+   "model": "riccos:block/vases2/vase_farming_aquamarine",
    "y": 180
   },
   "facing=west,terra=0": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_vuoto",
+   "model": "riccos:block/vases2/vase_farming_cyan_empty",
    "y": 270
   },
   "facing=west,terra=1": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_terra",
+   "model": "riccos:block/vases2/vase_farming_cyan_dirt",
    "y": 270
   },
   "facing=west,terra=2": {
-   "model": "riccos:block/vasi2/vaso_agricolo_aquamarine",
+   "model": "riccos:block/vases2/vase_farming_aquamarine",
    "y": 270
   },
   "facing=north,terra=3": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_acqua"
+   "model": "riccos:block/vases2/vase_farming_cyan_water"
   },
   "facing=east,terra=3": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_acqua",
+   "model": "riccos:block/vases2/vase_farming_cyan_water",
    "y": 90
   },
   "facing=south,terra=3": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_acqua",
+   "model": "riccos:block/vases2/vase_farming_cyan_water",
    "y": 180
   },
   "facing=west,terra=3": {
-   "model": "riccos:block/vasi2/vaso_agricolo_cyan_acqua",
+   "model": "riccos:block/vases2/vase_farming_cyan_water",
    "y": 270
   }
  }

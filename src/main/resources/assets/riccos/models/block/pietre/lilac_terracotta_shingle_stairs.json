@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "riccos:block/pietre/lilac_terracotta_shingle",
-    "side": "riccos:block/pietre/lilac_terracotta_shingle",
-    "top": "riccos:block/pietre/lilac_terracotta_shingle"
-  }
-}

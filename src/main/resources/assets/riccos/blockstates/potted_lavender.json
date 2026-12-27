@@ -1,85 +1,85 @@
 {
  "variants": {
   "colore=0": {
-   "model": "riccos:block/potted_lavanda"
+   "model": "riccos:block/lavender_potted"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_lavanda"
+   "model": "riccos:block/flowers_vases/white/lavender_potted"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_lavanda"
+   "model": "riccos:block/flowers_vases/orange/lavender_potted"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_lavanda"
+   "model": "riccos:block/flowers_vases/magenta/lavender_potted"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_lavanda"
+   "model": "riccos:block/flowers_vases/light_blue/lavender_potted"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_lavanda"
+   "model": "riccos:block/flowers_vases/yellow/lavender_potted"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_lavanda"
+   "model": "riccos:block/flowers_vases/lime/lavender_potted"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_lavanda"
+   "model": "riccos:block/flowers_vases/pink/lavender_potted"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_lavanda"
+   "model": "riccos:block/flowers_vases/gray/lavender_potted"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_lavanda"
+   "model": "riccos:block/flowers_vases/light_gray/lavender_potted"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_lavanda"
+   "model": "riccos:block/flowers_vases/cyan/lavender_potted"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_lavanda"
+   "model": "riccos:block/flowers_vases/purple/lavender_potted"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_lavanda"
+   "model": "riccos:block/flowers_vases/blue/lavender_potted"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_lavanda"
+   "model": "riccos:block/flowers_vases/brown/lavender_potted"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_lavanda"
+   "model": "riccos:block/flowers_vases/green/lavender_potted"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_lavanda"
+   "model": "riccos:block/flowers_vases/red/lavender_potted"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_lavanda"
+   "model": "riccos:block/flowers_vases/black/lavender_potted"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_lavanda"
+   "model": "riccos:block/flowers_vases/ochre/lavender_potted"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_lavanda"
+   "model": "riccos:block/flowers_vases/sage/lavender_potted"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_lavanda"
+   "model": "riccos:block/flowers_vases/bordeaux/lavender_potted"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_lavanda"
+   "model": "riccos:block/flowers_vases/coral/lavender_potted"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_lavanda"
+   "model": "riccos:block/flowers_vases/lilac/lavender_potted"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_lavanda"
+   "model": "riccos:block/flowers_vases/aquamarine/lavender_potted"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_lavanda"
+   "model": "riccos:block/flowers_vases/forest/lavender_potted"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_lavanda"
+   "model": "riccos:block/flowers_vases/cream/lavender_potted"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_lavanda"
+   "model": "riccos:block/flowers_vases/teal/lavender_potted"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_lavanda"
+   "model": "riccos:block/flowers_vases/mauve/lavender_potted"
   }
  }
 }

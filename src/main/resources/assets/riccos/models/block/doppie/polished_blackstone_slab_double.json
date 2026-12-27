@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "riccos:block/doppie/polished_blackstone_slab_side",
-    "top": "minecraft:block/polished_blackstone",
-    "bottom": "minecraft:block/polished_blackstone"
-  }
-}

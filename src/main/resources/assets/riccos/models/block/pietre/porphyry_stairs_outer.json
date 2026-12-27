@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "riccos:block/pietre/porphyry",
-    "side": "riccos:block/pietre/porphyry",
-    "top": "riccos:block/pietre/porphyry"
-  }
-}

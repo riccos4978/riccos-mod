@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "riccos:block/cespuglio_mirtilli_stage2"
- }
-}

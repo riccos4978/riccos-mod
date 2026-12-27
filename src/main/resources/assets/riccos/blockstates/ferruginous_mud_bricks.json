@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/ferruginous_mud_bricks"
+      "model": "riccos:block/stones/ferruginous_mud_bricks"
     }
   }
 }

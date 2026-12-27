@@ -1,25 +1,25 @@
 {
  "variants": {
   "bites=0": {
-   "model": "riccos:block/torta_bacche_luminose"
+   "model": "riccos:block/glow_berries_cake"
   },
   "bites=1": {
-   "model": "riccos:block/torta_bacche_luminose_slice1"
+   "model": "riccos:block/slice1_glow_berries_cake"
   },
   "bites=2": {
-   "model": "riccos:block/torta_bacche_luminose_slice2"
+   "model": "riccos:block/slice2_glow_berries_cake"
   },
   "bites=3": {
-   "model": "riccos:block/torta_bacche_luminose_slice3"
+   "model": "riccos:block/slice3_glow_berries_cake"
   },
   "bites=4": {
-   "model": "riccos:block/torta_bacche_luminose_slice4"
+   "model": "riccos:block/slice4_glow_berries_cake"
   },
   "bites=5": {
-   "model": "riccos:block/torta_bacche_luminose_slice5"
+   "model": "riccos:block/slice5_glow_berries_cake"
   },
   "bites=6": {
-   "model": "riccos:block/torta_bacche_luminose_slice6"
+   "model": "riccos:block/slice6_glow_berries_cake"
   }
  }
 }

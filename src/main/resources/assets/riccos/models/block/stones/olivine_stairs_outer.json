@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "riccos:block/stones/olivine",
+    "side": "riccos:block/stones/olivine",
+    "top": "riccos:block/stones/olivine"
+  }
+}

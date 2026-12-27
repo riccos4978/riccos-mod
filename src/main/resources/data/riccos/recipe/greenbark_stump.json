@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "stump",
+ "ingredients": [
+  "#riccos:greenbark_logs",
+  "#riccos:greenbark_logs",
+  "#riccos:greenbark_logs"
+ ],
+ "result": {
+  "id": "riccos:greenbark_stump",
+  "count": 4
+ }
+}

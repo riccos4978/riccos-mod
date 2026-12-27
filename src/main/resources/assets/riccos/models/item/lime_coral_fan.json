@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "riccos:block/natura/lime_coral_fan"
+    "layer0": "riccos:block/nature/lime_coral_fan"
   }
 }

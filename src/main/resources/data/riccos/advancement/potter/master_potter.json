@@ -1,0 +1,33 @@
+{
+ "parent": "riccos:potter/root",
+ "criteria": {
+  "scambio": {
+   "trigger": "minecraft:villager_trade",
+   "conditions": {
+    "item": {
+     "items": [
+      "riccos:crown_pottery_sherd",
+      "riccos:emerald_pottery_sherd"
+     ]
+    }
+   }
+  }
+ },
+ "display": {
+  "title": {
+   "translate": "advancements.riccos.vasaio.vasaio_maestro.title"
+  },
+  "description": {
+   "translate": "advancements.riccos.vasaio.vasaio_maestro.description"
+  },
+  "icon": {
+   "id": "riccos:emerald_pottery_sherd"
+  },
+  "frame": "goal"
+ },
+ "requirements": [
+  [
+   "scambio"
+  ]
+ ]
+}

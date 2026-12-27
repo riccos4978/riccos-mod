@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/orientable",
- "textures": {
-  "front": "riccos:block/fd/palo_verde_cabinet_front",
-  "side": "riccos:block/fd/palo_verde_cabinet_side",
-  "top": "riccos:block/fd/palo_verde_cabinet_top"
- }
-}

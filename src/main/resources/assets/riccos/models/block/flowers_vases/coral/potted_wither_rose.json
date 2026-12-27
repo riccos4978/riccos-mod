@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_wither_rose",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/coral",
+  "particle": "riccos:block/flowers_vases/coral"
+ }
+}

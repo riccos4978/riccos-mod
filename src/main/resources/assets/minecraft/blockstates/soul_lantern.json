@@ -7,18 +7,18 @@
    "model": "minecraft:block/soul_lantern_hanging"
   },
   "muro=true,facing=north": {
-   "model": "riccos:block/lanterna_muro_soul_lantern"
+   "model": "riccos:block/lantern_wall_soul_lantern"
   },
   "muro=true,facing=east": {
-   "model": "riccos:block/lanterna_muro_soul_lantern",
+   "model": "riccos:block/lantern_wall_soul_lantern",
    "y": 90
   },
   "muro=true,facing=south": {
-   "model": "riccos:block/lanterna_muro_soul_lantern",
+   "model": "riccos:block/lantern_wall_soul_lantern",
    "y": 180
   },
   "muro=true,facing=west": {
-   "model": "riccos:block/lanterna_muro_soul_lantern",
+   "model": "riccos:block/lantern_wall_soul_lantern",
    "y": 270
   }
  }

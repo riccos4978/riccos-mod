@@ -1,0 +1,74 @@
+{
+ "feature": "riccos:wild_rice_old",
+ "placement": [
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 16
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:count",
+   "count": 12
+  },
+  {
+   "type": "minecraft:offset",
+   "x": {
+    "type": "minecraft:trapezoid",
+    "max": 5,
+    "min": -5,
+    "plateau": 0
+   },
+   "y": {
+    "type": "minecraft:trapezoid",
+    "max": 0,
+    "min": -2,
+    "plateau": 0
+   },
+   "z": {
+    "type": "minecraft:trapezoid",
+    "max": 5,
+    "min": -5,
+    "plateau": 0
+   }
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:all_of",
+    "predicates": [
+     {
+      "type": "minecraft:matching_fluids",
+      "fluids": "minecraft:water"
+     },
+     {
+      "type": "minecraft:matching_block_tag",
+      "tag": "minecraft:air",
+      "offset": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "type": "minecraft:matching_block_tag",
+      "tag": "minecraft:substrate_overworld",
+      "offset": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_azalea_bush",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/lilac",
+  "particle": "riccos:block/flowers_vases/lilac"
+ }
+}

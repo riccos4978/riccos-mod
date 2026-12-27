@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/zucca_ripiena"
+  "model": "riccos:item/filled_pumpkin"
  }
 }

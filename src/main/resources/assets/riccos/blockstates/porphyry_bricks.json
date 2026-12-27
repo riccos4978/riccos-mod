@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/porphyry_bricks"
+      "model": "riccos:block/stones/porphyry_bricks"
     }
   }
 }

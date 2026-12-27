@@ -6,7 +6,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m101"
+    "model": "riccos:block/m101_pumpkin_jam"
    }
   },
   {
@@ -15,7 +15,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m102"
+    "model": "riccos:block/m102_pumpkin_jam"
    }
   },
   {
@@ -24,7 +24,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m103"
+    "model": "riccos:block/m103_pumpkin_jam"
    }
   },
   {
@@ -33,7 +33,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m104"
+    "model": "riccos:block/m104_pumpkin_jam"
    }
   },
   {
@@ -42,7 +42,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m201"
+    "model": "riccos:block/m201_pumpkin_jam"
    }
   },
   {
@@ -51,7 +51,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m202"
+    "model": "riccos:block/m202_pumpkin_jam"
    }
   },
   {
@@ -60,7 +60,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m203"
+    "model": "riccos:block/m203_pumpkin_jam"
    }
   },
   {
@@ -69,7 +69,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m204"
+    "model": "riccos:block/m204_pumpkin_jam"
    }
   },
   {
@@ -78,7 +78,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m211"
+    "model": "riccos:block/m211_pumpkin_jam"
    }
   },
   {
@@ -87,7 +87,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m212"
+    "model": "riccos:block/m212_pumpkin_jam"
    }
   },
   {
@@ -96,7 +96,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m213"
+    "model": "riccos:block/m213_pumpkin_jam"
    }
   },
   {
@@ -105,7 +105,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m214"
+    "model": "riccos:block/m214_pumpkin_jam"
    }
   },
   {
@@ -114,7 +114,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m301"
+    "model": "riccos:block/m301_pumpkin_jam"
    }
   },
   {
@@ -123,7 +123,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m302"
+    "model": "riccos:block/m302_pumpkin_jam"
    }
   },
   {
@@ -132,7 +132,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m303"
+    "model": "riccos:block/m303_pumpkin_jam"
    }
   },
   {
@@ -141,7 +141,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m304"
+    "model": "riccos:block/m304_pumpkin_jam"
    }
   },
   {
@@ -150,7 +150,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m311"
+    "model": "riccos:block/m311_pumpkin_jam"
    }
   },
   {
@@ -159,7 +159,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m312"
+    "model": "riccos:block/m312_pumpkin_jam"
    }
   },
   {
@@ -168,7 +168,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m313"
+    "model": "riccos:block/m313_pumpkin_jam"
    }
   },
   {
@@ -177,7 +177,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m314"
+    "model": "riccos:block/m314_pumpkin_jam"
    }
   },
   {
@@ -186,7 +186,7 @@
     "m3": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m321"
+    "model": "riccos:block/m321_pumpkin_jam"
    }
   },
   {
@@ -195,7 +195,7 @@
     "m3": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m322"
+    "model": "riccos:block/m322_pumpkin_jam"
    }
   },
   {
@@ -204,7 +204,7 @@
     "m3": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m323"
+    "model": "riccos:block/m323_pumpkin_jam"
    }
   },
   {
@@ -213,7 +213,7 @@
     "m3": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_zucca_m324"
+    "model": "riccos:block/m324_pumpkin_jam"
    }
   }
  ]

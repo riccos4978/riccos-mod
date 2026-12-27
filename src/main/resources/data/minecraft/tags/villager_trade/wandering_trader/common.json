@@ -1,16 +1,16 @@
 {
  "replace": false,
  "values": [
-  "riccos:mercante/camomilla",
-  "riccos:mercante/sale",
-  "riccos:mercante/mirtilli",
-  "riccos:mercante/lucciole",
-  "riccos:wandering_trader/emerald_fiore_secco_camomilla",
-  "riccos:wandering_trader/emerald_fiore_secco_margherita",
-  "riccos:wandering_trader/emerald_fiore_secco_fiordaliso",
-  "riccos:wandering_trader/emerald_fiore_secco_papavero",
-  "riccos:wandering_trader/emerald_fiore_secco_allium",
-  "riccos:wandering_trader/emerald_fiore_secco_dente_di_leone",
+  "riccos:trader/chamomile",
+  "riccos:trader/salt",
+  "riccos:trader/blueberries",
+  "riccos:trader/fireflies",
+  "riccos:wandering_trader/emerald_flower_dried_chamomile",
+  "riccos:wandering_trader/emerald_flower_dried_daisy",
+  "riccos:wandering_trader/emerald_flower_dried_cornflower",
+  "riccos:wandering_trader/emerald_flower_dried_poppy",
+  "riccos:wandering_trader/emerald_flower_dried_allium",
+  "riccos:wandering_trader/emerald_flower_dried_dandelion",
   "riccos:wandering_trader/emerald_aloe",
   "riccos:wandering_trader/emerald_crocus",
   "riccos:wandering_trader/emerald_foxglove",
@@ -52,7 +52,7 @@
   "riccos:wandering_trader/emerald_jacaranda_sapling",
   "riccos:wandering_trader/emerald_olive_sapling",
   "riccos:wandering_trader/emerald_palm_sapling",
-  "riccos:wandering_trader/emerald_palo_verde_sapling",
+  "riccos:wandering_trader/emerald_greenbark_sapling",
   "riccos:wandering_trader/emerald_willow_sapling"
  ]
 }

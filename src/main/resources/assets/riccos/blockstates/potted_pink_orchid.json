@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_pink_orchid"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/white/potted_pink_orchid"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/orange/potted_pink_orchid"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/magenta/potted_pink_orchid"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/light_blue/potted_pink_orchid"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/yellow/potted_pink_orchid"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/lime/potted_pink_orchid"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/pink/potted_pink_orchid"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/gray/potted_pink_orchid"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/light_gray/potted_pink_orchid"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/cyan/potted_pink_orchid"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/purple/potted_pink_orchid"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/blue/potted_pink_orchid"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/brown/potted_pink_orchid"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/green/potted_pink_orchid"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/red/potted_pink_orchid"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/black/potted_pink_orchid"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/ochre/potted_pink_orchid"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/sage/potted_pink_orchid"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_pink_orchid"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/coral/potted_pink_orchid"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/lilac/potted_pink_orchid"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_pink_orchid"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/forest/potted_pink_orchid"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/cream/potted_pink_orchid"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/teal/potted_pink_orchid"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_pink_orchid"
+   "model": "riccos:block/flowers_vases/mauve/potted_pink_orchid"
   }
  }
 }

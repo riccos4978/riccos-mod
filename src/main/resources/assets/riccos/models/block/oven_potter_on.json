@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "riccos:block/oven_potter_front_on",
+  "side": "riccos:block/oven_potter_side",
+  "top": "riccos:block/oven_potter_top_on",
+  "bottom": "riccos:block/oven_potter_bottom"
+ }
+}

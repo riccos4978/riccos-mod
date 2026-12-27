@@ -4,7 +4,7 @@
       "model": "riccos:block/teal_terracotta_slab"
     },
     "type=double": {
-      "model": "riccos:block/doppie/teal_terracotta_slab_double"
+      "model": "riccos:block/double/teal_terracotta_slab_double"
     },
     "type=top": {
       "model": "riccos:block/teal_terracotta_slab_top"

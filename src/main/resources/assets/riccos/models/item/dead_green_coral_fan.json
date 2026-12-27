@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "riccos:block/natura/dead_green_coral_fan"
+    "layer0": "riccos:block/nature/dead_green_coral_fan"
   }
 }

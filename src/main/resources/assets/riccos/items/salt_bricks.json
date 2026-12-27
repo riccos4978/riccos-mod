@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/pietre/salt_bricks"
+    "model": "riccos:block/stones/salt_bricks"
   }
 }

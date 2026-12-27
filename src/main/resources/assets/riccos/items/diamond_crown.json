@@ -8,69 +8,69 @@
     "when": "smeraldo",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_smeraldo"
+     "model": "riccos:item/emerald_diamond_crown"
     }
    },
    {
     "when": "diamante",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_diamante"
+     "model": "riccos:item/diamond_diamond_crown"
     }
    },
    {
     "when": "lapislazzuli",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_lapislazzuli"
+     "model": "riccos:item/lapis_diamond_crown"
     }
    },
    {
     "when": "ametista",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_ametista"
+     "model": "riccos:item/amethyst_diamond_crown"
     }
    },
    {
     "when": "quarzo",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_quarzo"
+     "model": "riccos:item/quartz_diamond_crown"
     }
    },
    {
     "when": "rubino",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_rubino"
+     "model": "riccos:item/ruby_diamond_crown"
     }
    },
    {
     "when": "citrino",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_citrino"
+     "model": "riccos:item/citrine_diamond_crown"
     }
    },
    {
     "when": "zaffiro",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_zaffiro"
+     "model": "riccos:item/sapphire_diamond_crown"
     }
    },
    {
     "when": "quarzo_rosa",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_diamante_quarzo_rosa"
+     "model": "riccos:item/pink_quartz_diamond_crown"
     }
    }
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "riccos:item/corona_diamante"
+   "model": "riccos:item/diamond_crown"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/funghi/colombina"
+  "layer0": "riccos:block/mushrooms/russula"
  }
 }

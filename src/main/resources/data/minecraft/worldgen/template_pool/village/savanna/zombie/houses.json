@@ -3,8 +3,8 @@
   {
    "element": {
     "element_type": "minecraft:single_pool_element",
-    "location": "riccos:village/savanna/houses/vasaio_savana",
-    "processors": "riccos:vasaio_zombie_savanna",
+    "location": "riccos:village/savanna/houses/savanna_potter",
+    "processors": "riccos:potter_zombie_savanna",
     "projection": "rigid"
    },
    "weight": 15

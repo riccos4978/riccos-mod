@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/potted_cherry_sapling",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/teal",
+  "particle": "riccos:block/flowers_vases/teal"
+ }
+}

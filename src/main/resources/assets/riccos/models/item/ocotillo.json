@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/ocotillo_sopra"
+  "layer0": "riccos:block/ocotillo_top"
  }
 }

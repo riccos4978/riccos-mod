@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "riccos:block/natura/dead_lime_coral_block"
-  }
-}

@@ -3,8 +3,8 @@
  "values": [
   "minecraft:farmer/2/pumpkin_emerald",
   "minecraft:farmer/2/emerald_apple",
-  "riccos:farmer/2/emerald_crostata_bacche",
-  "riccos:farmer/2/emerald_crostata_mirtilli",
-  "riccos:farmer/2/emerald_crostata_zucca"
+  "riccos:farmer/2/emerald_tart_berries",
+  "riccos:farmer/2/emerald_tart_blueberries",
+  "riccos:farmer/2/emerald_tart_pumpkin"
  ]
 }

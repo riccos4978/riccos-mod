@@ -6,7 +6,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m101"
+    "model": "riccos:block/m101_berries_jam"
    }
   },
   {
@@ -15,7 +15,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m102"
+    "model": "riccos:block/m102_berries_jam"
    }
   },
   {
@@ -24,7 +24,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m103"
+    "model": "riccos:block/m103_berries_jam"
    }
   },
   {
@@ -33,7 +33,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m104"
+    "model": "riccos:block/m104_berries_jam"
    }
   },
   {
@@ -42,7 +42,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m201"
+    "model": "riccos:block/m201_berries_jam"
    }
   },
   {
@@ -51,7 +51,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m202"
+    "model": "riccos:block/m202_berries_jam"
    }
   },
   {
@@ -60,7 +60,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m203"
+    "model": "riccos:block/m203_berries_jam"
    }
   },
   {
@@ -69,7 +69,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m204"
+    "model": "riccos:block/m204_berries_jam"
    }
   },
   {
@@ -78,7 +78,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m211"
+    "model": "riccos:block/m211_berries_jam"
    }
   },
   {
@@ -87,7 +87,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m212"
+    "model": "riccos:block/m212_berries_jam"
    }
   },
   {
@@ -96,7 +96,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m213"
+    "model": "riccos:block/m213_berries_jam"
    }
   },
   {
@@ -105,7 +105,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m214"
+    "model": "riccos:block/m214_berries_jam"
    }
   },
   {
@@ -114,7 +114,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m301"
+    "model": "riccos:block/m301_berries_jam"
    }
   },
   {
@@ -123,7 +123,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m302"
+    "model": "riccos:block/m302_berries_jam"
    }
   },
   {
@@ -132,7 +132,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m303"
+    "model": "riccos:block/m303_berries_jam"
    }
   },
   {
@@ -141,7 +141,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m304"
+    "model": "riccos:block/m304_berries_jam"
    }
   },
   {
@@ -150,7 +150,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m311"
+    "model": "riccos:block/m311_berries_jam"
    }
   },
   {
@@ -159,7 +159,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m312"
+    "model": "riccos:block/m312_berries_jam"
    }
   },
   {
@@ -168,7 +168,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m313"
+    "model": "riccos:block/m313_berries_jam"
    }
   },
   {
@@ -177,7 +177,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m314"
+    "model": "riccos:block/m314_berries_jam"
    }
   },
   {
@@ -186,7 +186,7 @@
     "m3": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m321"
+    "model": "riccos:block/m321_berries_jam"
    }
   },
   {
@@ -195,7 +195,7 @@
     "m3": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m322"
+    "model": "riccos:block/m322_berries_jam"
    }
   },
   {
@@ -204,7 +204,7 @@
     "m3": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m323"
+    "model": "riccos:block/m323_berries_jam"
    }
   },
   {
@@ -213,7 +213,7 @@
     "m3": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_bacche_m324"
+    "model": "riccos:block/m324_berries_jam"
    }
   }
  ]

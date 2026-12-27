@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "riccos:block/greenbark_sapling"
+ }
+}

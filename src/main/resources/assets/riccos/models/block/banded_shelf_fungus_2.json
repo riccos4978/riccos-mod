@@ -1,8 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "t": "riccos:block/funghi/m_coda_tacchino",
-  "particle": "riccos:block/funghi/m_coda_tacchino"
+  "t": "riccos:block/mushrooms/m_tail_turkey",
+  "particle": "riccos:block/mushrooms/m_tail_turkey"
  },
  "elements": [
   {

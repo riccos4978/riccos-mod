@@ -1,6 +1,0 @@
-{
- "parent": "riccos:block/vasi2/template_fioriera",
- "textures": {
-  "t": "minecraft:block/black_terracotta"
- }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "riccos:block/mattoni/magenta_bricks",
-    "side": "riccos:block/mattoni/magenta_bricks",
-    "top": "riccos:block/mattoni/magenta_bricks"
-  }
-}

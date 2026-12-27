@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/bottiglia_allungata"
+  "model": "riccos:item/long_bottle"
  }
 }

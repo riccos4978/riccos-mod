@@ -1,33 +1,33 @@
 {
  "variants": {
   "facing=north,lit=false": {
-   "model": "riccos:block/fornello"
+   "model": "riccos:block/stove"
   },
   "facing=north,lit=true": {
-   "model": "riccos:block/fornello_acceso"
+   "model": "riccos:block/lit_stove"
   },
   "facing=east,lit=false": {
-   "model": "riccos:block/fornello",
+   "model": "riccos:block/stove",
    "y": 90
   },
   "facing=east,lit=true": {
-   "model": "riccos:block/fornello_acceso",
+   "model": "riccos:block/lit_stove",
    "y": 90
   },
   "facing=south,lit=false": {
-   "model": "riccos:block/fornello",
+   "model": "riccos:block/stove",
    "y": 180
   },
   "facing=south,lit=true": {
-   "model": "riccos:block/fornello_acceso",
+   "model": "riccos:block/lit_stove",
    "y": 180
   },
   "facing=west,lit=false": {
-   "model": "riccos:block/fornello",
+   "model": "riccos:block/stove",
    "y": 270
   },
   "facing=west,lit=true": {
-   "model": "riccos:block/fornello_acceso",
+   "model": "riccos:block/lit_stove",
    "y": 270
   }
  }

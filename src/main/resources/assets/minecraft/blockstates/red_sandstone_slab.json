@@ -7,7 +7,7 @@
       "model": "minecraft:block/red_sandstone_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/red_sandstone_slab_double"
+      "model": "riccos:block/double/red_sandstone_slab_double"
     }
   }
 }

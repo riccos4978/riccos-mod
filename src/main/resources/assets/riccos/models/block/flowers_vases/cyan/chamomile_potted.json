@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/chamomile_potted",
+ "textures": {
+  "flowerpot": "riccos:block/flowers_vases/cyan",
+  "particle": "riccos:block/flowers_vases/cyan"
+ }
+}

@@ -8,69 +8,69 @@
     "when": "smeraldo",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_smeraldo"
+     "model": "riccos:item/crown_netherite_emerald"
     }
    },
    {
     "when": "diamante",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_diamante"
+     "model": "riccos:item/crown_netherite_diamond"
     }
    },
    {
     "when": "lapislazzuli",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_lapislazzuli"
+     "model": "riccos:item/crown_netherite_lapis"
     }
    },
    {
     "when": "ametista",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_ametista"
+     "model": "riccos:item/crown_netherite_amethyst"
     }
    },
    {
     "when": "quarzo",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_quarzo"
+     "model": "riccos:item/crown_netherite_quartz"
     }
    },
    {
     "when": "rubino",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_rubino"
+     "model": "riccos:item/crown_netherite_ruby"
     }
    },
    {
     "when": "citrino",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_citrino"
+     "model": "riccos:item/crown_netherite_citrine"
     }
    },
    {
     "when": "zaffiro",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_zaffiro"
+     "model": "riccos:item/crown_netherite_sapphire"
     }
    },
    {
     "when": "quarzo_rosa",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/corona_netherite_quarzo_rosa"
+     "model": "riccos:item/crown_netherite_quartz_pink"
     }
    }
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "riccos:item/corona_netherite"
+   "model": "riccos:item/crown_netherite"
   }
  }
 }

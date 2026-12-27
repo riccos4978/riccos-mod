@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/jade_slab"
+      "model": "riccos:block/stones/jade_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/jade_slab_top"
+      "model": "riccos:block/stones/jade_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/jade_slab_double"
+      "model": "riccos:block/double/jade_slab_double"
     }
   }
 }

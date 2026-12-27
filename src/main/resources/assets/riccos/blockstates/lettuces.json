@@ -1,16 +1,16 @@
 {
  "variants": {
   "age=0": {
-   "model": "riccos:block/lattughe_0"
+   "model": "riccos:block/lettuces_0"
   },
   "age=1": {
-   "model": "riccos:block/lattughe_1"
+   "model": "riccos:block/lettuces_1"
   },
   "age=2": {
-   "model": "riccos:block/lattughe_2"
+   "model": "riccos:block/lettuces_2"
   },
   "age=3": {
-   "model": "riccos:block/lattughe_3"
+   "model": "riccos:block/lettuces_3"
   }
  }
 }

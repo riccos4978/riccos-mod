@@ -6,7 +6,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_10"
+    "model": "riccos:block/blueberries_jars_10"
    }
   },
   {
@@ -16,7 +16,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_20"
+    "model": "riccos:block/blueberries_jars_20"
    }
   },
   {
@@ -25,7 +25,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_21"
+    "model": "riccos:block/blueberries_jars_21"
    }
   },
   {
@@ -35,7 +35,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_30"
+    "model": "riccos:block/blueberries_jars_30"
    }
   },
   {
@@ -45,7 +45,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_31"
+    "model": "riccos:block/blueberries_jars_31"
    }
   },
   {
@@ -54,7 +54,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_32"
+    "model": "riccos:block/blueberries_jars_32"
    }
   },
   {
@@ -63,7 +63,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_40"
+    "model": "riccos:block/blueberries_jars_40"
    }
   },
   {
@@ -72,7 +72,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_41"
+    "model": "riccos:block/blueberries_jars_41"
    }
   },
   {
@@ -81,7 +81,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_42"
+    "model": "riccos:block/blueberries_jars_42"
    }
   },
   {
@@ -89,7 +89,7 @@
     "g4": "1"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mirtilli_43"
+    "model": "riccos:block/blueberries_jars_43"
    }
   },
   {
@@ -98,7 +98,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_10"
+    "model": "riccos:block/berries_jars_10"
    }
   },
   {
@@ -108,7 +108,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_20"
+    "model": "riccos:block/berries_jars_20"
    }
   },
   {
@@ -117,7 +117,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_21"
+    "model": "riccos:block/berries_jars_21"
    }
   },
   {
@@ -127,7 +127,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_30"
+    "model": "riccos:block/berries_jars_30"
    }
   },
   {
@@ -137,7 +137,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_31"
+    "model": "riccos:block/berries_jars_31"
    }
   },
   {
@@ -146,7 +146,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_32"
+    "model": "riccos:block/berries_jars_32"
    }
   },
   {
@@ -155,7 +155,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_40"
+    "model": "riccos:block/berries_jars_40"
    }
   },
   {
@@ -164,7 +164,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_41"
+    "model": "riccos:block/berries_jars_41"
    }
   },
   {
@@ -173,7 +173,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_42"
+    "model": "riccos:block/berries_jars_42"
    }
   },
   {
@@ -181,7 +181,7 @@
     "g4": "2"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_43"
+    "model": "riccos:block/berries_jars_43"
    }
   },
   {
@@ -190,7 +190,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_10"
+    "model": "riccos:block/glow_berries_jars_10"
    }
   },
   {
@@ -200,7 +200,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_20"
+    "model": "riccos:block/glow_berries_jars_20"
    }
   },
   {
@@ -209,7 +209,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_21"
+    "model": "riccos:block/glow_berries_jars_21"
    }
   },
   {
@@ -219,7 +219,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_30"
+    "model": "riccos:block/glow_berries_jars_30"
    }
   },
   {
@@ -229,7 +229,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_31"
+    "model": "riccos:block/glow_berries_jars_31"
    }
   },
   {
@@ -238,7 +238,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_32"
+    "model": "riccos:block/glow_berries_jars_32"
    }
   },
   {
@@ -247,7 +247,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_40"
+    "model": "riccos:block/glow_berries_jars_40"
    }
   },
   {
@@ -256,7 +256,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_41"
+    "model": "riccos:block/glow_berries_jars_41"
    }
   },
   {
@@ -265,7 +265,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_42"
+    "model": "riccos:block/glow_berries_jars_42"
    }
   },
   {
@@ -273,7 +273,7 @@
     "g4": "3"
    },
    "apply": {
-    "model": "riccos:block/vasetti_bacche_luminose_43"
+    "model": "riccos:block/glow_berries_jars_43"
    }
   },
   {
@@ -282,7 +282,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_10"
+    "model": "riccos:block/apples_jars_10"
    }
   },
   {
@@ -292,7 +292,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_20"
+    "model": "riccos:block/apples_jars_20"
    }
   },
   {
@@ -301,7 +301,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_21"
+    "model": "riccos:block/apples_jars_21"
    }
   },
   {
@@ -311,7 +311,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_30"
+    "model": "riccos:block/apples_jars_30"
    }
   },
   {
@@ -321,7 +321,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_31"
+    "model": "riccos:block/apples_jars_31"
    }
   },
   {
@@ -330,7 +330,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_32"
+    "model": "riccos:block/apples_jars_32"
    }
   },
   {
@@ -339,7 +339,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_40"
+    "model": "riccos:block/apples_jars_40"
    }
   },
   {
@@ -348,7 +348,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_41"
+    "model": "riccos:block/apples_jars_41"
    }
   },
   {
@@ -357,7 +357,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_42"
+    "model": "riccos:block/apples_jars_42"
    }
   },
   {
@@ -365,7 +365,7 @@
     "g4": "4"
    },
    "apply": {
-    "model": "riccos:block/vasetti_mele_43"
+    "model": "riccos:block/apples_jars_43"
    }
   },
   {
@@ -374,7 +374,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_10"
+    "model": "riccos:block/pumpkin_jars_10"
    }
   },
   {
@@ -384,7 +384,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_20"
+    "model": "riccos:block/pumpkin_jars_20"
    }
   },
   {
@@ -393,7 +393,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_21"
+    "model": "riccos:block/pumpkin_jars_21"
    }
   },
   {
@@ -403,7 +403,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_30"
+    "model": "riccos:block/pumpkin_jars_30"
    }
   },
   {
@@ -413,7 +413,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_31"
+    "model": "riccos:block/pumpkin_jars_31"
    }
   },
   {
@@ -422,7 +422,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_32"
+    "model": "riccos:block/pumpkin_jars_32"
    }
   },
   {
@@ -431,7 +431,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_40"
+    "model": "riccos:block/pumpkin_jars_40"
    }
   },
   {
@@ -440,7 +440,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_41"
+    "model": "riccos:block/pumpkin_jars_41"
    }
   },
   {
@@ -449,7 +449,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_42"
+    "model": "riccos:block/pumpkin_jars_42"
    }
   },
   {
@@ -457,7 +457,7 @@
     "g4": "5"
    },
    "apply": {
-    "model": "riccos:block/vasetti_zucca_43"
+    "model": "riccos:block/pumpkin_jars_43"
    }
   },
   {
@@ -466,7 +466,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_10"
+    "model": "riccos:block/jars_chorus_10"
    }
   },
   {
@@ -476,7 +476,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_20"
+    "model": "riccos:block/jars_chorus_20"
    }
   },
   {
@@ -485,7 +485,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_21"
+    "model": "riccos:block/jars_chorus_21"
    }
   },
   {
@@ -495,7 +495,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_30"
+    "model": "riccos:block/jars_chorus_30"
    }
   },
   {
@@ -505,7 +505,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_31"
+    "model": "riccos:block/jars_chorus_31"
    }
   },
   {
@@ -514,7 +514,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_32"
+    "model": "riccos:block/jars_chorus_32"
    }
   },
   {
@@ -523,7 +523,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_40"
+    "model": "riccos:block/jars_chorus_40"
    }
   },
   {
@@ -532,7 +532,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_41"
+    "model": "riccos:block/jars_chorus_41"
    }
   },
   {
@@ -541,7 +541,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_42"
+    "model": "riccos:block/jars_chorus_42"
    }
   },
   {
@@ -549,7 +549,7 @@
     "g4": "6"
    },
    "apply": {
-    "model": "riccos:block/vasetti_chorus_43"
+    "model": "riccos:block/jars_chorus_43"
    }
   },
   {
@@ -558,7 +558,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_10"
+    "model": "riccos:block/strawberries_jars_10"
    }
   },
   {
@@ -568,7 +568,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_20"
+    "model": "riccos:block/strawberries_jars_20"
    }
   },
   {
@@ -577,7 +577,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_21"
+    "model": "riccos:block/strawberries_jars_21"
    }
   },
   {
@@ -587,7 +587,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_30"
+    "model": "riccos:block/strawberries_jars_30"
    }
   },
   {
@@ -597,7 +597,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_31"
+    "model": "riccos:block/strawberries_jars_31"
    }
   },
   {
@@ -606,7 +606,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_32"
+    "model": "riccos:block/strawberries_jars_32"
    }
   },
   {
@@ -615,7 +615,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_40"
+    "model": "riccos:block/strawberries_jars_40"
    }
   },
   {
@@ -624,7 +624,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_41"
+    "model": "riccos:block/strawberries_jars_41"
    }
   },
   {
@@ -633,7 +633,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_42"
+    "model": "riccos:block/strawberries_jars_42"
    }
   },
   {
@@ -641,7 +641,7 @@
     "g4": "7"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fragole_43"
+    "model": "riccos:block/strawberries_jars_43"
    }
   },
   {
@@ -650,7 +650,7 @@
     "g2": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_10"
+    "model": "riccos:block/figs_jars_10"
    }
   },
   {
@@ -660,7 +660,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_20"
+    "model": "riccos:block/figs_jars_20"
    }
   },
   {
@@ -669,7 +669,7 @@
     "g3": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_21"
+    "model": "riccos:block/figs_jars_21"
    }
   },
   {
@@ -679,7 +679,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_30"
+    "model": "riccos:block/figs_jars_30"
    }
   },
   {
@@ -689,7 +689,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_31"
+    "model": "riccos:block/figs_jars_31"
    }
   },
   {
@@ -698,7 +698,7 @@
     "g4": "0"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_32"
+    "model": "riccos:block/figs_jars_32"
    }
   },
   {
@@ -707,7 +707,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_40"
+    "model": "riccos:block/figs_jars_40"
    }
   },
   {
@@ -716,7 +716,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_41"
+    "model": "riccos:block/figs_jars_41"
    }
   },
   {
@@ -725,7 +725,7 @@
     "g4": "1|2|3|4|5|6|7|8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_42"
+    "model": "riccos:block/figs_jars_42"
    }
   },
   {
@@ -733,7 +733,7 @@
     "g4": "8"
    },
    "apply": {
-    "model": "riccos:block/vasetti_fichi_43"
+    "model": "riccos:block/figs_jars_43"
    }
   }
  ]

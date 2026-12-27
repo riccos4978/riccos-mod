@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/natura/green_coral_block"
+      "model": "riccos:block/nature/green_coral_block"
     }
   }
 }

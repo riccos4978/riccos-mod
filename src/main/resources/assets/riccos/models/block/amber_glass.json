@@ -1,1 +1,1 @@
-{"parent": "minecraft:block/cube_all", "textures": {"all": {"force_translucent": true, "sprite": "riccos:block/ambra/amber_glass"}}}
+{"parent": "minecraft:block/cube_all", "textures": {"all": {"force_translucent": true, "sprite": "riccos:block/amber/amber_glass"}}}

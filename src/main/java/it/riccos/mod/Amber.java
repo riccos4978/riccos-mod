@@ -152,7 +152,7 @@ public class Amber {
 		Mud.registerBlock("gold_chain", net.minecraft.world.level.block.ChainBlock::new, Blocks.IRON_CHAIN);
 
 		// falò d'ambra e allo zolfo, in tutti i legni dei falò della mod
-		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void"})
+		for (String l : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "greenbark", "spirit", "void"})
 			for (String v : new String[] {"amber_", "sulfur_"}) {
 				String n = l + "_" + v + "campfire";
 				Block f = solo(n, new CampfireBlock(true, 1, bp(n, Blocks.CAMPFIRE)));
@@ -163,9 +163,9 @@ public class Amber {
 		// cenere vulcanica
 		Block cen = solo("volcanic_ash", new Cenere(bp("volcanic_ash", Blocks.SNOW).randomTicks()));
 		Registry.register(BuiltInRegistries.ITEM, id("volcanic_ash"), new CenereItem(cen, ip("volcanic_ash").useBlockDescriptionPrefix()));
-		Nature2.feature("cenere_vulcanica", Amber::cenere);
+		Nature2.feature("volcanic_ash", Amber::cenere);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.BASALT_DELTAS),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-			ResourceKey.create(Registries.PLACED_FEATURE, id("cenere_vulcanica")));
+			ResourceKey.create(Registries.PLACED_FEATURE, id("volcanic_ash")));
 	}
 }

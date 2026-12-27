@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/mattoni/mauve_brick_slab"
+      "model": "riccos:block/bricks/mauve_brick_slab"
     },
     "type=double": {
-      "model": "riccos:block/mattoni/mauve_bricks"
+      "model": "riccos:block/bricks/mauve_bricks"
     },
     "type=top": {
-      "model": "riccos:block/mattoni/mauve_brick_slab_top"
+      "model": "riccos:block/bricks/mauve_brick_slab_top"
     }
   }
 }

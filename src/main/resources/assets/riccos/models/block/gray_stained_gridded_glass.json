@@ -1,1 +1,1 @@
-{"parent": "minecraft:block/cube_all", "textures": {"all": {"force_translucent": true, "sprite": "riccos:block/vetro_quadretti/gray_stained_gridded_glass"}}}
+{"parent": "minecraft:block/cube_all", "textures": {"all": {"force_translucent": true, "sprite": "riccos:block/checkered_glass/gray_stained_gridded_glass"}}}

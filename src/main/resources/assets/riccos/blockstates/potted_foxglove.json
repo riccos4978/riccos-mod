@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_foxglove"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_foxglove"
+   "model": "riccos:block/flowers_vases/white/potted_foxglove"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_foxglove"
+   "model": "riccos:block/flowers_vases/orange/potted_foxglove"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_foxglove"
+   "model": "riccos:block/flowers_vases/magenta/potted_foxglove"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_foxglove"
+   "model": "riccos:block/flowers_vases/light_blue/potted_foxglove"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_foxglove"
+   "model": "riccos:block/flowers_vases/yellow/potted_foxglove"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_foxglove"
+   "model": "riccos:block/flowers_vases/lime/potted_foxglove"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_foxglove"
+   "model": "riccos:block/flowers_vases/pink/potted_foxglove"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_foxglove"
+   "model": "riccos:block/flowers_vases/gray/potted_foxglove"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_foxglove"
+   "model": "riccos:block/flowers_vases/light_gray/potted_foxglove"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_foxglove"
+   "model": "riccos:block/flowers_vases/cyan/potted_foxglove"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_foxglove"
+   "model": "riccos:block/flowers_vases/purple/potted_foxglove"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_foxglove"
+   "model": "riccos:block/flowers_vases/blue/potted_foxglove"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_foxglove"
+   "model": "riccos:block/flowers_vases/brown/potted_foxglove"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_foxglove"
+   "model": "riccos:block/flowers_vases/green/potted_foxglove"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_foxglove"
+   "model": "riccos:block/flowers_vases/red/potted_foxglove"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_foxglove"
+   "model": "riccos:block/flowers_vases/black/potted_foxglove"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_foxglove"
+   "model": "riccos:block/flowers_vases/ochre/potted_foxglove"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_foxglove"
+   "model": "riccos:block/flowers_vases/sage/potted_foxglove"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_foxglove"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_foxglove"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_foxglove"
+   "model": "riccos:block/flowers_vases/coral/potted_foxglove"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_foxglove"
+   "model": "riccos:block/flowers_vases/lilac/potted_foxglove"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_foxglove"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_foxglove"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_foxglove"
+   "model": "riccos:block/flowers_vases/forest/potted_foxglove"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_foxglove"
+   "model": "riccos:block/flowers_vases/cream/potted_foxglove"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_foxglove"
+   "model": "riccos:block/flowers_vases/teal/potted_foxglove"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_foxglove"
+   "model": "riccos:block/flowers_vases/mauve/potted_foxglove"
   }
  }
 }

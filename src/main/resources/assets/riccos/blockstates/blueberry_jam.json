@@ -6,7 +6,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m101"
+    "model": "riccos:block/m101_blueberries_jam"
    }
   },
   {
@@ -15,7 +15,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m102"
+    "model": "riccos:block/m102_blueberries_jam"
    }
   },
   {
@@ -24,7 +24,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m103"
+    "model": "riccos:block/m103_blueberries_jam"
    }
   },
   {
@@ -33,7 +33,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m104"
+    "model": "riccos:block/m104_blueberries_jam"
    }
   },
   {
@@ -42,7 +42,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m201"
+    "model": "riccos:block/m201_blueberries_jam"
    }
   },
   {
@@ -51,7 +51,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m202"
+    "model": "riccos:block/m202_blueberries_jam"
    }
   },
   {
@@ -60,7 +60,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m203"
+    "model": "riccos:block/m203_blueberries_jam"
    }
   },
   {
@@ -69,7 +69,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m204"
+    "model": "riccos:block/m204_blueberries_jam"
    }
   },
   {
@@ -78,7 +78,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m211"
+    "model": "riccos:block/m211_blueberries_jam"
    }
   },
   {
@@ -87,7 +87,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m212"
+    "model": "riccos:block/m212_blueberries_jam"
    }
   },
   {
@@ -96,7 +96,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m213"
+    "model": "riccos:block/m213_blueberries_jam"
    }
   },
   {
@@ -105,7 +105,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m214"
+    "model": "riccos:block/m214_blueberries_jam"
    }
   },
   {
@@ -114,7 +114,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m301"
+    "model": "riccos:block/m301_blueberries_jam"
    }
   },
   {
@@ -123,7 +123,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m302"
+    "model": "riccos:block/m302_blueberries_jam"
    }
   },
   {
@@ -132,7 +132,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m303"
+    "model": "riccos:block/m303_blueberries_jam"
    }
   },
   {
@@ -141,7 +141,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m304"
+    "model": "riccos:block/m304_blueberries_jam"
    }
   },
   {
@@ -150,7 +150,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m311"
+    "model": "riccos:block/m311_blueberries_jam"
    }
   },
   {
@@ -159,7 +159,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m312"
+    "model": "riccos:block/m312_blueberries_jam"
    }
   },
   {
@@ -168,7 +168,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m313"
+    "model": "riccos:block/m313_blueberries_jam"
    }
   },
   {
@@ -177,7 +177,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m314"
+    "model": "riccos:block/m314_blueberries_jam"
    }
   },
   {
@@ -186,7 +186,7 @@
     "m3": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m321"
+    "model": "riccos:block/m321_blueberries_jam"
    }
   },
   {
@@ -195,7 +195,7 @@
     "m3": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m322"
+    "model": "riccos:block/m322_blueberries_jam"
    }
   },
   {
@@ -204,7 +204,7 @@
     "m3": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m323"
+    "model": "riccos:block/m323_blueberries_jam"
    }
   },
   {
@@ -213,7 +213,7 @@
     "m3": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_mirtilli_m324"
+    "model": "riccos:block/m324_blueberries_jam"
    }
   }
  ]

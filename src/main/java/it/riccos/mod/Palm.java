@@ -170,8 +170,8 @@ public final class Palm {
 		// giallo, verde e viola sono quelle vanilla (ocra, verdastra, perlacea), che qui prendono il nome del colore
 		for (String c : Building.COLORI)
 			if (!c.equals("yellow") && !c.equals("green") && !c.equals("purple")) Mud.registerBlock(c + "_froglight", RotatedPillarBlock::new, Blocks.OCHRE_FROGLIGHT);
-		Nature2.feature("palme_acqua", Palm::vicinoAcqua);
-		Nature2.feature("oasi", Palm::oasi);
+		Nature2.feature("water_palms", Palm::vicinoAcqua);
+		Nature2.feature("oasis", Palm::oasi);
 	}
 
 	/** Piazza l'albero della palma (riccos:palm, lo stesso del germoglio). */

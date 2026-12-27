@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/fango/coral_mud_brick_slab"
+      "model": "riccos:block/mud/coral_mud_brick_slab"
     },
     "type=double": {
-      "model": "riccos:block/fango/coral_mud_bricks"
+      "model": "riccos:block/mud/coral_mud_bricks"
     },
     "type=top": {
-      "model": "riccos:block/fango/coral_mud_brick_slab_top"
+      "model": "riccos:block/mud/coral_mud_brick_slab_top"
     }
   }
 }

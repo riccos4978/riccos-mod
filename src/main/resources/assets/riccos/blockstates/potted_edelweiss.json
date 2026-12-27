@@ -1,85 +1,85 @@
 {
  "variants": {
   "colore=0": {
-   "model": "riccos:block/potted_stella_alpina"
+   "model": "riccos:block/alpine_star_potted"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/white/alpine_star_potted"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/orange/alpine_star_potted"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/magenta/alpine_star_potted"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/light_blue/alpine_star_potted"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/yellow/alpine_star_potted"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/lime/alpine_star_potted"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/pink/alpine_star_potted"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/gray/alpine_star_potted"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/light_gray/alpine_star_potted"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/cyan/alpine_star_potted"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/purple/alpine_star_potted"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/blue/alpine_star_potted"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/brown/alpine_star_potted"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/green/alpine_star_potted"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/red/alpine_star_potted"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/black/alpine_star_potted"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/ochre/alpine_star_potted"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/sage/alpine_star_potted"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/bordeaux/alpine_star_potted"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/coral/alpine_star_potted"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/lilac/alpine_star_potted"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/aquamarine/alpine_star_potted"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/forest/alpine_star_potted"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/cream/alpine_star_potted"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/teal/alpine_star_potted"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_stella_alpina"
+   "model": "riccos:block/flowers_vases/mauve/alpine_star_potted"
   }
  }
 }

@@ -1,85 +1,85 @@
 {
  "variants": {
   "colore=0": {
-   "model": "riccos:block/potted_camomilla"
+   "model": "riccos:block/chamomile_potted"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_camomilla"
+   "model": "riccos:block/flowers_vases/white/chamomile_potted"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_camomilla"
+   "model": "riccos:block/flowers_vases/orange/chamomile_potted"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_camomilla"
+   "model": "riccos:block/flowers_vases/magenta/chamomile_potted"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_camomilla"
+   "model": "riccos:block/flowers_vases/light_blue/chamomile_potted"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_camomilla"
+   "model": "riccos:block/flowers_vases/yellow/chamomile_potted"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_camomilla"
+   "model": "riccos:block/flowers_vases/lime/chamomile_potted"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_camomilla"
+   "model": "riccos:block/flowers_vases/pink/chamomile_potted"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_camomilla"
+   "model": "riccos:block/flowers_vases/gray/chamomile_potted"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_camomilla"
+   "model": "riccos:block/flowers_vases/light_gray/chamomile_potted"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_camomilla"
+   "model": "riccos:block/flowers_vases/cyan/chamomile_potted"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_camomilla"
+   "model": "riccos:block/flowers_vases/purple/chamomile_potted"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_camomilla"
+   "model": "riccos:block/flowers_vases/blue/chamomile_potted"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_camomilla"
+   "model": "riccos:block/flowers_vases/brown/chamomile_potted"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_camomilla"
+   "model": "riccos:block/flowers_vases/green/chamomile_potted"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_camomilla"
+   "model": "riccos:block/flowers_vases/red/chamomile_potted"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_camomilla"
+   "model": "riccos:block/flowers_vases/black/chamomile_potted"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_camomilla"
+   "model": "riccos:block/flowers_vases/ochre/chamomile_potted"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_camomilla"
+   "model": "riccos:block/flowers_vases/sage/chamomile_potted"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_camomilla"
+   "model": "riccos:block/flowers_vases/bordeaux/chamomile_potted"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_camomilla"
+   "model": "riccos:block/flowers_vases/coral/chamomile_potted"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_camomilla"
+   "model": "riccos:block/flowers_vases/lilac/chamomile_potted"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_camomilla"
+   "model": "riccos:block/flowers_vases/aquamarine/chamomile_potted"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_camomilla"
+   "model": "riccos:block/flowers_vases/forest/chamomile_potted"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_camomilla"
+   "model": "riccos:block/flowers_vases/cream/chamomile_potted"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_camomilla"
+   "model": "riccos:block/flowers_vases/teal/chamomile_potted"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_camomilla"
+   "model": "riccos:block/flowers_vases/mauve/chamomile_potted"
   }
  }
 }

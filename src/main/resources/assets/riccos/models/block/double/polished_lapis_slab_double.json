@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/double/polished_lapis_slab_side",
+    "top": "riccos:block/stones/polished_lapis",
+    "bottom": "riccos:block/stones/polished_lapis"
+  }
+}

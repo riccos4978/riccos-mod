@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_thistle"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_thistle"
+   "model": "riccos:block/flowers_vases/white/potted_thistle"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_thistle"
+   "model": "riccos:block/flowers_vases/orange/potted_thistle"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_thistle"
+   "model": "riccos:block/flowers_vases/magenta/potted_thistle"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_thistle"
+   "model": "riccos:block/flowers_vases/light_blue/potted_thistle"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_thistle"
+   "model": "riccos:block/flowers_vases/yellow/potted_thistle"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_thistle"
+   "model": "riccos:block/flowers_vases/lime/potted_thistle"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_thistle"
+   "model": "riccos:block/flowers_vases/pink/potted_thistle"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_thistle"
+   "model": "riccos:block/flowers_vases/gray/potted_thistle"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_thistle"
+   "model": "riccos:block/flowers_vases/light_gray/potted_thistle"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_thistle"
+   "model": "riccos:block/flowers_vases/cyan/potted_thistle"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_thistle"
+   "model": "riccos:block/flowers_vases/purple/potted_thistle"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_thistle"
+   "model": "riccos:block/flowers_vases/blue/potted_thistle"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_thistle"
+   "model": "riccos:block/flowers_vases/brown/potted_thistle"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_thistle"
+   "model": "riccos:block/flowers_vases/green/potted_thistle"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_thistle"
+   "model": "riccos:block/flowers_vases/red/potted_thistle"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_thistle"
+   "model": "riccos:block/flowers_vases/black/potted_thistle"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_thistle"
+   "model": "riccos:block/flowers_vases/ochre/potted_thistle"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_thistle"
+   "model": "riccos:block/flowers_vases/sage/potted_thistle"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_thistle"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_thistle"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_thistle"
+   "model": "riccos:block/flowers_vases/coral/potted_thistle"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_thistle"
+   "model": "riccos:block/flowers_vases/lilac/potted_thistle"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_thistle"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_thistle"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_thistle"
+   "model": "riccos:block/flowers_vases/forest/potted_thistle"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_thistle"
+   "model": "riccos:block/flowers_vases/cream/potted_thistle"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_thistle"
+   "model": "riccos:block/flowers_vases/teal/potted_thistle"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_thistle"
+   "model": "riccos:block/flowers_vases/mauve/potted_thistle"
   }
  }
 }

@@ -1,13 +1,13 @@
 {
  "variants": {
   "barattoli=1": {
-   "model": "riccos:block/olive_in_salamoia_1"
+   "model": "riccos:block/olive_in_brine_1"
   },
   "barattoli=2": {
-   "model": "riccos:block/olive_in_salamoia_2"
+   "model": "riccos:block/olive_in_brine_2"
   },
   "barattoli=3": {
-   "model": "riccos:block/olive_in_salamoia_3"
+   "model": "riccos:block/olive_in_brine_3"
   }
  }
 }

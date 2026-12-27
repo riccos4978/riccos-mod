@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/vases2/template_farming_empty",
+ "textures": {
+  "t": "minecraft:block/magenta_terracotta"
+ }
+}

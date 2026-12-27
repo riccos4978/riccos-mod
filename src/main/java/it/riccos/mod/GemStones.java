@@ -57,6 +57,6 @@ public class GemStones {
 		var monti = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_MOUNTAIN);
 		var passo = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES;
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(monti, passo,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_jade_monti")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("ore_jade_mountains")));
 	}
 }

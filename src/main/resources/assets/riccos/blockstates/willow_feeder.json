@@ -2,7 +2,7 @@
  "multipart": [
   {
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_centro"
+    "model": "riccos:block/farm/feeder_willow_center"
    }
   },
   {
@@ -11,7 +11,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1_centro"
+    "model": "riccos:block/farm/center_wheat_food_feeder_1"
    }
   },
   {
@@ -20,7 +20,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2_centro"
+    "model": "riccos:block/farm/center_wheat_food_feeder_2"
    }
   },
   {
@@ -29,7 +29,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3_centro"
+    "model": "riccos:block/farm/center_wheat_food_feeder_3"
    }
   },
   {
@@ -38,7 +38,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4_centro"
+    "model": "riccos:block/farm/center_wheat_food_feeder_4"
    }
   },
   {
@@ -47,7 +47,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1_centro"
+    "model": "riccos:block/farm/center_seeds_food_feeder_1"
    }
   },
   {
@@ -56,7 +56,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2_centro"
+    "model": "riccos:block/farm/center_seeds_food_feeder_2"
    }
   },
   {
@@ -65,7 +65,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3_centro"
+    "model": "riccos:block/farm/center_seeds_food_feeder_3"
    }
   },
   {
@@ -74,7 +74,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4_centro"
+    "model": "riccos:block/farm/center_seeds_food_feeder_4"
    }
   },
   {
@@ -83,7 +83,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1_centro"
+    "model": "riccos:block/farm/center_carrots_food_feeder_1"
    }
   },
   {
@@ -92,7 +92,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2_centro"
+    "model": "riccos:block/farm/center_carrots_food_feeder_2"
    }
   },
   {
@@ -101,7 +101,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3_centro"
+    "model": "riccos:block/farm/center_carrots_food_feeder_3"
    }
   },
   {
@@ -110,7 +110,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4_centro"
+    "model": "riccos:block/farm/center_carrots_food_feeder_4"
    }
   },
   {
@@ -119,7 +119,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1_centro"
+    "model": "riccos:block/farm/center_potatoes_food_feeder_1"
    }
   },
   {
@@ -128,7 +128,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2_centro"
+    "model": "riccos:block/farm/center_potatoes_food_feeder_2"
    }
   },
   {
@@ -137,7 +137,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3_centro"
+    "model": "riccos:block/farm/center_potatoes_food_feeder_3"
    }
   },
   {
@@ -146,7 +146,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4_centro"
+    "model": "riccos:block/farm/center_potatoes_food_feeder_4"
    }
   },
   {
@@ -155,7 +155,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1_centro"
+    "model": "riccos:block/farm/center_beetroots_food_feeder_1"
    }
   },
   {
@@ -164,7 +164,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2_centro"
+    "model": "riccos:block/farm/center_beetroots_food_feeder_2"
    }
   },
   {
@@ -173,7 +173,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3_centro"
+    "model": "riccos:block/farm/center_beetroots_food_feeder_3"
    }
   },
   {
@@ -182,7 +182,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4_centro"
+    "model": "riccos:block/farm/center_beetroots_food_feeder_4"
    }
   },
   {
@@ -191,7 +191,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1_centro"
+    "model": "riccos:block/farm/center_apples_food_feeder_1"
    }
   },
   {
@@ -200,7 +200,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2_centro"
+    "model": "riccos:block/farm/center_apples_food_feeder_2"
    }
   },
   {
@@ -209,7 +209,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3_centro"
+    "model": "riccos:block/farm/center_apples_food_feeder_3"
    }
   },
   {
@@ -218,7 +218,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4_centro"
+    "model": "riccos:block/farm/center_apples_food_feeder_4"
    }
   },
   {
@@ -226,7 +226,7 @@
     "north": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_braccio",
+    "model": "riccos:block/farm/feeder_willow_arm",
     "y": 0
    }
   },
@@ -235,7 +235,7 @@
     "north": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_parete",
+    "model": "riccos:block/farm/feeder_willow_wall",
     "y": 0
    }
   },
@@ -253,7 +253,7 @@
     ]
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_angolo",
+    "model": "riccos:block/farm/feeder_willow_corner",
     "y": 0
    }
   },
@@ -264,7 +264,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_1",
     "y": 0
    }
   },
@@ -275,7 +275,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_2",
     "y": 0
    }
   },
@@ -286,7 +286,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_3",
     "y": 0
    }
   },
@@ -297,7 +297,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_4",
     "y": 0
    }
   },
@@ -308,7 +308,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_1",
     "y": 0
    }
   },
@@ -319,7 +319,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_2",
     "y": 0
    }
   },
@@ -330,7 +330,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_3",
     "y": 0
    }
   },
@@ -341,7 +341,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_4",
     "y": 0
    }
   },
@@ -352,7 +352,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_1",
     "y": 0
    }
   },
@@ -363,7 +363,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_2",
     "y": 0
    }
   },
@@ -374,7 +374,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_3",
     "y": 0
    }
   },
@@ -385,7 +385,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_4",
     "y": 0
    }
   },
@@ -396,7 +396,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_1",
     "y": 0
    }
   },
@@ -407,7 +407,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_2",
     "y": 0
    }
   },
@@ -418,7 +418,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_3",
     "y": 0
    }
   },
@@ -429,7 +429,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_4",
     "y": 0
    }
   },
@@ -440,7 +440,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_1",
     "y": 0
    }
   },
@@ -451,7 +451,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_2",
     "y": 0
    }
   },
@@ -462,7 +462,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_3",
     "y": 0
    }
   },
@@ -473,7 +473,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_4",
     "y": 0
    }
   },
@@ -484,7 +484,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_1",
     "y": 0
    }
   },
@@ -495,7 +495,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_2",
     "y": 0
    }
   },
@@ -506,7 +506,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_3",
     "y": 0
    }
   },
@@ -517,7 +517,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_4",
     "y": 0
    }
   },
@@ -526,7 +526,7 @@
     "east": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_braccio",
+    "model": "riccos:block/farm/feeder_willow_arm",
     "y": 90
    }
   },
@@ -535,7 +535,7 @@
     "east": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_parete",
+    "model": "riccos:block/farm/feeder_willow_wall",
     "y": 90
    }
   },
@@ -553,7 +553,7 @@
     ]
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_angolo",
+    "model": "riccos:block/farm/feeder_willow_corner",
     "y": 90
    }
   },
@@ -564,7 +564,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_1",
     "y": 90
    }
   },
@@ -575,7 +575,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_2",
     "y": 90
    }
   },
@@ -586,7 +586,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_3",
     "y": 90
    }
   },
@@ -597,7 +597,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_4",
     "y": 90
    }
   },
@@ -608,7 +608,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_1",
     "y": 90
    }
   },
@@ -619,7 +619,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_2",
     "y": 90
    }
   },
@@ -630,7 +630,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_3",
     "y": 90
    }
   },
@@ -641,7 +641,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_4",
     "y": 90
    }
   },
@@ -652,7 +652,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_1",
     "y": 90
    }
   },
@@ -663,7 +663,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_2",
     "y": 90
    }
   },
@@ -674,7 +674,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_3",
     "y": 90
    }
   },
@@ -685,7 +685,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_4",
     "y": 90
    }
   },
@@ -696,7 +696,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_1",
     "y": 90
    }
   },
@@ -707,7 +707,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_2",
     "y": 90
    }
   },
@@ -718,7 +718,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_3",
     "y": 90
    }
   },
@@ -729,7 +729,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_4",
     "y": 90
    }
   },
@@ -740,7 +740,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_1",
     "y": 90
    }
   },
@@ -751,7 +751,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_2",
     "y": 90
    }
   },
@@ -762,7 +762,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_3",
     "y": 90
    }
   },
@@ -773,7 +773,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_4",
     "y": 90
    }
   },
@@ -784,7 +784,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_1",
     "y": 90
    }
   },
@@ -795,7 +795,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_2",
     "y": 90
    }
   },
@@ -806,7 +806,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_3",
     "y": 90
    }
   },
@@ -817,7 +817,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_4",
     "y": 90
    }
   },
@@ -826,7 +826,7 @@
     "south": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_braccio",
+    "model": "riccos:block/farm/feeder_willow_arm",
     "y": 180
    }
   },
@@ -835,7 +835,7 @@
     "south": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_parete",
+    "model": "riccos:block/farm/feeder_willow_wall",
     "y": 180
    }
   },
@@ -853,7 +853,7 @@
     ]
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_angolo",
+    "model": "riccos:block/farm/feeder_willow_corner",
     "y": 180
    }
   },
@@ -864,7 +864,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_1",
     "y": 180
    }
   },
@@ -875,7 +875,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_2",
     "y": 180
    }
   },
@@ -886,7 +886,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_3",
     "y": 180
    }
   },
@@ -897,7 +897,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_4",
     "y": 180
    }
   },
@@ -908,7 +908,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_1",
     "y": 180
    }
   },
@@ -919,7 +919,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_2",
     "y": 180
    }
   },
@@ -930,7 +930,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_3",
     "y": 180
    }
   },
@@ -941,7 +941,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_4",
     "y": 180
    }
   },
@@ -952,7 +952,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_1",
     "y": 180
    }
   },
@@ -963,7 +963,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_2",
     "y": 180
    }
   },
@@ -974,7 +974,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_3",
     "y": 180
    }
   },
@@ -985,7 +985,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_4",
     "y": 180
    }
   },
@@ -996,7 +996,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_1",
     "y": 180
    }
   },
@@ -1007,7 +1007,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_2",
     "y": 180
    }
   },
@@ -1018,7 +1018,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_3",
     "y": 180
    }
   },
@@ -1029,7 +1029,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_4",
     "y": 180
    }
   },
@@ -1040,7 +1040,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_1",
     "y": 180
    }
   },
@@ -1051,7 +1051,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_2",
     "y": 180
    }
   },
@@ -1062,7 +1062,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_3",
     "y": 180
    }
   },
@@ -1073,7 +1073,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_4",
     "y": 180
    }
   },
@@ -1084,7 +1084,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_1",
     "y": 180
    }
   },
@@ -1095,7 +1095,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_2",
     "y": 180
    }
   },
@@ -1106,7 +1106,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_3",
     "y": 180
    }
   },
@@ -1117,7 +1117,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_4",
     "y": 180
    }
   },
@@ -1126,7 +1126,7 @@
     "west": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_braccio",
+    "model": "riccos:block/farm/feeder_willow_arm",
     "y": 270
    }
   },
@@ -1135,7 +1135,7 @@
     "west": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_parete",
+    "model": "riccos:block/farm/feeder_willow_wall",
     "y": 270
    }
   },
@@ -1153,7 +1153,7 @@
     ]
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_willow_angolo",
+    "model": "riccos:block/farm/feeder_willow_corner",
     "y": 270
    }
   },
@@ -1164,7 +1164,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_1_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_1",
     "y": 270
    }
   },
@@ -1175,7 +1175,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_2_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_2",
     "y": 270
    }
   },
@@ -1186,7 +1186,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_3_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_3",
     "y": 270
    }
   },
@@ -1197,7 +1197,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_grano_4_braccio",
+    "model": "riccos:block/farm/arm_wheat_food_feeder_4",
     "y": 270
    }
   },
@@ -1208,7 +1208,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_1_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_1",
     "y": 270
    }
   },
@@ -1219,7 +1219,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_2_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_2",
     "y": 270
    }
   },
@@ -1230,7 +1230,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_3_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_3",
     "y": 270
    }
   },
@@ -1241,7 +1241,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_semi_4_braccio",
+    "model": "riccos:block/farm/arm_seeds_food_feeder_4",
     "y": 270
    }
   },
@@ -1252,7 +1252,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_1_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_1",
     "y": 270
    }
   },
@@ -1263,7 +1263,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_2_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_2",
     "y": 270
    }
   },
@@ -1274,7 +1274,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_3_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_3",
     "y": 270
    }
   },
@@ -1285,7 +1285,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_carote_4_braccio",
+    "model": "riccos:block/farm/arm_carrots_food_feeder_4",
     "y": 270
    }
   },
@@ -1296,7 +1296,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_1_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_1",
     "y": 270
    }
   },
@@ -1307,7 +1307,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_2_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_2",
     "y": 270
    }
   },
@@ -1318,7 +1318,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_3_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_3",
     "y": 270
    }
   },
@@ -1329,7 +1329,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_patate_4_braccio",
+    "model": "riccos:block/farm/arm_potatoes_food_feeder_4",
     "y": 270
    }
   },
@@ -1340,7 +1340,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_1_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_1",
     "y": 270
    }
   },
@@ -1351,7 +1351,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_2_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_2",
     "y": 270
    }
   },
@@ -1362,7 +1362,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_3_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_3",
     "y": 270
    }
   },
@@ -1373,7 +1373,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_barbabietole_4_braccio",
+    "model": "riccos:block/farm/arm_beetroots_food_feeder_4",
     "y": 270
    }
   },
@@ -1384,7 +1384,7 @@
     "livello": "1"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_1_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_1",
     "y": 270
    }
   },
@@ -1395,7 +1395,7 @@
     "livello": "2"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_2_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_2",
     "y": 270
    }
   },
@@ -1406,7 +1406,7 @@
     "livello": "3"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_3_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_3",
     "y": 270
    }
   },
@@ -1417,7 +1417,7 @@
     "livello": "4"
    },
    "apply": {
-    "model": "riccos:block/fattoria/mangiatoia_cibo_mele_4_braccio",
+    "model": "riccos:block/farm/arm_apples_food_feeder_4",
     "y": 270
    }
   }

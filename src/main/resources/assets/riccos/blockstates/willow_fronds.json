@@ -4,7 +4,7 @@
    "model": "riccos:block/willow_fronds"
   },
   "punta=true": {
-   "model": "riccos:block/willow_fronds_punta"
+   "model": "riccos:block/willow_fronds_tip"
   }
  }
 }

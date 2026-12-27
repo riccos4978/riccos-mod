@@ -1,0 +1,12 @@
+{
+ "parent": "riccos:block/jar_tpl/3_2_1",
+ "textures": {
+  "s": "riccos:block/jars/pumpkin_jam",
+  "t": "riccos:block/jars/jam_pumpkin_top",
+  "g": "riccos:block/jars/glass",
+  "l": "riccos:block/jars/cork",
+  "c": "riccos:block/jars/cork",
+  "f": "riccos:block/jars/string",
+  "particle": "riccos:block/jars/glass"
+ }
+}

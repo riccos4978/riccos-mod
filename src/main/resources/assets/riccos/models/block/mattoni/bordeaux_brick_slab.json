@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "riccos:block/mattoni/bordeaux_bricks",
-    "side": "riccos:block/mattoni/bordeaux_bricks",
-    "top": "riccos:block/mattoni/bordeaux_bricks"
-  }
-}

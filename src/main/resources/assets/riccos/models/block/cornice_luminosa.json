@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/template_item_frame",
- "textures": {
-  "particle": "riccos:block/cornice/bordo_luminosa",
-  "wood": "riccos:block/cornice/bordo_luminosa",
-  "back": "riccos:block/cornice/fondo_luminosa"
- }
-}

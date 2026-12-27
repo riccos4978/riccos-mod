@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/cornici/bordeaux_glow_item_frame"
+  "model": "riccos:item/frames/bordeaux_glow_item_frame"
  }
 }

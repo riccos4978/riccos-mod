@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/dripstone_slab"
+      "model": "riccos:block/stones/dripstone_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/dripstone_slab_top"
+      "model": "riccos:block/stones/dripstone_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/dripstone_slab_double"
+      "model": "riccos:block/double/dripstone_slab_double"
     }
   }
 }

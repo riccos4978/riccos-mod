@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riccos:block/bricks/terracotta_bricks",
+    "side": "riccos:block/bricks/terracotta_bricks",
+    "top": "riccos:block/bricks/terracotta_bricks"
+  }
+}

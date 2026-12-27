@@ -1,8 +1,0 @@
-{
- "parent": "riccos:block/template_mattoni_cubo",
- "textures": {
-  "side": "riccos:block/pietre/ferruginous_mud_bricks",
-  "top": "riccos:block/pietre/ferruginous_mud_bricks",
-  "bottom": "riccos:block/pietre/ferruginous_mud_bricks"
- }
-}

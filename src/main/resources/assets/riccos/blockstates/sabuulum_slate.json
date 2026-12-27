@@ -289,38 +289,38 @@
    "y": 90
   },
   "axis=y,sherd=corona": {
-   "model": "riccos:block/sabuulum_slate_corona"
+   "model": "riccos:block/sabuulum_slate_crown"
   },
   "axis=z,sherd=corona": {
-   "model": "riccos:block/sabuulum_slate_corona",
+   "model": "riccos:block/sabuulum_slate_crown",
    "x": 90
   },
   "axis=x,sherd=corona": {
-   "model": "riccos:block/sabuulum_slate_corona",
+   "model": "riccos:block/sabuulum_slate_crown",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=sole": {
-   "model": "riccos:block/sabuulum_slate_sole"
+   "model": "riccos:block/sabuulum_slate_sun"
   },
   "axis=z,sherd=sole": {
-   "model": "riccos:block/sabuulum_slate_sole",
+   "model": "riccos:block/sabuulum_slate_sun",
    "x": 90
   },
   "axis=x,sherd=sole": {
-   "model": "riccos:block/sabuulum_slate_sole",
+   "model": "riccos:block/sabuulum_slate_sun",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=girasole": {
-   "model": "riccos:block/sabuulum_slate_girasole"
+   "model": "riccos:block/sabuulum_slate_sunflower"
   },
   "axis=z,sherd=girasole": {
-   "model": "riccos:block/sabuulum_slate_girasole",
+   "model": "riccos:block/sabuulum_slate_sunflower",
    "x": 90
   },
   "axis=x,sherd=girasole": {
-   "model": "riccos:block/sabuulum_slate_girasole",
+   "model": "riccos:block/sabuulum_slate_sunflower",
    "x": 90,
    "y": 90
   },
@@ -337,14 +337,14 @@
    "y": 90
   },
   "axis=y,sherd=zucca": {
-   "model": "riccos:block/sabuulum_slate_zucca"
+   "model": "riccos:block/sabuulum_slate_pumpkin"
   },
   "axis=z,sherd=zucca": {
-   "model": "riccos:block/sabuulum_slate_zucca",
+   "model": "riccos:block/sabuulum_slate_pumpkin",
    "x": 90
   },
   "axis=x,sherd=zucca": {
-   "model": "riccos:block/sabuulum_slate_zucca",
+   "model": "riccos:block/sabuulum_slate_pumpkin",
    "x": 90,
    "y": 90
   },
@@ -361,194 +361,194 @@
    "y": 90
   },
   "axis=y,sherd=fiore_di_spora": {
-   "model": "riccos:block/sabuulum_slate_fiore_di_spora"
+   "model": "riccos:block/sabuulum_slate_flower_spore"
   },
   "axis=z,sherd=fiore_di_spora": {
-   "model": "riccos:block/sabuulum_slate_fiore_di_spora",
+   "model": "riccos:block/sabuulum_slate_flower_spore",
    "x": 90
   },
   "axis=x,sherd=fiore_di_spora": {
-   "model": "riccos:block/sabuulum_slate_fiore_di_spora",
+   "model": "riccos:block/sabuulum_slate_flower_spore",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=lilla": {
-   "model": "riccos:block/sabuulum_slate_lilla"
+   "model": "riccos:block/sabuulum_slate_lilac"
   },
   "axis=z,sherd=lilla": {
-   "model": "riccos:block/sabuulum_slate_lilla",
+   "model": "riccos:block/sabuulum_slate_lilac",
    "x": 90
   },
   "axis=x,sherd=lilla": {
-   "model": "riccos:block/sabuulum_slate_lilla",
+   "model": "riccos:block/sabuulum_slate_lilac",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=campana": {
-   "model": "riccos:block/sabuulum_slate_campana"
+   "model": "riccos:block/sabuulum_slate_bell"
   },
   "axis=z,sherd=campana": {
-   "model": "riccos:block/sabuulum_slate_campana",
+   "model": "riccos:block/sabuulum_slate_bell",
    "x": 90
   },
   "axis=x,sherd=campana": {
-   "model": "riccos:block/sabuulum_slate_campana",
+   "model": "riccos:block/sabuulum_slate_bell",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=ancora": {
-   "model": "riccos:block/sabuulum_slate_ancora"
+   "model": "riccos:block/sabuulum_slate_anchor"
   },
   "axis=z,sherd=ancora": {
-   "model": "riccos:block/sabuulum_slate_ancora",
+   "model": "riccos:block/sabuulum_slate_anchor",
    "x": 90
   },
   "axis=x,sherd=ancora": {
-   "model": "riccos:block/sabuulum_slate_ancora",
+   "model": "riccos:block/sabuulum_slate_anchor",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=stella": {
-   "model": "riccos:block/sabuulum_slate_stella"
+   "model": "riccos:block/sabuulum_slate_star"
   },
   "axis=z,sherd=stella": {
-   "model": "riccos:block/sabuulum_slate_stella",
+   "model": "riccos:block/sabuulum_slate_star",
    "x": 90
   },
   "axis=x,sherd=stella": {
-   "model": "riccos:block/sabuulum_slate_stella",
+   "model": "riccos:block/sabuulum_slate_star",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=chiave": {
-   "model": "riccos:block/sabuulum_slate_chiave"
+   "model": "riccos:block/sabuulum_slate_key"
   },
   "axis=z,sherd=chiave": {
-   "model": "riccos:block/sabuulum_slate_chiave",
+   "model": "riccos:block/sabuulum_slate_key",
    "x": 90
   },
   "axis=x,sherd=chiave": {
-   "model": "riccos:block/sabuulum_slate_chiave",
+   "model": "riccos:block/sabuulum_slate_key",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=smeraldo": {
-   "model": "riccos:block/sabuulum_slate_smeraldo"
+   "model": "riccos:block/sabuulum_slate_emerald"
   },
   "axis=z,sherd=smeraldo": {
-   "model": "riccos:block/sabuulum_slate_smeraldo",
+   "model": "riccos:block/sabuulum_slate_emerald",
    "x": 90
   },
   "axis=x,sherd=smeraldo": {
-   "model": "riccos:block/sabuulum_slate_smeraldo",
+   "model": "riccos:block/sabuulum_slate_emerald",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=rana": {
-   "model": "riccos:block/sabuulum_slate_rana"
+   "model": "riccos:block/sabuulum_slate_frog"
   },
   "axis=z,sherd=rana": {
-   "model": "riccos:block/sabuulum_slate_rana",
+   "model": "riccos:block/sabuulum_slate_frog",
    "x": 90
   },
   "axis=x,sherd=rana": {
-   "model": "riccos:block/sabuulum_slate_rana",
+   "model": "riccos:block/sabuulum_slate_frog",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=conchiglia": {
-   "model": "riccos:block/sabuulum_slate_conchiglia"
+   "model": "riccos:block/sabuulum_slate_shell"
   },
   "axis=z,sherd=conchiglia": {
-   "model": "riccos:block/sabuulum_slate_conchiglia",
+   "model": "riccos:block/sabuulum_slate_shell",
    "x": 90
   },
   "axis=x,sherd=conchiglia": {
-   "model": "riccos:block/sabuulum_slate_conchiglia",
+   "model": "riccos:block/sabuulum_slate_shell",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=anfora": {
-   "model": "riccos:block/sabuulum_slate_anfora"
+   "model": "riccos:block/sabuulum_slate_amphora"
   },
   "axis=z,sherd=anfora": {
-   "model": "riccos:block/sabuulum_slate_anfora",
+   "model": "riccos:block/sabuulum_slate_amphora",
    "x": 90
   },
   "axis=x,sherd=anfora": {
-   "model": "riccos:block/sabuulum_slate_anfora",
+   "model": "riccos:block/sabuulum_slate_amphora",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=bussola": {
-   "model": "riccos:block/sabuulum_slate_bussola"
+   "model": "riccos:block/sabuulum_slate_compass"
   },
   "axis=z,sherd=bussola": {
-   "model": "riccos:block/sabuulum_slate_bussola",
+   "model": "riccos:block/sabuulum_slate_compass",
    "x": 90
   },
   "axis=x,sherd=bussola": {
-   "model": "riccos:block/sabuulum_slate_bussola",
+   "model": "riccos:block/sabuulum_slate_compass",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=lanterna": {
-   "model": "riccos:block/sabuulum_slate_lanterna"
+   "model": "riccos:block/sabuulum_slate_lantern"
   },
   "axis=z,sherd=lanterna": {
-   "model": "riccos:block/sabuulum_slate_lanterna",
+   "model": "riccos:block/sabuulum_slate_lantern",
    "x": 90
   },
   "axis=x,sherd=lanterna": {
-   "model": "riccos:block/sabuulum_slate_lanterna",
+   "model": "riccos:block/sabuulum_slate_lantern",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=vette": {
-   "model": "riccos:block/sabuulum_slate_vette"
+   "model": "riccos:block/sabuulum_slate_peaks"
   },
   "axis=z,sherd=vette": {
-   "model": "riccos:block/sabuulum_slate_vette",
+   "model": "riccos:block/sabuulum_slate_peaks",
    "x": 90
   },
   "axis=x,sherd=vette": {
-   "model": "riccos:block/sabuulum_slate_vette",
+   "model": "riccos:block/sabuulum_slate_peaks",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=libro": {
-   "model": "riccos:block/sabuulum_slate_libro"
+   "model": "riccos:block/sabuulum_slate_book"
   },
   "axis=z,sherd=libro": {
-   "model": "riccos:block/sabuulum_slate_libro",
+   "model": "riccos:block/sabuulum_slate_book",
    "x": 90
   },
   "axis=x,sherd=libro": {
-   "model": "riccos:block/sabuulum_slate_libro",
+   "model": "riccos:block/sabuulum_slate_book",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=scudo": {
-   "model": "riccos:block/sabuulum_slate_scudo"
+   "model": "riccos:block/sabuulum_slate_shield"
   },
   "axis=z,sherd=scudo": {
-   "model": "riccos:block/sabuulum_slate_scudo",
+   "model": "riccos:block/sabuulum_slate_shield",
    "x": 90
   },
   "axis=x,sherd=scudo": {
-   "model": "riccos:block/sabuulum_slate_scudo",
+   "model": "riccos:block/sabuulum_slate_shield",
    "x": 90,
    "y": 90
   },
   "axis=y,sherd=occhio": {
-   "model": "riccos:block/sabuulum_slate_occhio"
+   "model": "riccos:block/sabuulum_slate_eye"
   },
   "axis=z,sherd=occhio": {
-   "model": "riccos:block/sabuulum_slate_occhio",
+   "model": "riccos:block/sabuulum_slate_eye",
    "x": 90
   },
   "axis=x,sherd=occhio": {
-   "model": "riccos:block/sabuulum_slate_occhio",
+   "model": "riccos:block/sabuulum_slate_eye",
    "x": 90,
    "y": 90
   },

@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "riccos:block/vaso_fiori_crudo"
+   "model": "riccos:block/raw_flowers_vase"
   }
  }
 }

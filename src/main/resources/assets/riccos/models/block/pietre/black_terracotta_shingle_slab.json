@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "riccos:block/pietre/black_terracotta_shingle",
-    "side": "riccos:block/pietre/black_terracotta_shingle",
-    "top": "riccos:block/pietre/black_terracotta_shingle"
-  }
-}

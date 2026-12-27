@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "riccos:block/pietre/polished_dark_prismarine_slab"
+      "model": "riccos:block/stones/polished_dark_prismarine_slab"
     },
     "type=top": {
-      "model": "riccos:block/pietre/polished_dark_prismarine_slab_top"
+      "model": "riccos:block/stones/polished_dark_prismarine_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/polished_dark_prismarine_slab_double"
+      "model": "riccos:block/double/polished_dark_prismarine_slab_double"
     }
   }
 }

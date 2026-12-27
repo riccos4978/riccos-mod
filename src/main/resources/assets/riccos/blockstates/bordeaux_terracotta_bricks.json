@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/mattoni/bordeaux_terracotta_bricks"
+      "model": "riccos:block/bricks/bordeaux_terracotta_bricks"
     }
   }
 }

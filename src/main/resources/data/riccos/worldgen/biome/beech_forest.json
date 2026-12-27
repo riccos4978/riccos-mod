@@ -171,7 +171,7 @@
   [
    "minecraft:glow_lichen",
    "minecraft:forest_flowers",
-   "riccos:alberi_faggio",
+   "riccos:beech_trees",
    "minecraft:patch_bush",
    "minecraft:flower_default",
    "minecraft:patch_grass_forest",
@@ -180,13 +180,13 @@
    "minecraft:patch_pumpkin",
    "minecraft:patch_sugar_cane",
    "minecraft:patch_firefly_bush_near_water",
-   "riccos:faggeta_foglie_secche",
-   "riccos:ciclamini_faggeta",
-   "riccos:sottobosco_faggeta",
-   "riccos:tronchi_caduti_beech",
-   "riccos:massi_faggeta",
-   "riccos:sassi_faggeta",
-   "riccos:muschio_faggeta"
+   "riccos:dry_leaves_beech_forest",
+   "riccos:beech_forest_cyclamens",
+   "riccos:beech_forest_undergrowth",
+   "riccos:logs_fallen_beech",
+   "riccos:beech_forest_boulders",
+   "riccos:beech_forest_pebbles",
+   "riccos:beech_forest_moss"
   ],
   [
    "minecraft:freeze_top_layer"

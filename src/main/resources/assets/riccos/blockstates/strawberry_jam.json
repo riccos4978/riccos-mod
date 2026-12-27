@@ -6,7 +6,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m101"
+    "model": "riccos:block/m101_strawberries_jam"
    }
   },
   {
@@ -15,7 +15,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m102"
+    "model": "riccos:block/m102_strawberries_jam"
    }
   },
   {
@@ -24,7 +24,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m103"
+    "model": "riccos:block/m103_strawberries_jam"
    }
   },
   {
@@ -33,7 +33,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m104"
+    "model": "riccos:block/m104_strawberries_jam"
    }
   },
   {
@@ -42,7 +42,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m201"
+    "model": "riccos:block/m201_strawberries_jam"
    }
   },
   {
@@ -51,7 +51,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m202"
+    "model": "riccos:block/m202_strawberries_jam"
    }
   },
   {
@@ -60,7 +60,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m203"
+    "model": "riccos:block/m203_strawberries_jam"
    }
   },
   {
@@ -69,7 +69,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m204"
+    "model": "riccos:block/m204_strawberries_jam"
    }
   },
   {
@@ -78,7 +78,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m211"
+    "model": "riccos:block/m211_strawberries_jam"
    }
   },
   {
@@ -87,7 +87,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m212"
+    "model": "riccos:block/m212_strawberries_jam"
    }
   },
   {
@@ -96,7 +96,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m213"
+    "model": "riccos:block/m213_strawberries_jam"
    }
   },
   {
@@ -105,7 +105,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m214"
+    "model": "riccos:block/m214_strawberries_jam"
    }
   },
   {
@@ -114,7 +114,7 @@
     "m1": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m301"
+    "model": "riccos:block/m301_strawberries_jam"
    }
   },
   {
@@ -123,7 +123,7 @@
     "m1": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m302"
+    "model": "riccos:block/m302_strawberries_jam"
    }
   },
   {
@@ -132,7 +132,7 @@
     "m1": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m303"
+    "model": "riccos:block/m303_strawberries_jam"
    }
   },
   {
@@ -141,7 +141,7 @@
     "m1": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m304"
+    "model": "riccos:block/m304_strawberries_jam"
    }
   },
   {
@@ -150,7 +150,7 @@
     "m2": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m311"
+    "model": "riccos:block/m311_strawberries_jam"
    }
   },
   {
@@ -159,7 +159,7 @@
     "m2": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m312"
+    "model": "riccos:block/m312_strawberries_jam"
    }
   },
   {
@@ -168,7 +168,7 @@
     "m2": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m313"
+    "model": "riccos:block/m313_strawberries_jam"
    }
   },
   {
@@ -177,7 +177,7 @@
     "m2": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m314"
+    "model": "riccos:block/m314_strawberries_jam"
    }
   },
   {
@@ -186,7 +186,7 @@
     "m3": "1"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m321"
+    "model": "riccos:block/m321_strawberries_jam"
    }
   },
   {
@@ -195,7 +195,7 @@
     "m3": "2"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m322"
+    "model": "riccos:block/m322_strawberries_jam"
    }
   },
   {
@@ -204,7 +204,7 @@
     "m3": "3"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m323"
+    "model": "riccos:block/m323_strawberries_jam"
    }
   },
   {
@@ -213,7 +213,7 @@
     "m3": "4"
    },
    "apply": {
-    "model": "riccos:block/marmellata_fragole_m324"
+    "model": "riccos:block/m324_strawberries_jam"
    }
   }
  ]

@@ -8,119 +8,119 @@
     "when": "arancione",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_arancione"
+     "model": "riccos:item/books/book_orange"
     }
    },
    {
     "when": "azzurro",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_azzurro"
+     "model": "riccos:item/books/book_light_blue"
     }
    },
    {
     "when": "bianco",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_bianco"
+     "model": "riccos:item/books/book_white"
     }
    },
    {
     "when": "blu",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_blu"
+     "model": "riccos:item/books/book_blue"
     }
    },
    {
     "when": "ciano",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_ciano"
+     "model": "riccos:item/books/book_cyan"
     }
    },
    {
     "when": "deathnote",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_deathnote"
+     "model": "riccos:item/books/book_deathnote"
     }
    },
    {
     "when": "giallo",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_giallo"
+     "model": "riccos:item/books/book_yellow"
     }
    },
    {
     "when": "grigio",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_grigio"
+     "model": "riccos:item/books/book_gray"
     }
    },
    {
     "when": "grigio_chiaro",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_grigio_chiaro"
+     "model": "riccos:item/books/book_gray_light"
     }
    },
    {
     "when": "lime",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_lime"
+     "model": "riccos:item/books/book_lime"
     }
    },
    {
     "when": "magenta",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_magenta"
+     "model": "riccos:item/books/book_magenta"
     }
    },
    {
     "when": "marrone",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_marrone"
+     "model": "riccos:item/books/book_brown"
     }
    },
    {
     "when": "nero",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_nero"
+     "model": "riccos:item/books/book_black"
     }
    },
    {
     "when": "rosa",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_rosa"
+     "model": "riccos:item/books/book_pink"
     }
    },
    {
     "when": "rosso",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_rosso"
+     "model": "riccos:item/books/book_red"
     }
    },
    {
     "when": "verde",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_verde"
+     "model": "riccos:item/books/book_verde"
     }
    },
    {
     "when": "viola",
     "model": {
      "type": "minecraft:model",
-     "model": "riccos:item/libri/book_viola"
+     "model": "riccos:item/books/book_purple"
     }
    }
   ],

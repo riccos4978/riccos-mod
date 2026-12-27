@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/pollo_arrosto"
+  "model": "riccos:item/roasted_chicken"
  }
 }

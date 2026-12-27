@@ -5,7 +5,7 @@
   "log_1": "riccos:block/campfire/spruce_campfire_log_1",
   "particle": "riccos:block/campfire/spruce_campfire_log_1",
   "campfire_ember": "riccos:block/campfire/sulfur_campfire_ember",
-  "fire": "riccos:block/ambra/sulfur_campfire_fire",
+  "fire": "riccos:block/amber/sulfur_campfire_fire",
   "log_2": "riccos:block/campfire/spruce_campfire_log_2"
  }
 }

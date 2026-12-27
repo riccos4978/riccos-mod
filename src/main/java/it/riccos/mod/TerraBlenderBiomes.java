@@ -23,7 +23,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 
 	public static final ResourceKey<Biome> FAGGETA = ResourceKey.create(Registries.BIOME, Names.id("beech_forest"));
 
-	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, Names.id("palo_verde_scrub"));
+	public static final ResourceKey<Biome> MACCHIA = ResourceKey.create(Registries.BIOME, Names.id("greenbark_scrub"));
 
 
 	public static final ResourceKey<Biome> ULIVETO = ResourceKey.create(Registries.BIOME, Names.id("olive_grove"));

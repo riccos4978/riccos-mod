@@ -1,25 +1,25 @@
 {
  "variants": {
   "bites=0": {
-   "model": "riccos:block/torta_fragole"
+   "model": "riccos:block/strawberries_cake"
   },
   "bites=1": {
-   "model": "riccos:block/torta_fragole_slice1"
+   "model": "riccos:block/slice1_strawberries_cake"
   },
   "bites=2": {
-   "model": "riccos:block/torta_fragole_slice2"
+   "model": "riccos:block/slice2_strawberries_cake"
   },
   "bites=3": {
-   "model": "riccos:block/torta_fragole_slice3"
+   "model": "riccos:block/slice3_strawberries_cake"
   },
   "bites=4": {
-   "model": "riccos:block/torta_fragole_slice4"
+   "model": "riccos:block/slice4_strawberries_cake"
   },
   "bites=5": {
-   "model": "riccos:block/torta_fragole_slice5"
+   "model": "riccos:block/slice5_strawberries_cake"
   },
   "bites=6": {
-   "model": "riccos:block/torta_fragole_slice6"
+   "model": "riccos:block/slice6_strawberries_cake"
   }
  }
 }

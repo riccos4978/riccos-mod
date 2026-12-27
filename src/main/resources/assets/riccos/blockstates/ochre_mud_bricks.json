@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/fango/ochre_mud_bricks_north_west_mirrored"
+      "model": "riccos:block/mud/ochre_mud_bricks_north_west_mirrored"
     }
   }
 }

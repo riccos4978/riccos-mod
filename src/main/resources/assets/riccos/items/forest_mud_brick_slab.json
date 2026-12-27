@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "riccos:block/fango/forest_mud_brick_slab"
+    "model": "riccos:block/mud/forest_mud_brick_slab"
   }
 }

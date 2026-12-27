@@ -173,23 +173,23 @@ public final class NewFlowers {
 	static void genera() {
 		java.util.function.Predicate<BlockState> terra = s -> s.is(BlockTags.SUBSTRATE_OVERWORLD);
 		java.util.function.Predicate<BlockState> sabbia = s -> s.is(BlockTags.SAND) || s.is(BlockTags.SUBSTRATE_OVERWORLD);
-		gruppo("fiori_bosco_pallido", terra, new String[]{"pale_bellflower", "pale_lily_of_the_valley", "moonbloom"}, Biomes.PALE_GARDEN);
-		gruppo("fiori_jacarande", terra, new String[]{"black_iris", "black_tulip", "black_hollyhock"}, b("jacaranda_grove"));
-		gruppo("fiori_uliveto", terra, new String[]{"spurge", "thistle", "calendula"}, b("olive_grove"));
-		gruppo("fiori_macchia", sabbia, new String[]{"aloe", "rose_of_jericho"}, b("palo_verde_scrub"));
-		gruppo("rose_di_gerico", sabbia, new String[]{"rose_of_jericho"}, Biomes.DESERT);
-		gruppo("fiori_savana", sabbia, new String[]{"aloe", "helenium"}, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
-		gruppo("fiori_faggeta", terra, new String[]{"foxglove", "columbine", "bells_of_ireland"}, b("beech_forest"));
-		gruppo("fiori_pianura", terra, new String[]{"mallow", "mullein", "aster"}, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
-		gruppo("fiori_prati_alti", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);
-		gruppo("garofani_monti", terra, new String[]{"wild_carnation"}, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW);
-		gruppo("fiori_foresta_fiorita", terra, new String[]{"lime_tulip", "blue_tulip", "green_gladiolus", "morning_glory"}, Biomes.FLOWER_FOREST);
+		gruppo("pale_forest_flowers", terra, new String[]{"pale_bellflower", "pale_lily_of_the_valley", "moonbloom"}, Biomes.PALE_GARDEN);
+		gruppo("jacarandas_flowers", terra, new String[]{"black_iris", "black_tulip", "black_hollyhock"}, b("jacaranda_grove"));
+		gruppo("olive_grove_flowers", terra, new String[]{"spurge", "thistle", "calendula"}, b("olive_grove"));
+		gruppo("scrub_flowers", sabbia, new String[]{"aloe", "rose_of_jericho"}, b("greenbark_scrub"));
+		gruppo("rose_jericho", sabbia, new String[]{"rose_of_jericho"}, Biomes.DESERT);
+		gruppo("savanna_flowers", sabbia, new String[]{"aloe", "helenium"}, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+		gruppo("beech_forest_flowers", terra, new String[]{"foxglove", "columbine", "bells_of_ireland"}, b("beech_forest"));
+		gruppo("plains_flowers", terra, new String[]{"mallow", "mullein", "aster"}, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		gruppo("tall_meadows_flowers", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);
+		gruppo("mountains_carnations", terra, new String[]{"wild_carnation"}, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW);
+		gruppo("flowering_forest_flowers", terra, new String[]{"lime_tulip", "blue_tulip", "green_gladiolus", "morning_glory"}, Biomes.FLOWER_FOREST);
 		// lavanda alta a ciuffi sotto le jacarande, insieme a quella bassa
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(b("jacaranda_grove")), GenerationStep.Decoration.VEGETAL_DECORATION,
-			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lavanda_alta_jacarande")));
-		gruppo("orchidee_verdi", terra, new String[]{"green_orchid"}, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("jacarandas_tall_lavender")));
+		gruppo("green_orchids", terra, new String[]{"green_orchid"}, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
 		// lanterna delle anime: nel Nether non c'è "superficie", quindi cerca il pavimento della valle scendendo
-		Nature2.feature("lanterne_anime", (l, r, o) -> {
+		Nature2.feature("spirit_lanterns", (l, r, o) -> {
 			boolean fatto = false;
 			for (int i = 0; i < 6; i++) {
 				BlockPos p = o.offset(r.nextInt(11) - 5, 0, r.nextInt(11) - 5);
@@ -204,8 +204,8 @@ public final class NewFlowers {
 		// fiori ed erba delle anime: tanti nel bosco delle anime, pochi nella valle delle anime
 		var boscoAnime = ResourceKey.create(Registries.BIOME, Names.id("spirit_forest"));
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(boscoAnime), GenerationStep.Decoration.VEGETAL_DECORATION,
-			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lanterne_anime")));
-		for (String f : new String[] {"lanterne_anime_rade", "erba_anime_rada"})
+			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("spirit_lanterns")));
+		for (String f : new String[] {"sparse_spirit_lanterns", "sparse_spirit_grass"})
 			BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.VEGETAL_DECORATION,
 				ResourceKey.create(Registries.PLACED_FEATURE, Names.id(f)));
 	}

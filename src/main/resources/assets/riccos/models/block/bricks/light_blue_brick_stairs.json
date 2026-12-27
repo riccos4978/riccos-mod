@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "riccos:block/bricks/light_blue_bricks",
+    "side": "riccos:block/bricks/light_blue_bricks",
+    "top": "riccos:block/bricks/light_blue_bricks"
+  }
+}

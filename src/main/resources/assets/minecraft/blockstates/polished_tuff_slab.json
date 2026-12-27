@@ -7,7 +7,7 @@
       "model": "minecraft:block/polished_tuff_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/polished_tuff_slab_double"
+      "model": "riccos:block/double/polished_tuff_slab_double"
     }
   }
 }

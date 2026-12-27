@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/teal_terracotta_shingles"
+      "model": "riccos:block/stones/teal_terracotta_shingles"
     }
   }
 }

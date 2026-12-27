@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "riccos:crown_model",
+ "base": "minecraft:golden_helmet",
+ "addition": "minecraft:emerald",
+ "result": {
+  "id": "riccos:golden_crown",
+  "components": {
+   "minecraft:custom_model_data": {
+    "strings": [
+     "smeraldo"
+    ]
+   },
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "riccos:emerald_gold_crown",
+    "equip_sound": "minecraft:item.armor.equip_gold"
+   }
+  }
+ }
+}

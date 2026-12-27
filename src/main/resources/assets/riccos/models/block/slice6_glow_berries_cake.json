@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/cake_slice6",
+ "textures": {
+  "particle": "riccos:block/cakes/berries_glow_side",
+  "bottom": "riccos:block/cakes/berries_glow_bottom",
+  "top": "riccos:block/cakes/berries_glow_top",
+  "side": "riccos:block/cakes/berries_glow_side",
+  "inside": "riccos:block/cakes/berries_glow_inner"
+ }
+}

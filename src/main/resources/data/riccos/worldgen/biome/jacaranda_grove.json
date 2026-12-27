@@ -182,18 +182,18 @@
     ],
     [
       "minecraft:glow_lichen",
-      "riccos:alberi_jacaranda",
+      "riccos:trees_jacaranda",
       "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_firefly_bush_near_water",
-      "riccos:campo_lavanda",
-      "riccos:petali_jacaranda",
-      "riccos:iris_jacarande",
-      "riccos:lavanda_jacarande",
-      "riccos:sottobosco_jacarande",
-      "riccos:tronchi_caduti_jacaranda"
+      "riccos:lavender_field",
+      "riccos:petals_jacaranda",
+      "riccos:iris_jacarandas",
+      "riccos:jacarandas_lavender",
+      "riccos:jacarandas_undergrowth",
+      "riccos:logs_fallen_jacaranda"
     ],
     [
       "minecraft:freeze_top_layer"

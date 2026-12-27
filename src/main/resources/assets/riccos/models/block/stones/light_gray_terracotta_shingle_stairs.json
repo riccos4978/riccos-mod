@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "riccos:block/stones/light_gray_terracotta_shingle",
+    "side": "riccos:block/stones/light_gray_terracotta_shingle",
+    "top": "riccos:block/stones/light_gray_terracotta_shingle"
+  }
+}

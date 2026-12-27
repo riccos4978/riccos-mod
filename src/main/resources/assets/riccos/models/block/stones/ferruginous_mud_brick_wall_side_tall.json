@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/template_low_wall_copper_side_tall",
+ "textures": {
+  "wall": "riccos:block/stones/ferruginous_mud_bricks",
+  "side": "riccos:block/stones/ferruginous_mud_brick_wall_top"
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "riccos:block/bricks/orange_terracotta_bricks"
+  }
+}

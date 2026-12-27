@@ -4,82 +4,82 @@
    "model": "minecraft:block/potted_azure_bluet"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/white/potted_azure_bluet"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/orange/potted_azure_bluet"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/magenta/potted_azure_bluet"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/light_blue/potted_azure_bluet"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/yellow/potted_azure_bluet"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/lime/potted_azure_bluet"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/pink/potted_azure_bluet"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/gray/potted_azure_bluet"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/light_gray/potted_azure_bluet"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/cyan/potted_azure_bluet"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/purple/potted_azure_bluet"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/blue/potted_azure_bluet"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/brown/potted_azure_bluet"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/green/potted_azure_bluet"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/red/potted_azure_bluet"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/black/potted_azure_bluet"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/ochre/potted_azure_bluet"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/sage/potted_azure_bluet"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_azure_bluet"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/coral/potted_azure_bluet"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/lilac/potted_azure_bluet"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_azure_bluet"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/forest/potted_azure_bluet"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/cream/potted_azure_bluet"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/teal/potted_azure_bluet"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_azure_bluet"
+   "model": "riccos:block/flowers_vases/mauve/potted_azure_bluet"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "riccos:block/ambra/amber_bricks"
+  "all": "riccos:block/amber/amber_bricks"
  }
 }

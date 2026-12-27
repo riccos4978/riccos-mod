@@ -1,10 +1,10 @@
 {
  "variants": {
   "half=lower": {
-   "model": "riccos:block/lavanda_alta_sotto"
+   "model": "riccos:block/under_tall_lavender"
   },
   "half=upper": {
-   "model": "riccos:block/lavanda_alta_sopra"
+   "model": "riccos:block/top_tall_lavender"
   }
  }
 }

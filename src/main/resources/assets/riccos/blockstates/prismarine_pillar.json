@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "riccos:block/pilastri/prismarine_pillar"
+      "model": "riccos:block/pillars/prismarine_pillar"
     },
     "axis=z": {
-      "model": "riccos:block/pilastri/prismarine_pillar_horizontal",
+      "model": "riccos:block/pillars/prismarine_pillar_horizontal",
       "x": 90
     },
     "axis=x": {
-      "model": "riccos:block/pilastri/prismarine_pillar_horizontal",
+      "model": "riccos:block/pillars/prismarine_pillar_horizontal",
       "x": 90,
       "y": 90
     }

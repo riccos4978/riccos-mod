@@ -1,0 +1,164 @@
+{
+ "variants": {
+  "avanti=true,facing=south,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_front",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_back",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=south,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_front",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=false,facing=south,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_back",
+   "y": 0,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_front",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_back",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=west,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_front",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=false,facing=west,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_back",
+   "y": 90,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_front",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_back",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=north,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_front",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=false,facing=north,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_back",
+   "y": 180,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_front",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=sinistra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_closed",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=sinistra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_left_back",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=true,facing=east,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_front",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=destra,open=false": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_closed",
+   "y": 270,
+   "uvlock": true
+  },
+  "avanti=false,facing=east,lato=destra,open=true": {
+   "model": "riccos:block/farm/gate_wide_greenbark_right_back",
+   "y": 270,
+   "uvlock": true
+  }
+ }
+}

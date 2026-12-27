@@ -66,12 +66,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_log"
+            "blocks": "riccos:greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_log",
+              "id": "riccos:stripped_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -201,12 +201,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_wood"
+            "blocks": "riccos:greenbark_wood"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_wood",
+              "id": "riccos:stripped_greenbark_wood",
               "properties": {
                 "axis": "y"
               }
@@ -891,12 +891,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:hollow_palo_verde_log"
+            "blocks": "riccos:hollow_greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_hollow_palo_verde_log",
+              "id": "riccos:stripped_hollow_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -2478,12 +2478,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_log"
+            "blocks": "riccos:greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_log",
+              "id": "riccos:stripped_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -2538,12 +2538,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_wood"
+            "blocks": "riccos:greenbark_wood"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_wood",
+              "id": "riccos:stripped_greenbark_wood",
               "properties": {
                 "axis": "y"
               }
@@ -3153,12 +3153,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:hollow_palo_verde_log"
+            "blocks": "riccos:hollow_greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_hollow_palo_verde_log",
+              "id": "riccos:stripped_hollow_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -4740,12 +4740,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_log"
+            "blocks": "riccos:greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_log",
+              "id": "riccos:stripped_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -4860,12 +4860,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_wood"
+            "blocks": "riccos:greenbark_wood"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_wood",
+              "id": "riccos:stripped_greenbark_wood",
               "properties": {
                 "axis": "y"
               }
@@ -5535,12 +5535,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:hollow_palo_verde_log"
+            "blocks": "riccos:hollow_greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_hollow_palo_verde_log",
+              "id": "riccos:stripped_hollow_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -7017,12 +7017,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_log"
+            "blocks": "riccos:greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_log",
+              "id": "riccos:stripped_greenbark_log",
               "properties": {
                 "axis": "y"
               }
@@ -7062,12 +7062,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:palo_verde_wood"
+            "blocks": "riccos:greenbark_wood"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_palo_verde_wood",
+              "id": "riccos:stripped_greenbark_wood",
               "properties": {
                 "axis": "y"
               }
@@ -7662,12 +7662,12 @@
         {
           "if_true": {
             "type": "minecraft:matching_blocks",
-            "blocks": "riccos:hollow_palo_verde_log"
+            "blocks": "riccos:hollow_greenbark_log"
           },
           "then": {
             "type": "minecraft:copy_properties",
             "source": {
-              "id": "riccos:stripped_hollow_palo_verde_log",
+              "id": "riccos:stripped_hollow_greenbark_log",
               "properties": {
                 "axis": "y"
               }

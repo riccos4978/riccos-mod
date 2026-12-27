@@ -4,82 +4,82 @@
    "model": "riccos:block/potted_borage"
   },
   "colore=1": {
-   "model": "riccos:block/vasi_fiori/white/potted_borage"
+   "model": "riccos:block/flowers_vases/white/potted_borage"
   },
   "colore=2": {
-   "model": "riccos:block/vasi_fiori/orange/potted_borage"
+   "model": "riccos:block/flowers_vases/orange/potted_borage"
   },
   "colore=3": {
-   "model": "riccos:block/vasi_fiori/magenta/potted_borage"
+   "model": "riccos:block/flowers_vases/magenta/potted_borage"
   },
   "colore=4": {
-   "model": "riccos:block/vasi_fiori/light_blue/potted_borage"
+   "model": "riccos:block/flowers_vases/light_blue/potted_borage"
   },
   "colore=5": {
-   "model": "riccos:block/vasi_fiori/yellow/potted_borage"
+   "model": "riccos:block/flowers_vases/yellow/potted_borage"
   },
   "colore=6": {
-   "model": "riccos:block/vasi_fiori/lime/potted_borage"
+   "model": "riccos:block/flowers_vases/lime/potted_borage"
   },
   "colore=7": {
-   "model": "riccos:block/vasi_fiori/pink/potted_borage"
+   "model": "riccos:block/flowers_vases/pink/potted_borage"
   },
   "colore=8": {
-   "model": "riccos:block/vasi_fiori/gray/potted_borage"
+   "model": "riccos:block/flowers_vases/gray/potted_borage"
   },
   "colore=9": {
-   "model": "riccos:block/vasi_fiori/light_gray/potted_borage"
+   "model": "riccos:block/flowers_vases/light_gray/potted_borage"
   },
   "colore=10": {
-   "model": "riccos:block/vasi_fiori/cyan/potted_borage"
+   "model": "riccos:block/flowers_vases/cyan/potted_borage"
   },
   "colore=11": {
-   "model": "riccos:block/vasi_fiori/purple/potted_borage"
+   "model": "riccos:block/flowers_vases/purple/potted_borage"
   },
   "colore=12": {
-   "model": "riccos:block/vasi_fiori/blue/potted_borage"
+   "model": "riccos:block/flowers_vases/blue/potted_borage"
   },
   "colore=13": {
-   "model": "riccos:block/vasi_fiori/brown/potted_borage"
+   "model": "riccos:block/flowers_vases/brown/potted_borage"
   },
   "colore=14": {
-   "model": "riccos:block/vasi_fiori/green/potted_borage"
+   "model": "riccos:block/flowers_vases/green/potted_borage"
   },
   "colore=15": {
-   "model": "riccos:block/vasi_fiori/red/potted_borage"
+   "model": "riccos:block/flowers_vases/red/potted_borage"
   },
   "colore=16": {
-   "model": "riccos:block/vasi_fiori/black/potted_borage"
+   "model": "riccos:block/flowers_vases/black/potted_borage"
   },
   "colore=20": {
-   "model": "riccos:block/vasi_fiori/ochre/potted_borage"
+   "model": "riccos:block/flowers_vases/ochre/potted_borage"
   },
   "colore=19": {
-   "model": "riccos:block/vasi_fiori/sage/potted_borage"
+   "model": "riccos:block/flowers_vases/sage/potted_borage"
   },
   "colore=17": {
-   "model": "riccos:block/vasi_fiori/bordeaux/potted_borage"
+   "model": "riccos:block/flowers_vases/bordeaux/potted_borage"
   },
   "colore=18": {
-   "model": "riccos:block/vasi_fiori/coral/potted_borage"
+   "model": "riccos:block/flowers_vases/coral/potted_borage"
   },
   "colore=21": {
-   "model": "riccos:block/vasi_fiori/lilac/potted_borage"
+   "model": "riccos:block/flowers_vases/lilac/potted_borage"
   },
   "colore=22": {
-   "model": "riccos:block/vasi_fiori/aquamarine/potted_borage"
+   "model": "riccos:block/flowers_vases/aquamarine/potted_borage"
   },
   "colore=23": {
-   "model": "riccos:block/vasi_fiori/forest/potted_borage"
+   "model": "riccos:block/flowers_vases/forest/potted_borage"
   },
   "colore=24": {
-   "model": "riccos:block/vasi_fiori/cream/potted_borage"
+   "model": "riccos:block/flowers_vases/cream/potted_borage"
   },
   "colore=25": {
-   "model": "riccos:block/vasi_fiori/teal/potted_borage"
+   "model": "riccos:block/flowers_vases/teal/potted_borage"
   },
   "colore=26": {
-   "model": "riccos:block/vasi_fiori/mauve/potted_borage"
+   "model": "riccos:block/flowers_vases/mauve/potted_borage"
   }
  }
 }

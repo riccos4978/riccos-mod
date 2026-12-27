@@ -2,6 +2,6 @@
  "parent": "minecraft:block/template_glass_pane_post",
  "textures": {
   "pane": "minecraft:block/tinted_glass",
-  "edge": "riccos:block/vetro_quadretti/tinted_glass_pane_top"
+  "edge": "riccos:block/checkered_glass/tinted_glass_pane_top"
  }
 }

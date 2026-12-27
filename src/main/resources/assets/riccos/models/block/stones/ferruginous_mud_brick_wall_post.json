@@ -1,0 +1,7 @@
+{
+ "parent": "riccos:block/template_low_wall_copper_post",
+ "textures": {
+  "wall": "riccos:block/stones/ferruginous_mud_brick_wall_post",
+  "top": "riccos:block/stones/ferruginous_mud_brick_wall_top"
+ }
+}

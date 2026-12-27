@@ -1,16 +1,16 @@
 {
  "variants": {
   "age=0": {
-   "model": "riccos:block/cespuglio_mirtilli_stage0"
+   "model": "riccos:block/stage0_blueberries_bush"
   },
   "age=1": {
-   "model": "riccos:block/cespuglio_mirtilli_stage1"
+   "model": "riccos:block/stage1_blueberries_bush"
   },
   "age=2": {
-   "model": "riccos:block/cespuglio_mirtilli_stage2"
+   "model": "riccos:block/stage2_blueberries_bush"
   },
   "age=3": {
-   "model": "riccos:block/cespuglio_mirtilli_stage3"
+   "model": "riccos:block/stage3_blueberries_bush"
   }
  }
 }

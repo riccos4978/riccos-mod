@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/ambra/amber_torch"
+  "layer0": "riccos:block/amber/amber_torch"
  }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "riccos:block/nature/yellow_moss_block"
+  }
+}

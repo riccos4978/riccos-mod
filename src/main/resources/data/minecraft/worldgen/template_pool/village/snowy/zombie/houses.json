@@ -3,8 +3,8 @@
   {
    "element": {
     "element_type": "minecraft:single_pool_element",
-    "location": "riccos:village/snowy/houses/vasaio_snowy",
-    "processors": "riccos:vasaio_zombie_snowy",
+    "location": "riccos:village/snowy/houses/potter_snowy",
+    "processors": "riccos:potter_zombie_snowy",
     "projection": "rigid"
    },
    "weight": 15

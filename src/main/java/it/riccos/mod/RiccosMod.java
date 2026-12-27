@@ -67,17 +67,17 @@ public class RiccosMod implements ModInitializer {
 	public static EntityType<SpectralFrame> CORNICE_LUMINOSA;
 	public static Item CORNICE_ITEM;
 	public static Item CORNICE_LUMINOSA_ITEM;
-	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "zucca", "chorus", "fragole", "fichi"};
+	public static final String[] MARMELLATE = {"mirtilli", "bacche", "bacche_luminose", "mele", "pumpkin", "chorus", "fragole", "fichi"};
 	public static final String[] CORONE = {"rame", "ferro", "oro", "diamante", "netherite"};
 
 	public static final String[] TORTE = {"bacche", "mirtilli", "cioccolato", "biscotto", "bacche_luminose", "fragole"};
 	public static final String[] BARILI = {"mele", "carote", "patate", "barbabietole", "bacche", "mirtilli", "pesci",
 		"merluzzo", "salmone", "pesce_palla", "tropicali_arancioni", "carbone", "polvere_da_sparo"};
 	public static final String[] COLORI_VASI = Colori.SCHEDA;
-	public static final String[] COCCI = {"corona", "sole", "girasole", "allium", "zucca", "acacia", "fiore_di_spora", "lilla",
-		"campana", "ancora", "stella", "chiave", "smeraldo",
-		"rana", "conchiglia", "anfora", "bussola", "lanterna", "vette", "libro", "scudo", "occhio", "chorus"};
-	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "zucca", "chorus", "fragole"};
+	public static final String[] COCCI = {"crown", "sun", "sunflower", "allium", "pumpkin", "acacia", "spore_flower", "lilac",
+		"bell", "anchor", "star", "key", "emerald",
+		"frog", "shell", "amphora", "compass", "lantern", "peaks", "book", "shield", "eye", "chorus"};
+	public static final String[] CROSTATE = {"bacche", "mirtilli", "bacche_luminose", "pumpkin", "chorus", "fragole"};
 
 	private static ResourceKey<Block> bk(Identifier i) {
 		return ResourceKey.create(Registries.BLOCK, i);
@@ -165,7 +165,7 @@ public class RiccosMod implements ModInitializer {
 			Block b = Registry.register(BuiltInRegistries.BLOCK, cid2,
 				new TartBlock(luce(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(bk(cid2)), c)));
 			// la crostata di zucca non ha un item suo: si piazza con la torta di zucca vanilla
-			if (c.equals("zucca")) { CROSTATA_ZUCCA = b; continue; }
+			if (c.equals("pumpkin")) { CROSTATA_ZUCCA = b; continue; }
 			food.add(Registry.register(BuiltInRegistries.ITEM, cid2,
 				new BlockItem(b, new Item.Properties().setId(ik(cid2)).stacksTo(1).useBlockDescriptionPrefix())));
 		}
@@ -288,7 +288,7 @@ public class RiccosMod implements ModInitializer {
 		// Fragole selvatiche nei boschi e nei prati
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.FOREST, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST,
 			net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.MEADOW),
-			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, id("patch_fragole_common")));
+			GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, id("patch_strawberries_common")));
 
 		// Forno da vasaio: cuoce al doppio, ma solo blocchi (niente minerali né cibo)
 		Identifier cott = id("cottura");

@@ -5,7 +5,7 @@
         "up": "true"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_post"
+        "model": "riccos:block/stones/dripstone_brick_wall_post"
       }
     },
     {
@@ -13,7 +13,7 @@
         "north": "low"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side",
+        "model": "riccos:block/stones/dripstone_brick_wall_side",
         "uvlock": true
       }
     },
@@ -22,7 +22,7 @@
         "north": "tall"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side_tall",
+        "model": "riccos:block/stones/dripstone_brick_wall_side_tall",
         "uvlock": true
       }
     },
@@ -31,7 +31,7 @@
         "east": "low"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side",
+        "model": "riccos:block/stones/dripstone_brick_wall_side",
         "uvlock": true,
         "y": 90
       }
@@ -41,7 +41,7 @@
         "east": "tall"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side_tall",
+        "model": "riccos:block/stones/dripstone_brick_wall_side_tall",
         "uvlock": true,
         "y": 90
       }
@@ -51,7 +51,7 @@
         "south": "low"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side",
+        "model": "riccos:block/stones/dripstone_brick_wall_side",
         "uvlock": true,
         "y": 180
       }
@@ -61,7 +61,7 @@
         "south": "tall"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side_tall",
+        "model": "riccos:block/stones/dripstone_brick_wall_side_tall",
         "uvlock": true,
         "y": 180
       }
@@ -71,7 +71,7 @@
         "west": "low"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side",
+        "model": "riccos:block/stones/dripstone_brick_wall_side",
         "uvlock": true,
         "y": 270
       }
@@ -81,7 +81,7 @@
         "west": "tall"
       },
       "apply": {
-        "model": "riccos:block/pietre/dripstone_brick_wall_side_tall",
+        "model": "riccos:block/stones/dripstone_brick_wall_side_tall",
         "uvlock": true,
         "y": 270
       }

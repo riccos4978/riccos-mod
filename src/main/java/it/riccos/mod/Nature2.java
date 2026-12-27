@@ -168,18 +168,18 @@ public final class Nature2 {
 		for (String s : SASSI) Mud.registerBlock(s + "_pebbles", p -> new Sassi(p.noCollision().noOcclusion().instabreak()), vanilla(s));
 
 		// ---- generazione ----
-		feature("sottobosco_pioppo", Nature2::sottobosco);
-		feature("funghi_tronchi", Nature2::funghi);
-		feature("sassi_sparsi", Nature2::sassi);
-		feature("massi_mediterranei", Nature2::massi);
-		feature("massi_comuni", Nature2::massiComuni);
-		feature("terra_ferruginosa", Nature2::ferruginosa);
-		feature("tronchi_cavi", Nature2::tronchiCavi);
+		feature("poplar_undergrowth", Nature2::sottobosco);
+		feature("logs_mushrooms", Nature2::funghi);
+		feature("scattered_pebbles", Nature2::sassi);
+		feature("mediterranean_boulders", Nature2::massi);
+		feature("common_boulders", Nature2::massiComuni);
+		feature("ferruginous_dirt", Nature2::ferruginosa);
+		feature("hollow_logs", Nature2::tronchiCavi);
 		// sottobosco fitto delle foreste nuove: erba, felci, cespugli, erba alta e foglie secche per terra
-		feature("sottobosco_faggeta", (l, r, o) -> sottoboscoFitto(l, r, o, true));
-		feature("sottobosco_jacarande", (l, r, o) -> sottoboscoFitto(l, r, o, false));
+		feature("beech_forest_undergrowth", (l, r, o) -> sottoboscoFitto(l, r, o, true));
+		feature("jacarandas_undergrowth", (l, r, o) -> sottoboscoFitto(l, r, o, false));
 		// chiazze di muschio vanilla per terra nella faggeta, col tappeto di muschio qua e là
-		feature("muschio_faggeta", (l, r, o) -> {
+		feature("beech_forest_moss", (l, r, o) -> {
 			boolean fatto = false;
 			int rag = 2 + r.nextInt(3);
 			for (int dx = -rag; dx <= rag; dx++)
@@ -196,7 +196,7 @@ public final class Nature2 {
 			return fatto;
 		});
 		// macchia di palo verde: massi di arenaria rossa e terracotta, e cactus alti 3-5 blocchi
-		feature("rocce_rosse", (l, r, o) -> {
+		feature("red_rocks", (l, r, o) -> {
 			BlockPos c = groundAt(l, o);
 			if (!l.getBlockState(c.below()).is(BlockTags.SAND)) return false;
 			int rag = 1 + r.nextInt(2);
@@ -208,7 +208,7 @@ public final class Nature2 {
 							l.setBlock(c.offset(x, y, z), pietre[r.nextInt(pietre.length)].defaultBlockState(), 2);
 			return true;
 		});
-		feature("cactus_alti", (l, r, o) -> {
+		feature("cactus_tall", (l, r, o) -> {
 			BlockPos c = groundAt(l, o);
 			if (!l.getBlockState(c.below()).is(BlockTags.SAND) || !l.isEmptyBlock(c)) return false;
 			for (Direction d : Direction.Plane.HORIZONTAL) if (!l.isEmptyBlock(c.relative(d))) return false;
@@ -219,16 +219,16 @@ public final class Nature2 {
 		// alberi caduti dei legni nuovi (poi tronchi_cavi ne svuota una parte, come per quelli vanilla)
 		for (String legno : new String[] {"beech", "jacaranda", "olive"})
 			feature("tronchi_caduti_" + legno, (l, r, o) -> troncoCaduto(l, r, o, registerBlock(legno + "_log")));
-		feature("coralli_nuovi", Nature2::coralli);
-		feature("foglie_verdi", Nature2::foglieVerdi);
-		feature("campo_lavanda_pieno", Nature2::campoLavanda);
-		feature("foglie_secche_betulle", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
+		feature("new_corals", Nature2::coralli);
+		feature("green_leaves", Nature2::foglieVerdi);
+		feature("full_lavender_field", Nature2::campoLavanda);
+		feature("birches_dry_leaves", (l, r, o) -> foglieSotto(l, r, o, Blocks.LEAF_LITTER, 6));
 		ResourceKey<Biome> dappled = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace("dappled_forest"));
-		addTo("sottobosco_pioppo", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
+		addTo("poplar_undergrowth", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.includeByKey(dappled, Biomes.CHERRY_GROVE));
 		// le foreste nuove della mod: funghi a mensola sui tronchi, funghi per terra e tappeti di funghi
 		ResourceKey<Biome> faggeta = ResourceKey.create(Registries.BIOME, Names.id("beech_forest"));
 		ResourceKey<Biome> jacarande = ResourceKey.create(Registries.BIOME, Names.id("jacaranda_grove"));
-		addTo("funghi_tronchi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+		addTo("logs_mushrooms", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(faggeta, jacarande, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, dappled,
 				Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.PALE_GARDEN,
 				Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
@@ -265,32 +265,32 @@ public final class Nature2 {
 		}
 		net.minecraft.tags.TagKey<Biome> innevati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
 		net.minecraft.tags.TagKey<Biome> ghiacciati = net.minecraft.tags.TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
-		addTo("sassi_sparsi", GenerationStep.Decoration.VEGETAL_DECORATION,
+		addTo("scattered_pebbles", GenerationStep.Decoration.VEGETAL_DECORATION,
 			BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(innevati).negate()).and(BiomeSelectors.tag(ghiacciati).negate()));
-		addTo("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+		addTo("ferruginous_dirt", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
-		addTo("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
+		addTo("hollow_logs", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
 		addTo("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
-		addTo("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
-		addTo("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
+		addTo("water_palms", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
+		addTo("oasis", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		addTo("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));
 		// ulivi: per ora sparsi nelle pianure e un po' più fitti sull'altopiano della savana (niente bioma loro)
 		// massi in tutti i biomi di terra (non in mare, fiumi, spiagge, deserti, badlands, funghi e uliveto, che ha i suoi)
-		addTo("massi_comuni", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
+		addTo("common_boulders", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.foundInOverworld()
 			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_RIVER).negate())
 			.and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BEACH).negate()).and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BADLANDS).negate())
 			.and(BiomeSelectors.excludeByKey(Biomes.DESERT, Biomes.MUSHROOM_FIELDS, Biomes.STONY_SHORE, Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS, Biomes.ICE_SPIKES))
 			.and(BiomeSelectors.excludeByKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("olive_grove")),
-				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("palo_verde_scrub")))));
-		addTo("coralli_nuovi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
+				net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, id("greenbark_scrub")))));
+		addTo("new_corals", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.WARM_OCEAN));
 		// foglie secche in più nelle foreste vanilla che le hanno già (stessa macchia vanilla, una volta in più)
-		addTo("foglie_secche_extra", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST));
+		addTo("leaves_dry_extra", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST));
 		// faggeta: sentieri di terra brulla, una striscia storta e interrotta invece delle chiazze tonde
-		feature("sentieri_faggeta", Nature2::sentiero);
-		addTo("sentieri_faggeta", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+		feature("beech_forest_paths", Nature2::sentiero);
+		addTo("beech_forest_paths", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(ResourceKey.create(Registries.BIOME, id("beech_forest"))));
-		addTo("foglie_secche_betulle", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
-		addTo("foglie_verdi", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
+		addTo("birches_dry_leaves", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
+		addTo("green_leaves", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST,
 			Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_FOREST));
 	}
 

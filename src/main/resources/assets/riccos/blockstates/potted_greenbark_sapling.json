@@ -1,0 +1,85 @@
+{
+ "variants": {
+  "colore=0": {
+   "model": "riccos:block/potted_greenbark_sapling"
+  },
+  "colore=1": {
+   "model": "riccos:block/flowers_vases/white/potted_greenbark_sapling"
+  },
+  "colore=2": {
+   "model": "riccos:block/flowers_vases/orange/potted_greenbark_sapling"
+  },
+  "colore=3": {
+   "model": "riccos:block/flowers_vases/magenta/potted_greenbark_sapling"
+  },
+  "colore=4": {
+   "model": "riccos:block/flowers_vases/light_blue/potted_greenbark_sapling"
+  },
+  "colore=5": {
+   "model": "riccos:block/flowers_vases/yellow/potted_greenbark_sapling"
+  },
+  "colore=6": {
+   "model": "riccos:block/flowers_vases/lime/potted_greenbark_sapling"
+  },
+  "colore=7": {
+   "model": "riccos:block/flowers_vases/pink/potted_greenbark_sapling"
+  },
+  "colore=8": {
+   "model": "riccos:block/flowers_vases/gray/potted_greenbark_sapling"
+  },
+  "colore=9": {
+   "model": "riccos:block/flowers_vases/light_gray/potted_greenbark_sapling"
+  },
+  "colore=10": {
+   "model": "riccos:block/flowers_vases/cyan/potted_greenbark_sapling"
+  },
+  "colore=11": {
+   "model": "riccos:block/flowers_vases/purple/potted_greenbark_sapling"
+  },
+  "colore=12": {
+   "model": "riccos:block/flowers_vases/blue/potted_greenbark_sapling"
+  },
+  "colore=13": {
+   "model": "riccos:block/flowers_vases/brown/potted_greenbark_sapling"
+  },
+  "colore=14": {
+   "model": "riccos:block/flowers_vases/green/potted_greenbark_sapling"
+  },
+  "colore=15": {
+   "model": "riccos:block/flowers_vases/red/potted_greenbark_sapling"
+  },
+  "colore=16": {
+   "model": "riccos:block/flowers_vases/black/potted_greenbark_sapling"
+  },
+  "colore=20": {
+   "model": "riccos:block/flowers_vases/ochre/potted_greenbark_sapling"
+  },
+  "colore=19": {
+   "model": "riccos:block/flowers_vases/sage/potted_greenbark_sapling"
+  },
+  "colore=17": {
+   "model": "riccos:block/flowers_vases/bordeaux/potted_greenbark_sapling"
+  },
+  "colore=18": {
+   "model": "riccos:block/flowers_vases/coral/potted_greenbark_sapling"
+  },
+  "colore=21": {
+   "model": "riccos:block/flowers_vases/lilac/potted_greenbark_sapling"
+  },
+  "colore=22": {
+   "model": "riccos:block/flowers_vases/aquamarine/potted_greenbark_sapling"
+  },
+  "colore=23": {
+   "model": "riccos:block/flowers_vases/forest/potted_greenbark_sapling"
+  },
+  "colore=24": {
+   "model": "riccos:block/flowers_vases/cream/potted_greenbark_sapling"
+  },
+  "colore=25": {
+   "model": "riccos:block/flowers_vases/teal/potted_greenbark_sapling"
+  },
+  "colore=26": {
+   "model": "riccos:block/flowers_vases/mauve/potted_greenbark_sapling"
+  }
+ }
+}

@@ -1,10 +1,10 @@
 {
  "variants": {
   "lit=false": {
-   "model": "riccos:block/lampadario_black"
+   "model": "riccos:block/chandelier_black"
   },
   "lit=true": {
-   "model": "riccos:block/lampadario_black_acceso"
+   "model": "riccos:block/chandelier_black_lit"
   }
  }
 }

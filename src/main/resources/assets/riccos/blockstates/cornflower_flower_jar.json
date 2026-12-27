@@ -1,13 +1,13 @@
 {
  "variants": {
   "barattoli=1": {
-   "model": "riccos:block/barattolo_fiori_fiordaliso_1"
+   "model": "riccos:block/cornflower_flowers_jar_1"
   },
   "barattoli=2": {
-   "model": "riccos:block/barattolo_fiori_fiordaliso_2"
+   "model": "riccos:block/cornflower_flowers_jar_2"
   },
   "barattoli=3": {
-   "model": "riccos:block/barattolo_fiori_fiordaliso_3"
+   "model": "riccos:block/cornflower_flowers_jar_3"
   }
  }
 }

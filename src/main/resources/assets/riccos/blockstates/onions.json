@@ -1,16 +1,16 @@
 {
  "variants": {
   "age=0": {
-   "model": "riccos:block/cipolle_0"
+   "model": "riccos:block/onions_0"
   },
   "age=1": {
-   "model": "riccos:block/cipolle_1"
+   "model": "riccos:block/onions_1"
   },
   "age=2": {
-   "model": "riccos:block/cipolle_2"
+   "model": "riccos:block/onions_2"
   },
   "age=3": {
-   "model": "riccos:block/cipolle_3"
+   "model": "riccos:block/onions_3"
   }
  }
 }

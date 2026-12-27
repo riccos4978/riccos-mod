@@ -3,7 +3,7 @@
  "below_trunk_provider": "minecraft:soil_beneath_tree",
  "decorators": [
   {
-   "type": "riccos:tralci",
+   "type": "riccos:vine_shoots",
    "probabilita": 0.55,
    "lunghezza": 5
   }

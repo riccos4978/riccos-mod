@@ -6,7 +6,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_1"
+    "model": "riccos:block/orange_flowers_1"
    }
   },
   {
@@ -15,7 +15,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_1"
+    "model": "riccos:block/orange1_flowers_1"
    }
   },
   {
@@ -24,7 +24,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_1"
+    "model": "riccos:block/orange2_flowers_1"
    }
   },
   {
@@ -33,7 +33,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_1"
+    "model": "riccos:block/orange3_flowers_1"
    }
   },
   {
@@ -42,7 +42,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_1"
+    "model": "riccos:block/orange4_flowers_1"
    }
   },
   {
@@ -51,7 +51,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_1",
+    "model": "riccos:block/orange_flowers_1",
     "y": 90
    }
   },
@@ -61,7 +61,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_1",
+    "model": "riccos:block/orange1_flowers_1",
     "y": 90
    }
   },
@@ -71,7 +71,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_1",
+    "model": "riccos:block/orange2_flowers_1",
     "y": 90
    }
   },
@@ -81,7 +81,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_1",
+    "model": "riccos:block/orange3_flowers_1",
     "y": 90
    }
   },
@@ -91,7 +91,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_1",
+    "model": "riccos:block/orange4_flowers_1",
     "y": 90
    }
   },
@@ -101,7 +101,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_1",
+    "model": "riccos:block/orange_flowers_1",
     "y": 180
    }
   },
@@ -111,7 +111,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_1",
+    "model": "riccos:block/orange1_flowers_1",
     "y": 180
    }
   },
@@ -121,7 +121,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_1",
+    "model": "riccos:block/orange2_flowers_1",
     "y": 180
    }
   },
@@ -131,7 +131,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_1",
+    "model": "riccos:block/orange3_flowers_1",
     "y": 180
    }
   },
@@ -141,7 +141,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_1",
+    "model": "riccos:block/orange4_flowers_1",
     "y": 180
    }
   },
@@ -151,7 +151,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_1",
+    "model": "riccos:block/orange_flowers_1",
     "y": 270
    }
   },
@@ -161,7 +161,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_1",
+    "model": "riccos:block/orange1_flowers_1",
     "y": 270
    }
   },
@@ -171,7 +171,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_1",
+    "model": "riccos:block/orange2_flowers_1",
     "y": 270
    }
   },
@@ -181,7 +181,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_1",
+    "model": "riccos:block/orange3_flowers_1",
     "y": 270
    }
   },
@@ -191,7 +191,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_1",
+    "model": "riccos:block/orange4_flowers_1",
     "y": 270
    }
   },
@@ -202,7 +202,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_2"
+    "model": "riccos:block/orange_flowers_2"
    }
   },
   {
@@ -212,7 +212,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_2"
+    "model": "riccos:block/orange1_flowers_2"
    }
   },
   {
@@ -222,7 +222,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_2"
+    "model": "riccos:block/orange2_flowers_2"
    }
   },
   {
@@ -232,7 +232,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_2"
+    "model": "riccos:block/orange3_flowers_2"
    }
   },
   {
@@ -242,7 +242,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_2"
+    "model": "riccos:block/orange4_flowers_2"
    }
   },
   {
@@ -252,7 +252,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_2",
+    "model": "riccos:block/orange_flowers_2",
     "y": 90
    }
   },
@@ -263,7 +263,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_2",
+    "model": "riccos:block/orange1_flowers_2",
     "y": 90
    }
   },
@@ -274,7 +274,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_2",
+    "model": "riccos:block/orange2_flowers_2",
     "y": 90
    }
   },
@@ -285,7 +285,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_2",
+    "model": "riccos:block/orange3_flowers_2",
     "y": 90
    }
   },
@@ -296,7 +296,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_2",
+    "model": "riccos:block/orange4_flowers_2",
     "y": 90
    }
   },
@@ -307,7 +307,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_2",
+    "model": "riccos:block/orange_flowers_2",
     "y": 180
    }
   },
@@ -318,7 +318,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_2",
+    "model": "riccos:block/orange1_flowers_2",
     "y": 180
    }
   },
@@ -329,7 +329,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_2",
+    "model": "riccos:block/orange2_flowers_2",
     "y": 180
    }
   },
@@ -340,7 +340,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_2",
+    "model": "riccos:block/orange3_flowers_2",
     "y": 180
    }
   },
@@ -351,7 +351,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_2",
+    "model": "riccos:block/orange4_flowers_2",
     "y": 180
    }
   },
@@ -362,7 +362,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_2",
+    "model": "riccos:block/orange_flowers_2",
     "y": 270
    }
   },
@@ -373,7 +373,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_2",
+    "model": "riccos:block/orange1_flowers_2",
     "y": 270
    }
   },
@@ -384,7 +384,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_2",
+    "model": "riccos:block/orange2_flowers_2",
     "y": 270
    }
   },
@@ -395,7 +395,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_2",
+    "model": "riccos:block/orange3_flowers_2",
     "y": 270
    }
   },
@@ -406,7 +406,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_2",
+    "model": "riccos:block/orange4_flowers_2",
     "y": 270
    }
   },
@@ -417,7 +417,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_3"
+    "model": "riccos:block/orange_flowers_3"
    }
   },
   {
@@ -427,7 +427,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_3"
+    "model": "riccos:block/orange1_flowers_3"
    }
   },
   {
@@ -437,7 +437,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_3"
+    "model": "riccos:block/orange2_flowers_3"
    }
   },
   {
@@ -447,7 +447,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_3"
+    "model": "riccos:block/orange3_flowers_3"
    }
   },
   {
@@ -457,7 +457,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_3"
+    "model": "riccos:block/orange4_flowers_3"
    }
   },
   {
@@ -467,7 +467,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_3",
+    "model": "riccos:block/orange_flowers_3",
     "y": 90
    }
   },
@@ -478,7 +478,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_3",
+    "model": "riccos:block/orange1_flowers_3",
     "y": 90
    }
   },
@@ -489,7 +489,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_3",
+    "model": "riccos:block/orange2_flowers_3",
     "y": 90
    }
   },
@@ -500,7 +500,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_3",
+    "model": "riccos:block/orange3_flowers_3",
     "y": 90
    }
   },
@@ -511,7 +511,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_3",
+    "model": "riccos:block/orange4_flowers_3",
     "y": 90
    }
   },
@@ -522,7 +522,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_3",
+    "model": "riccos:block/orange_flowers_3",
     "y": 180
    }
   },
@@ -533,7 +533,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_3",
+    "model": "riccos:block/orange1_flowers_3",
     "y": 180
    }
   },
@@ -544,7 +544,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_3",
+    "model": "riccos:block/orange2_flowers_3",
     "y": 180
    }
   },
@@ -555,7 +555,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_3",
+    "model": "riccos:block/orange3_flowers_3",
     "y": 180
    }
   },
@@ -566,7 +566,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_3",
+    "model": "riccos:block/orange4_flowers_3",
     "y": 180
    }
   },
@@ -577,7 +577,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_3",
+    "model": "riccos:block/orange_flowers_3",
     "y": 270
    }
   },
@@ -588,7 +588,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_3",
+    "model": "riccos:block/orange1_flowers_3",
     "y": 270
    }
   },
@@ -599,7 +599,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_3",
+    "model": "riccos:block/orange2_flowers_3",
     "y": 270
    }
   },
@@ -610,7 +610,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_3",
+    "model": "riccos:block/orange3_flowers_3",
     "y": 270
    }
   },
@@ -621,7 +621,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_3",
+    "model": "riccos:block/orange4_flowers_3",
     "y": 270
    }
   },
@@ -632,7 +632,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_4"
+    "model": "riccos:block/orange_flowers_4"
    }
   },
   {
@@ -642,7 +642,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_4"
+    "model": "riccos:block/orange1_flowers_4"
    }
   },
   {
@@ -652,7 +652,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_4"
+    "model": "riccos:block/orange2_flowers_4"
    }
   },
   {
@@ -662,7 +662,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_4"
+    "model": "riccos:block/orange3_flowers_4"
    }
   },
   {
@@ -672,7 +672,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_4"
+    "model": "riccos:block/orange4_flowers_4"
    }
   },
   {
@@ -682,7 +682,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_4",
+    "model": "riccos:block/orange_flowers_4",
     "y": 90
    }
   },
@@ -693,7 +693,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_4",
+    "model": "riccos:block/orange1_flowers_4",
     "y": 90
    }
   },
@@ -704,7 +704,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_4",
+    "model": "riccos:block/orange2_flowers_4",
     "y": 90
    }
   },
@@ -715,7 +715,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_4",
+    "model": "riccos:block/orange3_flowers_4",
     "y": 90
    }
   },
@@ -726,7 +726,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_4",
+    "model": "riccos:block/orange4_flowers_4",
     "y": 90
    }
   },
@@ -737,7 +737,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_4",
+    "model": "riccos:block/orange_flowers_4",
     "y": 180
    }
   },
@@ -748,7 +748,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_4",
+    "model": "riccos:block/orange1_flowers_4",
     "y": 180
    }
   },
@@ -759,7 +759,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_4",
+    "model": "riccos:block/orange2_flowers_4",
     "y": 180
    }
   },
@@ -770,7 +770,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_4",
+    "model": "riccos:block/orange3_flowers_4",
     "y": 180
    }
   },
@@ -781,7 +781,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_4",
+    "model": "riccos:block/orange4_flowers_4",
     "y": 180
    }
   },
@@ -792,7 +792,7 @@
     "variante": "0"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni_4",
+    "model": "riccos:block/orange_flowers_4",
     "y": 270
    }
   },
@@ -803,7 +803,7 @@
     "variante": "1"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni1_4",
+    "model": "riccos:block/orange1_flowers_4",
     "y": 270
    }
   },
@@ -814,7 +814,7 @@
     "variante": "2"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni2_4",
+    "model": "riccos:block/orange2_flowers_4",
     "y": 270
    }
   },
@@ -825,7 +825,7 @@
     "variante": "3"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni3_4",
+    "model": "riccos:block/orange3_flowers_4",
     "y": 270
    }
   },
@@ -836,7 +836,7 @@
     "variante": "4"
    },
    "apply": {
-    "model": "riccos:block/fiori_arancioni4_4",
+    "model": "riccos:block/orange4_flowers_4",
     "y": 270
    }
   }

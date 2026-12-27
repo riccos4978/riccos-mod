@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/natura/yellow_moss_block"
+      "model": "riccos:block/nature/yellow_moss_block"
     }
   }
 }

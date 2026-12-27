@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "riccos:item/abbeveratoio"
+  "model": "riccos:item/trough"
  }
 }

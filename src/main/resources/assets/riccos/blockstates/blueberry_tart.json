@@ -1,16 +1,16 @@
 {
  "variants": {
   "pezzi=1": {
-   "model": "riccos:block/crostata_mirtilli_1"
+   "model": "riccos:block/blueberries_tart_1"
   },
   "pezzi=2": {
-   "model": "riccos:block/crostata_mirtilli_2"
+   "model": "riccos:block/blueberries_tart_2"
   },
   "pezzi=3": {
-   "model": "riccos:block/crostata_mirtilli_3"
+   "model": "riccos:block/blueberries_tart_3"
   },
   "pezzi=4": {
-   "model": "riccos:block/crostata_mirtilli"
+   "model": "riccos:block/blueberries_tart"
   }
  }
 }

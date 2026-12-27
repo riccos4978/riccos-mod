@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/diorite_bricks"
+      "model": "riccos:block/stones/diorite_bricks"
     }
   }
 }

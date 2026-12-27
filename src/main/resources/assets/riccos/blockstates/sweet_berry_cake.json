@@ -1,25 +1,25 @@
 {
  "variants": {
   "bites=0": {
-   "model": "riccos:block/torta_bacche"
+   "model": "riccos:block/berries_cake"
   },
   "bites=1": {
-   "model": "riccos:block/torta_bacche_slice1"
+   "model": "riccos:block/slice1_berries_cake"
   },
   "bites=2": {
-   "model": "riccos:block/torta_bacche_slice2"
+   "model": "riccos:block/slice2_berries_cake"
   },
   "bites=3": {
-   "model": "riccos:block/torta_bacche_slice3"
+   "model": "riccos:block/slice3_berries_cake"
   },
   "bites=4": {
-   "model": "riccos:block/torta_bacche_slice4"
+   "model": "riccos:block/slice4_berries_cake"
   },
   "bites=5": {
-   "model": "riccos:block/torta_bacche_slice5"
+   "model": "riccos:block/slice5_berries_cake"
   },
   "bites=6": {
-   "model": "riccos:block/torta_bacche_slice6"
+   "model": "riccos:block/slice6_berries_cake"
   }
  }
 }

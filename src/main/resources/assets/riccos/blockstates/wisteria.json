@@ -2,18 +2,18 @@
  "variants": {
   "punta=false": [
    {
-    "model": "riccos:block/glicine"
+    "model": "riccos:block/wisteria"
    },
    {
-    "model": "riccos:block/glicine_lit"
+    "model": "riccos:block/wisteria_lit"
    }
   ],
   "punta=true": [
    {
-    "model": "riccos:block/glicine_punta"
+    "model": "riccos:block/tip_wisteria"
    },
    {
-    "model": "riccos:block/glicine_punta_lit"
+    "model": "riccos:block/wisteria_tip_lit"
    }
   ]
  }

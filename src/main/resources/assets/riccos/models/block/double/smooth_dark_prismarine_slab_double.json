@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riccos:block/double/smooth_dark_prismarine_slab_side",
+    "top": "riccos:block/stones/smooth_dark_prismarine",
+    "bottom": "riccos:block/stones/smooth_dark_prismarine"
+  }
+}

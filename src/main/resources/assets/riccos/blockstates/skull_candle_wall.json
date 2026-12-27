@@ -1,33 +1,33 @@
 {
  "variants": {
   "facing=north,lit=false": {
-   "model": "riccos:block/teschio_candela_muro"
+   "model": "riccos:block/wall_candle_skull"
   },
   "facing=north,lit=true": {
-   "model": "riccos:block/teschio_candela_muro_acceso"
+   "model": "riccos:block/lit_wall_candle_skull"
   },
   "facing=east,lit=false": {
-   "model": "riccos:block/teschio_candela_muro",
+   "model": "riccos:block/wall_candle_skull",
    "y": 90
   },
   "facing=east,lit=true": {
-   "model": "riccos:block/teschio_candela_muro_acceso",
+   "model": "riccos:block/lit_wall_candle_skull",
    "y": 90
   },
   "facing=south,lit=false": {
-   "model": "riccos:block/teschio_candela_muro",
+   "model": "riccos:block/wall_candle_skull",
    "y": 180
   },
   "facing=south,lit=true": {
-   "model": "riccos:block/teschio_candela_muro_acceso",
+   "model": "riccos:block/lit_wall_candle_skull",
    "y": 180
   },
   "facing=west,lit=false": {
-   "model": "riccos:block/teschio_candela_muro",
+   "model": "riccos:block/wall_candle_skull",
    "y": 270
   },
   "facing=west,lit=true": {
-   "model": "riccos:block/teschio_candela_muro_acceso",
+   "model": "riccos:block/lit_wall_candle_skull",
    "y": 270
   }
  }

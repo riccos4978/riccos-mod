@@ -13,7 +13,7 @@ public final class KitchenScreens {
 	}
 
 	public static class Pentola extends AbstractContainerScreen<Kitchen.PentolaMenu> {
-		private static final Identifier TEX = Names.id("textures/gui/container/pentola.png");
+		private static final Identifier TEX = Names.id("textures/gui/container/pot.png");
 
 		public Pentola(Kitchen.PentolaMenu m, Inventory inv, Component t) {
 			super(m, inv, t);
@@ -30,7 +30,7 @@ public final class KitchenScreens {
 	}
 
 	public static class Tagliere extends AbstractContainerScreen<Kitchen.TagliereMenu> {
-		private static final Identifier TEX = Names.id("textures/gui/container/tagliere.png");
+		private static final Identifier TEX = Names.id("textures/gui/container/cutting_board.png");
 
 		public Tagliere(Kitchen.TagliereMenu m, Inventory inv, Component t) {
 			super(m, inv, t);

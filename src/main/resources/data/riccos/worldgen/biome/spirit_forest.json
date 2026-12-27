@@ -95,7 +95,7 @@
     [],
     [],
     [
-      "riccos:suolo_anime"
+      "riccos:spirit_soil"
     ],
     [],
     [],
@@ -121,8 +121,8 @@
     [],
     [
       "minecraft:spring_lava",
-      "riccos:bosco_anime",
-      "riccos:erba_anime"
+      "riccos:spirit_forest",
+      "riccos:spirit_grass"
     ]
   ],
   "has_precipitation": false,

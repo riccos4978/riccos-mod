@@ -7,7 +7,7 @@
       "model": "minecraft:block/andesite_slab_top"
     },
     "type=double": {
-      "model": "riccos:block/doppie/andesite_slab_double"
+      "model": "riccos:block/double/andesite_slab_double"
     }
   }
 }

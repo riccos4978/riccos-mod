@@ -3,8 +3,8 @@
   {
    "element": {
     "element_type": "minecraft:single_pool_element",
-    "location": "riccos:village/taiga/houses/vasaio_taiga",
-    "processors": "riccos:vasaio_zombie_taiga",
+    "location": "riccos:village/taiga/houses/potter_taiga",
+    "processors": "riccos:potter_zombie_taiga",
     "projection": "rigid"
    },
    "weight": 15

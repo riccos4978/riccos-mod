@@ -5,7 +5,7 @@
     "facing": "north"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_1"
+    "model": "riccos:block/nature/red_dry_leaves_1"
    }
   },
   {
@@ -14,7 +14,7 @@
     "segment_amount": "2|3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_2"
+    "model": "riccos:block/nature/red_dry_leaves_2"
    }
   },
   {
@@ -23,7 +23,7 @@
     "segment_amount": "3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_3"
+    "model": "riccos:block/nature/red_dry_leaves_3"
    }
   },
   {
@@ -32,7 +32,7 @@
     "segment_amount": "4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_4"
+    "model": "riccos:block/nature/red_dry_leaves_4"
    }
   },
   {
@@ -40,7 +40,7 @@
     "facing": "east"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "model": "riccos:block/nature/red_dry_leaves_1",
     "y": 90
    }
   },
@@ -50,7 +50,7 @@
     "segment_amount": "2|3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "model": "riccos:block/nature/red_dry_leaves_2",
     "y": 90
    }
   },
@@ -60,7 +60,7 @@
     "segment_amount": "3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "model": "riccos:block/nature/red_dry_leaves_3",
     "y": 90
    }
   },
@@ -70,7 +70,7 @@
     "segment_amount": "4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "model": "riccos:block/nature/red_dry_leaves_4",
     "y": 90
    }
   },
@@ -79,7 +79,7 @@
     "facing": "south"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "model": "riccos:block/nature/red_dry_leaves_1",
     "y": 180
    }
   },
@@ -89,7 +89,7 @@
     "segment_amount": "2|3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "model": "riccos:block/nature/red_dry_leaves_2",
     "y": 180
    }
   },
@@ -99,7 +99,7 @@
     "segment_amount": "3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "model": "riccos:block/nature/red_dry_leaves_3",
     "y": 180
    }
   },
@@ -109,7 +109,7 @@
     "segment_amount": "4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "model": "riccos:block/nature/red_dry_leaves_4",
     "y": 180
    }
   },
@@ -118,7 +118,7 @@
     "facing": "west"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_1",
+    "model": "riccos:block/nature/red_dry_leaves_1",
     "y": 270
    }
   },
@@ -128,7 +128,7 @@
     "segment_amount": "2|3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_2",
+    "model": "riccos:block/nature/red_dry_leaves_2",
     "y": 270
    }
   },
@@ -138,7 +138,7 @@
     "segment_amount": "3|4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_3",
+    "model": "riccos:block/nature/red_dry_leaves_3",
     "y": 270
    }
   },
@@ -148,7 +148,7 @@
     "segment_amount": "4"
    },
    "apply": {
-    "model": "riccos:block/natura/foglie_secche_rosse_4",
+    "model": "riccos:block/nature/red_dry_leaves_4",
     "y": 270
    }
   }

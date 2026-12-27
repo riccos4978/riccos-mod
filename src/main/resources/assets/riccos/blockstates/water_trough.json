@@ -2,7 +2,7 @@
  "multipart": [
   {
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_centro"
+    "model": "riccos:block/farm/center_trough"
    }
   },
   {
@@ -10,7 +10,7 @@
     "contenuto": "acqua"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_acqua_centro"
+    "model": "riccos:block/farm/center_water_trough"
    }
   },
   {
@@ -18,7 +18,7 @@
     "north": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_braccio",
+    "model": "riccos:block/farm/arm_trough",
     "y": 0
    }
   },
@@ -27,7 +27,7 @@
     "north": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_parete",
+    "model": "riccos:block/farm/wall_trough",
     "y": 0
    }
   },
@@ -36,7 +36,7 @@
     "north": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_angolo",
+    "model": "riccos:block/farm/corner_trough",
     "y": 0
    }
   },
@@ -46,7 +46,7 @@
     "contenuto": "acqua"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_acqua_braccio",
+    "model": "riccos:block/farm/arm_water_trough",
     "y": 0
    }
   },
@@ -55,7 +55,7 @@
     "east": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_braccio",
+    "model": "riccos:block/farm/arm_trough",
     "y": 90
    }
   },
@@ -64,7 +64,7 @@
     "east": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_parete",
+    "model": "riccos:block/farm/wall_trough",
     "y": 90
    }
   },
@@ -73,7 +73,7 @@
     "east": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_angolo",
+    "model": "riccos:block/farm/corner_trough",
     "y": 90
    }
   },
@@ -83,7 +83,7 @@
     "contenuto": "acqua"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_acqua_braccio",
+    "model": "riccos:block/farm/arm_water_trough",
     "y": 90
    }
   },
@@ -92,7 +92,7 @@
     "south": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_braccio",
+    "model": "riccos:block/farm/arm_trough",
     "y": 180
    }
   },
@@ -101,7 +101,7 @@
     "south": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_parete",
+    "model": "riccos:block/farm/wall_trough",
     "y": 180
    }
   },
@@ -110,7 +110,7 @@
     "south": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_angolo",
+    "model": "riccos:block/farm/corner_trough",
     "y": 180
    }
   },
@@ -120,7 +120,7 @@
     "contenuto": "acqua"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_acqua_braccio",
+    "model": "riccos:block/farm/arm_water_trough",
     "y": 180
    }
   },
@@ -129,7 +129,7 @@
     "west": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_braccio",
+    "model": "riccos:block/farm/arm_trough",
     "y": 270
    }
   },
@@ -138,7 +138,7 @@
     "west": "false"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_parete",
+    "model": "riccos:block/farm/wall_trough",
     "y": 270
    }
   },
@@ -147,7 +147,7 @@
     "west": "true"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_angolo",
+    "model": "riccos:block/farm/corner_trough",
     "y": 270
    }
   },
@@ -157,7 +157,7 @@
     "contenuto": "acqua"
    },
    "apply": {
-    "model": "riccos:block/fattoria/abbeveratoio_acqua_braccio",
+    "model": "riccos:block/farm/arm_water_trough",
     "y": 270
    }
   }

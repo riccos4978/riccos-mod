@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/natura/yellow_shrub"
+      "model": "riccos:block/nature/yellow_shrub"
     }
   }
 }

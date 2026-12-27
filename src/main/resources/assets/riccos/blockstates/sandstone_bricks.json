@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/pietre/sandstone_bricks"
+      "model": "riccos:block/stones/sandstone_bricks"
     }
   }
 }

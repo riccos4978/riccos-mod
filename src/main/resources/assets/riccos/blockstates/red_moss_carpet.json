@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "riccos:block/natura/red_moss_carpet"
+      "model": "riccos:block/nature/red_moss_carpet"
     }
   }
 }

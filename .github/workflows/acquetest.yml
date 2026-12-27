@@ -13,29 +13,36 @@ jobs:
       - name: server, locate e salvataggio delle zone
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\n' > run/server.properties
-          mkfifo /tmp/in
-          (tail -f /tmp/in | timeout 1500 gradle runServer > /tmp/server.log 2>&1) &
-          exec 3>/tmp/in
-          for i in $(seq 1 300); do grep -q "Done (" /tmp/server.log && break; sleep 3; done
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nenable-rcon=true\nrcon.password=prova\nrcon.port=25575\npause-when-empty-seconds=-1\n' > run/server.properties
+          (timeout 1500 gradle runServer > /tmp/server.log 2>&1) &
+          for i in $(seq 1 300); do grep -q "RCON running" /tmp/server.log && break; sleep 3; done
+          cat > /tmp/rcon.py <<'PYEOF'
+          import socket, struct, sys, time
+          s = socket.create_connection(("127.0.0.1", 25575), timeout=600)
+          def pk(i, t, b):
+              d = struct.pack("<ii", i, t) + b.encode() + b"\x00\x00"
+              s.sendall(struct.pack("<i", len(d)) + d)
+              n = struct.unpack("<i", s.recv(4))[0]; r = b""
+              while len(r) < n: r += s.recv(n - len(r))
+              return r[8:-2].decode(errors="replace")
+          pk(1, 3, "prova")
+          for c in sys.argv[1:]:
+              print(c, "=>", pk(2, 2, c), flush=True)
+          PYEOF
+          sed -i 's/^          //' /tmp/rcon.py
           : > /tmp/punti
-          for n in big_lake forest_pond muddy_oasis; do
-            echo "locate structure riccos:$n" >&3; sleep 25
-            L=$(grep -E "nearest riccos:$n" /tmp/server.log | tail -1); echo "$n -> $L"
-            P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ' )
-            [ -n "$P" ] && echo "$n $P" >> /tmp/punti
+          for c in "locate structure riccos:big_lake" "locate structure riccos:forest_pond" "locate structure riccos:muddy_oasis" "locate biome minecraft:river"; do
+            L=$(python3 /tmp/rcon.py "$c"); echo "$L"
+            P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
+            [ -n "$P" ] && echo "$(echo $c | awk '{print $3}') $P" >> /tmp/punti
           done
-          echo "locate biome minecraft:river" >&3; sleep 25
-          L=$(grep -E "nearest minecraft:river" /tmp/server.log | tail -1); echo "river -> $L"
-          P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ' ); [ -n "$P" ] && echo "river $P" >> /tmp/punti
           cat /tmp/punti
           while read n p; do
             x=$(echo $p | cut -d, -f1); z=$(echo $p | cut -d, -f3)
-            echo "forceload add $((x-56)) $((z-56)) $((x+56)) $((z+56))" >&3; sleep 70
+            python3 /tmp/rcon.py "forceload add $((x-56)) $((z-56)) $((x+56)) $((z+56))"; sleep 60
           done < /tmp/punti
-          echo "save-all flush" >&3; sleep 20; echo "stop" >&3; sleep 30
+          python3 /tmp/rcon.py "save-all flush"; sleep 15; python3 /tmp/rcon.py "stop"; sleep 30
           cp /tmp/punti run/world/punti.txt
-          grep -iE "ERROR|Exception|nearest|forceload|Saved|Done" /tmp/server.log | grep -v "^\s*at " | head -40
-          echo ===== CODA; tail -30 /tmp/server.log
+          grep -iE "ERROR|Exception" /tmp/server.log | grep -v "^\s*at " | head -20
       - uses: actions/upload-artifact@v4
         with: { name: mondo, path: "run/world/region\nrun/world/punti.txt" }

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "WWW",
+  "PPP"
+ ],
+ "key": {
+  "P": "minecraft:cherry_planks",
+  "W": "riccos:wax"
+ },
+ "result": {
+  "id": "riccos:cherry_beehive"
+ }
+}

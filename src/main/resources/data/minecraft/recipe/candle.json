@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "riccos:wax",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "S",
+    "H"
+  ],
+  "result": {
+    "id": "minecraft:candle"
+  }
+}

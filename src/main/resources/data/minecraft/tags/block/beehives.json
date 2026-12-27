@@ -1,0 +1,26 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:spruce_beehive",
+  "riccos:birch_beehive",
+  "riccos:jungle_beehive",
+  "riccos:acacia_beehive",
+  "riccos:dark_oak_beehive",
+  "riccos:mangrove_beehive",
+  "riccos:cherry_beehive",
+  "riccos:pale_oak_beehive",
+  "riccos:bamboo_beehive",
+  "riccos:crimson_beehive",
+  "riccos:warped_beehive",
+  "riccos:poplar_beehive",
+  "riccos:willow_beehive",
+  "riccos:baobab_beehive",
+  "riccos:palm_beehive",
+  "riccos:olive_beehive",
+  "riccos:jacaranda_beehive",
+  "riccos:beech_beehive",
+  "riccos:palo_verde_beehive",
+  "riccos:spirit_beehive",
+  "riccos:void_beehive"
+ ]
+}

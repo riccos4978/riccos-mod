@@ -15,23 +15,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Il miele si raccoglie solo col barattolo vuoto (niente più bottiglie di miele). */
+/** Dall'alveare il miele non si prende più (né bottiglia né barattolo): solo i favi con le cesoie. */
 @Mixin(BeehiveBlock.class)
 public abstract class BeehiveBlockMixin {
 	@Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-	private void riccos$barattolo(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit,
+	private void riccos$soloCesoie(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit,
 			CallbackInfoReturnable<InteractionResult> cir) {
-		if (st.is(Items.GLASS_BOTTLE)) {
-			cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
-			return;
-		}
-		if (!st.is(it.riccos.mod.Honey.vuoto()) || s.getValue(BeehiveBlock.HONEY_LEVEL) < 5) return;
-		if (!level.isClientSide()) {
-			it.riccos.mod.Honey.raccogli(level, s, pos, player);
-			ItemStack pieno = new ItemStack(it.riccos.mod.RiccosMod.BARATTOLO_MIELE_ITEM);
-			if (!player.isCreative()) st.shrink(1);
-			if (!player.getInventory().add(pieno)) net.minecraft.world.level.block.Block.popResource(level, pos, pieno);
-		}
-		cir.setReturnValue(InteractionResult.SUCCESS);
+		if (st.is(Items.GLASS_BOTTLE) || st.is(it.riccos.mod.Honey.vuoto())) cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
 	}
 }

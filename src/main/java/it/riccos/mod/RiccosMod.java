@@ -396,6 +396,7 @@ public class RiccosMod implements ModInitializer {
 		Salt.register();
 		Honey.register();
 		Kitchen3.register();
+		Api.register();
 		Kitchen4.register();
 		Seabed.register();
 		NewFlowers.register();

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HH"
+ ],
+ "key": {
+  "H": "minecraft:honeycomb"
+ },
+ "result": {
+  "id": "riccos:wax",
+  "count": 2
+ }
+}

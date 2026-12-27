@@ -223,7 +223,7 @@ public final class Shutters {
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 			Block nuovo = null;
 			SoundEvent snd = null;
-			if (st.is(Items.HONEYCOMB) && CERA.containsKey(this)) {
+			if (st.is(Api.CERA) && CERA.containsKey(this)) {
 				nuovo = CERA.get(this);
 				snd = SoundEvents.HONEYCOMB_WAX_ON.value();
 				if (!player.isCreative()) st.shrink(1);
@@ -338,7 +338,7 @@ public final class Shutters {
 		protected InteractionResult useItemOn(ItemStack st, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 			Block nuovo = null;
 			SoundEvent snd = null;
-			if (st.is(Items.HONEYCOMB) && CERA.containsKey(this)) {
+			if (st.is(Api.CERA) && CERA.containsKey(this)) {
 				nuovo = CERA.get(this);
 				snd = SoundEvents.HONEYCOMB_WAX_ON.value();
 				if (!player.isCreative()) st.shrink(1);

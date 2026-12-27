@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:honeycomb",
+  "minecraft:honeycomb",
+  "minecraft:honeycomb",
+  "riccos:empty_jar"
+ ],
+ "result": {
+  "id": "riccos:honey_jar"
+ }
+}

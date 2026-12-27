@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/orientable_with_bottom",
+ "textures": {
+  "bottom": "riccos:block/beehive/crimson_beehive_end",
+  "front": "riccos:block/beehive/crimson_beehive_front_honey",
+  "particle": "riccos:block/beehive/crimson_beehive_side",
+  "side": "riccos:block/beehive/crimson_beehive_side",
+  "top": "riccos:block/beehive/crimson_beehive_end"
+ }
+}

@@ -3,7 +3,7 @@
  "category": "building",
  "ingredients": [
   "riccos:exposed_copper_shutter",
-  "minecraft:honeycomb"
+  "riccos:wax"
  ],
  "result": {
   "count": 1,

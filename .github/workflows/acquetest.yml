@@ -33,7 +33,7 @@ jobs:
           PYEOF
           sed -i 's/^          //' /tmp/rcon.py
           : > /tmp/punti
-          for c in "locate structure riccos:big_lake" "locate structure riccos:forest_pond" "locate structure riccos:muddy_oasis" "locate biome minecraft:river"; do
+          for c in "locate biome minecraft:forest" "locate biome minecraft:plains" "locate biome minecraft:swamp" "locate biome minecraft:savanna" "locate biome minecraft:beach" "locate biome minecraft:windswept_hills" "locate biome minecraft:taiga"; do
             L=$(python3 /tmp/rcon.py "$c"); echo "$L"
             P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
             [ -n "$P" ] && echo "$(echo $c | awk '{print $3}') $P" >> /tmp/punti
@@ -41,11 +41,11 @@ jobs:
           cat /tmp/punti
           while read n p; do
             x=$(echo $p | cut -d, -f1); z=$(echo $p | cut -d, -f3)
-            python3 /tmp/rcon.py "forceload add $((x-56)) $((z-56)) $((x+56)) $((z+56))"; sleep 60
+            python3 /tmp/rcon.py "forceload add $((x-40)) $((z-40)) $((x+40)) $((z+40))"; sleep 45
           done < /tmp/punti
           python3 /tmp/rcon.py "save-all flush"; sleep 15; python3 /tmp/rcon.py "stop"; sleep 30
           cp /tmp/punti run/world/punti.txt
-          grep -iE "ERROR|Exception" /tmp/server.log | grep -v "^\s*at " | head -20
+          grep -iE "ERROR|Exception|WARN.*(feature|riccos)" /tmp/server.log | grep -v "^\s*at " | head -30
       - name: Pubblica le regioni sul branch "mondo"
         run: |
           mkdir /tmp/out && find run/world -name "*.mca" -path "*overworld*" -size +1k | head -20; find run/world -path "*region*" -name "*.mca" -path "*overworld*" -exec cp {} /tmp/out/ \; ; ls /tmp/out | head && cp /tmp/punti /tmp/out/punti.txt

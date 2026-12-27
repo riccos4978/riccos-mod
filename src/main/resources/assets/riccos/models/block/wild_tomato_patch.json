@@ -2,6 +2,6 @@
  "parent": "minecraft:block/cross",
  "render_type": "minecraft:cutout",
  "textures": {
-  "cross": "riccos:block/pomodori_selvatici"
+  "cross": "riccos:block/wild_tomato_patch"
  }
 }

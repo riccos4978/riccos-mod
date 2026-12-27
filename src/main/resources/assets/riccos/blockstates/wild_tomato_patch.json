@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "riccos:block/pomodori_selvatici"
+   "model": "riccos:block/wild_tomato_patch"
   }
  }
 }

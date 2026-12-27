@@ -2,6 +2,6 @@
  "parent": "minecraft:block/cross",
  "render_type": "minecraft:cutout",
  "textures": {
-  "cross": "riccos:block/cipolle_selvatiche"
+  "cross": "riccos:block/wild_onion_patch"
  }
 }

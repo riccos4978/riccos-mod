@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/pomodori_selvatici"
+  "layer0": "riccos:block/wild_tomato_patch"
  }
 }

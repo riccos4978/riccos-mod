@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "riccos:block/cipolle_selvatiche"
+  "layer0": "riccos:block/wild_onion_patch"
  }
 }

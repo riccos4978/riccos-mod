@@ -135,7 +135,7 @@ public class GlowingArmor extends SimpleSmithingRecipe {
 	}
 
 	public static void register() {
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Names.id("glowing_armor"), SERIALIZER);
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Names.id("armatura_luminosa"), SERIALIZER);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(srv -> {
 			for (ServerPlayer p : srv.getPlayerList().getPlayers()) refresh(p);
 		});

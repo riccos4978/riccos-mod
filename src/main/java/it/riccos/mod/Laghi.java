@@ -168,7 +168,7 @@ public class Laghi extends Structure {
 
 		/** il fondo, secondo il tipo di lago e il bioma */
 		BlockState fondo(Holder<Biome> b, double e, RandomSource r) {
-			if (tipo.equals("stagno") || tipo.equals("oasis") || b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP))
+			if (tipo.equals("stagno") || tipo.equals("oasi") || b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP))
 				return r.nextInt(5) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.MUD.defaultBlockState();
 			if (e < 0.18) return r.nextInt(3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState();
 			int k = r.nextInt(10);
@@ -179,7 +179,7 @@ public class Laghi extends Structure {
 
 		BlockState spiaggia(Holder<Biome> b, RandomSource r) {
 			if (tipo.equals("stagno")) return r.nextInt(3) == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.MUD.defaultBlockState();
-			if (tipo.equals("oasis")) return r.nextInt(2) == 0 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.MUD.defaultBlockState();
+			if (tipo.equals("oasi")) return r.nextInt(2) == 0 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.MUD.defaultBlockState();
 			if (b.is(BiomeTags.IS_TAIGA) || b.is(Biomes.SNOWY_PLAINS) || b.is(Biomes.GROVE))
 				return r.nextInt(4) == 0 ? Blocks.COBBLESTONE.defaultBlockState() : Blocks.GRAVEL.defaultBlockState();
 			return r.nextInt(3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState();
@@ -245,7 +245,7 @@ public class Laghi extends Structure {
 				|| cima.is(Blocks.RED_SAND) || cima.is(Blocks.MUD) || cima.is(Blocks.STONE) || cima.is(Blocks.SNOW_BLOCK) || cima.is(Blocks.GRAVEL)))
 				return;
 			if (d < 1.6 && suolo <= livello + 2) set(l, p, spiaggia(b, r));
-			else if (cima.is(Blocks.DIRT) || cima.is(Blocks.STONE)) set(l, p, (tipo.equals("oasis") ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState());
+			else if (cima.is(Blocks.DIRT) || cima.is(Blocks.STONE)) set(l, p, (tipo.equals("oasi") ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState());
 			// sotto la cima terra, non aria (dopo aver abbassato può restare un buco)
 			BlockState sopra = l.getBlockState(p);
 			// piante sulla riva: canna da zucchero accanto all'acqua, erba e felci più in là

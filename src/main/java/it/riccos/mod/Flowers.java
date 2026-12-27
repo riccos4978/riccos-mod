@@ -296,20 +296,20 @@ public final class Flowers {
 		}
 
 		// la lavanda adesso nasce solo nei campi di lavanda (bioma con TerraBlender)
-		generateGeode("patch_star_alpine", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
-		generateGeode("patch_cattail", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
+		generateGeode("patch_stella_alpina", Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+		generateGeode("patch_tifa", Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.MEADOW);
 		for (String n : new String[] {"fiore_deserto_rosa", "fiore_deserto_arancio", "fiore_deserto_bianco", "yellow_cactus_flower"})
 			generateGeode("patch_" + n, Biomes.DESERT);
 		generateGeode("patch_yellow_orchid", Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
 		generateGeode("patch_pink_orchid", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP);
 		generateGeode("patch_white_orchid", Biomes.SWAMP, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP);
-		generateGeode("patch_flowers_light_blue", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
-		generateGeode("patch_flowers_magenta", Biomes.MEADOW);
+		generateGeode("patch_fiori_azzurri", Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+		generateGeode("patch_fiori_magenta", Biomes.MEADOW);
 		ResourceKey<Biome> uliveto = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("olive_grove"));
-		generateGeode("patch_flowers_red", Biomes.FOREST, uliveto);
+		generateGeode("patch_fiori_rossi", Biomes.FOREST, uliveto);
 		// più argilla: dischi più grandi sotto l'acqua di fiumi, laghi e paludi (non negli oceani)
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate()),
-			GenerationStep.Decoration.UNDERGROUND_ORES, pf("clay_extra"));
+			GenerationStep.Decoration.UNDERGROUND_ORES, pf("argilla_extra"));
 		// Colture selvatiche di Farmer's Delight (MIT): barbabietola, carota, patata, cipolla, pomodoro (cavolo tolto).
 		for (String c : new String[] {"wild_beetroots", "wild_carrots", "wild_potatoes", "wild_onions", "wild_tomatoes", "wild_cabbages"}) {
 			Block b = registerBlock(c, new FioreBonemeal(MobEffects.SATURATION, 0, pr(c, Blocks.POPPY)));

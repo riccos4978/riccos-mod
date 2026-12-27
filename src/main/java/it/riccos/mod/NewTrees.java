@@ -380,21 +380,21 @@ public final class NewTrees {
 		// terreno dell'End: pietra dell'End coperta da uno strato blu notte e viola, come il nylium del Nether
 		Mud.registerBlock("void_nylium", net.minecraft.world.level.block.Block::new, net.minecraft.world.level.block.Blocks.END_STONE);
 		// foglie fiorite del palo verde: in mezzo a quelle verdi, a macchie
-		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(Names.id("greenbark_leaves"));
-		Block fiorite = Flowers.registerBlock("greenbark_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
+		Block pvFoglie = BuiltInRegistries.BLOCK.getValue(Names.id("palo_verde_leaves"));
+		Block fiorite = Flowers.registerBlock("palo_verde_flowering_leaves", new net.minecraft.world.level.block.UntintedParticleLeavesBlock(0.01F,
 			net.minecraft.core.particles.ColorParticleOption.create(net.minecraft.core.particles.ParticleTypes.TINTED_LEAVES, 0xFFE8C640), java.util.Optional.empty(),
-			Flowers.pr("greenbark_flowering_leaves", pvFoglie)));
-		Flowers.registerItem("greenbark_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Flowers.ip("greenbark_flowering_leaves").useBlockDescriptionPrefix()));
+			Flowers.pr("palo_verde_flowering_leaves", pvFoglie)));
+		Flowers.registerItem("palo_verde_flowering_leaves", new net.minecraft.world.item.BlockItem(fiorite, Flowers.ip("palo_verde_flowering_leaves").useBlockDescriptionPrefix()));
 		((net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE).setFlammable(fiorite, 30, 60);
 		// le forme sono quelle disegnate e approvate (anteprime in tools/alberi)
-		Nature2.feature("baobab_tree", (l, r, o) -> placeShape(l, o, drawnShape("baobab", r.nextLong()), "baobab"));
-		Nature2.feature("jacaranda_tree", (l, r, o) -> placeShape(l, o, drawnShape("jacaranda", r.nextLong()), "jacaranda"));
+		Nature2.feature("albero_baobab", (l, r, o) -> placeShape(l, o, drawnShape("baobab", r.nextLong()), "baobab"));
+		Nature2.feature("albero_jacaranda", (l, r, o) -> placeShape(l, o, drawnShape("jacaranda", r.nextLong()), "jacaranda"));
 		// faggio gigante col tronco 3x3: uno su 8 nella faggeta, molto raro dagli arboscelli (uno su 40)
-		Nature2.feature("beech_tree", (l, r, o) -> placeShape(l, o, r.nextInt(40) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
-		Nature2.feature("forest_beech", (l, r, o) -> placeShape(l, o, r.nextInt(8) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
-		Nature2.feature("greenbark_tree", (l, r, o) -> placeShape(l, o, drawnShape("greenbark", r.nextLong()), "greenbark"));
-		Nature2.feature("spirit_tree", (l, r, o) -> placeShape(l, o, anime(r.nextLong()), "spirit"));
-		Nature2.feature("void_tree", (l, r, o) -> placeShape(l, o, pagoda(r.nextLong()), "void"));
+		Nature2.feature("albero_beech", (l, r, o) -> placeShape(l, o, r.nextInt(40) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
+		Nature2.feature("faggio_bosco", (l, r, o) -> placeShape(l, o, r.nextInt(8) == 0 ? faggioGigante(r.nextLong()) : drawnShape("beech", r.nextLong()), "beech"));
+		Nature2.feature("albero_palo_verde", (l, r, o) -> placeShape(l, o, drawnShape("palo_verde", r.nextLong()), "palo_verde"));
+		Nature2.feature("albero_spirit", (l, r, o) -> placeShape(l, o, anime(r.nextLong()), "spirit"));
+		Nature2.feature("albero_void", (l, r, o) -> placeShape(l, o, pagoda(r.nextLong()), "void"));
 		// strato di nylium dell'End: una chiazza irregolare sulla pietra dell'End scoperta
 		Nature2.feature("nylium_end", (l, r, o) -> {
 			Block ny = BuiltInRegistries.BLOCK.getValue(Names.id("void_nylium"));
@@ -415,7 +415,7 @@ public final class NewTrees {
 			return fatto;
 		});
 		// petali caduti: tappeti di fiori viola sotto le chiome delle jacarande
-		Nature2.feature("petals_jacaranda", (l, r, o) -> {
+		Nature2.feature("petali_jacaranda", (l, r, o) -> {
 			Block fiori = BuiltInRegistries.BLOCK.getValue(Names.id("fiori_viola"));
 			Block foglie = BuiltInRegistries.BLOCK.getValue(Names.id("jacaranda_leaves"));
 			boolean fatto = false;
@@ -433,13 +433,13 @@ public final class NewTrees {
 			return fatto;
 		});
 		// dove nascono
-		addTo("patch_lavender", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
+		addTo("patch_lavanda", net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS,
 			net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.FLOWER_FOREST));
 		// gli alberi nuovi stanno solo nei loro biomi (faggeta, macchia di palo verde, bosco delle anime): niente nei biomi vanilla,
 		// tranne palme e baobab che sono altrove
 		// bosco delle anime nel Nether: il terreno diventa suolo e sabbia delle anime, poi crescono gli alberi
 		var boscoAnime = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("spirit_forest"));
-		Nature2.feature("spirit_soil", (l, r, o) -> {
+		Nature2.feature("suolo_anime", (l, r, o) -> {
 			int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
 			boolean fatto = false;
 			for (int dx = 0; dx < 16; dx++)

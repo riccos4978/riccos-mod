@@ -30,7 +30,7 @@ public final class Api {
 
 	/** Tutti i legni tranne la quercia (l'arnia di quercia è quella vanilla). */
 	public static final String[] LEGNI = {"spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo",
-		"crimson", "warped", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "greenbark", "spirit", "void"};
+		"crimson", "warped", "poplar", "willow", "baobab", "palm", "olive", "jacaranda", "beech", "palo_verde", "spirit", "void"};
 
 	public static Item CERA;
 	public static final java.util.List<Block> ARNIE = new java.util.ArrayList<>();

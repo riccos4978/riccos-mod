@@ -124,15 +124,15 @@ public final class Vegetation {
 		registerWithItem("rhododendron", rododendro);
 		vaso("rhododendron", rododendro);
 
-		Nature2.feature("scrub_greenbark", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(3) == 0 ? AGAVE_FIORITA : AGAVE));
-		Nature2.feature("beech_forest_cyclamens", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> ciclamino));
-		Nature2.feature("olive_grove_rockroses", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> cisto));
-		Nature2.feature("iris_jacarandas", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> iris));
-		Nature2.feature("mountains_rhododendrons", (l, r, o) -> scatter(l, r, o, 12, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> rododendro));
+		Nature2.feature("macchia_palo_verde", (l, r, o) -> scatter(l, r, o, 10, Vegetation::deserto, () -> r.nextInt(3) == 0 ? ocotillo : r.nextInt(3) == 0 ? AGAVE_FIORITA : AGAVE));
+		Nature2.feature("ciclamini_faggeta", (l, r, o) -> scatter(l, r, o, 14, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> ciclamino));
+		Nature2.feature("cisti_uliveto", (l, r, o) -> scatter(l, r, o, 8, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> cisto));
+		Nature2.feature("iris_jacarande", (l, r, o) -> scatter(l, r, o, 10, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> iris));
+		Nature2.feature("rododendri_monti", (l, r, o) -> scatter(l, r, o, 12, s -> s.is(BlockTags.SUBSTRATE_OVERWORLD), () -> rododendro));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
 			net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.MEADOW,
 				net.minecraft.world.level.biome.Biomes.WINDSWEPT_HILLS, net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("mountains_rhododendrons")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Flowers.id("rododendri_monti")));
 	}
 }

@@ -148,7 +148,7 @@ public class PotteryWheelMenu extends ItemCombinerMenu {
 				}
 			}
 			if (cocci == 4 && diversi.size() == 4) {
-				var adv = sp.level().getServer().getAdvancements().get(Names.id("potter/faces_four"));
+				var adv = sp.level().getServer().getAdvancements().get(Names.id("vasaio/quattro_facce"));
 				if (adv != null) sp.getAdvancements().award(adv, "fatto");
 			}
 		}

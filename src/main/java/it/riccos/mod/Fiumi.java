@@ -24,13 +24,13 @@ public final class Fiumi {
 	}
 
 	static final int M = 7;
-	static final net.minecraft.resources.ResourceKey<Biome> PALO = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("greenbark_scrub"));
+	static final net.minecraft.resources.ResourceKey<Biome> PALO = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("palo_verde_scrub"));
 
 	public static void register() {
-		Nature2.feature("rivers_banks", Fiumi::rive);
+		Nature2.feature("rive_fiumi", Fiumi::rive);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("rivers_banks")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("rive_fiumi")));
 	}
 
 	static boolean fiume(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, int liv) {

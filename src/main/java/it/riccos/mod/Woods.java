@@ -93,7 +93,7 @@ public final class Woods {
 				return super.mayPlaceOn(s, l, pos) || (sabbia && s.is(net.minecraft.tags.BlockTags.SAND))
 					|| (w.equals("spirit") && (s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND)))
 					|| (w.equals("void") && (s.is(Blocks.END_STONE) || Names.percorso(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock())).equals("void_nylium")))
-					|| (w.equals("greenbark") && s.is(net.minecraft.tags.BlockTags.SAND));
+					|| (w.equals("palo_verde") && s.is(net.minecraft.tags.BlockTags.SAND));
 			}
 		}, come(Blocks.OAK_SAPLING), NATURA);
 		Flowers.registerBlock("potted_" + w + "_sapling", new net.minecraft.world.level.block.FlowerPotBlock(sapling, Flowers.pr("potted_" + w + "_sapling", Blocks.POTTED_OAK_SAPLING)));
@@ -124,10 +124,10 @@ public final class Woods {
 		woodSet("olive", 0xFF7E8C5A, false);
 		woodSet("jacaranda", 0xFFB48CDC, false);
 		woodSet("beech", 0xFF5E8A2E, false);
-		woodSet("greenbark", 0xFF9CBF3A, false);
+		woodSet("palo_verde", 0xFF9CBF3A, false);
 		woodSet("spirit", 0xFF5CD8E8, false);
 		woodSet("void", 0xFF3C4CB0, false);
-		FrondsDecorator.TIPO = Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, id("vine_shoots"),
+		FrondsDecorator.TIPO = Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, id("tralci"),
 			new net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<>(FrondsDecorator.CODEC));
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> COSTRUZIONE.forEach(out::accept));

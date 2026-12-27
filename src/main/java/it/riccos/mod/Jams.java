@@ -290,7 +290,7 @@ public final class Jams {
 			TAB.add(l[4]);
 			List<java.util.function.Predicate<ItemStack>> ingr = new ArrayList<>();
 			ingr.add(Kitchen.ingredient(Items.SUGAR));
-			int quanti = gusto.equals("pumpkin") ? 1 : 3;
+			int quanti = gusto.equals("zucca") ? 1 : 3;
 			for (int k = 0; k < quanti; k++) ingr.add(Kitchen.ingredient(frutti[g]));
 			Kitchen.PENTOLA.add(new Kitchen.RicettaPentola(ingr, vuoto, l[4], 1, 200));
 		}

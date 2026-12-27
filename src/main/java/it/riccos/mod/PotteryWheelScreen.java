@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Schermata del tornio: vaso e colore a sinistra, 4 facce a croce, risultato a destra. */
 public class PotteryWheelScreen extends AbstractContainerScreen<PotteryWheelMenu> {
-	private static final Identifier TEXTURE = Names.id("textures/gui/container/potters_wheel.png");
+	private static final Identifier TEXTURE = Names.id("textures/gui/container/tornio.png");
 
 	public PotteryWheelScreen(PotteryWheelMenu menu, Inventory inv, Component title) {
 		super(menu, inv, title);

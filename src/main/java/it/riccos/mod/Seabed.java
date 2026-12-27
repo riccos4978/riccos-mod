@@ -200,15 +200,15 @@ public final class Seabed {
 		SPUGNA = Flowers.registerItem("cleaning_sponge", new CleaningSponge(Flowers.ip("cleaning_sponge").stacksTo(1).enchantable(10)));
 		SPUGNA_BAGNATA = Flowers.registerItem("wet_cleaning_sponge", new WetCleaningSponge(Flowers.ip("wet_cleaning_sponge").durability(USI).enchantable(10)));
 
-		Nature2.feature("seabed_urchins", (l, r, o) -> sulFondo(l, r, o, 6, () -> RICCIO));
-		Nature2.feature("seabed_sponges", (l, r, o) -> {
+		Nature2.feature("ricci_fondale", (l, r, o) -> sulFondo(l, r, o, 6, () -> RICCIO));
+		Nature2.feature("spugne_fondale", (l, r, o) -> {
 			// ogni gruppo è di un colore solo, come una piccola colonia
 			Block b = spugne[r.nextInt(spugne.length)];
 			return sulFondo(l, r, o, 5, () -> b);
 		});
 		var mariCaldi = BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.WARM_OCEAN,
 			net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_LUKEWARM_OCEAN);
-		for (String f : List.of("seabed_urchins", "seabed_sponges"))
+		for (String f : List.of("ricci_fondale", "spugne_fondale"))
 			BiomeModifications.addFeature(mariCaldi, GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, Names.id(f)));
 	}
 }

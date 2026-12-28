@@ -58,10 +58,10 @@ public final class Api {
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEYCOMB_BLOCK).setId(ResourceKey.create(Registries.BLOCK, id("wax_block")))));
 		reg("wax_block", new BlockItem(blocco, ip("wax_block").useBlockDescriptionPrefix()));
 
-		// il favo si mangia (2 di fame) e lascia una cera
+		// il favo si mangia in fretta come le alghe secche (2 di fame) e lascia una cera
 		net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(Items.HONEYCOMB, b -> b
 			.set(DataComponents.FOOD, cibo(2, 0.1f))
-			.set(DataComponents.CONSUMABLE, Consumables.DEFAULT_FOOD)
+			.set(DataComponents.CONSUMABLE, Consumables.DRIED_KELP)
 			.set(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(CERA)))));
 
 		// favo caramellato (favo + zucchero): anche lui lascia la cera

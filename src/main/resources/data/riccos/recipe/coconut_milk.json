@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "riccos:coconut",
+  "minecraft:sugar_cane"
+ ],
+ "result": {
+  "id": "riccos:coconut_milk"
+ }
+}

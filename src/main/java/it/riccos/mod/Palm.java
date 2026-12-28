@@ -46,7 +46,7 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 /** Palme (texture da Ecologics, MIT): albero col tronco storto, cocchi appesi e oasi nel deserto. */
 public final class Palm {
 	public static Block COCCO_APPESO, COCCO_BLOCCO;
-	public static Item COCCO, FETTA;
+	public static Item COCCO, FETTA, LATTE;
 
 	private Palm() {
 	}
@@ -159,10 +159,15 @@ public final class Palm {
 			.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, ico))));
 		COCCO = Registry.register(BuiltInRegistries.ITEM, ico, new BlockItem(COCCO_BLOCCO, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ico)).useBlockDescriptionPrefix()));
 		FETTA = Registry.register(BuiltInRegistries.ITEM, ifo, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ifo))
-			.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build(), Consumables.DEFAULT_FOOD)));
+			.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build(), Consumables.DRIED_KELP)));
+		// latte di cocco: il cocco aperto con la cannuccia, si beve e lascia una fetta di cocco
+		Identifier il = id("coconut_milk");
+		LATTE = Registry.register(BuiltInRegistries.ITEM, il, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, il)).stacksTo(16)
+			.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).build(), Consumables.DEFAULT_DRINK).usingConvertsTo(FETTA)));
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS).register(out -> {
 			out.accept(COCCO);
 			out.accept(FETTA);
+			out.accept(LATTE);
 		});
 		TroncoStorto.TIPO = Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, id("slanted_trunk_placer"), new TrunkPlacerType<>(TroncoStorto.CODEC));
 		Chioma.TIPO = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id("palm_foliage_placer"), new FoliagePlacerType<>(Chioma.CODEC));

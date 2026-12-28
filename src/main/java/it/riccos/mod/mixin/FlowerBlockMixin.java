@@ -27,13 +27,14 @@ public abstract class FlowerBlockMixin extends VegetationBlock {
 
 	@Inject(method = "<init>*", at = @At("TAIL"))
 	private void riccos$nonCentrato(CallbackInfo ci) {
-		registerDefaultState(defaultBlockState().setValue(FioriCentrati.CENTRATO, false));
+		// qualche sottoclasse rifà gli stati senza chiamare super: lì il fiore resta come prima
+		if (defaultBlockState().hasProperty(FioriCentrati.CENTRATO)) registerDefaultState(defaultBlockState().setValue(FioriCentrati.CENTRATO, false));
 	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		BlockState s = super.getStateForPlacement(ctx);
-		if (s != null && ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) s = s.setValue(FioriCentrati.CENTRATO, true);
+		if (s != null && s.hasProperty(FioriCentrati.CENTRATO) && ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) s = s.setValue(FioriCentrati.CENTRATO, true);
 		return s;
 	}
 }

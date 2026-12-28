@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:copper_sickle",
+  "riccos:iron_sickle",
+  "riccos:golden_sickle",
+  "riccos:diamond_sickle",
+  "riccos:netherite_sickle"
+ ]
+}

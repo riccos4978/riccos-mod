@@ -55,8 +55,11 @@ public class Farm {
 
 	// ======================= falce =======================
 
-	/** Falce: col tasto destro raccoglie le colture mature in 3x3 e le ripianta, senza toccare la terra. */
+	/** Falce: col tasto destro raccoglie le colture mature in 3x3 (5x5 con Mietitura) e le ripianta, senza toccare la terra. */
 	public static class Falce extends Item {
+		static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> MIETITURA =
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, Names.id("reaping"));
+
 		public Falce(Properties p) {
 			super(p);
 		}
@@ -72,8 +75,10 @@ public class Farm {
 			Player pl = c.getPlayer();
 			ItemStack falce = c.getItemInHand();
 			int raccolte = 0;
-			for (int dx = -1; dx <= 1; dx++)
-				for (int dz = -1; dz <= 1; dz++) {
+			int rag = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(MIETITURA)
+				.map(h -> net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(h, falce)).orElse(0) > 0 ? 2 : 1;
+			for (int dx = -rag; dx <= rag; dx++)
+				for (int dz = -rag; dz <= rag; dz++) {
 					BlockPos p = centro.offset(dx, 0, dz);
 					BlockState s = l.getBlockState(p);
 					if (!(s.getBlock() instanceof CropBlock coltura) || !coltura.isMaxAge(s)) continue;

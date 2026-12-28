@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "riccos:absorbency"
+  "riccos:absorbency",
+  "riccos:reaping"
  ]
 }

@@ -11,17 +11,6 @@
  },
  {
   "ingr": [
-   "minecraft:glow_berries",
-   "#c:drinks/milk",
-   "#c:eggs",
-   "minecraft:sugar"
-  ],
-  "out": "riccos:glow_berry_custard",
-  "n": 1,
-  "tempo": 200
- },
- {
-  "ingr": [
    "#c:foods/raw_cod",
    "#c:crops/potato",
    "#c:eggs",

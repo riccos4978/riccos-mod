@@ -280,7 +280,7 @@ public final class Building {
 		"bruschetta|focaccia|toast.*|pane_.*|panino_.*|.*sandwich.*|.*hamburger.*",
 		"insalata_.*|.*_salad|involt.*|spiedino_.*|barbecue_stick|macedonia|piatto_formaggi",
 		"pollo_arrosto|roast_chicken|prosciutto_miele|honey_glazed_ham|zucca_ripiena|stuffed_pumpkin|shepherds_pie.*|rice_roll_medley_block|gleaming_salad_block",
-		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle|glow_berry_custard"};
+		"torta_.*|crostata_.*|.*_pie|.*_pie_slice|cake_slice|.*cheesecake.*|.*cookie|.*popsicle"};
 	static final String[] GRUPPI_CERAMICA = {
 		"tornio|forno_vasaio", "mattone_crudo|vaso_crudo", ".*_coccio_crudo", ".*_pottery_sherd", "vaso_(?!fiori|agricolo).*", "vaso_fiori_.*", "vaso_agricolo.*", "fioriera.*"};
 	static final String[] COLORI = Colori.SCHEDA;

@@ -283,23 +283,6 @@
   "ciotola": true
  },
  {
-  "id": "glow_berry_custard",
-  "kind": "item",
-  "food": {
-   "n": 7,
-   "s": 0.6,
-   "always": true,
-   "eff": [
-    [
-     "GLOWING",
-     100,
-     0,
-     1.0
-    ]
-   ]
-  }
- },
- {
   "id": "grilled_salmon",
   "kind": "item",
   "food": {

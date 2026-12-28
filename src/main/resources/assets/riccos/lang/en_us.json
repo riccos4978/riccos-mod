@@ -3548,5 +3548,9 @@
  "block.riccos.wax_block": "Wax Block",
  "block.riccos.jam_jars": "Jam Jars",
  "item.riccos.coconut_milk": "Coconut Milk",
- "enchantment.riccos.reaping": "Reaping"
+ "enchantment.riccos.reaping": "Reaping",
+ "message.riccos.treno_primo": "Now click the cart that should follow",
+ "message.riccos.treno_lontano": "The carts are too far apart",
+ "message.riccos.treno_giro": "That would make a closed loop",
+ "message.riccos.treno_fatto": "Carts coupled"
 }

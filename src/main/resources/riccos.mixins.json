@@ -36,7 +36,8 @@
   "ServerPlayerGameModeAccessor",
   "ShulkerOpenMixin",
   "HoneycombItemMixin",
-  "ResultSlotMixin"
+  "ResultSlotMixin",
+  "MinecartTrenoMixin"
  ],
  "injectors": {
   "defaultRequire": 1

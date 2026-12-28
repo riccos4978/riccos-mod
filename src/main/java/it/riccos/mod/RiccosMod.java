@@ -400,6 +400,7 @@ public class RiccosMod implements ModInitializer {
 		Laghi.register();
 		Fiumi.register();
 		Paesaggio.register();
+		Treni.register();
 		Kitchen4.register();
 		Seabed.register();
 		NewFlowers.register();

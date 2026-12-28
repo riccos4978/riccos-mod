@@ -3498,5 +3498,9 @@
  "block.riccos.wax_block": "Blocco di cera",
  "block.riccos.jam_jars": "Barattoli di marmellata",
  "item.riccos.coconut_milk": "Latte di cocco",
- "enchantment.riccos.reaping": "Mietitura"
+ "enchantment.riccos.reaping": "Mietitura",
+ "message.riccos.treno_primo": "Ora clicca il carrello che deve seguirlo",
+ "message.riccos.treno_lontano": "I carrelli sono troppo lontani",
+ "message.riccos.treno_giro": "Così il treno farebbe un giro chiuso",
+ "message.riccos.treno_fatto": "Carrelli agganciati"
 }

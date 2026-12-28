@@ -37,7 +37,9 @@
   "ShulkerOpenMixin",
   "HoneycombItemMixin",
   "ResultSlotMixin",
-  "MinecartTrenoMixin"
+  "MinecartTrenoMixin",
+  "FlowerBlockMixin",
+  "BlockOffsetMixin"
  ],
  "injectors": {
   "defaultRequire": 1

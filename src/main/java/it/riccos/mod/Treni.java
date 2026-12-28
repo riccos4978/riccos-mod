@@ -47,7 +47,7 @@ public final class Treni {
 				if (!l.isClientSide()) {
 					carrello.removeAttached(CAPO);
 					carrello.spawnAtLocation((ServerLevel) l, new ItemStack(Items.IRON_CHAIN));
-					l.playSound(null, carrello.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 1F, 1F);
+					l.playSound(null, carrello.blockPosition(), SoundEvents.LEAD_BREAK, SoundSource.NEUTRAL, 1F, 1F);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -72,7 +72,7 @@ public final class Treni {
 			if (carrello.hasAttached(CAPO)) carrello.spawnAtLocation((ServerLevel) l, new ItemStack(Items.IRON_CHAIN));
 			carrello.setAttached(CAPO, primo.getUUID());
 			if (!pl.isCreative()) st.shrink(1);
-			l.playSound(null, carrello.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 1F, 1F);
+			l.playSound(null, carrello.blockPosition(), SoundEvents.LEAD_TIED, SoundSource.NEUTRAL, 1F, 1F);
 			pl.sendOverlayMessage(Component.translatable("message.riccos.treno_fatto"));
 			return InteractionResult.SUCCESS;
 		});
@@ -134,6 +134,6 @@ public final class Treni {
 	static void sgancia(ServerLevel l, AbstractMinecart m) {
 		m.removeAttached(CAPO);
 		m.spawnAtLocation(l, new ItemStack(Items.IRON_CHAIN));
-		l.playSound(null, m.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 1F, 1F);
+		l.playSound(null, m.blockPosition(), SoundEvents.LEAD_BREAK, SoundSource.NEUTRAL, 1F, 1F);
 	}
 }

@@ -141,12 +141,14 @@ public final class Seabed {
 			BlockPos pos = c.getClickedPos();
 			BlockState s = l.getBlockState(pos);
 			Block pulito = PULITI.get(s.getBlock());
+			boolean muschio = pulito != null;
+			if (pulito == null) pulito = stinto(s.getBlock());
 			if (pulito == null) return InteractionResult.PASS;
 			if (l instanceof ServerLevel sl) {
 				sl.setBlock(pos, pulito.withPropertiesOf(s), 3);
-				sl.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
+				sl.playSound(null, pos, muschio ? SoundEvents.BRUSH_GENERIC : SoundEvents.SPONGE_ABSORB, SoundSource.BLOCKS, 1.0F, 1.0F);
 				// il muschio non si perde: ogni tanto cade un tappeto di muschio
-				if (sl.getRandom().nextInt(4) == 0) Block.popResourceFromFace(sl, pos, c.getClickedFace(), new ItemStack(Items.MOSS_CARPET));
+				if (muschio && sl.getRandom().nextInt(4) == 0) Block.popResourceFromFace(sl, pos, c.getClickedFace(), new ItemStack(Items.MOSS_CARPET));
 				ItemStack st = c.getItemInHand();
 				Player p = c.getPlayer();
 				if (p == null || !p.hasInfiniteMaterials()) {
@@ -161,6 +163,23 @@ public final class Seabed {
 			}
 			return InteractionResult.SUCCESS;
 		}
+	}
+
+	/** La spugna bagnata stinge: lana e tappeti colorati tornano bianchi, la terracotta colorata torna naturale. */
+	static Block stinto(Block b) {
+		net.minecraft.resources.Identifier k = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
+		String n = k.getPath();
+		if (!k.getNamespace().equals("minecraft") && !k.getNamespace().equals("riccos")) return null;
+		if (n.endsWith("_wool") && b != Blocks.WHITE_WOOL && !n.contains("_wool_")) return Blocks.WHITE_WOOL;
+		if (n.endsWith("_carpet") && b != Blocks.WHITE_CARPET && !n.contains("moss")) return Blocks.WHITE_CARPET;
+		if (n.endsWith("_terracotta") && !n.contains("glazed") && b != Blocks.TERRACOTTA) return Blocks.TERRACOTTA;
+		// mattoni, tegole, scale e lastre di terracotta colorata della mod: tornano quelli naturali
+		int i = n.indexOf("_terracotta_");
+		if (i > 0 && !n.contains("glazed")) {
+			Block nat = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Names.id(n.substring(i + 1))).orElse(null);
+			if (nat != null && nat != b) return nat;
+		}
+		return null;
 	}
 
 	static boolean fondale(BlockState s) {

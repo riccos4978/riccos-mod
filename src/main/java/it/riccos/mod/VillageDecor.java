@@ -57,6 +57,22 @@ public class VillageDecor implements StructureProcessor {
 		return new VillageDecor(s[1], p.contains("/zombie/"));
 	}
 
+	/** L'aria della casa: il filtro dei villaggi la scarta subito dopo di noi, quindi ce la segniamo qui. */
+	final java.util.Set<BlockPos> aria = new java.util.HashSet<>();
+
+	@Override
+	public StructureBlockInfo processBlock(net.minecraft.world.level.LevelReader l, BlockPos offset, BlockPos pivot, BlockPos orig, StructureBlockInfo info,
+		StructurePlaceSettings settings) {
+		if (info.state().isAir()) aria.add(info.pos());
+		return info;
+	}
+
+	/** Serve tutta la casa, non solo il pezzo del chunk che si sta generando. */
+	@Override
+	public boolean evaluatesEntirePieceState() {
+		return true;
+	}
+
 	@Override
 	public MapCodec<? extends StructureProcessor> codec() {
 		return CODEC;
@@ -126,7 +142,11 @@ public class VillageDecor implements StructureProcessor {
 	@Override
 	public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos offset, BlockPos pivot, List<StructureBlockInfo> original,
 		List<StructureBlockInfo> processed, StructurePlaceSettings settings) {
+		// la forma della casa si legge dalla lista originale: nei villaggi l'aria viene tolta dopo,
+		// e senza l'aria non si capisce dove sono il dentro e il fuori
 		Map<BlockPos, BlockState> m = new HashMap<>();
+		for (BlockPos a : aria) m.put(a, Blocks.AIR.defaultBlockState());
+		for (StructureBlockInfo b : original) m.put(b.pos(), b.state());
 		Map<BlockPos, Integer> indice = new HashMap<>();
 		for (int i = 0; i < processed.size(); i++) {
 			m.put(processed.get(i).pos(), processed.get(i).state());
@@ -226,6 +246,7 @@ public class VillageDecor implements StructureProcessor {
 			Integer i = indice.get(e.getKey());
 			StructureBlockInfo info = new StructureBlockInfo(e.getKey(), e.getValue(), nbt.get(e.getKey()));
 			if (i != null) out.set(i, info);
+			else out.add(info);
 		}
 		return out;
 	}

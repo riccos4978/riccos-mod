@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerBedBlock;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -131,14 +130,6 @@ public class VillageDecor implements StructureProcessor {
 		return !esce(m, p, Direction.UP);
 	}
 
-	static Rotation inversa(Rotation r) {
-		return switch (r) {
-			case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
-			case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
-			default -> r;
-		};
-	}
-
 	@Override
 	public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos offset, BlockPos pivot, List<StructureBlockInfo> original,
 		List<StructureBlockInfo> processed, StructurePlaceSettings settings) {
@@ -154,7 +145,7 @@ public class VillageDecor implements StructureProcessor {
 		}
 		// stessa casa = stessi arredi, in qualunque chunk venga piazzata
 		RandomSource r = RandomSource.create(offset.asLong() * 31 + 7);
-		Rotation inv = inversa(settings.getRotation());
+		// i blocchi arrivano già girati come la casa: le direzioni sono quelle del mondo
 		List<StructureBlockInfo> out = new ArrayList<>(processed);
 		Map<BlockPos, CompoundTag> nbt = new HashMap<>();
 		Map<BlockPos, BlockState> nuovi = new HashMap<>();
@@ -177,7 +168,7 @@ public class VillageDecor implements StructureProcessor {
 				if (!vuoto(m.get(s)) || !esce(m, s, d) || esce(m, p, d.getOpposite())) continue;
 				if (conPersiane) persiane.put(s, d.getOpposite());
 				else if (fioriera != null && !vetro(m.get(p.below())) && r.nextFloat() < 0.7F) {
-					nuovi.put(s, fioriera.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, inv.rotate(d)));
+					nuovi.put(s, fioriera.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, d));
 					CompoundTag t = new CompoundTag();
 					int n = 1 + r.nextInt(3);
 					for (int i = 0; i < n; i++) {
@@ -200,7 +191,7 @@ public class VillageDecor implements StructureProcessor {
 			// aperte del tutto (contro il muro) se ai lati c'è posto, se no a metà
 			boolean posto = (dop == Shutters.Doppia.RIGHT || !pieno(m.get(p.relative(f.getClockWise()))))
 				&& (dop == Shutters.Doppia.LEFT || !pieno(m.get(p.relative(f.getCounterClockWise()))));
-			nuovi.put(p, persiana.defaultBlockState().setValue(Shutters.FACING, inv.rotate(f)).setValue(Shutters.HALF, h)
+			nuovi.put(p, persiana.defaultBlockState().setValue(Shutters.FACING, f).setValue(Shutters.HALF, h)
 				.setValue(Shutters.DOPPIA, dop).setValue(Shutters.OPEN, posto ? 2 : 1));
 		}
 

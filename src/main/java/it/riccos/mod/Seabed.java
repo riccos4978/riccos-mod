@@ -170,8 +170,10 @@ public final class Seabed {
 		net.minecraft.resources.Identifier k = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
 		String n = k.getPath();
 		if (!k.getNamespace().equals("minecraft") && !k.getNamespace().equals("riccos")) return null;
-		if (n.endsWith("_wool") && b != Blocks.WHITE_WOOL && !n.contains("_wool_")) return Blocks.WHITE_WOOL;
-		if (n.endsWith("_carpet") && b != Blocks.WHITE_CARPET && !n.contains("moss")) return Blocks.WHITE_CARPET;
+		Block lana = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("white_wool"));
+		Block tappeto = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("white_carpet"));
+		if (n.endsWith("_wool") && b != lana && !n.contains("_wool_")) return lana;
+		if (n.endsWith("_carpet") && b != tappeto && !n.contains("moss")) return tappeto;
 		if (n.endsWith("_terracotta") && !n.contains("glazed") && b != Blocks.TERRACOTTA) return Blocks.TERRACOTTA;
 		// mattoni, tegole, scale e lastre di terracotta colorata della mod: tornano quelli naturali
 		int i = n.indexOf("_terracotta_");

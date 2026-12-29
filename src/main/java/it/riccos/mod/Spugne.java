@@ -66,6 +66,29 @@ public final class Spugne {
 			a.bagnata = b;
 			b.asciutta = a;
 		}
+		// strizzare: una spugna bagnata (anche quella vanilla) su un calderone lo riempie di un terzo e torna asciutta
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((pl, l, mano, hit) -> {
+			net.minecraft.world.item.ItemStack st = pl.getItemInHand(mano);
+			if (!(st.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof WetSpongeBlock)) return net.minecraft.world.InteractionResult.PASS;
+			net.minecraft.core.BlockPos p = hit.getBlockPos();
+			net.minecraft.world.level.block.state.BlockState c = l.getBlockState(p);
+			net.minecraft.world.level.block.state.BlockState nuovo;
+			if (c.is(Blocks.CAULDRON)) nuovo = Blocks.WATER_CAULDRON.defaultBlockState();
+			else if (c.is(Blocks.WATER_CAULDRON) && c.getValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL) < 3)
+				nuovo = c.setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, c.getValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL) + 1);
+			else return net.minecraft.world.InteractionResult.PASS;
+			if (!l.isClientSide()) {
+				l.setBlock(p, nuovo, 3);
+				l.playSound(null, p, net.minecraft.sounds.SoundEvents.BOTTLE_EMPTY, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.8F);
+				net.minecraft.world.item.ItemStack asciutta = new net.minecraft.world.item.ItemStack(asciutta(bi.getBlock()));
+				if (!pl.hasInfiniteMaterials()) {
+					st.shrink(1);
+					if (st.isEmpty()) pl.setItemInHand(mano, asciutta);
+					else if (!pl.getInventory().add(asciutta)) pl.drop(asciutta, false, net.minecraft.util.Prediction.SERVER_ONLY);
+				}
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS)
 			.register(out -> TAB.forEach(out::accept));
 	}

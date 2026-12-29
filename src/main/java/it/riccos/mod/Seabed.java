@@ -214,7 +214,25 @@ public final class Seabed {
 		Block[] spugne = new Block[COLORI_SPUGNA.length];
 		for (int i = 0; i < COLORI_SPUGNA.length; i++) {
 			String n = COLORI_SPUGNA[i] + "_sea_sponge";
-			spugne[i] = Flowers.registerBlock(n, new CoralPlantBlock(morta, Flowers.pr(n, Blocks.TUBE_CORAL)) {});
+			final String colore = COLORI_SPUGNA[i];
+			spugne[i] = Flowers.registerBlock(n, new CoralPlantBlock(morta, Flowers.pr(n, Blocks.TUBE_CORAL)) {
+				// viva e con acqua sopra, ogni tanto le cresce sopra una spugna vera del suo colore (bagnata):
+				// così le spugne non finiscono quando sono finiti i guardiani anziani
+				@Override
+				protected boolean isRandomlyTicking(BlockState st) {
+					return st.getValue(WATERLOGGED);
+				}
+
+				@Override
+				protected void randomTick(BlockState st, ServerLevel l, BlockPos p, net.minecraft.util.RandomSource r) {
+					if (r.nextInt(100) != 0 || !st.getValue(WATERLOGGED)) return;
+					BlockPos su = p.above();
+					if (!l.getFluidState(su).isSourceOfType(net.minecraft.world.level.material.Fluids.WATER) || !l.getBlockState(su).is(Blocks.WATER)) return;
+					Block b = colore.equals("yellow") ? Blocks.WET_SPONGE
+						: net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Names.id("wet_" + colore + "_sponge"));
+					l.setBlock(su, b.defaultBlockState(), 3);
+				}
+			});
 			Vegetation.registerWithItem(n, spugne[i]);
 		}
 

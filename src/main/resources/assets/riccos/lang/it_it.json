@@ -3522,5 +3522,10 @@
  "block.riccos.light_blue_sponge": "Spugna azzurra",
  "block.riccos.wet_light_blue_sponge": "Spugna azzurra bagnata",
  "block.riccos.lime_sponge": "Spugna lime",
- "block.riccos.wet_lime_sponge": "Spugna lime bagnata"
+ "block.riccos.wet_lime_sponge": "Spugna lime bagnata",
+ "block.riccos.soul_jack_o_lantern": "Zucca di Halloween delle anime",
+ "block.riccos.copper_jack_o_lantern": "Zucca di Halloween di rame",
+ "block.riccos.redstone_jack_o_lantern": "Zucca di Halloween di redstone",
+ "block.riccos.amber_jack_o_lantern": "Zucca di Halloween d'ambra",
+ "block.riccos.sulfur_jack_o_lantern": "Zucca di Halloween di zolfo"
 }

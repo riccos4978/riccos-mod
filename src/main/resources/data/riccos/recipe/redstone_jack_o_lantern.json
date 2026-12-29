@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "A": "minecraft:carved_pumpkin",
+  "B": "minecraft:redstone_torch"
+ },
+ "pattern": [
+  "A",
+  "B"
+ ],
+ "result": {
+  "id": "riccos:redstone_jack_o_lantern"
+ }
+}

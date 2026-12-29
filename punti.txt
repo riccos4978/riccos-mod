@@ -1,0 +1,5 @@
+minecraft:village_plains -144,,-832
+minecraft:village_taiga 1200,,-368
+minecraft:village_savanna -1056,,-1568
+minecraft:village_snowy 1456,,1200
+minecraft:village_desert -2336,,592

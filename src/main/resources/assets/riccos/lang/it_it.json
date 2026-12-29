@@ -3502,5 +3502,13 @@
  "message.riccos.treno_primo": "Ora clicca il carrello che deve seguirlo",
  "message.riccos.treno_lontano": "I carrelli sono troppo lontani",
  "message.riccos.treno_giro": "Così il treno farebbe un giro chiuso",
- "message.riccos.treno_fatto": "Carrelli agganciati"
+ "message.riccos.treno_fatto": "Carrelli agganciati",
+ "block.riccos.powered_copper_rail": "Binario alimentato di rame",
+ "block.riccos.waxed_powered_copper_rail": "Binario alimentato di rame cerato",
+ "block.riccos.exposed_powered_copper_rail": "Binario alimentato di rame esposto",
+ "block.riccos.waxed_exposed_powered_copper_rail": "Binario alimentato di rame esposto cerato",
+ "block.riccos.weathered_powered_copper_rail": "Binario alimentato di rame corroso",
+ "block.riccos.waxed_weathered_powered_copper_rail": "Binario alimentato di rame corroso cerato",
+ "block.riccos.oxidized_powered_copper_rail": "Binario alimentato di rame ossidato",
+ "block.riccos.waxed_oxidized_powered_copper_rail": "Binario alimentato di rame ossidato cerato"
 }

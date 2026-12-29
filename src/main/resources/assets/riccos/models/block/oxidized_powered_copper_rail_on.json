@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/rail_flat",
+  "textures": {
+    "rail": "riccos:block/oxidized_powered_copper_rail_on"
+  }
+}

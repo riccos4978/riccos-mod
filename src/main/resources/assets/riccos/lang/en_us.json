@@ -3552,5 +3552,13 @@
  "message.riccos.treno_primo": "Now click the cart that should follow",
  "message.riccos.treno_lontano": "The carts are too far apart",
  "message.riccos.treno_giro": "That would make a closed loop",
- "message.riccos.treno_fatto": "Carts coupled"
+ "message.riccos.treno_fatto": "Carts coupled",
+ "block.riccos.powered_copper_rail": "Copper Powered Rail",
+ "block.riccos.waxed_powered_copper_rail": "Waxed Copper Powered Rail",
+ "block.riccos.exposed_powered_copper_rail": "Exposed Copper Powered Rail",
+ "block.riccos.waxed_exposed_powered_copper_rail": "Waxed Exposed Copper Powered Rail",
+ "block.riccos.weathered_powered_copper_rail": "Weathered Copper Powered Rail",
+ "block.riccos.waxed_weathered_powered_copper_rail": "Waxed Weathered Copper Powered Rail",
+ "block.riccos.oxidized_powered_copper_rail": "Oxidized Copper Powered Rail",
+ "block.riccos.waxed_oxidized_powered_copper_rail": "Waxed Oxidized Copper Powered Rail"
 }

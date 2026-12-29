@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_rail_raised_ne",
+  "textures": {
+    "rail": "riccos:block/exposed_powered_copper_rail"
+  }
+}

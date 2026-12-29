@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "riccos:powered_copper_rail",
+  "riccos:waxed_powered_copper_rail",
+  "riccos:exposed_powered_copper_rail",
+  "riccos:waxed_exposed_powered_copper_rail",
+  "riccos:weathered_powered_copper_rail",
+  "riccos:waxed_weathered_powered_copper_rail",
+  "riccos:oxidized_powered_copper_rail",
+  "riccos:waxed_oxidized_powered_copper_rail"
+ ]
+}

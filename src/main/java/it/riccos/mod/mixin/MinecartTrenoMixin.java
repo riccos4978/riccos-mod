@@ -12,5 +12,6 @@ public abstract class MinecartTrenoMixin {
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void riccos$treno(CallbackInfo ci) {
 		it.riccos.mod.Treni.tira((AbstractMinecart) (Object) this);
+		it.riccos.mod.Binari.binario((AbstractMinecart) (Object) this);
 	}
 }

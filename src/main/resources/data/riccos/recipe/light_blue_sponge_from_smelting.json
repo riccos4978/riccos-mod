@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "blocks",
+ "cookingtime": 200,
+ "experience": 0.15,
+ "ingredient": "riccos:wet_light_blue_sponge",
+ "result": {
+  "id": "riccos:light_blue_sponge"
+ }
+}

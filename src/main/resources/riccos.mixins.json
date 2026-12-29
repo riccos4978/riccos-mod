@@ -38,6 +38,8 @@
   "HoneycombItemMixin",
   "ResultSlotMixin",
   "MinecartTrenoMixin",
+  "SpugnaMixin",
+  "SpugnaBagnataMixin",
   "VillageDecorMixin",
   "MinecartSlancioMixin",
   "MinecartMomentoMixin",

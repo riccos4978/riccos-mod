@@ -3560,5 +3560,17 @@
  "block.riccos.weathered_powered_copper_rail": "Weathered Copper Powered Rail",
  "block.riccos.waxed_weathered_powered_copper_rail": "Waxed Weathered Copper Powered Rail",
  "block.riccos.oxidized_powered_copper_rail": "Oxidized Copper Powered Rail",
- "block.riccos.waxed_oxidized_powered_copper_rail": "Waxed Oxidized Copper Powered Rail"
+ "block.riccos.waxed_oxidized_powered_copper_rail": "Waxed Oxidized Copper Powered Rail",
+ "block.riccos.orange_sponge": "Orange Sponge",
+ "block.riccos.wet_orange_sponge": "Wet Orange Sponge",
+ "block.riccos.red_sponge": "Red Sponge",
+ "block.riccos.wet_red_sponge": "Wet Red Sponge",
+ "block.riccos.pink_sponge": "Pink Sponge",
+ "block.riccos.wet_pink_sponge": "Wet Pink Sponge",
+ "block.riccos.purple_sponge": "Purple Sponge",
+ "block.riccos.wet_purple_sponge": "Wet Purple Sponge",
+ "block.riccos.light_blue_sponge": "Light Blue Sponge",
+ "block.riccos.wet_light_blue_sponge": "Wet Light Blue Sponge",
+ "block.riccos.lime_sponge": "Lime Sponge",
+ "block.riccos.wet_lime_sponge": "Wet Lime Sponge"
 }

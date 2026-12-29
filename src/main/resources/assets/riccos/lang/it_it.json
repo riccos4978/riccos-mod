@@ -3510,5 +3510,17 @@
  "block.riccos.weathered_powered_copper_rail": "Binario alimentato di rame corroso",
  "block.riccos.waxed_weathered_powered_copper_rail": "Binario alimentato di rame corroso cerato",
  "block.riccos.oxidized_powered_copper_rail": "Binario alimentato di rame ossidato",
- "block.riccos.waxed_oxidized_powered_copper_rail": "Binario alimentato di rame ossidato cerato"
+ "block.riccos.waxed_oxidized_powered_copper_rail": "Binario alimentato di rame ossidato cerato",
+ "block.riccos.orange_sponge": "Spugna arancione",
+ "block.riccos.wet_orange_sponge": "Spugna arancione bagnata",
+ "block.riccos.red_sponge": "Spugna rossa",
+ "block.riccos.wet_red_sponge": "Spugna rossa bagnata",
+ "block.riccos.pink_sponge": "Spugna rosa",
+ "block.riccos.wet_pink_sponge": "Spugna rosa bagnata",
+ "block.riccos.purple_sponge": "Spugna viola",
+ "block.riccos.wet_purple_sponge": "Spugna viola bagnata",
+ "block.riccos.light_blue_sponge": "Spugna azzurra",
+ "block.riccos.wet_light_blue_sponge": "Spugna azzurra bagnata",
+ "block.riccos.lime_sponge": "Spugna lime",
+ "block.riccos.wet_lime_sponge": "Spugna lime bagnata"
 }

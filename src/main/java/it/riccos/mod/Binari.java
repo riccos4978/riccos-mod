@@ -1,6 +1,5 @@
 package it.riccos.mod;
 
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -41,11 +40,6 @@ public final class Binari {
 			super(p);
 			this.stato = s;
 			this.cerato = cerato;
-		}
-
-		@Override
-		public MapCodec<PoweredRailBlock> codec() {
-			return simpleCodec(p -> new AlimentatoRame(WeatherState.UNAFFECTED, false, p));
 		}
 
 		@Override
@@ -97,8 +91,8 @@ public final class Binari {
 			aliC[i] = reg("waxed_" + STADI[i] + "powered_copper_rail", p -> new AlimentatoRame(st[k], true, p), Blocks.POWERED_RAIL);
 		}
 		for (int i = 0; i < 4; i++) {
-			if (i < 3) OxidizableBlocksRegistry.registerOxidizableBlockPair(ali[i], ali[i + 1]);
-			OxidizableBlocksRegistry.registerWaxableBlockPair(ali[i], aliC[i]);
+			if (i < 3) OxidizableBlocksRegistry.registerNextStage(ali[i], ali[i + 1]);
+			OxidizableBlocksRegistry.registerWaxable(ali[i], aliC[i]);
 		}
 		for (int i = 0; i < 4; i++) {
 			TAB.add(ali[i].asItem());

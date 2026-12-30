@@ -977,6 +977,14 @@
   "riccos:weathered_powered_copper_rail",
   "riccos:waxed_weathered_powered_copper_rail",
   "riccos:oxidized_powered_copper_rail",
-  "riccos:waxed_oxidized_powered_copper_rail"
+  "riccos:waxed_oxidized_powered_copper_rail",
+  "riccos:copper_nozzle",
+  "riccos:waxed_copper_nozzle",
+  "riccos:exposed_copper_nozzle",
+  "riccos:waxed_exposed_copper_nozzle",
+  "riccos:weathered_copper_nozzle",
+  "riccos:waxed_weathered_copper_nozzle",
+  "riccos:oxidized_copper_nozzle",
+  "riccos:waxed_oxidized_copper_nozzle"
  ]
 }

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "X": "minecraft:copper_ingot",
+  "B": "minecraft:water_bucket"
+ },
+ "pattern": [
+  "XBX",
+  " X "
+ ],
+ "result": {
+  "count": 1,
+  "id": "riccos:copper_nozzle"
+ }
+}

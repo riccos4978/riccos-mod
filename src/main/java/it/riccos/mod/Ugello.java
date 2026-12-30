@@ -154,7 +154,7 @@ public final class Ugello {
 
 	static Block reg(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f) {
 		ResourceKey<Block> k = ResourceKey.create(Registries.BLOCK, Names.id(n));
-		Block b = Registry.register(BuiltInRegistries.BLOCK, k, f.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion().setId(k)));
+		Block b = Registry.register(BuiltInRegistries.BLOCK, k, f.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).noOcclusion().setId(k)));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, Names.id(n),
 			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Names.id(n))).useBlockDescriptionPrefix())));
 		return b;

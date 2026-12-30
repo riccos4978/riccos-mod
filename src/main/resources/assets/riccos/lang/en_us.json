@@ -3593,5 +3593,8 @@
  "block.riccos.wrought_iron_door": "Wrought Iron Door",
  "block.riccos.wrought_iron_trapdoor": "Wrought Iron Trapdoor",
  "block.riccos.wrought_iron_fence": "Wrought Iron Fence",
- "block.riccos.wrought_iron_fence_gate": "Wrought Iron Fence Gate"
+ "block.riccos.wrought_iron_fence_gate": "Wrought Iron Fence Gate",
+ "item.riccos.palette": "Palette",
+ "message.riccos.palette_brush": "Hold a brush in your other hand to load a colour",
+ "message.riccos.palette_empty": "No %s in the palette"
 }

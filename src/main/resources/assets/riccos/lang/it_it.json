@@ -3543,5 +3543,8 @@
  "block.riccos.wrought_iron_door": "Porta in ferro battuto",
  "block.riccos.wrought_iron_trapdoor": "Botola in ferro battuto",
  "block.riccos.wrought_iron_fence": "Staccionata in ferro battuto",
- "block.riccos.wrought_iron_fence_gate": "Cancello in ferro battuto"
+ "block.riccos.wrought_iron_fence_gate": "Cancello in ferro battuto",
+ "item.riccos.palette": "Tavolozza",
+ "message.riccos.palette_brush": "Tieni un pennello nell'altra mano per caricare un colore",
+ "message.riccos.palette_empty": "Nella tavolozza non c'è %s"
 }

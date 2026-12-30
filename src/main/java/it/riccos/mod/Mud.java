@@ -104,7 +104,7 @@ public final class Mud {
 				if (!level.isClientSide()) {
 					level.setBlockAndUpdate(pos, s.setValue(FlowerPots.COLORE, v));
 					level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
-					if (!player.isCreative()) st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+					Tavolozza.usa(player, st, hand, colore);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -159,7 +159,7 @@ public final class Mud {
 					be2.refresh();
 				}
 				level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
-				if (!player.isCreative()) st.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+				Tavolozza.usa(player, st, hand, colore);
 			}
 			return InteractionResult.SUCCESS;
 		});

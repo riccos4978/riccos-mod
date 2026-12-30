@@ -24,6 +24,8 @@ public abstract class MenuScreensMixin {
 		Registry.register(reg, Names.id("tornio"), tornio);
 		MenuScreens.ScreenConstructor<it.riccos.mod.Kitchen.PentolaMenu, it.riccos.mod.KitchenScreens.Pentola> pentola = it.riccos.mod.KitchenScreens.Pentola::new;
 		Registry.register(reg, Names.id("pentola"), pentola);
+		MenuScreens.ScreenConstructor<it.riccos.mod.Tavolozza.Menu, it.riccos.mod.TavolozzaScreen> tavolozza = it.riccos.mod.TavolozzaScreen::new;
+		Registry.register(reg, Names.id("palette"), tavolozza);
 		@SuppressWarnings({"rawtypes", "unchecked"})
 		MenuScreens.ScreenConstructor segheria = (m, inv, t) -> new net.minecraft.client.gui.screens.inventory.StonecutterScreen((net.minecraft.world.inventory.StonecutterMenu) m, inv, t);
 		Registry.register(reg, Names.id("segheria"), segheria);

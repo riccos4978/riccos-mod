@@ -120,7 +120,7 @@ public final class ColoredFrames {
 				f.setAttached(COLORE, c);
 				l.playSound(null, f.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
 				if (!pl.isCreative()) {
-					if (pennello) st.hurtAndBreak(1, pl, h);
+					if (pennello) Tavolozza.usa(pl, st, h, cp);
 					else st.shrink(1);
 				}
 			}

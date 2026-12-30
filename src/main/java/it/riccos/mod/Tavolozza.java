@@ -22,7 +22,6 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,9 +58,14 @@ public final class Tavolozza {
 		return BuiltInRegistries.ITEM.getValue(Names.id("pennello_" + c));
 	}
 
+	/** i colori delle tinture vanilla, nello stesso ordine di Colori.VANILLA */
+	static final int[] RGB_VANILLA = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52,
+		0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+
 	public static int rgb(String c) {
-		DyeColor d = DyeColor.byName(c, DyeColor.WHITE);
-		return d.getTextureDiffuseColor() & 0xFFFFFF;
+		for (int i = 0; i < Colori.VANILLA.length; i++) if (Colori.VANILLA[i].equals(c)) return RGB_VANILLA[i];
+		for (int i = 0; i < ColoriDati.NOMI.length; i++) if (ColoriDati.NOMI[i].equals(c)) return ColoriDati.RGB[i];
+		return 0xFFFFFF;
 	}
 
 	static NonNullList<ItemStack> leggi(ItemStack tav) {
@@ -151,7 +155,7 @@ public final class Tavolozza {
 			for (int i = 0; i < COLORI.length; i++) {
 				final Item t = tintura(COLORI[i]);
 				int r = i / 13, k = i % 13;
-				addSlot(new Slot(c, i, 8 + k * 18, 26 + r * 28) {
+				addSlot(new Slot(c, i, 8 + k * 18, 26 + r * 28, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack s) {
 						return s.is(t);

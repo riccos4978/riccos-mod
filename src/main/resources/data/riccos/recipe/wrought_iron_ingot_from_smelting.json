@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "cookingtime": 200,
+ "experience": 0.3,
+ "ingredient": "minecraft:iron_ingot",
+ "result": {
+  "id": "riccos:wrought_iron_ingot"
+ }
+}

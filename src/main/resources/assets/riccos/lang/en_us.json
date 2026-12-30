@@ -3585,5 +3585,13 @@
  "block.riccos.weathered_copper_nozzle": "Weathered Copper Nozzle",
  "block.riccos.waxed_weathered_copper_nozzle": "Waxed Weathered Copper Nozzle",
  "block.riccos.oxidized_copper_nozzle": "Oxidized Copper Nozzle",
- "block.riccos.waxed_oxidized_copper_nozzle": "Waxed Oxidized Copper Nozzle"
+ "block.riccos.waxed_oxidized_copper_nozzle": "Waxed Oxidized Copper Nozzle",
+ "item.riccos.wrought_iron_ingot": "Wrought Iron Ingot",
+ "item.riccos.wrought_iron_nugget": "Wrought Iron Nugget",
+ "block.riccos.wrought_iron_block": "Block of Wrought Iron",
+ "block.riccos.wrought_iron_bars": "Wrought Iron Bars",
+ "block.riccos.wrought_iron_door": "Wrought Iron Door",
+ "block.riccos.wrought_iron_trapdoor": "Wrought Iron Trapdoor",
+ "block.riccos.wrought_iron_fence": "Wrought Iron Fence",
+ "block.riccos.wrought_iron_fence_gate": "Wrought Iron Fence Gate"
 }

@@ -3535,5 +3535,13 @@
  "block.riccos.weathered_copper_nozzle": "Ugello di rame corroso",
  "block.riccos.waxed_weathered_copper_nozzle": "Ugello di rame corroso cerato",
  "block.riccos.oxidized_copper_nozzle": "Ugello di rame ossidato",
- "block.riccos.waxed_oxidized_copper_nozzle": "Ugello di rame ossidato cerato"
+ "block.riccos.waxed_oxidized_copper_nozzle": "Ugello di rame ossidato cerato",
+ "item.riccos.wrought_iron_ingot": "Lingotto di ferro battuto",
+ "item.riccos.wrought_iron_nugget": "Pepita di ferro battuto",
+ "block.riccos.wrought_iron_block": "Blocco di ferro battuto",
+ "block.riccos.wrought_iron_bars": "Inferriata in ferro battuto",
+ "block.riccos.wrought_iron_door": "Porta in ferro battuto",
+ "block.riccos.wrought_iron_trapdoor": "Botola in ferro battuto",
+ "block.riccos.wrought_iron_fence": "Staccionata in ferro battuto",
+ "block.riccos.wrought_iron_fence_gate": "Cancello in ferro battuto"
 }

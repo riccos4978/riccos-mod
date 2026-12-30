@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": "riccos:wrought_iron_ingot",
+  "B": "riccos:wrought_iron_bars"
+ },
+ "pattern": [
+  "#B#",
+  "#B#"
+ ],
+ "result": {
+  "id": "riccos:wrought_iron_fence_gate"
+ }
+}

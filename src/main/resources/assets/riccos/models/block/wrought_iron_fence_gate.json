@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "gate": "riccos:block/wrought_iron_fence_gate",
+  "particle": "riccos:block/wrought_iron_fence_gate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.5
+   ],
+   "to": [
+    16,
+    16,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "texture": "#gate"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#gate"
+    }
+   }
+  }
+ ]
+}

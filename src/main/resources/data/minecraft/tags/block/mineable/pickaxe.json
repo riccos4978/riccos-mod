@@ -985,6 +985,12 @@
   "riccos:weathered_copper_nozzle",
   "riccos:waxed_weathered_copper_nozzle",
   "riccos:oxidized_copper_nozzle",
-  "riccos:waxed_oxidized_copper_nozzle"
+  "riccos:waxed_oxidized_copper_nozzle",
+  "riccos:wrought_iron_block",
+  "riccos:wrought_iron_bars",
+  "riccos:wrought_iron_door",
+  "riccos:wrought_iron_trapdoor",
+  "riccos:wrought_iron_fence",
+  "riccos:wrought_iron_fence_gate"
  ]
 }

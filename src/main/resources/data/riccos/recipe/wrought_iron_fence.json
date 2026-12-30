@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "riccos:wrought_iron_ingot",
+  "N": "riccos:wrought_iron_nugget"
+ },
+ "pattern": [
+  "#N#",
+  "#N#"
+ ],
+ "result": {
+  "count": 3,
+  "id": "riccos:wrought_iron_fence"
+ }
+}

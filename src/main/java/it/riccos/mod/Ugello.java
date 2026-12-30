@@ -118,7 +118,7 @@ public final class Ugello {
 					double spinta = alto > 1 ? 0.14 : 0.06;
 					e.setDeltaMovement(v.x, Math.min(0.2 + 0.12 * h, v.y + spinta), v.z);
 					e.resetFallDistance();
-					e.hurtMarked = true;
+					e.needsSync = true;
 				}
 			}
 			if (r.nextInt(60) == 0) l.playSound(null, p, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.2F + r.nextFloat() * 0.3F);
@@ -154,7 +154,7 @@ public final class Ugello {
 
 	static Block reg(String n, java.util.function.Function<BlockBehaviour.Properties, Block> f) {
 		ResourceKey<Block> k = ResourceKey.create(Registries.BLOCK, Names.id(n));
-		Block b = Registry.register(BuiltInRegistries.BLOCK, k, f.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().setId(k)));
+		Block b = Registry.register(BuiltInRegistries.BLOCK, k, f.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion().setId(k)));
 		TAB.add(Registry.register(BuiltInRegistries.ITEM, Names.id(n),
 			new BlockItem(b, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Names.id(n))).useBlockDescriptionPrefix())));
 		return b;

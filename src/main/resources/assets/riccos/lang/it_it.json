@@ -513,7 +513,7 @@
  "item.riccos.chorus_fruit_jam_2": "Marmellata di chorus (2/4)",
  "item.riccos.chorus_fruit_jam_3": "Marmellata di chorus (3/4)",
  "block.riccos.stove": "Fornello",
- "itemGroup.riccos.costruzione": "riccos: costruzione",
+ "itemGroup.riccos.costruzione": "riccos: pietre",
  "itemGroup.riccos.cucina": "riccos: cucina",
  "itemGroup.riccos.ceramica": "riccos: ceramica",
  "itemGroup.riccos.natura": "riccos: natura",
@@ -1648,7 +1648,7 @@
  "item.riccos.carved_crimson": "Intaglio di legno cremisi",
  "block.riccos.carved_warped": "Intaglio di legno distorto",
  "item.riccos.carved_warped": "Intaglio di legno distorto",
- "itemGroup.riccos.colorati": "riccos: blocchi colorati",
+ "itemGroup.riccos.colorati": "riccos: mattoni, cemento e colori",
  "block.riccos.polished_packed_mud": "Fango compatto levigato",
  "block.riccos.polished_packed_mud_stairs": "Scale di fango compatto levigato",
  "block.riccos.polished_packed_mud_slab": "Lastra di fango compatto levigato",
@@ -3546,5 +3546,8 @@
  "block.riccos.wrought_iron_fence_gate": "Cancello in ferro battuto",
  "item.riccos.palette": "Tavolozza",
  "message.riccos.palette_brush": "Tieni un pennello nell'altra mano per caricare un colore",
- "message.riccos.palette_empty": "Nella tavolozza non c'è %s"
+ "message.riccos.palette_empty": "Nella tavolozza non c'è %s",
+ "itemGroup.riccos.terracotta": "riccos: terracotta",
+ "itemGroup.riccos.metalli": "riccos: metalli",
+ "itemGroup.riccos.attrezzi": "riccos: attrezzi"
 }

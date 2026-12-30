@@ -115,13 +115,18 @@ public final class Building {
 		return BlockBehaviour.Properties.ofFullCopy(b);
 	}
 
-	/** Otto schede: costruzione, colorati, legna, natura, cucina, ceramica, decorazioni, luci e fuochi. */
+	/** Undici schede: pietre, terracotta, colorati, legna, metalli, natura, cucina, ceramica, decorazioni, luci e fuochi, attrezzi. */
 	static Block FERRUGINOSA;
 	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|bordeaux|coral|sage|ochre|lilac|aquamarine|forest|cream|teal|mauve)_.*";
 
 	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
 
 	static String categoria(String n) {
+		// attrezzi, metalli, zucche accese e spugne prima di tutto: i loro nomi somigliano a quelli di altre schede
+		if (n.matches("falce_.*|pennello_.*|palette|(wet_)?cleaning_sponge|trowel|measuring_rod|tool_belt")) return "attrezzi";
+		if (n.matches(".*copper_rail|.*copper_nozzle|wrought_iron_.*|.*cut_copper_wall")) return "metalli";
+		if (n.matches(".*jack_o_lantern")) return "luci";
+		if (n.matches("(wet_)?[a-z_]+_sponge") && !n.contains("sea_sponge")) return "natura";
 		// prima le eccezioni: cibi con nomi da albero, luci, piante e cristalli con nomi da legno o da pietra
 		// apicoltura: arnie e cera con la natura, i dolci col favo in cucina
 		if (n.matches(".*_beehive|wax|wax_block")) return "natura";
@@ -149,7 +154,7 @@ public final class Building {
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
 			+ "^sale$|mirtilli|fragole|olive|olio|cupcake|biscott).*")) return "cucina";
 		// blocchi da costruzione colorati (e la loro base senza colore) nella scheda dei colorati
-		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return "colorati";
+		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return n.contains("terracotta") ? "terracotta" : "colorati";
 		return "costruzione";
 	}
 
@@ -196,6 +201,15 @@ public final class Building {
 		COLORATI.replace(".*", "concrete.*"),
 		COLORATI.replace(".*", "stained_gridded_glass.*"),
 		COLORATI.replace(".*", "froglight")};
+	/** Terracotta: pannelli, tegole, terracotta con scale/lastre/muretti, mattoni di terracotta, smaltata. */
+	static final String[] GRUPPI_TERRACOTTA = {GRUPPI_COLORATI[0], GRUPPI_COLORATI[1], GRUPPI_COLORATI[2], GRUPPI_COLORATI[3],
+		COLORATI.replace(".*", "terracotta"), COLORATI.replace(".*", "glazed_terracotta")};
+	/** Metalli: rame, poi il ferro battuto dal lingotto ai pezzi finiti. */
+	static final String[] GRUPPI_METALLI = {".*cut_copper_wall", ".*copper_nozzle", ".*copper_rail",
+		"wrought_iron_ingot|wrought_iron_nugget|wrought_iron_block|wrought_iron_bars|wrought_iron_fence|wrought_iron_fence_gate|wrought_iron_door|wrought_iron_trapdoor"};
+	/** Attrezzi: falci, pennelli e tavolozza, pulizia, cazzuola, metro e cintura. */
+	static final String[] GRUPPI_ATTREZZI = {"falce_rame|falce_ferro|falce_oro|falce_diamante|falce_netherite", "palette", "pennello_.*",
+		"cleaning_sponge|wet_cleaning_sponge", "trowel|measuring_rod|tool_belt"};
 	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",
@@ -337,7 +351,9 @@ public final class Building {
 
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("snowy_spruce_leaves", "barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
-		String[][] schede = {{"costruzione", "granite_bricks"}, {"colorati", "red_terracotta_shingles"}, {"legna", "willow_log"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "cornice_spettrale"}, {"luci", "amber_lantern"}};
+		String[][] schede = {{"costruzione", "granite_bricks"}, {"terracotta", "red_terracotta_shingles"}, {"colorati", "aquamarine_bricks"}, {"legna", "willow_log"},
+			{"metalli", "wrought_iron_fence_gate"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "cornice_spettrale"},
+			{"luci", "amber_lantern"}, {"attrezzi", "palette"}};
 		for (String[] sc : schede) {
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Names.id(sc[0]),
 				net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
@@ -359,6 +375,9 @@ public final class Building {
 							case "luci" -> GRUPPI_LUCI;
 							case "costruzione" -> GRUPPI_COSTRUZIONE;
 							case "colorati" -> GRUPPI_COLORATI;
+							case "terracotta" -> GRUPPI_TERRACOTTA;
+							case "metalli" -> GRUPPI_METALLI;
+							case "attrezzi" -> GRUPPI_ATTREZZI;
 							default -> GRUPPI_CERAMICA;
 						};
 						boolean forme = true;

@@ -170,6 +170,8 @@ public final class SmallPiles {
 
 	static boolean registerItem(BlockState s) {
 		Block b = s.getBlock();
+		// le foglie secche stanno da sole: niente gruppetti, neanche foglie con foglie (i trifogli sì)
+		if (b instanceof LeafLitterBlock && !(b instanceof Building.Trifogli)) return false;
 		if (spicchi(s)) return true;
 		return b instanceof CandleBlock || b instanceof FlowerPotBlock || b instanceof FlowerBlock || b instanceof SaplingBlock || b instanceof MushroomBlock;
 	}
@@ -184,7 +186,7 @@ public final class SmallPiles {
 		return s.getBlock() instanceof CandleBlock || spicchi(s);
 	}
 
-	public static class BE extends BlockEntity {
+	public static class BE extends BlockEntity implements net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity {
 		public BlockState floorAt = Blocks.AIR.defaultBlockState();
 		public final BlockState[] oggetti = {Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState(), Blocks.AIR.defaultBlockState()};
 		/** Verso del primo blocco a spicchi: i pezzi aggiunti dopo continuano la sua sequenza (come se fosse un tappeto solo di più colori). */
@@ -192,6 +194,12 @@ public final class SmallPiles {
 
 		public BE(BlockPos p, BlockState s) {
 			super(TIPO_BE, p, s);
+		}
+
+		/** Per il modello nel chunk: i 4 oggetti e poi il pavimento. */
+		@Override
+		public Object getRenderData() {
+			return new BlockState[] {oggetti[0], oggetti[1], oggetti[2], oggetti[3], floorAt};
 		}
 
 		int quanti() {
@@ -253,7 +261,7 @@ public final class SmallPiles {
 
 		@Override
 		protected RenderShape getRenderShape(BlockState s) {
-			return RenderShape.INVISIBLE;
+			return RenderShape.MODEL;
 		}
 
 		@Override

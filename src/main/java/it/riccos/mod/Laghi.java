@@ -37,6 +37,7 @@ import java.util.Optional;
  * Il pelo dell'acqua sta sotto il terreno intorno, con una riva che scende a gradini.
  */
 public class Laghi extends Structure {
+	private static volatile boolean avvisato;
 	public static final MapCodec<Laghi> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
 		Codec.STRING.fieldOf("tipo").forGetter(t -> t.tipo),
 		Codec.INT.fieldOf("raggio_min").forGetter(t -> t.rMin),
@@ -90,13 +91,18 @@ public class Laghi extends Structure {
 		int livello = min - 2;
 		int prof = R > 20 ? 6 + r.nextInt(5) : 2 + r.nextInt(2);
 		// niente laghi sopra le grotte: sotto il fondo deve esserci roccia piena per qualche blocco, sennò l'acqua resta appesa
-		for (int k = 0; k < 9; k++) {
-			double a = k * Math.PI / 4;
-			double f = k == 8 ? 0 : 0.6;
-			int px = x + (int) (Math.cos(a) * R * f), pz = z + (int) (Math.sin(a) * R * f);
-			var col = c.chunkGenerator().getBaseColumn(px, pz, c.heightAccessor(), c.randomState());
-			for (int y = livello - prof - 8; y < livello; y++)
-				if (col.getBlock(y).isAir()) return Optional.empty();
+		try {
+			for (int k = 0; k < 9; k++) {
+				double a = k * Math.PI / 4;
+				double f = k == 8 ? 0 : 0.6;
+				int px = x + (int) (Math.cos(a) * R * f), pz = z + (int) (Math.sin(a) * R * f);
+				var col = c.chunkGenerator().getBaseColumn(px, pz, c.heightAccessor(), c.randomState());
+				for (int y = livello - prof - 8; y < livello; y++)
+					if (col.getBlock(y).isAir()) return Optional.empty();
+			}
+		} catch (RuntimeException ex) {
+			if (!avvisato) ColoriEstesi.LOG.warn("[riccos] controllo grotte sotto il lago non riuscito", ex);
+			avvisato = true;
 		}
 		Pezzo p = new Pezzo(x, z, R, livello, prof, tipo, r.nextLong());
 		return Optional.of(new GenerationStub(new BlockPos(x, livello, z), b -> b.addPiece(p)));

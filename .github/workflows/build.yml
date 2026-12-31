@@ -30,6 +30,7 @@ jobs:
           if ! grep -q "Done (" /tmp/server.log; then
             echo "=== il server non è partito: cosa stanno facendo i thread ==="
             for p in $(pgrep -f "java.*fabric" || true); do jstack $p 2>/dev/null | grep -E -A25 '"(Server thread|Worker-Main[^"]*)"' | head -400; done
+            grep -n -B2 -A40 -E "Exception|Error" /tmp/server.log | head -300
             tail -40 /tmp/server.log
           fi
           pkill -9 -f runServer || true; pkill -9 -f "net.fabricmc" || true; pkill -9 -f "java.*fabric" || true

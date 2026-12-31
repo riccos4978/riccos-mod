@@ -30,8 +30,6 @@ public abstract class BlockEntityRenderersMixin {
 			(BlockEntityRendererProvider<it.riccos.mod.FD2.FornelloBE, it.riccos.mod.StoveRenderer.Stato>) it.riccos.mod.StoveRenderer::new);
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("skillet")),
 			(BlockEntityRendererProvider<it.riccos.mod.FD2.PadellaBE, it.riccos.mod.StoveRenderer.Stato>) it.riccos.mod.StoveRenderer::new);
-		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("gruppetto")),
-			(BlockEntityRendererProvider<it.riccos.mod.SmallPiles.BE, it.riccos.mod.SmallPileRenderer.Stato>) it.riccos.mod.SmallPileRenderer::new);
 		Registry.register(reg, ResourceKey.create(ClientRegistries.BLOCK_ENTITY_RENDERER, Names.id("neve_dentro")),
 			(BlockEntityRendererProvider<it.riccos.mod.Nature3.NeveBE, it.riccos.mod.SnowRenderer.Stato>) it.riccos.mod.SnowRenderer::new);
 	}

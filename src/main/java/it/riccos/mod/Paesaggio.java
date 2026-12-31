@@ -83,7 +83,7 @@ public final class Paesaggio {
 		Nature2.feature("savanna_dry_grass", (l, r, o) -> macchia(l, r, o, 4, Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, 0.4));
 		metti("savanna_dry_grass", VEG, savane);
 		Nature2.feature("termite_mounds", Paesaggio::termitaio);
-		metti("termite_mounds", VEG, savane);
+		// termitai tolti dalla generazione (la feature resta registrata, non si piazza da nessuna parte)
 		Nature2.feature("dead_trees", Paesaggio::alberoMorto);
 		metti("dead_trees", VEG, paludi);
 		Nature2.feature("sunken_logs", Paesaggio::troncoAffondato);

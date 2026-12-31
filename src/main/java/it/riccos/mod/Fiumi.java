@@ -126,12 +126,14 @@ public final class Fiumi {
 		else if (b.is(Biomes.DESERT) || b.is(PALO)) f = Blocks.SAND.defaultBlockState();
 		else if (b.is(BiomeTags.IS_BADLANDS)) f = Blocks.RED_SAND.defaultBlockState();
 		else f = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();   // a tratti: ghiaia o sabbia, mai mischiate
+		// sassi a chiazze, a filo del fondo (niente blocchi buttati sopra): un tratto di letto sassoso ogni tanto
+		if (!palude(b) && !b.is(BiomeTags.IS_JUNGLE) && tratto(l.getSeed() + 3, x, z, 6) > 0.72) {
+			int k = r.nextInt(10);
+			f = (k < 4 ? Blocks.COBBLESTONE : k < 7 ? Blocks.MOSSY_COBBLESTONE : k < 9 ? Blocks.ANDESITE : Blocks.GRAVEL).defaultBlockState();
+		}
 		l.setBlock(p.set(x, y, z), f, 2);
-		// qualche masso muschioso sul fondo, solo dove l'acqua è abbastanza alta
-		if (!palude(b) && liv - y >= 2 && r.nextInt(14) == 0)
-			l.setBlock(p.set(x, y + 1, z), (r.nextInt(2) == 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE).defaultBlockState(), 2);
 		// la tifa nell'acqua bassa
-		else if (liv - y == 1 && r.nextInt(5) == 0) tifa(l, p.set(x, y + 1, z));
+		if (liv - y == 1 && r.nextInt(5) == 0) tifa(l, p.set(x, y + 1, z));
 	}
 
 	/** quanto deve essere alto il terreno a d blocchi dall'acqua: un argine basso che sale a 2 e poi torna giù piano */

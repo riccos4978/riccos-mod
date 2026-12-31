@@ -18,6 +18,7 @@ jobs:
           gradle-version: '9.8.2'
       - run: gradle build --stacktrace
       - name: Prova di caricamento (server headless, controlla ricette, loot, worldgen)
+        timeout-minutes: 15
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           printf 'online-mode=false\nmax-tick-time=-1\n' > run/server.properties
@@ -26,7 +27,12 @@ jobs:
             sleep 5
             if grep -qE "Done \(|Registry loading errors|Failed to load|Exception in server tick loop|Crash report|Failed to parse" /tmp/server.log; then break; fi
           done
-          pkill -f runServer || true; pkill -f "net.fabricmc" || true
+          if ! grep -q "Done (" /tmp/server.log; then
+            echo "=== il server non è partito: cosa stanno facendo i thread ==="
+            for p in $(pgrep -f "java.*fabric" || true); do jstack $p 2>/dev/null | grep -E -A25 '"(Server thread|Worker-Main[^"]*)"' | head -400; done
+            tail -40 /tmp/server.log
+          fi
+          pkill -9 -f runServer || true; pkill -9 -f "net.fabricmc" || true; pkill -9 -f "java.*fabric" || true
           if grep -qE "Registry loading errors|Failed to load datapacks|Failed to parse|Couldn't parse|Couldn't load|Crash report" /tmp/server.log; then
             grep -nE -A3 "ERROR|Failed|Couldn't" /tmp/server.log | head -150
             echo "::error::Il server non carica la mod: errori nei dati"; exit 1

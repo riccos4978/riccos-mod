@@ -47,7 +47,7 @@ jobs:
           if [ -n "$P" ]; then x=$(echo $P | cut -d, -f1); z=$(echo $P | cut -d, -f3); echo "lago $x $z" >> /tmp/punti; python3 /tmp/rcon.py "forceload add $((x-120)) $((z-120)) $((x+120)) $((z+120))"; sleep 40; fi
           python3 /tmp/rcon.py "save-all flush"; sleep 15; python3 /tmp/rcon.py "stop"; sleep 30
           cp /tmp/punti run/world/punti.txt
-          grep -iE "ERROR|Exception|WARN.*(feature|riccos)" /tmp/server.log | grep -v "^\s*at " | head -30
+          grep -E "fiumi:" /tmp/server.log | tail -3; grep -iE "ERROR|Exception|WARN.*(feature|riccos)" /tmp/server.log | grep -v "^\s*at " | head -30
       - name: Pubblica le regioni sul branch "mondo"
         run: |
           mkdir /tmp/out && find run/world -name "*.mca" -path "*overworld*" -size +1k | wc -l; find run/world -path "*region*" -name "*.mca" -path "*overworld*" -exec cp {} /tmp/out/ \; ; ls /tmp/out | head && cp /tmp/punti /tmp/out/punti.txt

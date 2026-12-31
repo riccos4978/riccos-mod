@@ -30,5 +30,5 @@ java {
 loom {
 	accessWidenerPath = file("src/main/resources/riccos.accesswidener")
 	// nei test sul server voglio sempre la traccia completa degli errori
-	runs { server { vmArg "-XX:-OmitStackTraceInFastThrow" } }
+	runs { server { vmArg "-XX:-OmitStackTraceInFastThrow"; vmArg "-Driccos.debug=true" } }
 }

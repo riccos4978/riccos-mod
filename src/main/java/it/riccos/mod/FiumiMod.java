@@ -25,7 +25,7 @@ public final class FiumiMod {
 	/** quanto lontano dal centro del fiume posso scavare la valle */
 	static final int VALLE = 16;   // così il centro del fiume cade sempre nei chunk vicini, che si possono leggere
 	/** sopra questa altezza (rispetto all'acqua) il fiume non c'è più */
-	static final int MAX_SOPRA = 14;
+	static final int MAX_SOPRA = 24;
 
 	private static long semeNoto = Long.MIN_VALUE;
 	private static SimplexNoise a, b;
@@ -91,7 +91,16 @@ public final class FiumiMod {
 			|| bi.is(Biomes.DESERT) || bi.is(BiomeTags.IS_BADLANDS) || bi.is(Biomes.STONY_SHORE) || bi.is(Biomes.MUSHROOM_FIELDS);
 	}
 
+	static final java.util.concurrent.atomic.AtomicLong[] CONTA = {new java.util.concurrent.atomic.AtomicLong(), new java.util.concurrent.atomic.AtomicLong(), new java.util.concurrent.atomic.AtomicLong(), new java.util.concurrent.atomic.AtomicLong()};
+
+	static void conta(int i) {
+		long n = CONTA[i].incrementAndGet();
+		if (i == 0 && n % 1000 == 0 && Boolean.getBoolean("riccos.debug"))
+			ColoriEstesi.LOG.info("[riccos] fiumi: chunk {} vicini {} colonne {} acqua {}", n, CONTA[1].get(), CONTA[2].get(), CONTA[3].get());
+	}
+
 	public static boolean scava(WorldGenLevel l, RandomSource r, BlockPos o) {
+		conta(0);
 		long seme = l.getSeed();
 		prepara(seme);
 		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
@@ -101,6 +110,7 @@ public final class FiumiMod {
 		double gx0 = (n(x0 + 10, z0 + 8) - n(x0 + 6, z0 + 8)) / 4, gz0 = (n(x0 + 8, z0 + 10) - n(x0 + 8, z0 + 6)) / 4;
 		double g0 = Math.sqrt(gx0 * gx0 + gz0 * gz0);
 		if (g0 > 1e-9 && Math.abs(c) / g0 > VALLE + 30) return false;
+		conta(1);
 
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		boolean fatto = false;
@@ -120,12 +130,13 @@ public final class FiumiMod {
 				if (hc < liv - 3) continue;   // mare o fiume vanilla: lì c'è già l'acqua
 				// mezza larghezza: 2,5-4,5 blocchi (fiume largo 5-9), si stringe dove sale verso la sorgente
 				double w = 2.5 + 2.0 * Fiumi.tratto(seme + 5, x, z, 200);
-				double sale = (liv + MAX_SOPRA - hc) / 6.0;
+				double sale = (liv + MAX_SOPRA - hc) / 8.0;
 				if (sale <= 0) continue;
 				if (sale < 1) w *= sale;
 				if (w < 0.6) continue;
 				Holder<Biome> bi = l.getBiome(p.set(x, liv, z));
 				if (vietato(bi)) continue;
+				conta(2);
 				fatto |= colonna(l, p, x, z, d, w, liv, bi, seme);
 			}
 		return fatto;
@@ -144,6 +155,7 @@ public final class FiumiMod {
 			int fondo = liv - 1 - (int) Math.round(2.0 * (1 - d / w));
 			for (int y = Math.max(s, liv) + 2; y > liv; y--) svuota(l, p.set(x, y, z));
 			for (int y = liv; y > fondo; y--) l.setBlock(p.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+			conta(3);
 			BlockState f;
 			if (Fiumi.palude(bi) || bi.is(BiomeTags.IS_JUNGLE)) f = (t > 0.8 ? Blocks.CLAY : Blocks.MUD).defaultBlockState();
 			else f = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();
@@ -161,7 +173,7 @@ public final class FiumiMod {
 		}
 		// riva e valle: il terreno sale piano dall'acqua, così si esce camminando
 		double fuori = d - w;
-		int max = liv + (int) Math.floor(fuori * 0.9);
+		int max = liv + (int) Math.floor(fuori * 1.15);
 		if (fuori < 2.2) {
 			// argine: mai più basso dell'acqua, sennò scappa
 			if (s < liv) {

@@ -69,7 +69,7 @@ public final class Paesaggio {
 
 		// 1. sottobosco dei biomi vanilla
 		Nature2.feature("forest_stumps", (l, r, o) -> ceppo(l, r, o));
-		metti("forest_stumps", VEG, foreste.or(taighe).or(BiomeSelectors.includeByKey(faggeta, jac)));
+		// ceppi tolti: erano troppi e non servivano
 		Nature2.feature("forest_ferns", (l, r, o) -> macchia(l, r, o, 3, Blocks.FERN, Blocks.LARGE_FERN, 0.5));
 		metti("forest_ferns", VEG, foreste.or(taighe));
 		Nature2.feature("taiga_podzol", (l, r, o) -> chiazza(l, r, o, 2 + r.nextInt(3), Blocks.PODZOL.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState()));
@@ -93,7 +93,7 @@ public final class Paesaggio {
 
 		// 2. bordi sfumati fra i biomi
 		Nature2.feature("biome_edges", Paesaggio::bordi);
-		metti("biome_edges", LOC, BiomeSelectors.foundInOverworld());
+		// bordi sfumati tolti: spargevano sabbia e terra a pixel fra i biomi (e pesavano su ogni chunk)
 
 		// 3. montagne
 		Nature2.feature("scree", Paesaggio::ghiaione);
@@ -111,7 +111,7 @@ public final class Paesaggio {
 		Nature2.feature("birch_groves", (l, r, o) -> boschetto(l, r, o, "minecraft:birch", 4 + r.nextInt(4)));
 		metti("birch_groves", VEG, BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST, faggeta));
 		Nature2.feature("willow_groves", Paesaggio::saliciAllAcqua);
-		metti("willow_groves", VEG, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FOREST, Biomes.SWAMP, Biomes.BIRCH_FOREST, Biomes.RIVER));
+		metti("willow_groves", VEG, BiomeSelectors.includeByKey(Biomes.SWAMP));   // i salici solo nella palude
 		Nature2.feature("rocky_outcrops", Paesaggio::affioramento);
 		metti("rocky_outcrops", VEG, pianure.or(savane).or(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS)));
 		Nature2.feature("flower_meadows", Paesaggio::pratoFiorito);
@@ -127,7 +127,7 @@ public final class Paesaggio {
 
 		// 6. coste
 		Nature2.feature("driftwood", Paesaggio::legnoDiMare);
-		metti("driftwood", VEG, spiagge);
+		// legni spiaggiati tolti
 		Nature2.feature("shore_pebbles", (l, r, o) -> sassiRiva(l, r, o));
 		metti("shore_pebbles", VEG, spiagge.or(BiomeSelectors.includeByKey(Biomes.STONY_SHORE)));
 		Nature2.feature("beach_dunes", Paesaggio::duna);

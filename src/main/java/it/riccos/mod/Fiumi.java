@@ -82,6 +82,25 @@ public final class Fiumi {
 		return true;
 	}
 
+	/** rumore morbido (0..1) a celle di 24 blocchi: decide il materiale di un intero tratto di riva, non blocco per blocco */
+	static double tratto(long seme, int x, int z) {
+		int c = 24;
+		int cx = Math.floorDiv(x, c), cz = Math.floorDiv(z, c);
+		double fx = (x - cx * c) / (double) c, fz = (z - cz * c) / (double) c;
+		fx = fx * fx * (3 - 2 * fx);
+		fz = fz * fz * (3 - 2 * fz);
+		double a = val(seme, cx, cz), b = val(seme, cx + 1, cz), d = val(seme, cx, cz + 1), e = val(seme, cx + 1, cz + 1);
+		return (a * (1 - fx) + b * fx) * (1 - fz) + (d * (1 - fx) + e * fx) * fz;
+	}
+
+	static double val(long seme, int x, int z) {
+		long h = seme ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL);
+		h ^= h >>> 31;
+		h *= 0xBF58476D1CE4E5B9L;
+		h ^= h >>> 29;
+		return (h >>> 11) / (double) (1L << 53);
+	}
+
 	static boolean palude(Holder<Biome> b) {
 		return b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP);
 	}
@@ -99,16 +118,14 @@ public final class Fiumi {
 		int y = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
 		if (y >= liv) return;
 		BlockState f;
-		if (palude(b) || b.is(BiomeTags.IS_JUNGLE)) f = (r.nextInt(4) == 0 ? Blocks.CLAY : Blocks.MUD).defaultBlockState();
+		double t = tratto(l.getSeed() + 7, x, z);
+		if (palude(b) || b.is(BiomeTags.IS_JUNGLE)) f = (t > 0.8 ? Blocks.CLAY : Blocks.MUD).defaultBlockState();
 		else if (b.is(Biomes.DESERT) || b.is(PALO)) f = Blocks.SAND.defaultBlockState();
 		else if (b.is(BiomeTags.IS_BADLANDS)) f = Blocks.RED_SAND.defaultBlockState();
-		else {
-			int k = r.nextInt(10);
-			f = (k < 6 ? Blocks.GRAVEL : k < 8 ? Blocks.COBBLESTONE : k < 9 ? Blocks.SAND : Blocks.CLAY).defaultBlockState();
-		}
+		else f = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();   // a tratti: ghiaia o sabbia, mai mischiate
 		l.setBlock(p.set(x, y, z), f, 2);
 		// qualche masso muschioso sul fondo, solo dove l'acqua è abbastanza alta
-		if (!palude(b) && liv - y >= 3 && r.nextInt(40) == 0)
+		if (!palude(b) && liv - y >= 3 && r.nextInt(90) == 0)
 			l.setBlock(p.set(x, y + 1, z), (r.nextInt(2) == 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE).defaultBlockState(), 2);
 		// la tifa nell'acqua bassa
 		else if (liv - y == 1 && r.nextInt(5) == 0) tifa(l, p.set(x, y + 1, z));
@@ -138,14 +155,15 @@ public final class Fiumi {
 		}
 		// la riva vera: i primi 1-2 blocchi
 		if (d <= 2 && suolo <= liv + 2) {
+			// un materiale per tratto di riva: la striscia lungo l'acqua è tutta uguale per decine di blocchi
 			BlockState rv;
-			int k = r.nextInt(10);
-			if (palude(b) || b.is(BiomeTags.IS_JUNGLE)) rv = (k < 7 ? Blocks.MUD : Blocks.CLAY).defaultBlockState();
+			double t = tratto(l.getSeed() + 7, x, z);
+			if (palude(b) || b.is(BiomeTags.IS_JUNGLE)) rv = Blocks.MUD.defaultBlockState();
 			else if (b.is(BiomeTags.IS_BADLANDS)) rv = Blocks.RED_SAND.defaultBlockState();
-			else if (sabbioso(b)) rv = (k < 8 ? Blocks.SAND : Blocks.GRAVEL).defaultBlockState();
-			else if (freddo(b)) rv = (k < 6 ? Blocks.GRAVEL : k < 8 ? Blocks.COBBLESTONE : Blocks.STONE).defaultBlockState();
-			else if (d == 2 && k < 4) rv = cima;   // l'erba arriva qua e là fino alla riva
-			else rv = (k < 5 ? Blocks.GRAVEL : k < 8 ? Blocks.COARSE_DIRT : Blocks.MUD).defaultBlockState();
+			else if (sabbioso(b)) rv = Blocks.SAND.defaultBlockState();
+			else if (freddo(b)) rv = Blocks.GRAVEL.defaultBlockState();
+			else if (d == 2) rv = cima;   // la striscia è larga un blocco, poi c'è subito l'erba
+			else rv = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();
 			l.setBlock(p.set(x, suolo, z), rv, 2);
 			cima = rv;
 		}

@@ -339,11 +339,25 @@ public final class Nature2 {
 
 			@Override
 			public boolean place(WorldGenLevel l, ChunkGenerator g, RandomSource r, BlockPos o) {
+				if (struttura(l, o)) return false;
 				return p.fai(l, r, o);
 			}
 		};
 		codec[0] = MapCodec.unit(f);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, id(n), codec[0]);
+	}
+
+	/** C'è una struttura di superficie (villaggio, avamposto, rovine...) in questo chunk? Allora le decorazioni lo lasciano stare. */
+	static boolean struttura(WorldGenLevel l, BlockPos o) {
+		var reg = l.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		for (var e : l.getChunk(o).getAllReferences().entrySet()) {
+			if (e.getValue().isEmpty() || e.getKey().step() != GenerationStep.Decoration.SURFACE_STRUCTURES) continue;
+			var k = reg.getKey(e.getKey());
+			// i laghi della mod sono strutture anche loro, ma le rive e le piante ci devono andare
+			if (k != null && k.getNamespace().equals("riccos") && k.getPath().matches(".*(lake|pond|oasis).*")) continue;
+			return true;
+		}
+		return false;
 	}
 
 	private static void addTo(String n, GenerationStep.Decoration step, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> sel) {

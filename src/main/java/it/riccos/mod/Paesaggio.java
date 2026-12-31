@@ -77,7 +77,7 @@ public final class Paesaggio {
 		Nature2.feature("taiga_mossy_boulders", (l, r, o) -> massoMuschioso(l, r, o));
 		metti("taiga_mossy_boulders", VEG, BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE));
 		Nature2.feature("hedgerows", Paesaggio::siepe);
-		metti("hedgerows", VEG, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
+		// siepi di foglie nelle pianure tolte
 		Nature2.feature("lone_trees", Paesaggio::alberoIsolato);
 		metti("lone_trees", VEG, BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW));
 		Nature2.feature("savanna_dry_grass", (l, r, o) -> macchia(l, r, o, 4, Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, 0.4));

@@ -84,7 +84,10 @@ public final class Fiumi {
 
 	/** rumore morbido (0..1) a celle di 24 blocchi: decide il materiale di un intero tratto di riva, non blocco per blocco */
 	static double tratto(long seme, int x, int z) {
-		int c = 24;
+		return tratto(seme, x, z, 24);
+	}
+
+	static double tratto(long seme, int x, int z, int c) {
 		int cx = Math.floorDiv(x, c), cz = Math.floorDiv(z, c);
 		double fx = (x - cx * c) / (double) c, fz = (z - cz * c) / (double) c;
 		fx = fx * fx * (3 - 2 * fx);

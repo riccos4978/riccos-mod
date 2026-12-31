@@ -72,7 +72,7 @@ public final class Paesaggio {
 		// ceppi tolti: erano troppi e non servivano
 		Nature2.feature("forest_ferns", (l, r, o) -> macchia(l, r, o, 3, Blocks.FERN, Blocks.LARGE_FERN, 0.5));
 		metti("forest_ferns", VEG, foreste.or(taighe));
-		Nature2.feature("taiga_podzol", (l, r, o) -> chiazza(l, r, o, 2 + r.nextInt(3), Blocks.PODZOL.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState()));
+		Nature2.feature("taiga_podzol", (l, r, o) -> macchiaTerreno(l, r, o, 6 + r.nextInt(5), Blocks.PODZOL.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState()));
 		metti("taiga_podzol", TOP, BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA));
 		Nature2.feature("taiga_mossy_boulders", (l, r, o) -> massoMuschioso(l, r, o));
 		metti("taiga_mossy_boulders", VEG, BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE));
@@ -218,6 +218,25 @@ public final class Paesaggio {
 				if (x * x + z * z > rag * rag + r.nextInt(3) - 1) continue;
 				BlockPos g = suolo(l, o.offset(x, 0, z));
 				if (l.getBlockState(g).is(Blocks.GRASS_BLOCK)) l.setBlock(g, r.nextInt(5) == 0 ? c : a, 2);
+			}
+		return true;
+	}
+
+	/**
+	 * Macchia di terreno grande e irregolare: il bordo segue un rumore morbido (niente cerchi), e il secondo terreno
+	 * forma una zona sua dentro la macchia invece di essere sparso a pixel.
+	 */
+	static boolean macchiaTerreno(WorldGenLevel l, RandomSource r, BlockPos o, int rag, BlockState a, BlockState c) {
+		long seme = l.getSeed() ^ o.asLong();
+		for (int x = -rag; x <= rag; x++)
+			for (int z = -rag; z <= rag; z++) {
+				double d = Math.sqrt(x * x + z * z) / rag;
+				// il bordo entra ed esce fino a metà raggio
+				if (d > 0.5 + 0.55 * Fiumi.tratto(seme, o.getX() + x, o.getZ() + z, 5)) continue;
+				BlockPos g = suolo(l, o.offset(x, 0, z));
+				if (!l.getBlockState(g).is(Blocks.GRASS_BLOCK)) continue;
+				boolean secondo = Fiumi.tratto(seme + 1, o.getX() + x, o.getZ() + z, 4) > 0.68;
+				l.setBlock(g, secondo ? c : a, 2);
 			}
 		return true;
 	}

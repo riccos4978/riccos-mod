@@ -23,7 +23,7 @@ public final class FiumiMod {
 	}
 
 	/** quanto lontano dal centro del fiume posso scavare la valle */
-	static final int VALLE = 26;
+	static final int VALLE = 16;   // così il centro del fiume cade sempre nei chunk vicini, che si possono leggere
 	/** sopra questa altezza (rispetto all'acqua) il fiume non c'è più */
 	static final int MAX_SOPRA = 14;
 
@@ -89,11 +89,8 @@ public final class FiumiMod {
 		double c = n(x0 + 8, z0 + 8);
 		double gx0 = (n(x0 + 10, z0 + 8) - n(x0 + 6, z0 + 8)) / 4, gz0 = (n(x0 + 8, z0 + 10) - n(x0 + 8, z0 + 6)) / 4;
 		double g0 = Math.sqrt(gx0 * gx0 + gz0 * gz0);
-		if (g0 > 1e-9 && Math.abs(c) / g0 > VALLE + 20) return false;
+		if (g0 > 1e-9 && Math.abs(c) / g0 > VALLE + 30) return false;
 
-		var gen = l.getLevel().getChunkSource().getGenerator();
-		var rs = l.getLevel().getChunkSource().randomState();
-		java.util.Map<Long, Integer> altezze = new java.util.HashMap<>();
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		boolean fatto = false;
 		for (int x = x0; x < x0 + 16; x++)
@@ -106,13 +103,7 @@ public final class FiumiMod {
 				if (d > VALLE) continue;
 				// il punto del centro del fiume più vicino: la sua altezza decide se il fiume qui c'è
 				int cx = (int) Math.round(x - v * gx / g2), cz = (int) Math.round(z - v * gz / g2);
-				int qx = Math.floorDiv(cx, 8) * 8, qz = Math.floorDiv(cz, 8) * 8;
-				long k = ((long) qx << 32) ^ (qz & 0xffffffffL);
-				Integer hc = altezze.get(k);
-				if (hc == null) {
-					hc = gen.getFirstOccupiedHeight(qx, qz, Heightmap.Types.OCEAN_FLOOR_WG, l, rs) - 1;
-					altezze.put(k, hc);
-				}
+				int hc = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, cx, cz) - 1;
 				if (hc < liv - 3) continue;   // mare o fiume vanilla: lì c'è già l'acqua
 				// mezza larghezza: 2,5-4,5 blocchi (fiume largo 5-9), si stringe dove sale verso la sorgente
 				double w = 2.5 + 2.0 * Fiumi.tratto(seme + 5, x, z, 200);

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": "riccos:ochre_mud_brick_slab"
+ },
+ "result": {
+  "id": "riccos:ochre_chiseled_mud_bricks",
+  "count": 1
+ }
+}

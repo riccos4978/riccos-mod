@@ -211,6 +211,7 @@ public final class Building {
 		"terracotta_brick.*|" + COLORATI.replace(".*", "terracotta_brick.*"),
 		COLORATI.replace(".*", "brick.*"),
 		COLORATI.replace(".*", "mud_brick.*"),
+		COLORATI.replace(".*", "chiseled_mud_bricks"),
 		COLORATI.replace(".*", "concrete.*"),
 		COLORATI.replace(".*", "stained_gridded_glass.*"),
 		COLORATI.replace(".*", "froglight"),

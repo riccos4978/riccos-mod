@@ -192,7 +192,11 @@ public final class Tavolozza {
 				return false;
 			}
 			if (!p.isCreative()) c.removeItem(id, 1);
-			p.setItemInHand(altra(), new ItemStack(pennello(COLORI[id])));
+			// il pennello cambia colore ma tiene la sua usura: cambiare colore non lo ricarica
+			ItemStack nuovo = new ItemStack(pennello(COLORI[id]));
+			if (pen.isDamageableItem() && nuovo.isDamageableItem())
+				nuovo.setDamageValue(Math.min(pen.getDamageValue(), nuovo.getMaxDamage() - 1));
+			p.setItemInHand(altra(), nuovo);
 			scelto.set(id);
 			p.level().playSound(null, p.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 0.8F, 1.2F);
 			return true;

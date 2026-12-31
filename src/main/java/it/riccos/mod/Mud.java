@@ -68,6 +68,7 @@ public final class Mud {
 			COLORATI.get("_stairs").put(c, registerBlock(c + "_mud_brick_stairs", p -> new StairBlock(pieno.defaultBlockState(), p) {}, Blocks.MUD_BRICK_STAIRS));
 			COLORATI.get("_slab").put(c, registerBlock(c + "_mud_brick_slab", SlabBlock::new, Blocks.MUD_BRICK_SLAB));
 			COLORATI.get("_wall").put(c, registerBlock(c + "_mud_brick_wall", WallBlock::new, Blocks.MUD_BRICK_WALL));
+			registerBlock(c + "_chiseled_mud_bricks", Block::new, Blocks.MUD_BRICKS);   // come il fango cesellato, del suo colore
 		}
 		// mattoni colorati classici (16 colori), si fanno col pennello sui mattoni vanilla o con 8 mattoni e un colorante
 		for (String c : Colori.SCHEDA) {

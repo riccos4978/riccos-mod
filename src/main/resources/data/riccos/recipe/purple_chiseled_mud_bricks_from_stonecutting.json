@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:purple_mud_bricks",
+ "result": {
+  "id": "riccos:purple_chiseled_mud_bricks",
+  "count": 1
+ }
+}

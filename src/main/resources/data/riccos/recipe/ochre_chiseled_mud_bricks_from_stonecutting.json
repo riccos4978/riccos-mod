@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "riccos:ochre_mud_bricks",
+ "result": {
+  "id": "riccos:ochre_chiseled_mud_bricks",
+  "count": 1
+ }
+}

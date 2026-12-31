@@ -81,7 +81,8 @@ public final class FiumiMod {
 			LAGO = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
 				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"))).orElse(null));
 		Nature2.feature("mod_rivers", FiumiMod::scava);
-		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
+		// i fiumi scavati a mano escono a pezzi (laghetti in fila): spenti. I fiumi veri si faranno cambiando la forma del terreno.
+		if (Boolean.getBoolean("riccos.fiumiMod")) net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("mod_rivers")));
 	}

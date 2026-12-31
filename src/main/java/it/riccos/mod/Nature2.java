@@ -1054,20 +1054,33 @@ public final class Nature2 {
 					if (y == h) m.accept(c.above(), stairStep(r, false));
 				}
 			}
-			case 1 -> { // masso spaccato: due metà con una fessura in mezzo
+			case 1 -> { // masso spaccato: due metà tonde e spesse, con una fessura stretta in mezzo (non due pareti)
 				Direction lato = d.getClockWise();
-				for (int k = -1; k <= 1; k += 2)
-					for (int i = -1; i <= 1; i++) for (int y = 0; y <= 1 + r.nextInt(2); y++) {
-						BlockPos q = base.relative(lato, k * 2).relative(d, i).above(y);
-						if (y == 0 || i == 0 || r.nextBoolean()) m.accept(q, pietra(r));
-					}
+				for (int k = -1; k <= 1; k += 2) {
+					for (int i = -1; i <= 1; i++)
+						for (int j = 1; j <= 2; j++) {   // ogni metà è spessa 2
+							BlockPos q = base.relative(lato, k * j).relative(d, i);
+							int h = (i == 0 && j == 1) ? 2 : (i == 0 || j == 1) ? 1 : 0;   // più alta vicino alla fessura e al centro
+							if (h == 0 && r.nextInt(3) == 0) continue;
+							m.accept(q, pietra(r));
+							for (int y = 1; y <= h; y++) m.accept(q.above(y), pietra(r));
+							if (h < 2 && r.nextInt(3) == 0) m.accept(q.above(h + 1), stairStep(r, true));
+						}
+				}
 			}
-			case 2 -> { // lastre inclinate appoggiate l'una all'altra, come carte cadute
-				for (int i = 0; i < 3 + r.nextInt(2); i++) {
-					BlockPos q = base.relative(d, i);
-					m.accept(q, pietra(r));
-					m.accept(q.above(), pietra(r));
-					if (i % 2 == 0) m.accept(q.above(2), stairStep(r, true));
+			case 2 -> { // lastroni crollati: un mucchio largo 2-3 che scende a gradini da una parte
+				int lun = 3 + r.nextInt(2);
+				Direction lato = d.getClockWise();
+				for (int i = 0; i < lun; i++) {
+					int h = Math.max(0, 2 - i * 2 / lun);   // alto all'inizio, basso in fondo
+					for (int j = -1; j <= 1; j++) {
+						if (j != 0 && r.nextInt(4) == 0) continue;
+						BlockPos q = base.relative(d, i).relative(lato, j);
+						int hh = j == 0 ? h : Math.max(0, h - 1);
+						m.accept(q, pietra(r));
+						for (int y = 1; y <= hh; y++) m.accept(q.above(y), pietra(r));
+						if (r.nextInt(2) == 0) m.accept(q.above(hh + 1), stairStep(r, j != 0 || i == lun - 1));
+					}
 				}
 			}
 			default -> { // cumulo tondo e basso, coi bordi a gradini

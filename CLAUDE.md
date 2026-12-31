@@ -25,3 +25,7 @@ Riccardo vuole che ogni texture nuova segua la guida "How to texture like Minecr
 - I vecchi ID italiani sono in `data/riccos/nomi_vecchi.json`: `Names.id(...)` li traduce quando la mod registra o cerca qualcosa, e `RegistryMixin` fa trovare i blocchi ai mondi salvati prima. Non togliere voci da quella tabella, o i mondi vecchi perdono i blocchi.
 - Il codice che riconosce gli oggetti dal nome usa `Names.percorso(...)`, che restituisce il nome di prima: le regole scritte con i nomi italiani (schede creative, tornio, vasi) continuano a funzionare.
 - Classi e funzioni principali sono in inglese; i commenti restano in italiano.
+
+## Come lavorare con Riccardo
+- Non dire sempre sì: se un'idea o una scelta sulla mod non convince (rischi, lavoro enorme, cose che si rompono), dirlo chiaro e fermarsi a ragionare insieme prima di iniziare.
+- Le cose grosse (generazione del mondo, sistemi nuovi) si pianificano bene prima, come per l'argilla: piano completo, poi si decide cosa inserire.

@@ -1,0 +1,190 @@
+package it.riccos.mod;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
+
+/**
+ * Fiumi della mod: lunghi e stretti (5-9 blocchi), seguono le linee dove un rumore morbido passa per lo zero,
+ * quindi fanno lunghi giri senza interrompersi. Scorrono al livello del mare e scavano una valle dolce ai lati.
+ * Dove il terreno sale troppo (colline, montagne) il fiume si stringe fino a sparire: lì nasce.
+ * Gira una volta per chunk, scrive solo nel suo chunk; tutto dipende dal seme, quindi i chunk vicini combaciano.
+ */
+public final class FiumiMod {
+	private FiumiMod() {
+	}
+
+	/** quanto lontano dal centro del fiume posso scavare la valle */
+	static final int VALLE = 26;
+	/** sopra questa altezza (rispetto all'acqua) il fiume non c'è più */
+	static final int MAX_SOPRA = 14;
+
+	private static long semeNoto = Long.MIN_VALUE;
+	private static SimplexNoise a, b;
+
+	static synchronized void prepara(long seme) {
+		if (seme == semeNoto) return;
+		a = new SimplexNoise(RandomSource.create(seme ^ 0x5F1E3A7L));
+		b = new SimplexNoise(RandomSource.create(seme ^ 0x2B9D11L));
+		semeNoto = seme;
+	}
+
+	/** il rumore che decide dove passano i fiumi: il fiume sta dove vale 0 */
+	static double n(double x, double z) {
+		return a.get(x / 900.0, z / 900.0) + 0.22 * b.get(x / 230.0, z / 230.0);
+	}
+
+	/** il bioma lago, preso all'avvio del server */
+	static volatile Holder<Biome> LAGO;
+	static final net.minecraft.resources.ResourceKey<Biome> CHIAVE_LAGO = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"));
+	static final int[][] INTORNO = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {2, 2}, {2, -2}, {-2, 2}, {-2, -2}};
+
+	/**
+	 * Il fiume vanilla largo più di 20 blocchi diventa lago: un punto di fiume è lago se a 12 blocchi in tutte le direzioni
+	 * (11 in diagonale) c'è ancora fiume. Le coordinate sono a quarti di chunk (4 blocchi).
+	 */
+	public static net.minecraft.world.level.biome.BiomeResolver avvolgi(net.minecraft.world.level.biome.BiomeResolver r) {
+		Holder<Biome> lago = LAGO;
+		if (lago == null) return r;
+		return (qx, qy, qz) -> {
+			Holder<Biome> h = r.getBiome(qx, qy, qz);
+			if (!h.is(Biomes.RIVER)) return h;
+			for (int[] o : INTORNO) {
+				Holder<Biome> v = r.getBiome(qx + o[0], qy, qz + o[1]);
+				if (!v.is(Biomes.RIVER)) return h;
+			}
+			return lago;
+		};
+	}
+
+	public static void register() {
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv ->
+			LAGO = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"))).orElse(null));
+		Nature2.feature("mod_rivers", FiumiMod::scava);
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("mod_rivers")));
+	}
+
+	static boolean vietato(Holder<Biome> bi) {
+		return bi.is(BiomeTags.IS_OCEAN) || bi.is(BiomeTags.IS_RIVER) || bi.is(CHIAVE_LAGO) || bi.is(BiomeTags.IS_BEACH) || bi.is(BiomeTags.IS_MOUNTAIN)
+			|| bi.is(Biomes.DESERT) || bi.is(BiomeTags.IS_BADLANDS) || bi.is(Biomes.STONY_SHORE) || bi.is(Biomes.MUSHROOM_FIELDS);
+	}
+
+	public static boolean scava(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed();
+		prepara(seme);
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+		int liv = l.getSeaLevel() - 1;
+		// prima un controllo veloce: il chunk è vicino a un fiume?
+		double c = n(x0 + 8, z0 + 8);
+		double gx0 = (n(x0 + 10, z0 + 8) - n(x0 + 6, z0 + 8)) / 4, gz0 = (n(x0 + 8, z0 + 10) - n(x0 + 8, z0 + 6)) / 4;
+		double g0 = Math.sqrt(gx0 * gx0 + gz0 * gz0);
+		if (g0 > 1e-9 && Math.abs(c) / g0 > VALLE + 20) return false;
+
+		var gen = l.getLevel().getChunkSource().getGenerator();
+		var rs = l.getLevel().getChunkSource().randomState();
+		java.util.Map<Long, Integer> altezze = new java.util.HashMap<>();
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				double v = n(x, z);
+				double gx = (n(x + 1, z) - n(x - 1, z)) / 2, gz = (n(x, z + 1) - n(x, z - 1)) / 2;
+				double g2 = gx * gx + gz * gz;
+				if (g2 < 1e-14) continue;
+				double d = Math.abs(v) / Math.sqrt(g2);
+				if (d > VALLE) continue;
+				// il punto del centro del fiume più vicino: la sua altezza decide se il fiume qui c'è
+				int cx = (int) Math.round(x - v * gx / g2), cz = (int) Math.round(z - v * gz / g2);
+				int qx = Math.floorDiv(cx, 8) * 8, qz = Math.floorDiv(cz, 8) * 8;
+				long k = ((long) qx << 32) ^ (qz & 0xffffffffL);
+				Integer hc = altezze.get(k);
+				if (hc == null) {
+					hc = gen.getFirstOccupiedHeight(qx, qz, Heightmap.Types.OCEAN_FLOOR_WG, l, rs) - 1;
+					altezze.put(k, hc);
+				}
+				if (hc < liv - 3) continue;   // mare o fiume vanilla: lì c'è già l'acqua
+				// mezza larghezza: 2,5-4,5 blocchi (fiume largo 5-9), si stringe dove sale verso la sorgente
+				double w = 2.5 + 2.0 * Fiumi.tratto(seme + 5, x, z, 200);
+				double sale = (liv + MAX_SOPRA - hc) / 6.0;
+				if (sale <= 0) continue;
+				if (sale < 1) w *= sale;
+				if (w < 0.6) continue;
+				Holder<Biome> bi = l.getBiome(p.set(x, liv, z));
+				if (vietato(bi)) continue;
+				fatto |= colonna(l, p, x, z, d, w, liv, bi, seme);
+			}
+		return fatto;
+	}
+
+	static boolean colonna(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, double d, double w, int liv, Holder<Biome> bi, long seme) {
+		int s = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+		int acqua = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+		if (acqua > s && !l.getBlockState(p.set(x, acqua, z)).getFluidState().isEmpty()) return false;   // c'è già acqua: lascio stare
+		BlockState cima = l.getBlockState(p.set(x, s, z));
+		boolean erba = cima.is(Blocks.GRASS_BLOCK) || cima.is(Blocks.PODZOL) || cima.is(Blocks.MYCELIUM) || cima.is(Blocks.DIRT) || cima.is(Blocks.COARSE_DIRT);
+		BlockState superficie = erba ? (cima.is(Blocks.DIRT) ? Blocks.GRASS_BLOCK.defaultBlockState() : cima) : cima.isAir() ? Blocks.GRASS_BLOCK.defaultBlockState() : cima;
+		double t = Fiumi.tratto(seme + 7, x, z);
+		if (d <= w) {
+			// alveo: profondo 1-3 blocchi, più profondo in mezzo
+			int fondo = liv - 1 - (int) Math.round(2.0 * (1 - d / w));
+			for (int y = Math.max(s, liv) + 2; y > liv; y--) svuota(l, p.set(x, y, z));
+			for (int y = liv; y > fondo; y--) l.setBlock(p.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+			BlockState f;
+			if (Fiumi.palude(bi) || bi.is(BiomeTags.IS_JUNGLE)) f = (t > 0.8 ? Blocks.CLAY : Blocks.MUD).defaultBlockState();
+			else f = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();
+			if (Fiumi.tratto(seme + 3, x, z, 6) > 0.74) {
+				double k = Fiumi.tratto(seme + 9, x, z, 2);
+				f = (k < 0.4 ? Blocks.COBBLESTONE : k < 0.7 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE).defaultBlockState();
+			}
+			l.setBlock(p.set(x, fondo, z), f, 2);
+			for (int y = fondo - 1; y > fondo - 4; y--)
+				if (!l.getBlockState(p.set(x, y, z)).isSolid()) l.setBlock(p, Blocks.STONE.defaultBlockState(), 2);
+			// erba sul fondo dove l'acqua è alta 2-3
+			if (liv - fondo >= 2 && Fiumi.val(seme + 13, x, z) < 0.25)
+				l.setBlock(p.set(x, fondo + 1, z), Blocks.SEAGRASS.defaultBlockState(), 2);
+			return true;
+		}
+		// riva e valle: il terreno sale piano dall'acqua, così si esce camminando
+		double fuori = d - w;
+		int max = liv + (int) Math.floor(fuori * 0.9);
+		if (fuori < 2.2) {
+			// argine: mai più basso dell'acqua, sennò scappa
+			if (s < liv) {
+				for (int y = s + 1; y <= liv; y++) l.setBlock(p.set(x, y, z), Blocks.DIRT.defaultBlockState(), 2);
+				l.setBlock(p.set(x, liv, z), superficie, 2);
+				return true;
+			}
+		}
+		if (s <= max) return false;
+		if (s - max > 20) return false;   // parete troppo alta: la lascio (il fiume è stretto in una gola)
+		for (int y = s + 2; y > max; y--) svuota(l, p.set(x, y, z));
+		BlockState top = superficie;
+		// striscia di ghiaia o sabbia lungo l'acqua, a tratti
+		if (fuori < 1.3 && erba) top = (t < 0.5 ? Blocks.GRAVEL : t < 0.8 ? Blocks.SAND : superficie.getBlock().defaultBlockState()).defaultBlockState();
+		if (top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM)) {
+			for (int y = max - 1; y > max - 3; y--) {
+				BlockState sotto = l.getBlockState(p.set(x, y, z));
+				if (sotto.is(Blocks.STONE) || sotto.isAir()) l.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
+			}
+		}
+		l.setBlock(p.set(x, max, z), top, 2);
+		return true;
+	}
+
+	/** toglie un blocco (anche piante e neve), ma non i liquidi */
+	static void svuota(WorldGenLevel l, BlockPos p) {
+		BlockState s = l.getBlockState(p);
+		if (!s.isAir() && s.getFluidState().isEmpty()) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+	}
+}

@@ -3576,5 +3576,6 @@
  "block.riccos.forest_chiseled_mud_bricks": "Mattoni di fango verdi cesellati",
  "block.riccos.cream_chiseled_mud_bricks": "Mattoni di fango gialli cesellati",
  "block.riccos.teal_chiseled_mud_bricks": "Mattoni di fango turchese cesellati",
- "block.riccos.mauve_chiseled_mud_bricks": "Mattoni di fango malva cesellati"
+ "block.riccos.mauve_chiseled_mud_bricks": "Mattoni di fango malva cesellati",
+  "biome.riccos.lake": "Lago"
 }

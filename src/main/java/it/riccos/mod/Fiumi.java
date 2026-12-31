@@ -36,7 +36,8 @@ public final class Fiumi {
 	static boolean fiume(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, int liv) {
 		BlockState s = l.getBlockState(p.set(x, liv, z));
 		if (!(s.is(Blocks.WATER) || s.is(Blocks.ICE))) return false;
-		return l.getBiome(p).is(BiomeTags.IS_RIVER);
+		var bi = l.getBiome(p);
+		return bi.is(BiomeTags.IS_RIVER) || bi.is(FiumiMod.CHIAVE_LAGO);
 	}
 
 	public static boolean rive(WorldGenLevel l, RandomSource r, BlockPos o) {

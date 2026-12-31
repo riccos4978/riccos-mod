@@ -171,6 +171,10 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		public void addBiomes(net.minecraft.core.Registry<Biome> registro,
 				java.util.function.Consumer<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
 			allarga(new terrablender.api.ModifiedVanillaOverworldBuilder().build()).forEach(mapper);
+			// il lago: non lo sceglie il clima (punto irraggiungibile, serve solo perché il bioma esista nel mondo),
+			// lo mette FiumiMod.avvolgi dove il fiume vanilla è largo più di 20 blocchi
+			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(10F, 10F, 10F, 10F, 10F, 10F, 0F),
+				ResourceKey.create(Registries.BIOME, Names.id("lake"))));
 		}
 	}
 }

@@ -248,14 +248,18 @@ public final class Paesaggio {
 		BlockPos g = suolo(l, o);
 		if (!erboso(l.getBlockState(g))) return false;
 		int rag = 1 + r.nextInt(2);
+		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
 		for (int x = -rag; x <= rag; x++)
 			for (int y = 0; y <= rag; y++)
 				for (int z = -rag; z <= rag; z++)
 					if (x * x + y * y * 1.5 + z * z <= rag * rag + 0.5 + r.nextFloat()) {
 						BlockPos p = g.offset(x, y, z);
-						if (libero(l, p) || l.getBlockState(p).is(BlockTags.DIRT))
+						if (libero(l, p) || l.getBlockState(p).is(BlockTags.DIRT)) {
 							l.setBlock(p, (r.nextInt(3) == 0 ? Blocks.COBBLESTONE : Blocks.MOSSY_COBBLESTONE).defaultBlockState(), 2);
+							messi.add(p);
+						}
 					}
+		Nature2.sistemaSotto(l, messi);
 		BlockPos su = suolo(l, g).above();
 		if (libero(l, su)) l.setBlock(su, Blocks.MOSS_CARPET.defaultBlockState(), 2);
 		return true;
@@ -601,6 +605,7 @@ public final class Paesaggio {
 		Block[] pietre = {Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.STONE};   // solo pietra, ciottoli e andesite
 		double a = r.nextDouble() * Math.PI, lx = Math.cos(a), lz = Math.sin(a);
 		int lun = 5 + r.nextInt(6);
+		java.util.Set<BlockPos> messi = new java.util.HashSet<>();
 		for (int x = -lun; x <= lun; x++)
 			for (int z = -lun; z <= lun; z++) {
 				double lungo = x * lx + z * lz, largo = -x * lz + z * lx;
@@ -608,12 +613,18 @@ public final class Paesaggio {
 				if (e > 1) continue;
 				int h = (int) Math.round((1 - e) * (2 + r.nextInt(2)));
 				BlockPos base = suolo(l, g.offset(x, 0, z));
-				if (!erboso(l.getBlockState(base)) && !l.getBlockState(base).is(Blocks.STONE)) continue;
+				BlockState b0 = l.getBlockState(base);
+				if (!erboso(b0) && !b0.is(Blocks.STONE) && !b0.is(Blocks.DIORITE) && !b0.is(Blocks.GRANITE)) continue;
 				l.setBlock(base, pietre[r.nextInt(pietre.length)].defaultBlockState(), 2);
-				for (int y = 1; y <= h; y++) if (libero(l, base.above(y))) l.setBlock(base.above(y), pietre[r.nextInt(pietre.length)].defaultBlockState(), 2);
+				messi.add(base.immutable());
+				for (int y = 1; y <= h; y++) if (libero(l, base.above(y))) {
+					l.setBlock(base.above(y), pietre[r.nextInt(pietre.length)].defaultBlockState(), 2);
+					messi.add(base.above(y));
+				}
 				BlockPos cima = base.above(h + 1);
 				if (h > 0 && r.nextInt(4) == 0 && libero(l, cima)) l.setBlock(cima, (r.nextBoolean() ? Blocks.MOSS_CARPET : Blocks.SHORT_GRASS).defaultBlockState(), 2);
 			}
+		Nature2.sistemaSotto(l, messi);
 		return true;
 	}
 

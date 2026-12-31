@@ -939,10 +939,26 @@ public final class Nature2 {
 		return s;
 	}
 
+	/**
+	 * Dopo un masso: sotto la pietra niente erba (diventa terra, come succede nel gioco quando ci metti sopra un blocco)
+	 * e la diorite o il granito del terreno che toccano il masso diventano pietra, così il masso resta solo pietra, ciottoli e andesite.
+	 */
+	static void sistemaSotto(WorldGenLevel l, java.util.Collection<BlockPos> messi) {
+		for (BlockPos p : messi) {
+			BlockState sotto = l.getBlockState(p.below());
+			if (!messi.contains(p.below()) && (sotto.is(Blocks.GRASS_BLOCK) || sotto.is(Blocks.PODZOL) || sotto.is(Blocks.MYCELIUM)))
+				l.setBlock(p.below(), Blocks.DIRT.defaultBlockState(), 2);
+			for (Direction d : Direction.values()) {
+				BlockState v = l.getBlockState(p.relative(d));
+				if (v.is(Blocks.DIORITE) || v.is(Blocks.GRANITE)) l.setBlock(p.relative(d), Blocks.STONE.defaultBlockState(), 2);
+			}
+		}
+	}
+
 	/** Mette un blocco solo dove c'è aria, erba o piante (non rompe alberi né altro). */
 	private static void placeIfFree(WorldGenLevel l, BlockPos p, BlockState s) {
 		BlockState c = l.getBlockState(p);
-		if (c.isAir() || c.canBeReplaced() || c.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || isGrassy(c) || c.is(Blocks.COARSE_DIRT) || c.is(Blocks.STONE))
+		if (c.isAir() || c.canBeReplaced() || c.getBlock() instanceof net.minecraft.world.level.block.VegetationBlock || isGrassy(c) || c.is(Blocks.COARSE_DIRT) || c.is(Blocks.STONE) || c.is(Blocks.DIORITE) || c.is(Blocks.GRANITE))
 			l.setBlock(p, s, 2);
 	}
 
@@ -1012,6 +1028,7 @@ public final class Nature2 {
 			}
 		}
 		muschio(l, messi, r, 0.25F);
+		sistemaSotto(l, messi);
 		return true;
 	}
 
@@ -1064,6 +1081,7 @@ public final class Nature2 {
 			}
 		}
 		muschio(l, messi, r, 0.35F);
+		sistemaSotto(l, messi);
 		return true;
 	}
 }

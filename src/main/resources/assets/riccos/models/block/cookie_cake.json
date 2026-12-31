@@ -5,6 +5,6 @@
   "bottom": "riccos:block/cakes/cookie_bottom",
   "top": "riccos:block/cakes/cookie_top",
   "side": "riccos:block/cakes/cookie_side",
-  "inside": "minecraft:block/cake_inner"
+  "inside": "riccos:block/cakes/cookie_inner"
  }
 }

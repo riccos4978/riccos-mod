@@ -37,7 +37,6 @@ import java.util.Optional;
  * Il pelo dell'acqua sta sotto il terreno intorno, con una riva che scende a gradini.
  */
 public class Laghi extends Structure {
-	private static volatile boolean avvisato;
 	public static final MapCodec<Laghi> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
 		Codec.STRING.fieldOf("tipo").forGetter(t -> t.tipo),
 		Codec.INT.fieldOf("raggio_min").forGetter(t -> t.rMin),
@@ -90,20 +89,6 @@ public class Laghi extends Structure {
 		// pelo dell'acqua un po' sotto il punto più basso: il lago sta in una conca
 		int livello = min - 2;
 		int prof = R > 20 ? 6 + r.nextInt(5) : 2 + r.nextInt(2);
-		// niente laghi sopra le grotte: sotto il fondo deve esserci roccia piena per qualche blocco, sennò l'acqua resta appesa
-		try {
-			for (int k = 0; k < 9; k++) {
-				double a = k * Math.PI / 4;
-				double f = k == 8 ? 0 : 0.6;
-				int px = x + (int) (Math.cos(a) * R * f), pz = z + (int) (Math.sin(a) * R * f);
-				var col = c.chunkGenerator().getBaseColumn(px, pz, c.heightAccessor(), c.randomState());
-				for (int y = livello - prof - 8; y < livello; y++)
-					if (col.getBlock(y).isAir()) return Optional.empty();
-			}
-		} catch (RuntimeException ex) {
-			if (!avvisato) ColoriEstesi.LOG.warn("[riccos] controllo grotte sotto il lago non riuscito", ex);
-			avvisato = true;
-		}
 		Pezzo p = new Pezzo(x, z, R, livello, prof, tipo, r.nextLong());
 		return Optional.of(new GenerationStub(new BlockPos(x, livello, z), b -> b.addPiece(p)));
 	}
@@ -219,7 +204,7 @@ public class Laghi extends Structure {
 			fz = z;
 			set(l, p.set(x, fondoY, z), fondo(b, e, r));
 			// sotto il fondo niente buchi (grotte), sennò l'acqua scappa
-			for (int y = fondoY - 1; y > fondoY - 4; y--) {
+			for (int y = fondoY - 1; y > fondoY - 8; y--) {   // tappo profondo: copre anche le grotte poco sotto
 				p.set(x, y, z);
 				if (!l.getBlockState(p).isSolid()) set(l, p, Blocks.STONE.defaultBlockState());   // pietra: se sotto c'è una grotta, il tappo sembra roccia
 			}

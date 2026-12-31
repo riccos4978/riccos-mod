@@ -5,6 +5,6 @@
   "bottom": "riccos:block/cakes/strawberries_bottom",
   "top": "riccos:block/cakes/strawberries_top",
   "side": "riccos:block/cakes/strawberries_side",
-  "inside": "minecraft:block/cake_inner"
+  "inside": "riccos:block/cakes/strawberries_inner"
  }
 }

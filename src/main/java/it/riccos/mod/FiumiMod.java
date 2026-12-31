@@ -51,14 +51,25 @@ public final class FiumiMod {
 	 * Il fiume vanilla largo più di 20 blocchi diventa lago: un punto di fiume è lago se a 12 blocchi in tutte le direzioni
 	 * (11 in diagonale) c'è ancora fiume. Le coordinate sono a quarti di chunk (4 blocchi).
 	 */
-	public static net.minecraft.world.level.biome.BiomeResolver avvolgi(net.minecraft.world.level.biome.BiomeResolver r) {
+	public static final ThreadLocal<net.minecraft.world.level.levelgen.RandomState> STATO = new ThreadLocal<>();
+	/** per thread: lo stato e il suo risolutore senza cache (si può chiedere il bioma ovunque, anche fuori dal chunk) */
+	private static final ThreadLocal<Object[]> GLOBALE = new ThreadLocal<>();
+
+	public static net.minecraft.world.level.biome.NoiseBiomeResolver avvolgi(net.minecraft.world.level.biome.NoiseBiomeResolver r, net.minecraft.world.level.biome.BiomeSource src) {
 		Holder<Biome> lago = LAGO;
-		if (lago == null) return r;
+		var rs = STATO.get();
+		if (lago == null || rs == null) return r;
+		Object[] g = GLOBALE.get();
+		if (g == null || g[0] != rs) {
+			g = new Object[] {rs, src.createUncachedResolver(rs)};
+			GLOBALE.set(g);
+		}
+		var fuori = (net.minecraft.world.level.biome.NoiseBiomeResolver) g[1];
 		return (qx, qy, qz) -> {
-			Holder<Biome> h = r.getBiome(qx, qy, qz);
-			if (qy < 10 || qy > 22 || !h.is(Biomes.RIVER)) return h;   // solo vicino alla superficie (y 40-91): sotto e sopra non serve
+			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
+			if (qy < 10 || qy > 22 || !h.is(Biomes.RIVER)) return h;   // solo vicino alla superficie (y 40-91)
 			for (int[] o : INTORNO) {
-				Holder<Biome> v = r.getBiome(qx + o[0], qy, qz + o[1]);
+				Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
 				if (!v.is(Biomes.RIVER)) return h;
 			}
 			return lago;

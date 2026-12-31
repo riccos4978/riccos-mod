@@ -33,11 +33,12 @@ jobs:
           PYEOF
           sed -i 's/^          //' /tmp/rcon.py
           : > /tmp/punti
+          (while sleep 90; do echo "--- $(date +%T)"; tail -2 /tmp/server.log | cut -c1-200; P=$(pgrep -f "java.*fabric" | head -1); [ -n "$P" ] && jstack $P 2>/dev/null | grep -A14 '"Worker-Main-1"' | grep -E "at (it\.riccos|net\.minecraft)" | head -6; done) &
           python3 /tmp/rcon.py "locate biome riccos:lake" | tee -a /tmp/punti
           python3 /tmp/rcon.py "locate biome minecraft:river" | tee -a /tmp/punti
           T0=$(date +%s)
           for q in "-192 -192 -65 -65" "-64 -192 63 -65" "64 -192 191 -65" "-192 -64 -65 63" "-64 -64 63 63" "64 -64 191 63" "-192 64 -65 191" "-64 64 63 191" "64 64 191 191"; do
-            T1=$(date +%s); python3 /tmp/rcon.py "forceload add $q"; sleep 20; echo "blocco $q: $(( $(date +%s) - T1 )) s"
+            T1=$(date +%s); python3 /tmp/rcon.py "forceload add $q"; sleep 5; echo "blocco $q: $(( $(date +%s) - T1 )) s"
           done
           echo "tempo forceload: $(( $(date +%s) - T0 )) s"
           L=$(python3 /tmp/rcon.py "locate biome riccos:lake"); P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')

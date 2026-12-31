@@ -56,7 +56,7 @@ public final class FiumiMod {
 		if (lago == null) return r;
 		return (qx, qy, qz) -> {
 			Holder<Biome> h = r.getBiome(qx, qy, qz);
-			if (!h.is(Biomes.RIVER)) return h;
+			if (qy < 10 || qy > 22 || !h.is(Biomes.RIVER)) return h;   // solo vicino alla superficie (y 40-91): sotto e sopra non serve
 			for (int[] o : INTORNO) {
 				Holder<Biome> v = r.getBiome(qx + o[0], qy, qz + o[1]);
 				if (!v.is(Biomes.RIVER)) return h;
@@ -103,6 +103,8 @@ public final class FiumiMod {
 				if (d > VALLE) continue;
 				// il punto del centro del fiume più vicino: la sua altezza decide se il fiume qui c'è
 				int cx = (int) Math.round(x - v * gx / g2), cz = (int) Math.round(z - v * gz / g2);
+				cx = Math.max(x0 - 16, Math.min(x0 + 31, cx));
+				cz = Math.max(z0 - 16, Math.min(z0 + 31, cz));
 				int hc = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, cx, cz) - 1;
 				if (hc < liv - 3) continue;   // mare o fiume vanilla: lì c'è già l'acqua
 				// mezza larghezza: 2,5-4,5 blocchi (fiume largo 5-9), si stringe dove sale verso la sorgente

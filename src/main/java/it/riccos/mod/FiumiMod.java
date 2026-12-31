@@ -171,7 +171,7 @@ public final class FiumiMod {
 		for (int y = s + 2; y > max; y--) svuota(l, p.set(x, y, z));
 		BlockState top = superficie;
 		// striscia di ghiaia o sabbia lungo l'acqua, a tratti
-		if (fuori < 1.3 && erba) top = (t < 0.5 ? Blocks.GRAVEL : t < 0.8 ? Blocks.SAND : superficie.getBlock().defaultBlockState()).defaultBlockState();
+		if (fuori < 1.3 && erba) top = t < 0.5 ? Blocks.GRAVEL.defaultBlockState() : t < 0.8 ? Blocks.SAND.defaultBlockState() : superficie;
 		if (top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM)) {
 			for (int y = max - 1; y > max - 3; y--) {
 				BlockState sotto = l.getBlockState(p.set(x, y, z));

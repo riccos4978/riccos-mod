@@ -200,7 +200,7 @@ public final class Nature2 {
 			BlockPos c = groundAt(l, o);
 			if (!l.getBlockState(c.below()).is(BlockTags.SAND)) return false;
 			int rag = 1 + r.nextInt(2);
-			Block[] pietre = {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.TERRACOTTA, cerca("minecraft:orange_terracotta"), cerca("minecraft:red_terracotta"), Blocks.GRANITE};
+			Block[] pietre = {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.TERRACOTTA, cerca("minecraft:orange_terracotta"), cerca("minecraft:red_terracotta")};
 			for (int x = -rag; x <= rag; x++)
 				for (int y = -1; y <= rag; y++)
 					for (int z = -rag; z <= rag; z++)
@@ -946,7 +946,23 @@ public final class Nature2 {
 			l.setBlock(p, s, 2);
 	}
 
+	/**
+	 * I massi non devono fare mucchi: il mondo è diviso in quadrati di n x n chunk e in ognuno solo un chunk (scelto a caso
+	 * ma sempre lo stesso) può avere il masso. Così sono sparsi in modo regolare, senza tre o quattro vicini.
+	 */
+	static boolean unaOgni(BlockPos o, int n, long sale) {
+		int cx = o.getX() >> 4, cz = o.getZ() >> 4;
+		int qx = Math.floorDiv(cx, n), qz = Math.floorDiv(cz, n);
+		long h = (qx * 0x9E3779B97F4A7C15L) ^ (qz * 0xC2B2AE3D27D4EB4FL) ^ sale;
+		h ^= h >>> 31;
+		h *= 0xBF58476D1CE4E5B9L;
+		h ^= h >>> 29;
+		int scelto = (int) Math.floorMod(h, (long) n * n);
+		return Math.floorMod(cx, n) + Math.floorMod(cz, n) * n == scelto;
+	}
+
 	static boolean massi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		if (!unaOgni(o, 2, 31)) return false;
 		BlockPos base = realGround(l, o);
 		BlockState sotto = l.getBlockState(base);
 		if (!(isGrassy(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL))) return false;
@@ -1002,6 +1018,7 @@ public final class Nature2 {
 	// ---------------- massi di tutti i biomi: formazioni diverse da quelle dell'uliveto ----------------
 
 	private static boolean massiComuni(WorldGenLevel l, RandomSource r, BlockPos o) {
+		if (!unaOgni(o, 2, 37)) return false;
 		BlockPos base = realGround(l, o);
 		BlockState sotto = l.getBlockState(base);
 		if (!(isGrassy(sotto) || sotto.is(Blocks.COARSE_DIRT) || sotto.is(Blocks.STONE) || sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.PODZOL))) return false;

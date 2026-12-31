@@ -3599,5 +3599,6 @@
  "message.riccos.palette_empty": "No %s in the palette",
  "itemGroup.riccos.terracotta": "riccos: terracotta",
  "itemGroup.riccos.metalli": "riccos: metals",
- "itemGroup.riccos.attrezzi": "riccos: tools"
+ "itemGroup.riccos.attrezzi": "riccos: tools",
+ "itemGroup.riccos.nuovi_colori": "riccos: new colors"
 }

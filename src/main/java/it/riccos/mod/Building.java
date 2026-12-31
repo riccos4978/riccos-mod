@@ -119,17 +119,29 @@ public final class Building {
 	static Block FERRUGINOSA;
 	static final String COLORATI = "(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|bordeaux|coral|sage|ochre|lilac|aquamarine|forest|cream|teal|mauve)_.*";
 
+	/** i dieci colori aggiunti dalla mod: i loro blocchi (tranne la terracotta) hanno una scheda tutta loro */
+	static final String COLORI_NUOVI = "(bordeaux|coral|sage|ochre|lilac|aquamarine|forest|cream|teal|mauve)_.*";
+
 	static final String BASI_COLORATE = "terracotta_panels|terracotta_shingles?(_.*)?|terracotta_(stairs|slab|wall)|terracotta_brick.*";
 
 	static String categoria(String n) {
 		// attrezzi, metalli, zucche accese e spugne prima di tutto: i loro nomi somigliano a quelli di altre schede
-		if (n.matches("falce_.*|pennello_.*|palette|(wet_)?cleaning_sponge|trowel|measuring_rod|tool_belt")) return "attrezzi";
+		if (n.matches("falce_.*|pennello_.*|palette|(wet_)?cleaning_sponge|trowel|measuring_rod|tool_belt|builders_bag")) return "attrezzi";
+		// mobili e oggetti fatti di legno che però stanno con i loro simili, qualunque sia il legno
+		if (n.matches(".*_cabinet|credenza_.*")) return "cucina";
+		if (n.matches(".*_feeder|mangiatoia_.*|.*_shutter")) return "decorazioni";
+		if (n.matches(".*_beehive")) return "legna";
+		if (n.matches("salt_sack|sacco_sale")) return "cucina";
+		if (n.matches("straw_bale|balla_paglia")) return "natura";
+		// tutti i vetri con i blocchi colorati
+		if (n.matches(".*glass.*")) return n.matches(COLORI_NUOVI) ? "nuovi_colori" : "colorati";
 		if (n.matches(".*copper_rail|.*copper_nozzle|wrought_iron_.*|.*cut_copper_wall")) return "metalli";
 		if (n.matches(".*jack_o_lantern")) return "luci";
-		if (n.matches("(wet_)?[a-z_]+_sponge") && !n.contains("sea_sponge")) return "natura";
+		if (n.matches(".*_sponge")) return "natura";   // spugne di mare, vive e morte, e spugne colorate
+		if (n.matches("coconut_milk")) return "cucina";
 		// prima le eccezioni: cibi con nomi da albero, luci, piante e cristalli con nomi da legno o da pietra
 		// apicoltura: arnie e cera con la natura, i dolci col favo in cucina
-		if (n.matches(".*_beehive|wax|wax_block")) return "natura";
+		if (n.matches("wax|wax_block")) return "natura";
 		if (n.matches("caramelized_honeycomb|sweet_dough|honey_brioche")) return "cucina";
 		if (n.matches("(focaccia|insalata)_olive|olive|olive_in_salamoia|prickly_pear_fruit|frutto_baobab|succo_baobab|sea_urchin_roe|sea_urchin_pasta")) return "cucina";
 		if (n.matches(".*campfire|candelabro.*|lampadario.*|teschio_candela|(amber|sulfur)_(torch|lantern)")) return "luci";
@@ -154,7 +166,8 @@ public final class Building {
 			+ "maiale|manzo|pollo|polpette|spezzatino|verdure|prosciutto|zucca_ripiena|patata|pure|carne_secca|piatto|crostata|torta|ricettario|"
 			+ "^sale$|mirtilli|fragole|olive|olio|cupcake|biscott).*")) return "cucina";
 		// blocchi da costruzione colorati (e la loro base senza colore) nella scheda dei colorati
-		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE)) return n.contains("terracotta") ? "terracotta" : "colorati";
+		if ((n.matches(COLORATI) && !n.startsWith("red_sandstone")) || n.matches(BASI_COLORATE))
+			return n.contains("terracotta") ? "terracotta" : n.matches(COLORI_NUOVI) ? "nuovi_colori" : "colorati";
 		return "costruzione";
 	}
 
@@ -175,7 +188,7 @@ public final class Building {
 	static final String[] GRUPPI_COSTRUZIONE = {
 		set("stone", "stone"), set("granite", "granite"), set("diorite", "diorite"), set("andesite", "andesite"),
 		set("deepslate", "deepslate"), set("tuff", "tuff"), set("dripstone", "dripstone"),
-		set("jade", "jade"), set("lapis", "lapis"), set("salt", "salt"), set("porphyry", "porphyry"), set("olivine", "olivine"),
+		set("jade", "jade"), set("lapis", "lapis"), set("salt", "salt_block"), set("porphyry", "porphyry"), set("olivine", "olivine"),
 		set("amethyst", "amethyst"),
 		set("amber", "amber_block") + "|amber_glass|amber_glass_pane",
 		set("sandstone", "sandstone"), set("red_sandstone", "red_sandstone"),
@@ -200,7 +213,9 @@ public final class Building {
 		COLORATI.replace(".*", "mud_brick.*"),
 		COLORATI.replace(".*", "concrete.*"),
 		COLORATI.replace(".*", "stained_gridded_glass.*"),
-		COLORATI.replace(".*", "froglight")};
+		COLORATI.replace(".*", "froglight"),
+		"gridded_glass|gridded_glass_pane|tinted_glass_pane|tinted_gridded_glass|tinted_gridded_glass_pane|amber_glass|amber_glass_pane",
+		COLORATI.replace(".*", "stained_glass.*")};
 	/** Terracotta: pannelli, tegole, terracotta con scale/lastre/muretti, mattoni di terracotta, smaltata. */
 	static final String[] GRUPPI_TERRACOTTA = {GRUPPI_COLORATI[0], GRUPPI_COLORATI[1], GRUPPI_COLORATI[2], GRUPPI_COLORATI[3],
 		COLORATI.replace(".*", "terracotta"), COLORATI.replace(".*", "glazed_terracotta")};
@@ -209,7 +224,7 @@ public final class Building {
 		"wrought_iron_ingot|wrought_iron_nugget|wrought_iron_block|wrought_iron_bars|wrought_iron_fence|wrought_iron_fence_gate|wrought_iron_door|wrought_iron_trapdoor"};
 	/** Attrezzi: falci, pennelli e tavolozza, pulizia, cazzuola, metro e cintura. */
 	static final String[] GRUPPI_ATTREZZI = {"falce_rame|falce_ferro|falce_oro|falce_diamante|falce_netherite", "palette", "pennello_.*",
-		"cleaning_sponge|wet_cleaning_sponge", "trowel|measuring_rod|tool_belt"};
+		"cleaning_sponge|wet_cleaning_sponge", "trowel|measuring_rod|tool_belt|builders_bag"};
 	static final String[] GRUPPI_LEGNA = {
 		"(stripped_)?willow_(log|wood)|willow_(planks|stairs|slab|fence|fence_gate|door|trapdoor|pressure_plate|button|sign|hanging_sign|shelf|boat|chest_boat)",
 		"willow_(leaves|sapling|fronds)",
@@ -277,7 +292,7 @@ public final class Building {
 	static final String[] GRUPPI_DECORAZIONI = {
 		"cornice_.*", "candelabro.*|lampadario.*|teschio_candela", "manichino|cappello_paglia", "modello_corona|corona_.*",
 		".*_shutter", "barile_.*", "rope|rope_fence|rope_fence_gate|safety_net|canvas_rug|tatami|half_tatami_mat|full_tatami_mat",
-		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio", "mangiatoia_.*", "cancello_largo_.*",
+		".*basket", "(amber|sulfur)_(torch|lantern)|gold_chain", ".*campfire", "pennello_.*", "hanging_canvas_sign|canvas_sign", ".*_hanging_canvas_sign", ".*_canvas_sign", "abbeveratoio", "mangiatoia_.*|.*_feeder", "cancello_largo_.*",
 		COLORATI.replace(".*", "item_frame"), COLORATI.replace(".*", "glow_item_frame")};
 	/** Luci e fuochi: candelabri e lampadari, torce e lanterne, poi i falò legno per legno. */
 	static final String[] GRUPPI_LUCI = {"candelabro.*", "lampadario.*", "teschio_candela", "amber_torch|sulfur_torch|amber_lantern|sulfur_lantern", ".*campfire"};
@@ -351,7 +366,7 @@ public final class Building {
 
 	public static void schedaCreativo() {
 		java.util.Set<String> nascosti = java.util.Set.of("snowy_spruce_leaves", "barile_bacche", "barile_mirtilli", "barile_barbabietole", "barile_carote", "barile_mele", "barile_merluzzo", "barile_patate", "barile_pesce_palla", "barile_polvere_da_sparo", "barile_salmone", "barile_tropicali_arancioni", "glow_berry_custard");
-		String[][] schede = {{"costruzione", "granite_bricks"}, {"terracotta", "red_terracotta_shingles"}, {"colorati", "aquamarine_bricks"}, {"legna", "willow_log"},
+		String[][] schede = {{"costruzione", "granite_bricks"}, {"terracotta", "red_terracotta_shingles"}, {"colorati", "red_mud_bricks"}, {"nuovi_colori", "aquamarine_bricks"}, {"legna", "willow_log"},
 			{"metalli", "wrought_iron_fence_gate"}, {"natura", "lavanda"}, {"cucina", "pentola"}, {"ceramica", "forno_vasaio"}, {"decorazioni", "cornice_spettrale"},
 			{"luci", "amber_lantern"}, {"attrezzi", "palette"}};
 		for (String[] sc : schede) {
@@ -374,7 +389,7 @@ public final class Building {
 							case "decorazioni" -> GRUPPI_DECORAZIONI;
 							case "luci" -> GRUPPI_LUCI;
 							case "costruzione" -> GRUPPI_COSTRUZIONE;
-							case "colorati" -> GRUPPI_COLORATI;
+							case "colorati", "nuovi_colori" -> GRUPPI_COLORATI;
 							case "terracotta" -> GRUPPI_TERRACOTTA;
 							case "metalli" -> GRUPPI_METALLI;
 							case "attrezzi" -> GRUPPI_ATTREZZI;

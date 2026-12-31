@@ -249,6 +249,7 @@ public class BuildersBag extends Item {
 	@Override
 	public Optional<TooltipComponent> getTooltipImage(ItemStack st) {
 		List<ItemStack> l = new ArrayList<>(posti(st));
+		if (l.stream().allMatch(ItemStack::isEmpty)) return Optional.empty();   // vuota: niente riquadro
 		return Optional.of(new Contenuto(l, raccolta(st)));
 	}
 

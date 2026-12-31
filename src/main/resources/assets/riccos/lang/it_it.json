@@ -3549,5 +3549,6 @@
  "message.riccos.palette_empty": "Nella tavolozza non c'è %s",
  "itemGroup.riccos.terracotta": "riccos: terracotta",
  "itemGroup.riccos.metalli": "riccos: metalli",
- "itemGroup.riccos.attrezzi": "riccos: attrezzi"
+ "itemGroup.riccos.attrezzi": "riccos: attrezzi",
+ "itemGroup.riccos.nuovi_colori": "riccos: nuovi colori"
 }

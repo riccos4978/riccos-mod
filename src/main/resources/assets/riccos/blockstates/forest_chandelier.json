@@ -4,7 +4,7 @@
    "model": "riccos:block/chandelier_forest"
   },
   "lit=true": {
-   "model": "riccos:block/chandelier_green_lit"
+   "model": "riccos:block/chandelier_forest_lit"
   }
  }
 }

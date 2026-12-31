@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/wall_candelabra",
+ "textures": {
+  "c": "riccos:block/teal_candle_lit"
+ }
+}

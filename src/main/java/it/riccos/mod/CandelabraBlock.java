@@ -90,6 +90,7 @@ public class CandelabraBlock extends CandleHolderBlock {
 			double px = pos.getX() + xz[0] / 16.0, py = pos.getY() + (w[1] + alza) / 16.0, pz = pos.getZ() + xz[1] / 16.0;
 			if (random.nextFloat() < 0.3f) level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0, 0, 0);
 			level.addParticle(ParticleTypes.SMALL_FLAME, px, py, pz, 0, 0, 0);
+				CandleHolderBlock.scintilla(state, level, px, py, pz, random);
 		}
 	}
 }

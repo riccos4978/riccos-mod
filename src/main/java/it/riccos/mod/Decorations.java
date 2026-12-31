@@ -120,6 +120,7 @@ public final class Decorations {
 				double px = pos.getX() + p[0] / 16.0, py = pos.getY() + 12.6 / 16.0, pz = pos.getZ() + p[1] / 16.0;
 				if (r.nextFloat() < 0.3f) level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0, 0, 0);
 				level.addParticle(ParticleTypes.SMALL_FLAME, px, py, pz, 0, 0, 0);
+				CandleHolderBlock.scintilla(s, level, px, py, pz, r);
 			}
 		}
 	}

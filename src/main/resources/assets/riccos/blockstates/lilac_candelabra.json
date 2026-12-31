@@ -4,112 +4,112 @@
    "model": "riccos:block/candelabra_lilac"
   },
   "angolo=1,facing=north,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r1"
+   "model": "riccos:block/candelabra_lilac_r1"
   },
   "angolo=2,facing=north,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r2"
+   "model": "riccos:block/candelabra_lilac_r2"
   },
   "angolo=3,facing=north,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r3"
+   "model": "riccos:block/candelabra_lilac_r3"
   },
   "angolo=0,facing=north,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall"
+   "model": "riccos:block/candelabra_lilac_wall"
   },
   "angolo=1,facing=north,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall"
+   "model": "riccos:block/candelabra_lilac_wall"
   },
   "angolo=2,facing=north,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall"
+   "model": "riccos:block/candelabra_lilac_wall"
   },
   "angolo=3,facing=north,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall"
+   "model": "riccos:block/candelabra_lilac_wall"
   },
   "angolo=0,facing=north,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit"
+   "model": "riccos:block/candelabra_lilac_lit"
   },
   "angolo=1,facing=north,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r1"
+   "model": "riccos:block/candelabra_lilac_lit_r1"
   },
   "angolo=2,facing=north,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r2"
+   "model": "riccos:block/candelabra_lilac_lit_r2"
   },
   "angolo=3,facing=north,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r3"
+   "model": "riccos:block/candelabra_lilac_lit_r3"
   },
   "angolo=0,facing=north,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit"
+   "model": "riccos:block/candelabra_lilac_wall_lit"
   },
   "angolo=1,facing=north,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit"
+   "model": "riccos:block/candelabra_lilac_wall_lit"
   },
   "angolo=2,facing=north,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit"
+   "model": "riccos:block/candelabra_lilac_wall_lit"
   },
   "angolo=3,facing=north,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit"
+   "model": "riccos:block/candelabra_lilac_wall_lit"
   },
   "angolo=0,facing=east,lit=false,muro=false": {
    "model": "riccos:block/candelabra_lilac",
    "y": 90
   },
   "angolo=1,facing=east,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r1",
+   "model": "riccos:block/candelabra_lilac_r1",
    "y": 90
   },
   "angolo=2,facing=east,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r2",
+   "model": "riccos:block/candelabra_lilac_r2",
    "y": 90
   },
   "angolo=3,facing=east,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r3",
+   "model": "riccos:block/candelabra_lilac_r3",
    "y": 90
   },
   "angolo=0,facing=east,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 90
   },
   "angolo=1,facing=east,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 90
   },
   "angolo=2,facing=east,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 90
   },
   "angolo=3,facing=east,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 90
   },
   "angolo=0,facing=east,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit",
+   "model": "riccos:block/candelabra_lilac_lit",
    "y": 90
   },
   "angolo=1,facing=east,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r1",
+   "model": "riccos:block/candelabra_lilac_lit_r1",
    "y": 90
   },
   "angolo=2,facing=east,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r2",
+   "model": "riccos:block/candelabra_lilac_lit_r2",
    "y": 90
   },
   "angolo=3,facing=east,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r3",
+   "model": "riccos:block/candelabra_lilac_lit_r3",
    "y": 90
   },
   "angolo=0,facing=east,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 90
   },
   "angolo=1,facing=east,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 90
   },
   "angolo=2,facing=east,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 90
   },
   "angolo=3,facing=east,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 90
   },
   "angolo=0,facing=south,lit=false,muro=false": {
@@ -117,63 +117,63 @@
    "y": 180
   },
   "angolo=1,facing=south,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r1",
+   "model": "riccos:block/candelabra_lilac_r1",
    "y": 180
   },
   "angolo=2,facing=south,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r2",
+   "model": "riccos:block/candelabra_lilac_r2",
    "y": 180
   },
   "angolo=3,facing=south,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r3",
+   "model": "riccos:block/candelabra_lilac_r3",
    "y": 180
   },
   "angolo=0,facing=south,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 180
   },
   "angolo=1,facing=south,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 180
   },
   "angolo=2,facing=south,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 180
   },
   "angolo=3,facing=south,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 180
   },
   "angolo=0,facing=south,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit",
+   "model": "riccos:block/candelabra_lilac_lit",
    "y": 180
   },
   "angolo=1,facing=south,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r1",
+   "model": "riccos:block/candelabra_lilac_lit_r1",
    "y": 180
   },
   "angolo=2,facing=south,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r2",
+   "model": "riccos:block/candelabra_lilac_lit_r2",
    "y": 180
   },
   "angolo=3,facing=south,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r3",
+   "model": "riccos:block/candelabra_lilac_lit_r3",
    "y": 180
   },
   "angolo=0,facing=south,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 180
   },
   "angolo=1,facing=south,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 180
   },
   "angolo=2,facing=south,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 180
   },
   "angolo=3,facing=south,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 180
   },
   "angolo=0,facing=west,lit=false,muro=false": {
@@ -181,63 +181,63 @@
    "y": 270
   },
   "angolo=1,facing=west,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r1",
+   "model": "riccos:block/candelabra_lilac_r1",
    "y": 270
   },
   "angolo=2,facing=west,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r2",
+   "model": "riccos:block/candelabra_lilac_r2",
    "y": 270
   },
   "angolo=3,facing=west,lit=false,muro=false": {
-   "model": "riccos:block/candelabra_purple_r3",
+   "model": "riccos:block/candelabra_lilac_r3",
    "y": 270
   },
   "angolo=0,facing=west,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 270
   },
   "angolo=1,facing=west,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 270
   },
   "angolo=2,facing=west,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 270
   },
   "angolo=3,facing=west,lit=false,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall",
+   "model": "riccos:block/candelabra_lilac_wall",
    "y": 270
   },
   "angolo=0,facing=west,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit",
+   "model": "riccos:block/candelabra_lilac_lit",
    "y": 270
   },
   "angolo=1,facing=west,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r1",
+   "model": "riccos:block/candelabra_lilac_lit_r1",
    "y": 270
   },
   "angolo=2,facing=west,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r2",
+   "model": "riccos:block/candelabra_lilac_lit_r2",
    "y": 270
   },
   "angolo=3,facing=west,lit=true,muro=false": {
-   "model": "riccos:block/candelabra_purple_lit_r3",
+   "model": "riccos:block/candelabra_lilac_lit_r3",
    "y": 270
   },
   "angolo=0,facing=west,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 270
   },
   "angolo=1,facing=west,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 270
   },
   "angolo=2,facing=west,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 270
   },
   "angolo=3,facing=west,lit=true,muro=true": {
-   "model": "riccos:block/candelabra_purple_wall_lit",
+   "model": "riccos:block/candelabra_lilac_wall_lit",
    "y": 270
   }
  }

@@ -111,6 +111,26 @@ public class CandleHolderBlock extends HorizontalDirectionalBlock {
 			double px = pos.getX() + x / 16.0, py = pos.getY() + w[1] / 16.0, pz = pos.getZ() + z / 16.0;
 			if (random.nextFloat() < 0.3f) level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0, 0, 0);
 			level.addParticle(ParticleTypes.SMALL_FLAME, px, py, pz, 0, 0, 0);
+				CandleHolderBlock.scintilla(state, level, px, py, pz, random);
 		}
+	}
+
+	/** colore della candela (dal nome del blocco: "coral_candelabra" -> corallo), -1 se senza colore */
+	static final java.util.Map<Block, Integer> COLORE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	static int colore(Block b) {
+		return COLORE.computeIfAbsent(b, k -> {
+			String n = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(k).getPath();
+			String meglio = null;
+			for (String c : Colori.SCHEDA) if (n.startsWith(c + "_") && (meglio == null || c.length() > meglio.length())) meglio = c;
+			return meglio == null ? -1 : Tavolozza.rgb(meglio);
+		});
+	}
+
+	/** qualche scintilla del colore della candela sopra la fiamma (la luce di Minecraft non può essere colorata) */
+	public static void scintilla(BlockState s, Level l, double x, double y, double z, RandomSource r) {
+		int c = colore(s.getBlock());
+		if (c >= 0 && r.nextFloat() < 0.35f)
+			l.addParticle(new net.minecraft.core.particles.DustParticleOptions(c, 0.55f), x, y + 0.07, z, 0, 0.01, 0);
 	}
 }

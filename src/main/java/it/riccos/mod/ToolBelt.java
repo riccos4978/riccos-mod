@@ -109,7 +109,10 @@ public class ToolBelt extends Item {
 
 	@Override
 	public java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> getTooltipImage(ItemStack st) {
-		return java.util.Optional.of(new Contenuto(new java.util.ArrayList<>(posti(st))));
+		java.util.List<ItemStack> l = new java.util.ArrayList<>(posti(st));
+		// vuota: niente riquadro, si vede solo il nome
+		if (l.stream().allMatch(ItemStack::isEmpty)) return java.util.Optional.empty();
+		return java.util.Optional.of(new Contenuto(l));
 	}
 
 	public record Contenuto(java.util.List<ItemStack> posti) implements net.minecraft.world.inventory.tooltip.TooltipComponent {

@@ -115,7 +115,9 @@ public class Trowel extends Item {
 
 	@Override
 	public Optional<TooltipComponent> getTooltipImage(ItemStack st) {
-		return Optional.of(new Contenuto(campioni(st)));
+		List<ItemStack> c = campioni(st);
+		if (c.stream().allMatch(ItemStack::isEmpty)) return Optional.empty();   // vuota: niente riquadro
+		return Optional.of(new Contenuto(c));
 	}
 
 	/** Cosa mostra il riquadro quando passi il mouse sulla cazzuola. */

@@ -89,6 +89,15 @@ public class Laghi extends Structure {
 		// pelo dell'acqua un po' sotto il punto più basso: il lago sta in una conca
 		int livello = min - 2;
 		int prof = R > 20 ? 6 + r.nextInt(5) : 2 + r.nextInt(2);
+		// niente laghi sopra le grotte: sotto il fondo deve esserci roccia piena per qualche blocco, sennò l'acqua resta appesa
+		for (int k = 0; k < 9; k++) {
+			double a = k * Math.PI / 4;
+			double f = k == 8 ? 0 : 0.6;
+			int px = x + (int) (Math.cos(a) * R * f), pz = z + (int) (Math.sin(a) * R * f);
+			var col = c.chunkGenerator().getBaseColumn(px, pz, c.heightAccessor(), c.randomState());
+			for (int y = livello - prof - 8; y < livello; y++)
+				if (col.getBlock(y).isAir()) return Optional.empty();
+		}
 		Pezzo p = new Pezzo(x, z, R, livello, prof, tipo, r.nextLong());
 		return Optional.of(new GenerationStub(new BlockPos(x, livello, z), b -> b.addPiece(p)));
 	}
@@ -167,8 +176,15 @@ public class Laghi extends Structure {
 		}
 
 		/** il fondo, secondo il tipo di lago e il bioma */
+		int fx, fz;
+
 		BlockState fondo(Holder<Biome> b, double e, RandomSource r) {
-			if (tipo.equals("stagno") || tipo.equals("oasi") || b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP))
+			if (tipo.equals("oasi")) {
+				// il fondo dell'oasi: chiazze di fango, sabbia e argilla
+				double t = Fiumi.tratto(seme, fx, fz, 6);
+				return (t < 0.45 ? Blocks.MUD : t < 0.75 ? Blocks.SAND : Blocks.CLAY).defaultBlockState();
+			}
+			if (tipo.equals("stagno") || b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP))
 				return r.nextInt(5) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.MUD.defaultBlockState();
 			if (e < 0.18) return r.nextInt(3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState();
 			int k = r.nextInt(10);
@@ -193,11 +209,13 @@ public class Laghi extends Structure {
 				if (!l.getBlockState(p).isAir()) set(l, p, Blocks.AIR.defaultBlockState());
 			}
 			for (int y = livello; y > fondoY; y--) set(l, p.set(x, y, z), Blocks.WATER.defaultBlockState());
+			fx = x;
+			fz = z;
 			set(l, p.set(x, fondoY, z), fondo(b, e, r));
 			// sotto il fondo niente buchi (grotte), sennò l'acqua scappa
 			for (int y = fondoY - 1; y > fondoY - 4; y--) {
 				p.set(x, y, z);
-				if (!l.getBlockState(p).isSolid()) set(l, p, Blocks.DIRT.defaultBlockState());
+				if (!l.getBlockState(p).isSolid()) set(l, p, Blocks.STONE.defaultBlockState());   // pietra: se sotto c'è una grotta, il tappo sembra roccia
 			}
 			int fondale = livello - fondoY;
 			// canne nell'acqua bassa, su un lato solo; un po' di alghe sul fondo
@@ -226,7 +244,8 @@ public class Laghi extends Structure {
 
 		/** la riva: d = blocchi fuori dall'acqua. Il terreno scende a gradini verso il lago e lo chiude tutto intorno. */
 		void riva(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, double d, int suolo, Holder<Biome> b, RandomSource r) {
-			int alto = livello + 1 + (int) (d * 0.8);
+			// a filo dell'acqua per il primo blocco e mezzo, poi sale piano: dal lago si esce camminando
+			int alto = livello + (int) (d * 0.7);
 			if (suolo > alto) {
 				// abbasso la riva: tolgo quello che sta sopra, la cima diventa erba (o spiaggia vicino all'acqua)
 				for (int y = suolo + 30; y > alto; y--) {
@@ -234,10 +253,10 @@ public class Laghi extends Structure {
 					if (!l.getBlockState(p).isAir()) set(l, p, Blocks.AIR.defaultBlockState());
 				}
 				suolo = alto;
-			} else if (suolo < livello + 1 && d < 3) {
+			} else if (suolo < livello && d < 3) {
 				// il terreno è più basso dell'acqua: alzo un argine per tenerla dentro
-				for (int y = suolo + 1; y <= livello + 1; y++) set(l, p.set(x, y, z), Blocks.DIRT.defaultBlockState());
-				suolo = livello + 1;
+				for (int y = suolo + 1; y <= livello; y++) set(l, p.set(x, y, z), Blocks.DIRT.defaultBlockState());
+				suolo = livello;
 			}
 			p.set(x, suolo, z);
 			BlockState cima = l.getBlockState(p);

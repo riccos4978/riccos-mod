@@ -28,9 +28,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /**
- * Arreda le case dei villaggi vanilla mentre si generano: persiane aperte o fioriere fuori dalle finestre,
- * candelabri al posto delle torce dentro casa, lampadari al posto delle lanterne appese, qualche vaso negli angoli.
- * Nei villaggi zombie le candele sono spente.
+ * Le case dei villaggi vanilla prendono le persiane: ogni vetro che dà sull'esterno ha la sua persiana aperta,
+ * del legno del villaggio. Il resto della casa resta vanilla.
  */
 public class VillageDecor implements StructureProcessor {
 	static final MapCodec<VillageDecor> CODEC = MapCodec.unit(() -> new VillageDecor("plains", false));
@@ -154,7 +153,7 @@ public class VillageDecor implements StructureProcessor {
 		// 1. finestre: per ogni vetro con dentro la casa e fuori l'aperto
 		String legno = legno();
 		Block persiana = legno == null ? null : blocco(legno + "_shutter");
-		boolean conPersiane = persiana != null && r.nextFloat() < 0.75F;
+		boolean conPersiane = persiana != null;   // ogni vetro che può avere la persiana la ha
 		String colFior = col[r.nextInt(col.length)];
 		Block fioriera = blocco(colFior.equals("terracotta") ? "planter" : colFior + "_planter");
 		if (fioriera == null) fioriera = blocco("planter");
@@ -167,7 +166,7 @@ public class VillageDecor implements StructureProcessor {
 				BlockPos s = p.relative(d);
 				if (!vuoto(m.get(s)) || !esce(m, s, d) || esce(m, p, d.getOpposite())) continue;
 				if (conPersiane) persiane.put(s, d.getOpposite());
-				else if (fioriera != null && !vetro(m.get(p.below())) && r.nextFloat() < 0.7F) {
+				else if (false) {
 					nuovi.put(s, fioriera.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, d));
 					CompoundTag t = new CompoundTag();
 					int n = 1 + r.nextInt(3);
@@ -195,43 +194,7 @@ public class VillageDecor implements StructureProcessor {
 				.setValue(Shutters.DOPPIA, dop).setValue(Shutters.OPEN, posto ? 2 : 1));
 		}
 
-		// 2. dentro casa: candelabri, lampadari, vasi negli angoli
-		String colLuce = col[r.nextInt(col.length)];
-		Block candelabro = blocco(colLuce.equals("terracotta") ? "candelabra" : colLuce + "_candelabra");
-		if (candelabro == null) candelabro = blocco("candelabra");
-		Block lampadario = blocco(colLuce.equals("terracotta") ? "chandelier" : colLuce + "_chandelier");
-		if (lampadario == null) lampadario = blocco("chandelier");
-		int vasi = r.nextInt(3);
-		for (Map.Entry<BlockPos, BlockState> e : m.entrySet()) {
-			BlockPos p = e.getKey();
-			BlockState s = e.getValue();
-			if (candelabro != null && (s.is(Blocks.WALL_TORCH) || s.is(Blocks.TORCH)) && dentro(m, p) && r.nextFloat() < 0.6F) {
-				BlockState c = candelabro.defaultBlockState().setValue(CandelabraBlock.LIT, !zombie);
-				if (s.is(Blocks.WALL_TORCH)) c = c.setValue(CandelabraBlock.MURO, true).setValue(CandelabraBlock.FACING, s.getValue(WallTorchBlock.FACING));
-				else c = c.setValue(CandelabraBlock.FACING, Direction.from2DDataValue(r.nextInt(4)));
-				nuovi.put(p, c);
-			} else if (lampadario != null && s.getBlock() instanceof LanternBlock && s.getValue(LanternBlock.HANGING) && dentro(m, p) && r.nextFloat() < 0.6F) {
-				BlockState c = lampadario.defaultBlockState();
-				if (c.hasProperty(BlockStateProperties.LIT)) c = c.setValue(BlockStateProperties.LIT, !zombie);
-				nuovi.put(p, c);
-			}
-		}
-		if (vasi > 0) {
-			List<BlockPos> angoli = new ArrayList<>();
-			for (Map.Entry<BlockPos, BlockState> e : m.entrySet()) {
-				BlockPos p = e.getKey();
-				if (!vuoto(e.getValue()) || !pieno(m.get(p.below())) || !vuoto(m.get(p.above())) || nuovi.containsKey(p)) continue;
-				boolean ns = pieno(m.get(p.north())) || pieno(m.get(p.south())), eo = pieno(m.get(p.east())) || pieno(m.get(p.west()));
-				if (ns && eo && dentro(m, p)) angoli.add(p);
-			}
-			angoli.sort(java.util.Comparator.comparingLong(BlockPos::asLong));
-			for (int i = 0; i < vasi && !angoli.isEmpty(); i++) {
-				BlockPos p = angoli.remove(r.nextInt(angoli.size()));
-				String c = col[r.nextInt(col.length)];
-				Block v = blocco((c.equals("terracotta") ? "orange" : c) + "_vase");
-				if (v != null) nuovi.put(p, v.defaultBlockState());
-			}
-		}
+		// dentro casa niente: torce e lanterne restano quelle vanilla
 
 		for (Map.Entry<BlockPos, BlockState> e : nuovi.entrySet()) {
 			Integer i = indice.get(e.getKey());

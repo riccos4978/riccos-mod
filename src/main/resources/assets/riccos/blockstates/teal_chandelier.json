@@ -4,7 +4,7 @@
    "model": "riccos:block/chandelier_teal"
   },
   "lit=true": {
-   "model": "riccos:block/chandelier_cyan_lit"
+   "model": "riccos:block/chandelier_teal_lit"
   }
  }
 }

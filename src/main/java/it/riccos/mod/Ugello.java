@@ -129,16 +129,18 @@ public final class Ugello {
 		public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
 			double h = altezza(s, l, p);
 			if (h <= 0) return;
-			double x = p.getX() + 0.5, y = p.getY() + 0.7, z = p.getZ() + 0.5;
-			// la colonna: gocce che salgono e si aprono verso la cima
-			for (int i = 0; i < 6 + (int) (h * 3); i++) {
-				double k = r.nextDouble();
-				double a = k * k * 0.5;
-				l.addParticle(ParticleTypes.FALLING_WATER, x + (r.nextDouble() - 0.5) * a, y + k * h, z + (r.nextDouble() - 0.5) * a, 0, 0, 0);
+			double x = p.getX() + 0.5, y = p.getY() + 0.72, z = p.getZ() + 0.5;
+			// le gocce partono tutte dalla bocca dell'ugello e salgono: con la gravità delle particelle (0,04 a tick)
+			// per arrivare a h blocchi serve una spinta di circa radice(0,08 h)
+			double v = Math.sqrt(0.08 * h);
+			var goccia = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.WATER.defaultBlockState());
+			for (int i = 0; i < 4 + (int) (h * 2); i++) {
+				double k = 0.8 + r.nextDouble() * 0.25;
+				l.addParticle(goccia, x + (r.nextDouble() - 0.5) * 0.12, y, z + (r.nextDouble() - 0.5) * 0.12,
+					(r.nextDouble() - 0.5) * 0.06, v * k, (r.nextDouble() - 0.5) * 0.06);
 			}
-			// in cima schizza e ricade intorno
-			for (int i = 0; i < 3; i++)
-				l.addParticle(ParticleTypes.SPLASH, x + (r.nextDouble() - 0.5) * 0.6, y + h, z + (r.nextDouble() - 0.5) * 0.6, 0, 0, 0);
+			// un po' di schizzi sulla bocca
+			if (r.nextInt(2) == 0) l.addParticle(ParticleTypes.SPLASH, x, y + 0.05, z, 0, 0, 0);
 		}
 
 		@Override

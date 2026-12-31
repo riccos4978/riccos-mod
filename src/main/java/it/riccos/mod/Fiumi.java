@@ -128,7 +128,7 @@ public final class Fiumi {
 		else f = (t < 0.6 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();   // a tratti: ghiaia o sabbia, mai mischiate
 		l.setBlock(p.set(x, y, z), f, 2);
 		// qualche masso muschioso sul fondo, solo dove l'acqua è abbastanza alta
-		if (!palude(b) && liv - y >= 3 && r.nextInt(90) == 0)
+		if (!palude(b) && liv - y >= 2 && r.nextInt(14) == 0)
 			l.setBlock(p.set(x, y + 1, z), (r.nextInt(2) == 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE).defaultBlockState(), 2);
 		// la tifa nell'acqua bassa
 		else if (liv - y == 1 && r.nextInt(5) == 0) tifa(l, p.set(x, y + 1, z));
@@ -136,13 +136,26 @@ public final class Fiumi {
 
 	/** quanto deve essere alto il terreno a d blocchi dall'acqua: un argine basso che sale a 2 e poi torna giù piano */
 	static int altezza(int liv, int d) {
-		return liv + new int[] {0, 1, 1, 2, 2, 2, 1, 1}[Math.min(d, 7)];
+		return liv + new int[] {0, 0, 1, 1, 2, 2, 1, 1}[Math.min(d, 7)];
+	}
+
+	/** quanto può essere alto al massimo il terreno a d blocchi dall'acqua: la riva si sale camminando */
+	static int massimo(int liv, int d, double t) {
+		return liv + new int[] {0, 0, 1, 1, 2, 3, 4, 5}[Math.min(d, 7)] + (t > 0.78 ? 1 : 0);   // ogni tanto un tratto più alto
 	}
 
 	static void sponda(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, int liv, int d, Holder<Biome> b, RandomSource r) {
 		int suolo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
 		int top = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
-		if (top != suolo || suolo < liv - 1 || suolo > liv + 12) return; // sott'acqua (laghi, mare) o in montagna: lascio stare
+		if (top - suolo > 2 || suolo < liv - 1 || suolo > liv + 12) return; // sott'acqua (laghi, mare), sotto un albero o in montagna: lascio stare
+		// col mare più basso il terreno resta alto: vicino all'acqua lo abbasso, così dalla riva si esce senza scavare
+		int mx = massimo(liv, d, tratto(l.getSeed() + 11, x, z));
+		if (suolo > mx && d <= 6) {
+			BlockState prima = l.getBlockState(p.set(x, suolo, z));
+			for (int y = top; y > mx; y--) l.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+			l.setBlock(p.set(x, mx, z), prima.is(Blocks.SAND) || prima.is(Blocks.RED_SAND) || prima.is(Blocks.SNOW_BLOCK) ? prima : Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+			suolo = mx;
+		} else if (top != suolo) return;
 		BlockState cima = l.getBlockState(p.set(x, suolo, z));
 		if (!(cima.is(Blocks.GRASS_BLOCK) || cima.is(Blocks.DIRT) || cima.is(Blocks.SAND) || cima.is(Blocks.RED_SAND) || cima.is(Blocks.MUD)
 			|| cima.is(Blocks.PODZOL) || cima.is(Blocks.COARSE_DIRT) || cima.is(Blocks.GRAVEL) || cima.is(Blocks.SNOW_BLOCK) || cima.is(Blocks.MYCELIUM)))

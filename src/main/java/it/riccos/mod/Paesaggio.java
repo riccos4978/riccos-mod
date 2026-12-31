@@ -131,7 +131,9 @@ public final class Paesaggio {
 		Nature2.feature("shore_pebbles", (l, r, o) -> sassiRiva(l, r, o));
 		metti("shore_pebbles", VEG, spiagge.or(BiomeSelectors.includeByKey(Biomes.STONY_SHORE)));
 		Nature2.feature("beach_dunes", Paesaggio::duna);
-		metti("beach_dunes", VEG, BiomeSelectors.includeByKey(Biomes.BEACH));
+		// dune tolte; al loro posto ciuffi di erba secca sparsi sulla sabbia, come i sassolini
+		Nature2.feature("beach_dry_grass", Paesaggio::erbaSecca);
+		metti("beach_dry_grass", VEG, BiomeSelectors.includeByKey(Biomes.BEACH));
 	}
 
 	// ---------------- aiuti ----------------
@@ -242,6 +244,7 @@ public final class Paesaggio {
 	}
 
 	static boolean massoMuschioso(WorldGenLevel l, RandomSource r, BlockPos o) {
+		if (!Nature2.unaOgni(o, 2, 43)) return false;
 		BlockPos g = suolo(l, o);
 		if (!erboso(l.getBlockState(g))) return false;
 		int rag = 1 + r.nextInt(2);
@@ -594,7 +597,8 @@ public final class Paesaggio {
 	static boolean affioramento(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos g = suolo(l, o);
 		if (!erboso(l.getBlockState(g))) return false;
-		Block[] pietre = {Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.STONE, Blocks.TUFF, Blocks.MOSSY_COBBLESTONE};
+		if (!Nature2.unaOgni(o, 3, 41)) return false;
+		Block[] pietre = {Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.STONE};   // solo pietra, ciottoli e andesite
 		double a = r.nextDouble() * Math.PI, lx = Math.cos(a), lz = Math.sin(a);
 		int lun = 5 + r.nextInt(6);
 		for (int x = -lun; x <= lun; x++)
@@ -734,6 +738,17 @@ public final class Paesaggio {
 	}
 
 	/** duna bassa: un dosso di sabbia di 1-2 blocchi con l'erba secca sopra */
+	/** un ciuffo di erba secca sulla sabbia della spiaggia */
+	static boolean erbaSecca(WorldGenLevel l, RandomSource r, BlockPos o) {
+		BlockPos g = suolo(l, o);
+		if (!l.getBlockState(g).is(Blocks.SAND) || g.getY() < l.getSeaLevel()) return false;
+		BlockPos su = g.above();
+		if (!libero(l, su)) return false;
+		if (r.nextInt(4) == 0 && libero(l, su.above())) doppia(l, su, Blocks.TALL_DRY_GRASS);
+		else l.setBlock(su, Blocks.SHORT_DRY_GRASS.defaultBlockState(), 2);
+		return true;
+	}
+
 	static boolean duna(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos g = suolo(l, o);
 		if (!l.getBlockState(g).is(Blocks.SAND) || g.getY() < l.getSeaLevel() + 1) return false;

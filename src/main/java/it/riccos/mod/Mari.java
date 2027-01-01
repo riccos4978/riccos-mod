@@ -67,29 +67,30 @@ public final class Mari {
 			for (int z = z0; z < z0 + 16; z++) {
 				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);   // primo blocco d'acqua sopra il fondo
 				int prof = mare - fondo + 1;
-				if (prof < 5 || prof > 15) continue;
+				if (prof < 5 || prof > 13) continue;
 				Holder<Biome> b = l.getBiome(p.set(x, fondo, z));
 				if (!caldo(b)) continue;
 				boolean tiepido = !b.is(Biomes.WARM_OCEAN);
 				// la barriera è una fascia: c'è dove il rumore è alto, più rara nei mari tiepidi
-				double v = rum(seme, x, z, 40);
-				if (v < (tiepido ? 0.62 : 0.42)) continue;
+				double v = 0.75 * Fiumi.tratto(seme, x, z, 48) + 0.25 * Fiumi.tratto(seme + 1, x, z, 16);
+				if (v < (tiepido ? 0.62 : 0.5)) continue;
 				if (!acqua(l.getBlockState(p.set(x, fondo, z)))) continue;
-				// il tipo di corallo cambia a chiazze: tanti blocchi dello stesso colore vicini
-				double t = rum(seme + 20, x, z, 10);
+				// il tipo di corallo cambia a chiazze grandi (circa 20 blocchi) con i bordi mossi: ogni chiazza è di un colore solo
+				int wx = x + (int) (10 * Fiumi.tratto(seme + 21, x, z, 9)), wz = z + (int) (10 * Fiumi.tratto(seme + 22, x, z, 9));
+				double t = Fiumi.val(seme + 20, Math.floorDiv(wx, 20), Math.floorDiv(wz, 20));
 				String c;
 				Block bl, pianta, ventaglio, muro;
 				if (t < 0.5 || tiepido) {
-					c = CORALLI_VANILLA[(int) Math.min(4, t * 10) % 5];
+					c = CORALLI_VANILLA[(int) (t * 10) % 5];
 					bl = blocco("minecraft:" + c + "_coral_block"); pianta = blocco("minecraft:" + c + "_coral");
 					ventaglio = blocco("minecraft:" + c + "_coral_fan"); muro = blocco("minecraft:" + c + "_coral_wall_fan");
 				} else {
-					c = Nature2.CORALLI[(int) Math.min(4, (t - 0.5) * 10) % 5][0];
+					c = Nature2.CORALLI[(int) ((t - 0.5) * 10) % 5][0];
 					bl = Nature2.registerBlock(c + "_coral_block"); pianta = Nature2.registerBlock(c + "_coral");
 					ventaglio = Nature2.registerBlock(c + "_coral_fan"); muro = Nature2.registerBlock(c + "_coral_wall_fan");
 				}
 				// altezza: più alta in mezzo alla fascia, mai fino alla superficie
-				int alto = (int) Math.round((v - 0.4) * 8 + Fiumi.val(seme + 3, x, z) * 1.5);
+				int alto = (int) Math.round((v - 0.48) * 9 + Fiumi.val(seme + 3, x, z) * 1.5);
 				alto = Math.max(0, Math.min(alto, prof - 3));
 				int cima = fondo - 1;
 				for (int y = fondo; y < fondo + alto; y++) {
@@ -102,7 +103,7 @@ public final class Mari {
 				BlockPos su = new BlockPos(x, cima + 1, z);
 				if (!acqua(l.getBlockState(su)) || !acqua(l.getBlockState(su.above()))) continue;
 				double k = Fiumi.val(seme + 5, x, z);
-				double colonia = rum(seme + 30, x, z, 14);
+				double colonia = Fiumi.tratto(seme + 30, x, z, 14);
 				if (colonia > 0.72 && k < 0.5) {
 					String col = Seabed.COLORI_SPUGNA[(int) (Fiumi.val(seme + 31, Math.floorDiv(x, 14), Math.floorDiv(z, 14)) * Seabed.COLORI_SPUGNA.length)];
 					Block sp = blocco("riccos:" + col + "_sea_sponge");

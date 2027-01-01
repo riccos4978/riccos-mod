@@ -44,6 +44,7 @@ public final class FiumiMod {
 
 	/** il bioma lago, preso all'avvio del server */
 	static volatile Holder<Biome> LAGO;
+	static volatile Holder<Biome> FAGGETA;
 	static final net.minecraft.resources.ResourceKey<Biome> CHIAVE_LAGO = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"));
 	static final int[][] INTORNO = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {2, 2}, {2, -2}, {-2, 2}, {-2, -2}};
 
@@ -96,7 +97,11 @@ public final class FiumiMod {
 						colonne.put(k, new Object[] {centro});
 					}
 				}
-				return sottile(centro) ? h : centro;
+				Holder<Biome> esito = sottile(centro) ? h : centro;
+				// faggete: in certe grandi zone (circa 1500 blocchi) tutte le foreste diventano faggete, intere
+				Holder<Biome> fag = FAGGETA;
+				if (fag != null && esito.is(Biomes.FOREST) && Fiumi.tratto(SEME_CELLE + 7, bx, bz, 380) > 0.62) return fag;
+				return esito;
 			}
 			for (int[] o : INTORNO) {
 				Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
@@ -153,6 +158,9 @@ public final class FiumiMod {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv ->
 			LAGO = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
 				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"))).orElse(null));
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv ->
+			FAGGETA = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+				.get(TerraBlenderBiomes.FAGGETA).orElse(null));
 		Nature2.feature("mod_rivers", FiumiMod::scava);
 		// i fiumi scavati a mano escono a pezzi (laghetti in fila): spenti. I fiumi veri si faranno cambiando la forma del terreno.
 		if (Boolean.getBoolean("riccos.fiumiMod")) net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),

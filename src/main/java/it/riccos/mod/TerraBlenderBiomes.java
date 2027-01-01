@@ -43,7 +43,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		// metà del jacarandeto lascia il posto a betulle (clima temperato) e taiga (clima più fresco)
 		Regions.register(new Regione(Names.id("campi"), 2, JACARANDA, false).intero().metaBoschi());
 		// nella sua regione tutta la foresta diventa faggeta: grande come una foresta vera
-		Regions.register(new Regione(Names.id("faggeta"), 2, FAGGETA, java.util.Set.of(Biomes.FOREST)).intero().allargata());
+		// faggeta: non più una regione (veniva a chiazze), la mette FiumiMod.avvolgi sulle foreste intere di grandi zone
 		// nella sua regione tutto il deserto diventa macchia di palo verde
 		// la macchia prende solo metà del deserto della sua regione (a chiazze): più piccola di prima
 		Regions.register(new Regione(Names.id("macchia"), 2, MACCHIA, java.util.Set.of(Biomes.DESERT)).intero().metaBoschi());
@@ -175,6 +175,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 			// lo mette FiumiMod.avvolgi dove il fiume vanilla è largo più di 20 blocchi
 			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(10F, 10F, 10F, 10F, 10F, 10F, 0F),
 				ResourceKey.create(Registries.BIOME, Names.id("lake"))));
+			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(10F, -10F, 10F, 10F, 10F, 10F, 0F), FAGGETA));
 		}
 	}
 }

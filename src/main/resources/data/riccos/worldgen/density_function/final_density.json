@@ -1,6 +1,55 @@
 {
   "type": "minecraft:min",
-  "left": "minecraft:overworld/final_density",
+  "left": {
+    "type": "minecraft:max",
+    "left": "minecraft:overworld/final_density",
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": 56,
+            "from_value": -1.0,
+            "to_coordinate": 57,
+            "to_value": 1.0
+          },
+          "right": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": 60,
+            "from_value": 1.0,
+            "to_coordinate": 61,
+            "to_value": -1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": 20.0,
+          "right": {
+            "type": "minecraft:add",
+            "left": "minecraft:overworld/offset",
+            "right": 0.51
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": 20.0,
+        "right": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:abs",
+            "input": "riccos:river_w"
+          },
+          "right": -0.2
+        }
+      }
+    }
+  },
   "right": {
     "type": "minecraft:max",
     "left": {

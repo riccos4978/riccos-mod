@@ -37,9 +37,8 @@ jobs:
           python3 /tmp/rcon.py "locate biome riccos:lake" | tee -a /tmp/punti
           python3 /tmp/rcon.py "locate biome minecraft:river" | tee -a /tmp/punti
           T0=$(date +%s)
-          L=$(python3 /tmp/rcon.py "locate biome minecraft:plains"); P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
-          CX=$(( $(echo $P | cut -d, -f1) / 128 * 128 )); CZ=$(( $(echo $P | cut -d, -f3) / 128 * 128 )); echo "centro $CX $CZ" >> /tmp/punti
-          for X in $(seq $((CX-512)) 128 $((CX+384))); do for Z in $(seq $((CZ-512)) 128 $((CZ+384))); do
+          CX=-256; CZ=384; echo "centro $CX $CZ" >> /tmp/punti
+          for X in $(seq $((CX-768)) 128 $((CX+640))); do for Z in $(seq $((CZ-768)) 128 $((CZ+640))); do
             q="$X $Z $((X+127)) $((Z+127))"; T1=$(date +%s); python3 /tmp/rcon.py "forceload add $q" > /dev/null; sleep 3; echo "blocco $q: $(( $(date +%s) - T1 )) s"
           done; done
           echo "tempo forceload: $(( $(date +%s) - T0 )) s"

@@ -25,6 +25,7 @@ jobs:
           printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=${{ inputs.seme }}\nenable-rcon=true\nrcon.password=prova\nrcon.port=25575\npause-when-empty-seconds=-1\n' > run/server.properties
           (timeout 2400 gradle runServer > /tmp/server.log 2>&1) &
           for i in $(seq 1 300); do grep -q "RCON running" /tmp/server.log && break; sleep 3; done
+          grep -q "RCON running" /tmp/server.log || { grep -nE -A8 "ERROR|Exception|Failed" /tmp/server.log | head -80; tail -40 /tmp/server.log; echo "::error::Il server non è partito"; exit 1; }
           cat > /tmp/rcon.py <<'PYEOF'
           import socket, struct, sys, time
           s = socket.create_connection(("127.0.0.1", 25575), timeout=3000)

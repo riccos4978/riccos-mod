@@ -31,7 +31,7 @@ jobs:
         run: echo '0.0' > src/main/resources/data/riccos/worldgen/density_function/valleys.json
       - name: clima vanilla per confronto
         if: ${{ inputs.clima_vanilla == 'si' }}
-        run: rm -f src/main/resources/data/minecraft/worldgen/density_function/overworld/temperature.json src/main/resources/data/minecraft/worldgen/density_function/overworld/vegetation.json
+        run: rm -f src/main/resources/data/minecraft/worldgen/density_function/overworld/temperature.json src/main/resources/data/minecraft/worldgen/density_function/overworld/vegetation.json src/main/resources/data/minecraft/worldgen/noise/temperature.json
       - run: gradle build -x test
       - name: mappa dal rumore
         run: |

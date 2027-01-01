@@ -70,20 +70,33 @@ public final class FiumiMod {
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
 			if (!h.is(Biomes.RIVER)) {
-				int cx = qx >> 2, cz = qz >> 2;   // un pezzo di 16x16 blocchi
-				long k = ((long) cx << 32) ^ (cz & 0xffffffffL);
-				Object[] c;
+				if (sottile(h)) return h;
+				// celle di circa 200 blocchi con i bordi mossi: tutta la cella prende il bioma del suo centro,
+				// così non restano macchie più piccole di una cella. Fiumi, mare, coste e montagne restano come sono.
+				double wx = qx + 24 * Fiumi.tratto(SEME_CELLE, qx, qz, 20) - 12, wz = qz + 24 * Fiumi.tratto(SEME_CELLE + 1, qx, qz, 20) - 12;
+				int gx = (int) Math.floor(wx / CELLA), gz = (int) Math.floor(wz / CELLA);
+				double best = Double.MAX_VALUE;
+				int bx = 0, bz = 0;
+				for (int i = -1; i <= 1; i++)
+					for (int j = -1; j <= 1; j++) {
+						int cx = gx + i, cz = gz + j;
+						double px = (cx + 0.15 + 0.7 * Fiumi.val(SEME_CELLE + 2, cx, cz)) * CELLA, pz = (cz + 0.15 + 0.7 * Fiumi.val(SEME_CELLE + 3, cx, cz)) * CELLA;
+						double dd = (px - wx) * (px - wx) + (pz - wz) * (pz - wz);
+						if (dd < best) { best = dd; bx = (int) px; bz = (int) pz; }
+					}
+				long k = ((long) bx << 32) ^ (bz & 0xffffffffL);
+				Holder<Biome> centro;
 				synchronized (colonne) {
-					c = colonne.get(k);
+					Object[] c = colonne.get(k);
+					centro = c == null ? null : (Holder<Biome>) c[0];
 				}
-				if (c == null) {
-					Holder<Biome> h0 = fuori.getNoiseBiome(cx * 4 + 2, 16, cz * 4 + 2);
-					c = new Object[] {h0, sostituto(h0, fuori, cx * 4 + 2, cz * 4 + 2)};
+				if (centro == null) {
+					centro = fuori.getNoiseBiome(bx, 16, bz);
 					synchronized (colonne) {
-						colonne.put(k, c);
+						colonne.put(k, new Object[] {centro});
 					}
 				}
-				return c[1] != null && h == c[0] ? (Holder<Biome>) c[1] : h;
+				return sottile(centro) ? h : centro;
 			}
 			for (int[] o : INTORNO) {
 				Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
@@ -104,6 +117,9 @@ public final class FiumiMod {
 				ANELLO[i++] = new int[] {(int) Math.round(Math.cos(a) * r), (int) Math.round(Math.sin(a) * r)};
 			}
 	}
+
+	static final int CELLA = 48;   // quarti di chunk: 192 blocchi
+	static final long SEME_CELLE = 918273645L;
 
 	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */
 	static boolean sottile(Holder<Biome> b) {

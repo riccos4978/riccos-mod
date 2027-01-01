@@ -71,7 +71,18 @@
             "type": "minecraft:abs",
             "input": "riccos:river_w"
           },
-          "right": -0.06
+          "right": {
+            "type": "minecraft:add",
+            "left": -0.08,
+            "right": {
+              "type": "minecraft:gradient",
+              "axis": "y",
+              "from_coordinate": 58,
+              "from_value": 0.0,
+              "to_coordinate": 100,
+              "to_value": -0.35
+            }
+          }
         }
       },
       "right": {

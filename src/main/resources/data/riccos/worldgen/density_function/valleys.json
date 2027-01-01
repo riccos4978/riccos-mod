@@ -14,7 +14,7 @@
             "left": 1.0,
             "right": {
               "type": "minecraft:mul",
-              "left": -8.333333333333334,
+              "left": -5.0,
               "right": {
                 "type": "minecraft:abs",
                 "input": {
@@ -29,7 +29,7 @@
             }
           }
         },
-        "right": 1.6
+        "right": 1.2
       },
       "right": {
         "type": "minecraft:gradient",
@@ -52,7 +52,7 @@
             "left": 1.0,
             "right": {
               "type": "minecraft:mul",
-              "left": -12.5,
+              "left": -8.333333333333334,
               "right": {
                 "type": "minecraft:abs",
                 "input": {
@@ -67,7 +67,7 @@
             }
           }
         },
-        "right": 0.6
+        "right": 1.0
       },
       "right": {
         "type": "minecraft:gradient",

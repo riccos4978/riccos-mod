@@ -162,6 +162,55 @@ public final class Molluschi {
 		}
 	}
 
+	/** cozze sui lati delle rocce, dalla superficie fino a 6 blocchi sotto, in acqua (anche sui faraglioni) */
+	static boolean cozze(net.minecraft.world.level.WorldGenLevel l, RandomSource r, BlockPos o) {
+		int mare = l.getSeaLevel() - 1;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+		boolean fatto = false;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int i = 0; i < 40; i++) {
+			p.set(x0 + r.nextInt(16), mare - r.nextInt(7), z0 + r.nextInt(16));
+			if (!l.getBlockState(p).is(Blocks.WATER) || !l.getFluidState(p).isSource()) continue;
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				BlockPos muro = p.relative(d.getOpposite());
+				BlockState m = l.getBlockState(muro);
+				if (!(m.is(Blocks.STONE) || m.is(Blocks.ANDESITE) || m.is(Blocks.COBBLESTONE) || m.is(Blocks.MOSSY_COBBLESTONE) || m.is(Blocks.GRANITE)
+					|| m.is(Blocks.DIORITE) || m.is(Blocks.DEEPSLATE) || m.is(Blocks.TUFF))) continue;
+				if (!m.isFaceSturdy(l, muro, d)) continue;
+				// a grappoli: anche i punti sopra e sotto sulla stessa parete
+				for (int dy = -1; dy <= 1; dy++) {
+					BlockPos q = p.above(dy), mq = q.relative(d.getOpposite());
+					if (!l.getBlockState(q).is(Blocks.WATER) || !l.getBlockState(mq).isFaceSturdy(l, mq, d) || r.nextInt(3) == 0) continue;
+					l.setBlock(q, COZZE.defaultBlockState().setValue(CozzeBlock.FACING, d).setValue(CozzeBlock.WATERLOGGED, true)
+						.setValue(CozzeBlock.COZZE_N, 1 + r.nextInt(3)), 2);
+					fatto = true;
+				}
+				break;
+			}
+		}
+		return fatto;
+	}
+
+	/** ostriche sul fondo, a gruppetti, su ghiaia e roccia a 3-15 blocchi di profondità */
+	static boolean ostriche(net.minecraft.world.level.WorldGenLevel l, RandomSource r, BlockPos o) {
+		int mare = l.getSeaLevel() - 1;
+		int cx = (o.getX() & ~15) + 3 + r.nextInt(10), cz = (o.getZ() & ~15) + 3 + r.nextInt(10);
+		boolean fatto = false;
+		for (int i = 0; i < 2 + r.nextInt(4); i++) {
+			int x = cx + r.nextInt(5) - 2, z = cz + r.nextInt(5) - 2;
+			int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+			int prof = mare - y + 1;
+			if (prof < 3 || prof > 15) continue;
+			BlockPos p = new BlockPos(x, y, z);
+			if (!l.getBlockState(p).is(Blocks.WATER) || !l.getFluidState(p).isSource()) continue;
+			BlockState sotto = l.getBlockState(p.below());
+			if (!(sotto.is(Blocks.GRAVEL) || sotto.is(Blocks.STONE) || sotto.is(Blocks.ANDESITE) || sotto.is(Blocks.COBBLESTONE) || sotto.is(Blocks.CLAY) || sotto.is(Blocks.SAND))) continue;
+			l.setBlock(p, OSTRICA.defaultBlockState().setValue(OstricaBlock.WATERLOGGED, true), 2);
+			fatto = true;
+		}
+		return fatto;
+	}
+
 	public static void register() {
 		COZZE = Flowers.registerBlock("mussels", new CozzeBlock(Flowers.pr("mussels", Blocks.PINK_PETALS)));
 		Vegetation.registerWithItem("mussels", COZZE);
@@ -170,6 +219,14 @@ public final class Molluschi {
 		MADREPERLA = Flowers.registerBlock("nacre_block", new Block(Flowers.pr("nacre_block", Blocks.QUARTZ_BLOCK)));
 		Vegetation.registerWithItem("nacre_block", MADREPERLA);
 		PERLA = Flowers.registerItem("pearl", new Item(Flowers.ip("pearl")));
+		Nature2.feature("mussels", Molluschi::cozze);
+		Nature2.feature("oysters", Molluschi::ostriche);
+		var mari = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN)
+			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE));
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(mari, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("mussels"));
+		var ostriche = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.OCEAN, net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN,
+			net.minecraft.world.level.biome.Biomes.WARM_OCEAN, net.minecraft.world.level.biome.Biomes.COLD_OCEAN);
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(ostriche, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("oysters"));
 		OSTRICA_CRUDA = Flowers.registerItem("raw_oyster", new Item(Flowers.ip("raw_oyster").food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
 	}
 }

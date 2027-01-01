@@ -73,35 +73,25 @@ public final class FiumiMod {
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
 			if (!h.is(Biomes.RIVER)) {
 				if (sottile(h)) return h;
-				// celle di circa 200 blocchi con i bordi mossi: tutta la cella prende il bioma del suo centro,
-				// così non restano macchie più piccole di una cella. Fiumi, mare, coste e montagne restano come sono.
-				double wx = qx + 24 * Fiumi.tratto(SEME_CELLE, qx, qz, 20) - 12, wz = qz + 24 * Fiumi.tratto(SEME_CELLE + 1, qx, qz, 20) - 12;
-				int gx = (int) Math.floor(wx / CELLA), gz = (int) Math.floor(wz / CELLA);
-				double best = Double.MAX_VALUE;
-				int bx = 0, bz = 0;
-				for (int i = -1; i <= 1; i++)
-					for (int j = -1; j <= 1; j++) {
-						int cx = gx + i, cz = gz + j;
-						double px = (cx + 0.15 + 0.7 * Fiumi.val(SEME_CELLE + 2, cx, cz)) * CELLA, pz = (cz + 0.15 + 0.7 * Fiumi.val(SEME_CELLE + 3, cx, cz)) * CELLA;
-						double dd = (px - wx) * (px - wx) + (pz - wz) * (pz - wz);
-						if (dd < best) { best = dd; bx = (int) px; bz = (int) pz; }
-					}
-				long k = ((long) bx << 32) ^ (bz & 0xffffffffL);
-				Holder<Biome> centro;
+				// via le macchie piccole (meno di circa 200-400 blocchi): si decide una volta ogni 8x8 blocchi, all'altezza del mare
+				long k = ((long) (qx >> 1) << 32) ^ ((qz >> 1) & 0xffffffffL);
+				Object[] c;
 				synchronized (colonne) {
-					Object[] c = colonne.get(k);
-					centro = c == null ? null : (Holder<Biome>) c[0];
+					c = colonne.get(k);
 				}
-				if (centro == null) {
-					centro = fuori.getNoiseBiome(bx, 16, bz);
+				if (c == null) {
+					int cx = (qx & ~1) + 1, cz = (qz & ~1) + 1;
+					Holder<Biome> base = fuori.getNoiseBiome(cx, 16, cz);
+					Holder<Biome> sos = sostituto(base, fuori, cx, cz);
+					c = new Object[] {base, sos};
 					synchronized (colonne) {
-						colonne.put(k, new Object[] {centro});
+						colonne.put(k, c);
 					}
 				}
-				Holder<Biome> esito = sottile(centro) ? h : centro;
+				Holder<Biome> esito = c[1] != null && h == c[0] ? (Holder<Biome>) c[1] : h;
 				// faggete: in certe grandi zone (circa 1500 blocchi) tutte le foreste diventano faggete, intere
 				Holder<Biome> fag = FAGGETA;
-				if (fag != null && esito.is(Biomes.FOREST) && Fiumi.tratto(SEME_CELLE + 7, bx, bz, 380) > 0.62) return fag;
+				if (fag != null && esito.is(Biomes.FOREST) && Fiumi.tratto(SEME_CELLE + 7, qx, qz, 380) > 0.62) return fag;
 				return esito;
 			}
 			for (int[] o : INTORNO) {

@@ -70,14 +70,15 @@ public final class FiumiMod {
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
 			if (!h.is(Biomes.RIVER)) {
-				long k = ((long) qx << 32) ^ (qz & 0xffffffffL);
+				int cx = qx >> 2, cz = qz >> 2;   // un pezzo di 16x16 blocchi
+				long k = ((long) cx << 32) ^ (cz & 0xffffffffL);
 				Object[] c;
 				synchronized (colonne) {
 					c = colonne.get(k);
 				}
 				if (c == null) {
-					Holder<Biome> h0 = fuori.getNoiseBiome(qx, 16, qz);
-					c = new Object[] {h0, sostituto(h0, fuori, qx, qz)};
+					Holder<Biome> h0 = fuori.getNoiseBiome(cx * 4 + 2, 16, cz * 4 + 2);
+					c = new Object[] {h0, sostituto(h0, fuori, cx * 4 + 2, cz * 4 + 2)};
 					synchronized (colonne) {
 						colonne.put(k, c);
 					}
@@ -92,9 +93,17 @@ public final class FiumiMod {
 		};
 	}
 
-	/** 16 punti attorno: 8 a 32 blocchi e 8 a 64 blocchi (in quarti di chunk) */
-	static final int[][] ANELLO = {{8, 0}, {-8, 0}, {0, 8}, {0, -8}, {6, 6}, {-6, 6}, {6, -6}, {-6, -6},
-		{16, 0}, {-16, 0}, {0, 16}, {0, -16}, {11, 11}, {-11, 11}, {11, -11}, {-11, -11}};
+	/** 24 punti attorno: 8 a 64 blocchi, 8 a 128 e 8 a 192 (in quarti di chunk) */
+	static final int[][] ANELLO;
+	static {
+		ANELLO = new int[24][];
+		int i = 0;
+		for (int r : new int[] {16, 32, 48})
+			for (int k = 0; k < 8; k++) {
+				double a = k * Math.PI / 4 + r * 0.01;
+				ANELLO[i++] = new int[] {(int) Math.round(Math.cos(a) * r), (int) Math.round(Math.sin(a) * r)};
+			}
+	}
 
 	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */
 	static boolean sottile(Holder<Biome> b) {
@@ -104,9 +113,9 @@ public final class FiumiMod {
 	}
 
 	/**
-	 * Via i micro biomi: guardo 16 punti attorno (a 32 e 64 blocchi). Se meno di 4 hanno lo stesso bioma di questo punto,
-	 * è una macchia piccola (meno di circa 100 blocchi): prendo il bioma più comune attorno.
-	 * Si decide una volta per colonna, all'altezza del mare, così costa poco.
+	 * Via i micro biomi: guardo 24 punti attorno (a 64, 128 e 192 blocchi). Se meno di 6 hanno lo stesso bioma,
+	 * è una macchia piccola (meno di circa 200-400 blocchi): prendo il bioma più comune attorno.
+	 * Si decide una volta per pezzo di 16x16 blocchi, all'altezza del mare, così costa poco.
 	 */
 	static Holder<Biome> sostituto(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qz) {
 		if (sottile(h)) return null;
@@ -117,11 +126,11 @@ public final class FiumiMod {
 			if (v == h) uguali++;
 			else if (!sottile(v)) conta.merge(v, 1, Integer::sum);
 		}
-		if (uguali >= 4) return null;
+		if (uguali >= 6) return null;
 		Holder<Biome> meglio = null;
 		int max = 0;
 		for (var e : conta.entrySet()) if (e.getValue() > max) { max = e.getValue(); meglio = e.getKey(); }
-		return max >= 6 ? meglio : null;
+		return max >= 8 ? meglio : null;
 	}
 
 	public static void register() {

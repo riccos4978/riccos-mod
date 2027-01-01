@@ -1,0 +1,60 @@
+package it.riccos.mod;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * Le valli scavate dalla mod restano sotto la "superficie stimata" del gioco, che lì mette pietra nuda.
+ * Qui rimetto erba e terra sul fondo delle valli, ma solo dove il terreno è quasi piano (le pareti restano di roccia)
+ * e nei biomi che hanno l'erba.
+ */
+public final class ErbaValli {
+	private ErbaValli() {
+	}
+
+	public static void register() {
+		Nature2.feature("valley_grass", ErbaValli::piazza);
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("valley_grass")));
+	}
+
+	static int alt(WorldGenLevel l, int x, int z) {
+		return l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+	}
+
+	static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+		int mare = l.getSeaLevel();
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int y = alt(l, x, z);
+				if (y < mare || y > 140) continue;
+				if (!l.getBlockState(p.set(x, y, z)).is(Blocks.STONE)) continue;
+				if (!l.getBlockState(p.set(x, y + 1, z)).isAir()) continue;   // sott'acqua o coperto: lascio stare
+				// quasi piano: nessun vicino più alto o più basso di 2 (le pareti restano di pietra)
+				boolean piano = true;
+				for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+					int v = alt(l, x + d[0], z + d[1]);
+					if (Math.abs(v - y) > 2) { piano = false; break; }
+				}
+				if (!piano) continue;
+				var b = l.getBiome(p.set(x, y, z));
+				if (b.is(BiomeTags.IS_MOUNTAIN) || b.is(BiomeTags.IS_BADLANDS) || b.is(BiomeTags.IS_BEACH) || b.is(BiomeTags.IS_OCEAN)
+					|| b.is(BiomeTags.IS_RIVER) || b.is(Biomes.DESERT) || b.is(Biomes.STONY_SHORE) || b.is(Biomes.WINDSWEPT_GRAVELLY_HILLS)) continue;
+				var cima = b.is(Biomes.MUSHROOM_FIELDS) ? Blocks.MYCELIUM : Blocks.GRASS_BLOCK;
+				l.setBlock(p.set(x, y, z), cima.defaultBlockState(), 2);
+				for (int k = 1; k <= 3; k++)
+					if (l.getBlockState(p.set(x, y - k, z)).is(Blocks.STONE)) l.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
+				fatto = true;
+			}
+		return fatto;
+	}
+}

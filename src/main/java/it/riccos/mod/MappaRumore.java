@@ -84,7 +84,9 @@ public final class MappaRumore {
 			var gen = src.getGenerator();
 			var rs = src.randomState();
 			int mare = l.getSeaLevel();
-			var bio = gen.getBiomeSource().createUncachedResolver(rs);
+			FiumiMod.STATO.set(rs);
+			// lo stesso risolutore del gioco, con i laghi e senza i pezzetti
+			var bio = FiumiMod.avvolgi(gen.getBiomeSource().createUncachedResolver(rs), gen.getBiomeSource());
 			var router = gen instanceof NoiseBasedChunkGenerator n ? n.generatorSettings().value().noiseRouter() : null;
 			var ridges = router == null ? null : router.ridges();
 			var sup = router == null ? null : router.chunkSurfaceLevel();

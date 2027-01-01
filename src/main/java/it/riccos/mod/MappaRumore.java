@@ -61,7 +61,7 @@ public final class MappaRumore {
 	}
 
 	static int coloreAltezza(int h, int mare) {
-		if (h < mare) {
+		if (h < mare - 1) {   // h è la y del blocco in cima: a mare-1 è terra a filo dell acqua, asciutta
 			int p = Math.min(30, mare - h);
 			int b = 230 - p * 5;
 			return (30 << 16) | ((70 + 60 * (30 - p) / 30) << 8) | Math.max(60, b);

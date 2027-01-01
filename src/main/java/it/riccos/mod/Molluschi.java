@@ -132,7 +132,7 @@ public final class Molluschi {
 		protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
 			if (l instanceof ServerLevel sl) {
 				Block.popResource(sl, p, new ItemStack(OSTRICA_CRUDA));
-				if (sl.random.nextInt(20) == 0) Block.popResource(sl, p, new ItemStack(PERLA));
+				if (sl.getRandom().nextInt(20) == 0) Block.popResource(sl, p, new ItemStack(PERLA));
 				sl.playSound(null, p, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 0.7F, 1.3F);
 				sl.setBlock(p, s.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
 			}

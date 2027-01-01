@@ -170,7 +170,7 @@
                 "type": "minecraft:abs",
                 "input": {
                   "type": "minecraft:mul",
-                  "left": 12.0,
+                  "left": 0.6,
                   "right": {
                     "type": "minecraft:noise",
                     "noise": "riccos:delta",

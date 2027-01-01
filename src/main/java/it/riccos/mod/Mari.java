@@ -76,9 +76,12 @@ public final class Mari {
 				if (v < (tiepido ? 0.62 : 0.5)) continue;
 				if (!acqua(l.getBlockState(p.set(x, fondo, z)))) continue;
 				// gruppetti di corallo di colori misti, come in vanilla, con fondale libero in mezzo: solo dentro la fascia
-				if (Fiumi.tratto(seme + 50, x, z, 4) < 0.5) continue;
-				int wx = x + (int) (4 * Fiumi.tratto(seme + 21, x, z, 5)), wz = z + (int) (4 * Fiumi.tratto(seme + 22, x, z, 5));
-				double t = Fiumi.val(seme + 20, Math.floorDiv(wx, 5), Math.floorDiv(wz, 5));
+				// niente blocchi isolati: il punto deve essere dentro il gruppetto, con almeno 3 vicini su 4 anche loro dentro
+				if (!gruppo(seme, x, z)) continue;
+				int vicini = (gruppo(seme, x + 1, z) ? 1 : 0) + (gruppo(seme, x - 1, z) ? 1 : 0) + (gruppo(seme, x, z + 1) ? 1 : 0) + (gruppo(seme, x, z - 1) ? 1 : 0);
+				if (vicini < 3) continue;
+				// ogni gruppetto ha un colore solo (quello del punto della griglia più vicino), i gruppetti vicini sono diversi
+				double t = Fiumi.val(seme + 20, (int) Math.round(x / 4.0), (int) Math.round(z / 4.0));
 				String c;
 				Block bl, pianta, ventaglio, muro;
 				if (t < 0.5 || tiepido) {
@@ -120,6 +123,10 @@ public final class Mari {
 					}
 			}
 		return fatto;
+	}
+
+	static boolean gruppo(long seme, int x, int z) {
+		return Fiumi.tratto(seme + 50, x, z, 4) >= 0.5;
 	}
 
 	// ---------------- fondali ----------------

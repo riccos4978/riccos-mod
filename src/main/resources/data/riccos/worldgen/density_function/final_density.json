@@ -74,7 +74,7 @@
       "right": {
         "type": "minecraft:add",
         "left": "minecraft:overworld/offset",
-        "right": 0.5
+        "right": 0.44
       }
     }
   }

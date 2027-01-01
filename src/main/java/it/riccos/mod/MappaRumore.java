@@ -98,6 +98,8 @@ public final class MappaRumore {
 			BufferedImage bi = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
 			BufferedImage we = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
 			Map<String, Integer> conta = new HashMap<>();
+			java.util.List<String> nomi = new java.util.ArrayList<>();
+			int[][] griglia = new int[n][n];
 			for (int i = 0; i < n; i++)
 				for (int j = 0; j < n; j++) {
 					if (j == 0 && i % 64 == 0) ColoriEstesi.LOG.info("[riccos] mappa: riga {} di {}", i, n);
@@ -112,6 +114,9 @@ public final class MappaRumore {
 					Holder<Biome> b = bio.getNoiseBiome(x >> 2, Math.max(h, mare) >> 2, z >> 2);
 					String nome = b.unwrapKey().map(k -> k.identifier().toString()).orElse("?");
 					conta.merge(nome, 1, Integer::sum);
+					int id = nomi.indexOf(nome);
+					if (id < 0) { id = nomi.size(); nomi.add(nome); }
+					griglia[j][i] = id;
 					bi.setRGB(i, j, coloreBioma(nome));
 					if (ridges != null) {
 						float w = rs.sampleBlockValueUncached(ridges, x, 0, z);
@@ -127,6 +132,12 @@ public final class MappaRumore {
 			StringBuilder sb = new StringBuilder();
 			conta.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).forEach(e -> sb.append(e.getKey()).append(' ').append(e.getValue()).append('\n'));
 			java.nio.file.Files.writeString(new File(dir, "biomi.txt").toPath(), sb.toString());
+			StringBuilder sg = new StringBuilder(String.join(",", nomi)).append('\n');
+			for (int[] riga : griglia) {
+				for (int k = 0; k < n; k++) sg.append(k == 0 ? "" : " ").append(riga[k]);
+				sg.append('\n');
+			}
+			java.nio.file.Files.writeString(new File(dir, "griglia.txt").toPath(), sg.toString());
 			StringBuilder so = new StringBuilder();
 			for (int k = 0; k < 400; k++) if (quanti[k] > 0) so.append(k - 64).append(' ').append(String.format("%.4f", somma[k] / quanti[k])).append(' ').append(quanti[k]).append('\n');
 			java.nio.file.Files.writeString(new File(dir, "offset.txt").toPath(), so.toString());

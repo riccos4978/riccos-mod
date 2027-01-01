@@ -88,7 +88,24 @@ public final class FiumiMod {
 						colonne.put(k, c);
 					}
 				}
-				Holder<Biome> esito = c[1] != null && h == c[0] ? (Holder<Biome>) c[1] : h;
+				Holder<Biome> esito;
+				if (h == c[0]) esito = c[1] != null ? (Holder<Biome>) c[1] : h;
+				else {
+					// qui il bioma è diverso da quello all'altezza del mare (puntini sparsi): lo controllo a parte
+					long k2 = k * 31 + System.identityHashCode(h);
+					Object[] d;
+					synchronized (colonne) {
+						d = colonne.get(k2);
+					}
+					if (d == null) {
+						Holder<Biome> sos = sostituto(h, fuori, (qx & ~1) + 1, (qz & ~1) + 1);
+						d = new Object[] {sos};
+						synchronized (colonne) {
+							colonne.put(k2, d);
+						}
+					}
+					esito = d[0] != null ? (Holder<Biome>) d[0] : h;
+				}
 				// faggete: in certe grandi zone (circa 1500 blocchi) tutte le foreste diventano faggete, intere
 				Holder<Biome> fag = FAGGETA;
 				if (fag != null && esito.is(Biomes.FOREST) && Fiumi.tratto(SEME_CELLE + 7, qx, qz, 380) > 0.62) return fag;

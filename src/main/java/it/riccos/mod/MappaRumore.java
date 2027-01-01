@@ -5,7 +5,6 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -25,17 +24,21 @@ public final class MappaRumore {
 	}
 
 	public static void register() {
-		CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> d.register(Commands.literal("riccosmappa")
-			.then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
-				.then(Commands.argument("lato", IntegerArgumentType.integer(16, 20000)).then(Commands.argument("passo", IntegerArgumentType.integer(1, 64))
-					.executes(c -> {
-						int x = IntegerArgumentType.getInteger(c, "x"), z = IntegerArgumentType.getInteger(c, "z");
-						int lato = IntegerArgumentType.getInteger(c, "lato"), passo = IntegerArgumentType.getInteger(c, "passo");
-						ServerLevel l = c.getSource().getServer().overworld();
-						new Thread(() -> disegna(l, x, z, lato, passo), "riccos-mappa").start();
-						c.getSource().sendSuccess(() -> Component.literal("mappa in corso"), false);
-						return 1;
-					})))))));
+		// senza argomenti (in questa versione i tipi di brigadier non sono accettati): legge "x z lato passo" da mappa.txt
+		CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> d.register(Commands.literal("riccosmappa").executes(c -> {
+			int x = 0, z = 0, lato = 2048, passo = 8;
+			try {
+				String[] t = java.nio.file.Files.readString(java.nio.file.Path.of("mappa.txt")).trim().split("\\s+");
+				x = Integer.parseInt(t[0]); z = Integer.parseInt(t[1]); lato = Integer.parseInt(t[2]); passo = Integer.parseInt(t[3]);
+			} catch (Exception e) {
+				ColoriEstesi.LOG.warn("[riccos] mappa.txt mancante, uso i valori di base");
+			}
+			ServerLevel l = c.getSource().getServer().overworld();
+			int fx = x, fz = z, fl = lato, fp = passo;
+			new Thread(() -> disegna(l, fx, fz, fl, fp), "riccos-mappa").start();
+			c.getSource().sendSuccess(() -> Component.literal("mappa in corso"), false);
+			return 1;
+		})));
 	}
 
 	static int coloreBioma(String n) {

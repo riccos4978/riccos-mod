@@ -45,7 +45,8 @@ jobs:
               print(c, "=>", pk(2, 2, c), flush=True)
           PYEOF
           sed -i 's/^          //' /tmp/rcon.py
-          python3 /tmp/rcon.py "riccosmappa ${{ inputs.x }} ${{ inputs.z }} ${{ inputs.lato }} ${{ inputs.passo }}"
+          echo "${{ inputs.x }} ${{ inputs.z }} ${{ inputs.lato }} ${{ inputs.passo }}" > run/mappa.txt
+          python3 /tmp/rcon.py "riccosmappa"
           for i in $(seq 1 240); do grep -qE "mappa fatta|mappa non riuscita" /tmp/server.log && break; sleep 5; done
           grep -E "mappa (fatta|non)" -A8 /tmp/server.log | head -20
           python3 /tmp/rcon.py "stop" || true

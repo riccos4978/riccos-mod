@@ -57,6 +57,7 @@ public final class FiumiMod {
 	private static final ThreadLocal<Object[]> GLOBALE = new ThreadLocal<>();
 
 	public static net.minecraft.world.level.biome.NoiseBiomeResolver avvolgi(net.minecraft.world.level.biome.NoiseBiomeResolver r, net.minecraft.world.level.biome.BiomeSource src) {
+		if (Boolean.getBoolean("riccos.puro")) return r;   // per i confronti con vanilla
 		Holder<Biome> lago = LAGO;
 		var rs = STATO.get();
 		if (lago == null || rs == null) return r;

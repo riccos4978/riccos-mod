@@ -154,8 +154,12 @@ public final class NewFlowers {
 	static boolean macchia(net.minecraft.world.level.WorldGenLevel l, net.minecraft.util.RandomSource r, net.minecraft.core.BlockPos o,
 			java.util.function.Predicate<BlockState> suolo, Block f) {
 		boolean fatto = false;
+		// non un quadrato pieno: 3-4 gruppetti lungo una linea storta, più radi verso i bordi
+		int cx = o.getX(), cz = o.getZ();
 		for (int i = 0; i < 24; i++) {
-			net.minecraft.core.BlockPos p = o.offset(r.nextInt(9) - 4, r.nextInt(5) - 2, r.nextInt(9) - 4);
+			if (i % 7 == 0) { cx += r.nextInt(7) - 3; cz += r.nextInt(7) - 3; }
+			int raggio = r.nextInt(4) == 0 ? 4 : 2;
+			net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(cx + r.nextInt(2 * raggio + 1) - raggio, o.getY() + r.nextInt(5) - 2, cz + r.nextInt(2 * raggio + 1) - raggio);
 			BlockState qui = l.getBlockState(p);
 			boolean libero = qui.isAir() || qui.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS) || qui.is(net.minecraft.world.level.block.Blocks.FERN)
 				|| qui.is(net.minecraft.world.level.block.Blocks.SHORT_DRY_GRASS);

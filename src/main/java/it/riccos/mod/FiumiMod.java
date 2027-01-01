@@ -138,7 +138,11 @@ public final class FiumiMod {
 	static boolean sottile(Holder<Biome> b) {
 		return b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_BEACH) || b.is(CHIAVE_LAGO)
 			|| b.is(Biomes.STONY_SHORE) || b.is(Biomes.DRIPSTONE_CAVES) || b.is(Biomes.LUSH_CAVES) || b.is(Biomes.DEEP_DARK)
-			|| b.is(BiomeTags.IS_MOUNTAIN);
+			|| b.is(BiomeTags.IS_MOUNTAIN) || caverna(b);
+	}
+
+	static boolean caverna(Holder<Biome> b) {
+		return b.unwrapKey().map(k -> { String n = k.identifier().getPath(); return n.endsWith("_caves") || n.equals("deep_dark"); }).orElse(false);
 	}
 
 	/**

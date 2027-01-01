@@ -118,7 +118,7 @@ public final class FiumiMod {
 			}
 	}
 
-	static final int CELLA = 48;   // quarti di chunk: 192 blocchi
+	static final int CELLA = 80;   // quarti di chunk: 320 blocchi
 	static final long SEME_CELLE = 918273645L;
 
 	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */

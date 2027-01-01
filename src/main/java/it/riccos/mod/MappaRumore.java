@@ -90,8 +90,8 @@ public final class MappaRumore {
 			var sup = router == null ? null : router.chunkSurfaceLevel();
 			int n = lato / passo;
 			// per tarare: valore medio di "offset" per ogni altezza del terreno
-			net.minecraft.world.level.levelgen.DensityFunction off = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION)
-				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DENSITY_FUNCTION, net.minecraft.resources.Identifier.withDefaultNamespace("overworld/offset"))).map(h -> (net.minecraft.world.level.levelgen.DensityFunction) h.value()).orElse(null);
+			net.minecraft.world.level.levelgen.densityfunction.DensityFunction off = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION)
+				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DENSITY_FUNCTION, net.minecraft.resources.Identifier.withDefaultNamespace("overworld/offset"))).map(h -> (net.minecraft.world.level.levelgen.densityfunction.DensityFunction) h.value()).orElse(null);
 			double[] somma = new double[400];
 			int[] quanti = new int[400];
 			BufferedImage alt = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);

@@ -3577,5 +3577,8 @@
  "block.riccos.cream_chiseled_mud_bricks": "Mattoni di fango gialli cesellati",
  "block.riccos.teal_chiseled_mud_bricks": "Mattoni di fango turchese cesellati",
  "block.riccos.mauve_chiseled_mud_bricks": "Mattoni di fango malva cesellati",
-  "biome.riccos.lake": "Lago"
+ "biome.riccos.lake": "Lago",
+ "block.riccos.orange_starfish": "Stella marina arancione",
+ "block.riccos.purple_starfish": "Stella marina viola",
+ "block.riccos.red_starfish": "Stella marina rossa"
 }

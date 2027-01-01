@@ -230,10 +230,151 @@ public final class Mari {
 		return fatto;
 	}
 
+	// ---------------- praterie di erba marina ----------------
+
+	/** distese fitte e continue di erba marina, bassa e alta, su sabbia e ghiaia a 4-12 blocchi; non sulla barriera */
+	static boolean praterie(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 7744;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4, mare = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				double v = rum(seme, x, z, 64);
+				if (v < 0.55) continue;
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+				int prof = mare - fondo + 1;
+				if (prof < 4 || prof > 12) continue;
+				Holder<Biome> b = l.getBiome(p.set(x, fondo, z));
+				if (!(b.is(Biomes.OCEAN) || b.is(Biomes.LUKEWARM_OCEAN) || b.is(Biomes.WARM_OCEAN))) continue;
+				if (!acqua(l.getBlockState(p.set(x, fondo, z))) || !l.getFluidState(p).isSource()) continue;
+				if (!Seabed.fondale(l.getBlockState(p.set(x, fondo - 1, z)))) continue;
+				// più fitta in mezzo alla macchia, più rada sui bordi
+				double k = Fiumi.val(seme + 1, x, z);
+				if (k > 0.35 + (v - 0.55) * 2.5) continue;
+				if (k < 0.18 && prof >= 3 && acqua(l.getBlockState(p.set(x, fondo + 1, z)))) {
+					l.setBlock(p.set(x, fondo, z), Blocks.TALL_SEAGRASS.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 2);
+					l.setBlock(p.set(x, fondo + 1, z), Blocks.TALL_SEAGRASS.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
+				} else l.setBlock(p.set(x, fondo, z), Blocks.SEAGRASS.defaultBlockState(), 2);
+				fatto = true;
+			}
+		return fatto;
+	}
+
+	// ---------------- mari ghiacciati ----------------
+
+	/** il ghiaccio fragile di 26.4, se c'è ed è attivo nel mondo; altrimenti ghiaccio normale */
+	static BlockState ghiaccioFragile(WorldGenLevel l) {
+		Block b = BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("brittle_ice"));
+		if (b == null || b == Blocks.AIR || !b.isEnabled(l.enabledFeatures())) return Blocks.ICE.defaultBlockState();
+		return b.defaultBlockState();
+	}
+
+	/**
+	 * Lastre di ghiaccio fragile lungo la costa (dove l'acqua è bassa), con buchi e crepe;
+	 * al largo pezzi di ghiaccio compatto che galleggiano. Sotto, il fondale è già fatto da "fondali".
+	 */
+	static boolean ghiacci(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 8855;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4, mare = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		BlockState fragile = ghiaccioFragile(l);
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				BlockState top = l.getBlockState(p.set(x, mare, z));
+				if (!(top.is(Blocks.WATER) || top.is(Blocks.ICE))) continue;
+				Holder<Biome> b = l.getBiome(p);
+				if (!(b.is(Biomes.FROZEN_OCEAN) || b.is(Biomes.DEEP_FROZEN_OCEAN))) continue;
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+				int prof = mare - fondo + 1;
+				double crepa = Fiumi.tratto(seme + 3, x, z, 5);
+				if (prof <= 9) {
+					// lastra lungo la costa: tutta ghiaccio fragile, con crepe (righe d'acqua) e qualche buco
+					boolean buco = Math.abs(crepa - 0.5) < 0.035 || Fiumi.val(seme + 4, x, z) < 0.04;
+					l.setBlock(p.set(x, mare, z), buco ? Blocks.WATER.defaultBlockState() : fragile, 2);
+				} else {
+					// al largo: lastroni sparsi di ghiaccio compatto, a volte alti 2
+					double v = rum(seme, x, z, 12);
+					if (v > 0.66) {
+						l.setBlock(p.set(x, mare, z), Blocks.PACKED_ICE.defaultBlockState(), 2);
+						if (v > 0.8 && l.getBlockState(p.set(x, mare + 1, z)).isAir()) l.setBlock(p, Blocks.PACKED_ICE.defaultBlockState(), 2);
+					} else if (top.is(Blocks.ICE) && v < 0.45) l.setBlock(p.set(x, mare, z), Blocks.WATER.defaultBlockState(), 2);
+				}
+				fatto = true;
+			}
+		return fatto;
+	}
+
+	// ---------------- scogli e faraglioni ----------------
+
+	/** colonne di pietra che escono dall'acqua vicino alla costa, più strette in cima, con ghiaia e muschio */
+	static boolean faraglioni(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int mare = l.getSeaLevel() - 1;
+		int cx = (o.getX() & ~15) + 4 + r.nextInt(8), cz = (o.getZ() & ~15) + 4 + r.nextInt(8);
+		int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, cx, cz);
+		int prof = mare - fondo + 1;
+		if (prof < 2 || prof > 12) return false;
+		Holder<Biome> b = l.getBiome(new BlockPos(cx, fondo, cz));
+		if (!b.is(BiomeTags.IS_OCEAN) || b.is(Biomes.FROZEN_OCEAN) || b.is(Biomes.DEEP_FROZEN_OCEAN)) return false;
+		// vicino alla costa: entro 24 blocchi c'è terra sopra il mare
+		boolean costa = false;
+		for (int k = 0; k < 12 && !costa; k++) {
+			double a = k * Math.PI / 6;
+			int tx = cx + (int) (Math.cos(a) * 20), tz = cz + (int) (Math.sin(a) * 20);
+			costa = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, tx, tz) > mare + 1;
+		}
+		if (!costa) return false;
+		int alto = 4 + r.nextInt(11);
+		int cima = mare + alto;
+		double rb = 2.2 + r.nextDouble() * 1.6;
+		long seme = l.getSeed() + 9966 + cx * 31L + cz;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int y = fondo - 2; y <= cima; y++) {
+			double t = (double) (y - fondo) / (cima - fondo);
+			double rr = rb * Math.pow(1 - 0.75 * t, 0.8);
+			int R = (int) Math.ceil(rr + 1);
+			for (int dx = -R; dx <= R; dx++)
+				for (int dz = -R; dz <= R; dz++) {
+					double n = 0.9 * Fiumi.tratto(seme, cx + dx, cz + dz + y * 7, 3) - 0.45;
+					if (Math.hypot(dx, dz) > rr + n) continue;
+					p.set(cx + dx, y, cz + dz);
+					BlockState ora = l.getBlockState(p);
+					if (!(ora.isAir() || ora.is(Blocks.WATER) || ora.canBeReplaced() || Seabed.fondale(ora))) continue;
+					double k = Fiumi.val(seme + y, cx + dx, cz + dz);
+					BlockState m = (k < 0.7 ? Blocks.STONE : k < 0.85 ? Blocks.ANDESITE : Blocks.COBBLESTONE).defaultBlockState();
+					if (y >= mare - 1 && y <= mare + 1 && k < 0.35) m = Blocks.MOSSY_COBBLESTONE.defaultBlockState();   // fascia muschiosa dove batte l'acqua
+					l.setBlock(p, m, 2);
+				}
+		}
+		// in cima un po' di ghiaia e muschio
+		for (int dx = -1; dx <= 1; dx++)
+			for (int dz = -1; dz <= 1; dz++) {
+				int y = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, cx + dx, cz + dz) - 1;
+				if (y < cima - 2) continue;
+				p.set(cx + dx, y, cz + dz);
+				if (!l.getBlockState(p).is(Blocks.STONE) && !l.getBlockState(p).is(Blocks.ANDESITE) && !l.getBlockState(p).is(Blocks.COBBLESTONE)) continue;
+				double k = Fiumi.val(seme + 77, cx + dx, cz + dz);
+				if (k < 0.35) l.setBlock(p, Blocks.GRAVEL.defaultBlockState(), 2);
+				else if (k < 0.6) l.setBlock(p, Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+			}
+		return true;
+	}
+
 	public static void register() {
 		Nature2.feature("coral_reefs", Mari::barriera);
 		Nature2.feature("seabed_patches", Mari::fondali);
 		Nature2.feature("kelp_forests", Mari::alghe);
+		Nature2.feature("seagrass_meadows", Mari::praterie);
+		Nature2.feature("ice_shelves", Mari::ghiacci);
+		Nature2.feature("sea_stacks", Mari::faraglioni);
+		var ghiacciati = BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
+		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
+		BiomeModifications.addFeature(praterie, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("seagrass_meadows"));
+		BiomeModifications.addFeature(ghiacciati, GenerationStep.Decoration.TOP_LAYER_MODIFICATION, chiave("ice_shelves"));
+		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.RAW_GENERATION, chiave("sea_stacks"));
+		// più pesci tropicali nei mari caldi, in banchi sopra la barriera
+		BiomeModifications.addSpawn(caldi, net.minecraft.world.entity.MobCategory.WATER_AMBIENT, net.minecraft.world.entity.EntityType.TROPICAL_FISH, 40, 8, 12);
 		var caldi = BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
 		var tutti = BiomeSelectors.tag(BiomeTags.IS_OCEAN);
 		var freddi = BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);

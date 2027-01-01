@@ -1,0 +1,6 @@
+{
+ "parent": "riccos:block/template_starfish_3",
+ "textures": {
+  "star": "riccos:block/red_starfish"
+ }
+}

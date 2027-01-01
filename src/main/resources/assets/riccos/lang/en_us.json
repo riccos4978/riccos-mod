@@ -3627,5 +3627,8 @@
  "block.riccos.cream_chiseled_mud_bricks": "Chiseled Cream Mud Bricks",
  "block.riccos.teal_chiseled_mud_bricks": "Chiseled Teal Mud Bricks",
  "block.riccos.mauve_chiseled_mud_bricks": "Chiseled Mauve Mud Bricks",
-  "biome.riccos.lake": "Lake"
+ "biome.riccos.lake": "Lake",
+ "block.riccos.orange_starfish": "Orange Starfish",
+ "block.riccos.purple_starfish": "Purple Starfish",
+ "block.riccos.red_starfish": "Red Starfish"
 }

@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=north,starfish=1": {
+   "model": "riccos:block/purple_starfish_1"
+  },
+  "facing=north,starfish=2": {
+   "model": "riccos:block/purple_starfish_2"
+  },
+  "facing=north,starfish=3": {
+   "model": "riccos:block/purple_starfish_3"
+  },
+  "facing=east,starfish=1": {
+   "model": "riccos:block/purple_starfish_1",
+   "y": 90
+  },
+  "facing=east,starfish=2": {
+   "model": "riccos:block/purple_starfish_2",
+   "y": 90
+  },
+  "facing=east,starfish=3": {
+   "model": "riccos:block/purple_starfish_3",
+   "y": 90
+  },
+  "facing=south,starfish=1": {
+   "model": "riccos:block/purple_starfish_1",
+   "y": 180
+  },
+  "facing=south,starfish=2": {
+   "model": "riccos:block/purple_starfish_2",
+   "y": 180
+  },
+  "facing=south,starfish=3": {
+   "model": "riccos:block/purple_starfish_3",
+   "y": 180
+  },
+  "facing=west,starfish=1": {
+   "model": "riccos:block/purple_starfish_1",
+   "y": 270
+  },
+  "facing=west,starfish=2": {
+   "model": "riccos:block/purple_starfish_2",
+   "y": 270
+  },
+  "facing=west,starfish=3": {
+   "model": "riccos:block/purple_starfish_3",
+   "y": 270
+  }
+ }
+}

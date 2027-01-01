@@ -1,0 +1,122 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "#star"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    9,
+    0.2,
+    9
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#star"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#star"
+    }
+   },
+   "rotation": {
+    "origin": [
+     4.5,
+     0.2,
+     4.5
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    7,
+    0.35,
+    2
+   ],
+   "to": [
+    16,
+    0.35,
+    11
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#star"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#star"
+    }
+   },
+   "rotation": {
+    "origin": [
+     11.5,
+     0.35,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    3,
+    0.5,
+    7
+   ],
+   "to": [
+    12,
+    0.5,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#star"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#star"
+    }
+   }
+  }
+ ]
+}

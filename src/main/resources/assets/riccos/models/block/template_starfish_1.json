@@ -1,0 +1,40 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "#star"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0.2,
+    3
+   ],
+   "to": [
+    13,
+    0.2,
+    13
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#star"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#star"
+    }
+   }
+  }
+ ]
+}

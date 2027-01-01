@@ -1,0 +1,5 @@
+minecraft:plains 7222
+minecraft:forest 5476
+minecraft:savanna 1604
+minecraft:sparse_jungle 1220
+minecraft:savanna_plateau 862

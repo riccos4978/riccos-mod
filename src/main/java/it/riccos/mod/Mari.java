@@ -109,7 +109,7 @@ public final class Mari {
 				if (!acqua(l.getBlockState(su)) || !acqua(l.getBlockState(su.above()))) continue;
 				double k = Fiumi.val(seme + 5, x, z);
 				double colonia = Fiumi.tratto(seme + 30, x, z, 14);
-				if (colonia > 0.72 && k < 0.5) {
+				if (colonia > 0.6 && k < 0.7) {
 					String col = Seabed.COLORI_SPUGNA[(int) (Fiumi.val(seme + 31, Math.floorDiv(x, 14), Math.floorDiv(z, 14)) * Seabed.COLORI_SPUGNA.length)];
 					Block sp = blocco("riccos:" + col + "_sea_sponge");
 					l.setBlock(su, sp.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 2);
@@ -206,7 +206,7 @@ public final class Mari {
 				if (!acqua(l.getBlockState(p.set(x, fondo, z))) || !l.getBlockState(p.set(x, fondo - 1, z)).isSolid()) continue;
 				double k = Fiumi.val(seme + 1, x, z);
 				// colonia di spugne fredde qua e là sul fondo, tra le alghe
-				if (k < 0.03 && rum(seme + 40, x, z, 16) > 0.6) {
+				if (k < 0.07 && rum(seme + 40, x, z, 16) > 0.55) {
 					String col = SPUGNE_FREDDE[(int) (Fiumi.val(seme + 41, Math.floorDiv(x, 16), Math.floorDiv(z, 16)) * SPUGNE_FREDDE.length)];
 					l.setBlock(p.set(x, fondo, z), blocco("riccos:" + col + "_sea_sponge").defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 2);
 					fatto = true;

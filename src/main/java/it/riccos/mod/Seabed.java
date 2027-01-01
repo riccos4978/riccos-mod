@@ -216,8 +216,8 @@ public final class Seabed {
 			String n = COLORI_SPUGNA[i] + "_sea_sponge";
 			final String colore = COLORI_SPUGNA[i];
 			spugne[i] = Flowers.registerBlock(n, new CoralPlantBlock(morta, Flowers.pr(n, Blocks.TUBE_CORAL)) {
-				// viva e con acqua sopra, ogni tanto le cresce sopra una spugna vera del suo colore (bagnata):
-				// così le spugne non finiscono quando sono finiti i guardiani anziani
+				// viva si allarga piano come i funghi: ogni tanto ne nasce un'altra uguale lì vicino,
+				// ma solo finché attorno (9x3x9) ce ne sono meno di 5 dello stesso colore
 				@Override
 				protected boolean isRandomlyTicking(BlockState st) {
 					return st.getValue(WATERLOGGED);
@@ -225,12 +225,21 @@ public final class Seabed {
 
 				@Override
 				protected void randomTick(BlockState st, ServerLevel l, BlockPos p, net.minecraft.util.RandomSource r) {
-					if (r.nextInt(100) != 0 || !st.getValue(WATERLOGGED)) return;
-					BlockPos su = p.above();
-					if (!l.getFluidState(su).isSourceOfType(net.minecraft.world.level.material.Fluids.WATER) || !l.getBlockState(su).is(Blocks.WATER)) return;
-					Block b = colore.equals("yellow") ? Blocks.WET_SPONGE
-						: net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Names.id("wet_" + colore + "_sponge"));
-					l.setBlock(su, b.defaultBlockState(), 3);
+					if (r.nextInt(25) != 0 || !st.getValue(WATERLOGGED)) return;
+					int n = 5;
+					for (BlockPos q : BlockPos.betweenClosed(p.offset(-4, -1, -4), p.offset(4, 1, 4)))
+						if (l.getBlockState(q).is(this) && --n <= 0) return;
+					BlockPos dove = p.offset(r.nextInt(3) - 1, r.nextInt(2) - r.nextInt(2), r.nextInt(3) - 1);
+					for (int k = 0; k < 4; k++) {
+						if (vaBene(l, dove)) p = dove;
+						dove = p.offset(r.nextInt(3) - 1, r.nextInt(2) - r.nextInt(2), r.nextInt(3) - 1);
+					}
+					if (vaBene(l, dove)) l.setBlock(dove, st, 2);
+				}
+
+				boolean vaBene(ServerLevel l, BlockPos q) {
+					return l.getBlockState(q).is(Blocks.WATER) && l.getFluidState(q).isSource()
+						&& l.getBlockState(q.below()).isFaceSturdy(l, q.below(), net.minecraft.core.Direction.UP);
 				}
 			});
 			Vegetation.registerWithItem(n, spugne[i]);

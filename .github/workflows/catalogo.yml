@@ -1,0 +1,65 @@
+name: catalogo
+on:
+  workflow_dispatch:
+    inputs:
+      cx: { default: '-992' }
+      cz: { default: '320' }
+      r: { default: '256' }
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.2' }
+      - run: gradle build -x test
+      - name: server, locate e salvataggio delle zone
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nenable-rcon=true\nrcon.password=prova\nrcon.port=25575\npause-when-empty-seconds=-1\n' > run/server.properties
+          (timeout 2400 gradle runServer > /tmp/server.log 2>&1) &
+          for i in $(seq 1 300); do grep -q "RCON running" /tmp/server.log && break; sleep 3; done
+          cat > /tmp/rcon.py <<'PYEOF'
+          import socket, struct, sys, time
+          s = socket.create_connection(("127.0.0.1", 25575), timeout=3000)
+          def pk(i, t, b):
+              d = struct.pack("<ii", i, t) + b.encode() + b"\x00\x00"
+              s.sendall(struct.pack("<i", len(d)) + d)
+              n = struct.unpack("<i", s.recv(4))[0]; r = b""
+              while len(r) < n: r += s.recv(n - len(r))
+              return r[8:-2].decode(errors="replace")
+          pk(1, 3, "prova")
+          for c in sys.argv[1:]:
+              print(c, "=>", pk(2, 2, c), flush=True)
+          PYEOF
+          sed -i 's/^          //' /tmp/rcon.py
+          : > /tmp/punti
+          (while sleep 90; do echo "--- $(date +%T)"; tail -2 /tmp/server.log | cut -c1-200; P=$(pgrep -f "java.*fabric" | head -1); [ -n "$P" ] && jstack $P 2>/dev/null | grep -A14 '"Worker-Main-1"' | grep -E "at (it\.riccos|net\.minecraft)" | head -6; done) &
+          python3 /tmp/rcon.py "locate biome riccos:lake" | tee -a /tmp/punti
+          python3 /tmp/rcon.py "locate biome minecraft:river" | tee -a /tmp/punti
+          T0=$(date +%s)
+          CX=${{ inputs.cx }}; CZ=${{ inputs.cz }}; RR=${{ inputs.r }}
+          for X in $(seq $((CX-RR)) 128 $((CX+RR-128))); do for Z in $(seq $((CZ-RR)) 128 $((CZ+RR-128))); do
+            python3 /tmp/rcon.py "forceload add $X $Z $((X+127)) $((Z+127))" > /dev/null; sleep 3
+          done; done
+          for t in "structure riccos:big_lake" "structure riccos:forest_pond" "structure riccos:muddy_oasis"; do
+            L=$(python3 /tmp/rcon.py "locate $t"); echo "$L"
+            P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
+            if [ -n "$P" ]; then x=$(echo $P | cut -d, -f1); z=$(echo $P | cut -d, -f3); echo "$t $x $z" >> /tmp/punti; python3 /tmp/rcon.py "forceload add $((x-56)) $((z-56)) $((x+56)) $((z+56))" > /dev/null; sleep 25; fi
+          done
+          echo "tempo forceload: $(( $(date +%s) - T0 )) s"
+          L=$(python3 /tmp/rcon.py "locate biome riccos:lake"); P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
+          if [ -n "$P" ]; then x=$(echo $P | cut -d, -f1); z=$(echo $P | cut -d, -f3); echo "lago $x $z" >> /tmp/punti; python3 /tmp/rcon.py "forceload add $((x-120)) $((z-120)) $((x+120)) $((z+120))"; sleep 40; fi
+          python3 /tmp/rcon.py "save-all flush"; sleep 15; python3 /tmp/rcon.py "stop"; sleep 30
+          cp /tmp/punti run/world/punti.txt
+          grep -E "fiumi:" /tmp/server.log | tail -3; grep -iE "ERROR|Exception|WARN.*(feature|riccos)" /tmp/server.log | grep -v "^\s*at " | head -30
+      - name: Pubblica le regioni sul branch "mondo"
+        run: |
+          mkdir /tmp/out && find run/world -name "*.mca" -path "*overworld*" -size +1k | wc -l; find run/world -path "*region*" -name "*.mca" -path "*overworld*" -exec cp {} /tmp/out/ \; ; ls /tmp/out | head && cp /tmp/punti /tmp/out/punti.txt
+          cd /tmp/out && git init -q && git checkout -q -b catalogo
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "mondo2" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" mondo2

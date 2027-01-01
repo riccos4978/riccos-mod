@@ -3,7 +3,6 @@ package it.riccos.mod;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
  * Librerie cesellate in tutti i legni: quelli vanilla (texture di More Chiseled Bookshelf Variants di pnku, CC BY-NC-SA 4.0)
@@ -25,7 +24,6 @@ public final class Librerie {
 				Block b = Flowers.registerBlock(n, new ChiseledBookShelfBlock(Flowers.pr(n, Blocks.CHISELED_BOOKSHELF)));
 				Vegetation.registerWithItem(n, b);
 				TUTTE.add(b);
-				((net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType) BlockEntityType.CHISELED_BOOKSHELF).addSupportedBlock(b);
 			}
 	}
 }

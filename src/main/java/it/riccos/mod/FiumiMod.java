@@ -108,7 +108,7 @@ public final class FiumiMod {
 				}
 				// faggete: in certe grandi zone (circa 1500 blocchi) tutte le foreste diventano faggete, intere
 				Holder<Biome> fag = FAGGETA;
-				if (fag != null && esito.is(Biomes.FOREST) && faggeta(fuori, rs, qx, qz)) return fag;
+				if (fag != null && esito.is(Biomes.FOREST) && Fiumi.tratto(SEME_CELLE + 7, qx, qz, 380) > 0.62) return fag;
 				return esito;
 			}
 			for (int[] o : INTORNO) {
@@ -117,67 +117,6 @@ public final class FiumiMod {
 			}
 			return lago;
 		};
-	}
-
-	/**
-	 * Faggete: ogni foresta diventa faggeta tutta intera oppure per niente, così non ci sono tagli dritti a metà bosco.
-	 * Guardo la foresta su una griglia larga (64 blocchi) e la seguo finché continua (un fiume la divide in due foreste):
-	 * il punto più a nord-ovest della foresta decide per tutta la foresta. Il risultato resta in memoria.
-	 */
-	static final int PASSO_F = 16;   // quarti di chunk: 64 blocchi
-	static final int MAX_F = 20000;   // oltre questo numero di punti la foresta è enorme: decide il primo pezzo
-	private static final java.util.concurrent.ConcurrentHashMap<Long, Boolean> FORESTE = new java.util.concurrent.ConcurrentHashMap<>();
-	private static volatile Object statoForeste;
-
-	static boolean faggeta(net.minecraft.world.level.biome.NoiseBiomeResolver fuori, Object rs, int qx, int qz) {
-		if (statoForeste != rs) {
-			synchronized (FORESTE) {
-				if (statoForeste != rs) { FORESTE.clear(); statoForeste = rs; }
-			}
-		}
-		// il punto della griglia più vicino che è foresta
-		int gx = Math.floorDiv(qx, PASSO_F), gz = Math.floorDiv(qz, PASSO_F);
-		long scelto = Long.MIN_VALUE;
-		double best = Double.MAX_VALUE;
-		for (int i = -1; i <= 2; i++)
-			for (int j = -1; j <= 2; j++) {
-				int ax = gx + i, az = gz + j;
-				double dx = ax * PASSO_F - qx, dz = az * PASSO_F - qz, d = dx * dx + dz * dz;
-				if (d < best && forestaLarga(fuori, ax, az)) { best = d; scelto = chiave(ax, az); }
-			}
-		if (scelto == Long.MIN_VALUE) return false;   // pezzetto di bosco staccato: resta foresta
-		Boolean r = FORESTE.get(scelto);
-		if (r != null) return r;
-		synchronized (FORESTE) {
-			r = FORESTE.get(scelto);
-			if (r != null) return r;
-			// seguo tutta la foresta
-			java.util.ArrayDeque<Long> coda = new java.util.ArrayDeque<>();
-			java.util.HashSet<Long> visti = new java.util.HashSet<>();
-			coda.add(scelto); visti.add(scelto);
-			int mx = Integer.MAX_VALUE, mz = Integer.MAX_VALUE;
-			while (!coda.isEmpty() && visti.size() < MAX_F) {
-				long k = coda.poll();
-				int x = (int) (k >> 32), z = (int) k;
-				if (z < mz || z == mz && x < mx) { mx = x; mz = z; }
-				int[][] v = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-				for (int[] o : v) {
-					long kk = chiave(x + o[0], z + o[1]);
-					if (visti.contains(kk) || FORESTE.containsKey(kk)) continue;
-					if (forestaLarga(fuori, x + o[0], z + o[1])) { visti.add(kk); coda.add(kk); }
-				}
-			}
-			boolean si = Fiumi.val(SEME_CELLE + 7, mx, mz) < QUOTA_F;
-			for (long k : visti) FORESTE.put(k, si);
-			return si;
-		}
-	}
-	/** quante foreste diventano faggete */
-	static final double QUOTA_F = 0.35;
-	static long chiave(int x, int z) { return ((long) x << 32) ^ (z & 0xffffffffL); }
-	static boolean forestaLarga(net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int gx, int gz) {
-		Holder<Biome> b = fuori.getNoiseBiome(gx * PASSO_F, 16, gz * PASSO_F);
-		return b.is(Biomes.FOREST);
 	}
 
 	/** 24 punti attorno: 8 a 64 blocchi, 8 a 128 e 8 a 192 (in quarti di chunk) */

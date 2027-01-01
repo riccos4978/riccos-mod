@@ -65,10 +65,25 @@ public final class FiumiMod {
 			GLOBALE.set(g);
 		}
 		var fuori = (net.minecraft.world.level.biome.NoiseBiomeResolver) g[1];
+		java.util.Map<Long, Object[]> colonne = new java.util.HashMap<>();
 		return (qx, qy, qz) -> {
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
-			if (!h.is(Biomes.RIVER)) return senzaPezzetti(h, fuori, qx, qy, qz);
+			if (!h.is(Biomes.RIVER)) {
+				long k = ((long) qx << 32) ^ (qz & 0xffffffffL);
+				Object[] c;
+				synchronized (colonne) {
+					c = colonne.get(k);
+				}
+				if (c == null) {
+					Holder<Biome> h0 = fuori.getNoiseBiome(qx, 16, qz);
+					c = new Object[] {h0, sostituto(h0, fuori, qx, qz)};
+					synchronized (colonne) {
+						colonne.put(k, c);
+					}
+				}
+				return c[1] != null && h == c[0] ? (Holder<Biome>) c[1] : h;
+			}
 			for (int[] o : INTORNO) {
 				Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
 				if (!v.is(Biomes.RIVER)) return h;
@@ -77,32 +92,36 @@ public final class FiumiMod {
 		};
 	}
 
-	static final int[][] CROCE = {{6, 0}, {-6, 0}, {0, 6}, {0, -6}};
+	/** 16 punti attorno: 8 a 32 blocchi e 8 a 64 blocchi (in quarti di chunk) */
+	static final int[][] ANELLO = {{8, 0}, {-8, 0}, {0, 8}, {0, -8}, {6, 6}, {-6, 6}, {6, -6}, {-6, -6},
+		{16, 0}, {-16, 0}, {0, 16}, {0, -16}, {11, 11}, {-11, 11}, {11, -11}, {-11, -11}};
 
 	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */
 	static boolean sottile(Holder<Biome> b) {
 		return b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_BEACH) || b.is(CHIAVE_LAGO)
-			|| b.is(Biomes.STONY_SHORE) || b.is(Biomes.DRIPSTONE_CAVES) || b.is(Biomes.LUSH_CAVES) || b.is(Biomes.DEEP_DARK);
+			|| b.is(Biomes.STONY_SHORE) || b.is(Biomes.DRIPSTONE_CAVES) || b.is(Biomes.LUSH_CAVES) || b.is(Biomes.DEEP_DARK)
+			|| b.is(BiomeTags.IS_MOUNTAIN);
 	}
 
 	/**
-	 * Via i pezzetti di bioma: se almeno 3 dei 4 punti a 24 blocchi (su, giù, destra, sinistra) hanno lo stesso bioma,
-	 * diverso da questo, prendo quello. Così spariscono le macchie più piccole di circa 50 blocchi.
+	 * Via i micro biomi: guardo 16 punti attorno (a 32 e 64 blocchi). Se meno di 4 hanno lo stesso bioma di questo punto,
+	 * è una macchia piccola (meno di circa 100 blocchi): prendo il bioma più comune attorno.
+	 * Si decide una volta per colonna, all'altezza del mare, così costa poco.
 	 */
-	static Holder<Biome> senzaPezzetti(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qy, int qz) {
-		if (sottile(h)) return h;
-		Holder<Biome> a = null, b = null;
-		int na = 0, nb = 0;
-		for (int[] o : CROCE) {
-			Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
-			if (v == h) return h;   // basta un vicino uguale: non è un pezzetto isolato (3 su 4 non sono possibili)
-			if (sottile(v)) continue;
-			if (a == null || v == a) { a = v; na++; }
-			else if (b == null || v == b) { b = v; nb++; }
+	static Holder<Biome> sostituto(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qz) {
+		if (sottile(h)) return null;
+		java.util.Map<Holder<Biome>, Integer> conta = new java.util.HashMap<>();
+		int uguali = 0;
+		for (int[] o : ANELLO) {
+			Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], 16, qz + o[1]);
+			if (v == h) uguali++;
+			else if (!sottile(v)) conta.merge(v, 1, Integer::sum);
 		}
-		if (na >= 3) return a;
-		if (nb >= 3) return b;
-		return h;
+		if (uguali >= 4) return null;
+		Holder<Biome> meglio = null;
+		int max = 0;
+		for (var e : conta.entrySet()) if (e.getValue() > max) { max = e.getValue(); meglio = e.getKey(); }
+		return max >= 6 ? meglio : null;
 	}
 
 	public static void register() {

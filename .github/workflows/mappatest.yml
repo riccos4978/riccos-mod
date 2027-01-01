@@ -10,6 +10,7 @@ on:
       nome: { default: 'prova' }
       vanilla: { default: 'no' }
       esatto: { default: '0' }
+      senza_valli: { default: 'no' }
 permissions:
   contents: write
 jobs:
@@ -24,6 +25,9 @@ jobs:
       - name: terreno vanilla per confronto
         if: ${{ inputs.vanilla == 'si' }}
         run: rm -f src/main/resources/data/minecraft/worldgen/density_function/overworld/ridges.json
+      - name: senza valli per confronto
+        if: ${{ inputs.senza_valli == 'si' }}
+        run: echo '0.0' > src/main/resources/data/riccos/worldgen/density_function/valleys.json
       - run: gradle build -x test
       - name: mappa dal rumore
         run: |

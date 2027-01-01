@@ -67,7 +67,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		/** true = prima allarga le foreste come nel mondo vanilla della mod, poi mette il bioma */
 		boolean allargata;
 		Regione allargata() { allargata = true; return this; }
-		/** true = metà del bioma (a chiazze, tagliando la weirdness) diventa betulle o taiga secondo la temperatura; dove fa più caldo resta il bioma vanilla */
+		/** true = metà del bioma (a chiazze, tagliando l'umidità) diventa betulle o taiga secondo la temperatura; dove fa più caldo resta il bioma vanilla */
 		boolean metaBoschi;
 		Regione metaBoschi() { metaBoschi = true; return this; }
 
@@ -85,7 +85,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 		public void addBiomes(net.minecraft.core.Registry<Biome> registro,
 				java.util.function.Consumer<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
 			// come il mondo vanilla, ma solo metà di ogni zona di pianura diventa il nostro bioma:
-			// divido l'intervallo di "weirdness" (che cambia in fretta) in due, così le chiazze vengono più piccole
+			// divido l'intervallo di umidità in due: cambia piano, quindi le due metà vengono zone grandi e non puntini
 			var vanilla = new terrablender.api.ModifiedVanillaOverworldBuilder().build();
 			if (allargata) vanilla = allarga(vanilla);
 			for (var coppia : vanilla) {
@@ -96,19 +96,19 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 				if (intero && metaBoschi) {
 					long t = p.temperature().min();
 					ResourceKey<Biome> bosco = t == q(-0.15F) ? Biomes.BIRCH_FOREST : t == q(-0.45F) ? Biomes.TAIGA : b;
-					long mn = p.weirdness().min(), mx = p.weirdness().max(), mm = (mn + mx) / 2;
-					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-						p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(mn, mm), p.offset()), bioma));
-					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-						p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(mm, mx), p.offset()), bosco));
+					long mn = p.humidity().min(), mx = p.humidity().max(), mm = (mn + mx) / 2;
+					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(mn, mm),
+						p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), bioma));
+					mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(mm, mx),
+						p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), bosco));
 					continue;
 				}
 				if (intero) { mapper.accept(com.mojang.datafixers.util.Pair.of(p, bioma)); continue; }
-				long min = p.weirdness().min(), max = p.weirdness().max(), meta = (min + max) / 2;
-				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-					p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(min, meta), p.offset()), bioma));
-				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-					p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(meta, max), p.offset()), b));
+				long min = p.humidity().min(), max = p.humidity().max(), meta = (min + max) / 2;
+				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(min, meta),
+					p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), bioma));
+				mapper.accept(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(meta, max),
+					p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), b));
 			}
 		}
 	}
@@ -152,14 +152,14 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 			if ((b.equals(Biomes.PLAINS) || b.equals(Biomes.SUNFLOWER_PLAINS)) && temperato && u == q(-0.35F)) { out.add(com.mojang.datafixers.util.Pair.of(p, Biomes.FOREST)); continue; }
 			ResourceKey<Biome> meta = null;
 			if (b.equals(Biomes.BIRCH_FOREST) && t == q(-0.15F) && u == q(0.1F)) meta = Biomes.DARK_FOREST;
-			if (b.equals(Biomes.TAIGA) && t == q(-0.45F) && u == q(0.1F)) meta = p.weirdness().max() > 0 ? Biomes.OLD_GROWTH_PINE_TAIGA : Biomes.OLD_GROWTH_SPRUCE_TAIGA;
+			if (b.equals(Biomes.TAIGA) && t == q(-0.45F) && u == q(0.1F)) meta = p.humidity().max() > q(0.2F) ? Biomes.OLD_GROWTH_PINE_TAIGA : Biomes.OLD_GROWTH_SPRUCE_TAIGA;
 			if (meta == null) { out.add(c); continue; }
-			// metà sì e metà no, tagliando la "weirdness" (cambia in fretta): il bioma accanto resta, a chiazze più piccole
-			long min = p.weirdness().min(), max = p.weirdness().max(), m = (min + max) / 2;
-			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-				p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(min, m), p.offset()), meta));
-			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), p.humidity(),
-				p.continentalness(), p.erosion(), p.depth(), new net.minecraft.world.level.biome.Climate.Parameter(m, max), p.offset()), b));
+			// metà sì e metà no, tagliando l'umidità (cambia piano): due zone grandi una accanto all'altra
+			long min = p.humidity().min(), max = p.humidity().max(), m = (min + max) / 2;
+			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(min, m),
+				p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), meta));
+			out.add(com.mojang.datafixers.util.Pair.of(new net.minecraft.world.level.biome.Climate.ParameterPoint(p.temperature(), new net.minecraft.world.level.biome.Climate.Parameter(m, max),
+				p.continentalness(), p.erosion(), p.depth(), p.weirdness(), p.offset()), b));
 		}
 		return out;
 	}

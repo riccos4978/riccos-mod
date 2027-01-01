@@ -188,6 +188,28 @@ public final class NewFlowers {
 		gruppo("fiori_prati_alti", terra, new String[]{"crocus", "forget_me_not", "borage"}, Biomes.MEADOW);
 		gruppo("garofani_monti", terra, new String[]{"wild_carnation"}, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW);
 		gruppo("fiori_foresta_fiorita", terra, new String[]{"lime_tulip", "blue_tulip", "green_gladiolus", "morning_glory"}, Biomes.FLOWER_FOREST);
+		// foresta fiorita: tanti fiori diversi sparsi uno per uno in tutto il chunk, non a macchie tonde
+		final String[] misti = {"minecraft:poppy", "minecraft:dandelion", "minecraft:allium", "minecraft:azure_bluet", "minecraft:red_tulip",
+			"minecraft:orange_tulip", "minecraft:white_tulip", "minecraft:pink_tulip", "minecraft:oxeye_daisy", "minecraft:cornflower",
+			"minecraft:lily_of_the_valley", "lime_tulip", "blue_tulip", "green_gladiolus", "morning_glory", "foxglove", "columbine", "mallow", "aster", "forget_me_not"};
+		Nature2.feature("scattered_flower_forest_flowers", (l, r, o) -> {
+			boolean fatto = false;
+			int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+			for (int i = 0; i < 18; i++) {
+				int x = x0 + r.nextInt(16), z = z0 + r.nextInt(16);
+				net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+				BlockState qui = l.getBlockState(p);
+				if (!(qui.isAir() || qui.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS)) || !terra.test(l.getBlockState(p.below()))) continue;
+				String n = misti[r.nextInt(misti.length)];
+				Block f = n.startsWith("minecraft:") ? net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse(n)) : blocco(n);
+				if (f == null || f == net.minecraft.world.level.block.Blocks.AIR) continue;
+				l.setBlock(p, f.defaultBlockState(), 2);
+				fatto = true;
+			}
+			return fatto;
+		});
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION,
+			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("scattered_flower_forest_flowers")));
 		// lavanda alta a ciuffi sotto le jacarande, insieme a quella bassa
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(b("jacaranda_grove")), GenerationStep.Decoration.VEGETAL_DECORATION,
 			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lavanda_alta_jacarande")));

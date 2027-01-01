@@ -169,6 +169,11 @@ public class Laghi extends Structure {
 		/** il fondo, secondo il tipo di lago e il bioma */
 		int fx, fz;
 
+		/** rumore a chiazze di circa 5 blocchi nel punto (fx, fz) */
+		double ch(int k) {
+			return Fiumi.tratto(seme + k, fx, fz, 5);
+		}
+
 		BlockState fondo(Holder<Biome> b, double e, RandomSource r) {
 			if (tipo.equals("oasi")) {
 				// il fondo dell'oasi: chiazze di fango, sabbia e argilla
@@ -176,20 +181,21 @@ public class Laghi extends Structure {
 				return (t < 0.45 ? Blocks.MUD : t < 0.75 ? Blocks.SAND : Blocks.CLAY).defaultBlockState();
 			}
 			if (tipo.equals("stagno") || b.is(Biomes.SWAMP) || b.is(Biomes.MANGROVE_SWAMP))
-				return r.nextInt(5) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.MUD.defaultBlockState();
-			if (e < 0.18) return r.nextInt(3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState();
-			int k = r.nextInt(10);
-			if (k < 4) return Blocks.GRAVEL.defaultBlockState();
-			if (k < 7) return Blocks.CLAY.defaultBlockState();
+				return (ch(11) < 0.22 ? Blocks.CLAY : Blocks.MUD).defaultBlockState();
+			if (e < 0.18) return (ch(12) < 0.33 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();
+			// chiazze di ghiaia, argilla e terra, come nei letti dei fiumi (non blocco per blocco)
+			double k = ch(13);
+			if (k < 0.4) return Blocks.GRAVEL.defaultBlockState();
+			if (k < 0.7) return Blocks.CLAY.defaultBlockState();
 			return Blocks.DIRT.defaultBlockState();
 		}
 
 		BlockState spiaggia(Holder<Biome> b, RandomSource r) {
-			if (tipo.equals("stagno")) return r.nextInt(3) == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.MUD.defaultBlockState();
-			if (tipo.equals("oasi")) return r.nextInt(2) == 0 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.MUD.defaultBlockState();
+			if (tipo.equals("stagno")) return (ch(14) < 0.33 ? Blocks.MOSS_BLOCK : Blocks.MUD).defaultBlockState();
+			if (tipo.equals("oasi")) return (ch(15) < 0.5 ? Blocks.COARSE_DIRT : Blocks.MUD).defaultBlockState();
 			if (b.is(BiomeTags.IS_TAIGA) || b.is(Biomes.SNOWY_PLAINS) || b.is(Biomes.GROVE))
-				return r.nextInt(4) == 0 ? Blocks.COBBLESTONE.defaultBlockState() : Blocks.GRAVEL.defaultBlockState();
-			return r.nextInt(3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState();
+				return (ch(16) < 0.25 ? Blocks.COBBLESTONE : Blocks.GRAVEL).defaultBlockState();
+			return (ch(17) < 0.33 ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState();
 		}
 
 		void acqua(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int z, double e, int suolo, Holder<Biome> b, RandomSource r) {
@@ -254,6 +260,8 @@ public class Laghi extends Structure {
 			if (!(cima.is(Blocks.GRASS_BLOCK) || cima.is(Blocks.DIRT) || cima.is(Blocks.COARSE_DIRT) || cima.is(Blocks.PODZOL) || cima.is(Blocks.SAND)
 				|| cima.is(Blocks.RED_SAND) || cima.is(Blocks.MUD) || cima.is(Blocks.STONE) || cima.is(Blocks.SNOW_BLOCK) || cima.is(Blocks.GRAVEL)))
 				return;
+			fx = x;
+			fz = z;
 			if (d < 1.6 && suolo <= livello + 2) set(l, p, spiaggia(b, r));
 			else if (cima.is(Blocks.DIRT) || cima.is(Blocks.STONE)) set(l, p, (tipo.equals("oasi") ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState());
 			// sotto la cima terra, non aria (dopo aver abbassato può restare un buco)

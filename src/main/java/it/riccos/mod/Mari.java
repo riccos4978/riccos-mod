@@ -228,6 +228,13 @@ public final class Mari {
 		var freddi = BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);
 		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.LOCAL_MODIFICATIONS, chiave("seabed_patches"));
 		BiomeModifications.addFeature(caldi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("coral_reefs"));
+		// via i coralli sparsi di vanilla (e i vecchi della mod): i coralli ora sono solo nella barriera
+		BiomeModifications.create(Names.id("via_coralli_sparsi")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS, caldi,
+			ctx -> {
+				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+					ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("warm_ocean_vegetation")));
+				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION, chiave("new_corals"));
+			});
 		BiomeModifications.addFeature(freddi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("kelp_forests"));
 	}
 

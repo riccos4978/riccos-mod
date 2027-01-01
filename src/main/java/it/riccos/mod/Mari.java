@@ -289,7 +289,7 @@ public final class Mari {
 				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
 				int prof = mare - fondo + 1;
 				double crepa = Fiumi.tratto(seme + 3, x, z, 5);
-				if (prof <= 9) {
+				if (prof <= 18) {
 					// lastra lungo la costa: tutta ghiaccio fragile, con crepe (righe d'acqua) e qualche buco
 					boolean buco = Math.abs(crepa - 0.5) < 0.035 || Fiumi.val(seme + 4, x, z) < 0.04;
 					l.setBlock(p.set(x, mare, z), buco ? Blocks.WATER.defaultBlockState() : fragile, 2);

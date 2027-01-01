@@ -79,7 +79,9 @@ public final class MappaRumore {
 			var rs = src.randomState();
 			int mare = l.getSeaLevel();
 			var bio = gen.getBiomeSource().createUncachedResolver(rs);
-			var ridges = gen instanceof NoiseBasedChunkGenerator n ? n.generatorSettings().value().noiseRouter().ridges() : null;
+			var router = gen instanceof NoiseBasedChunkGenerator n ? n.generatorSettings().value().noiseRouter() : null;
+			var ridges = router == null ? null : router.ridges();
+			var sup = router == null ? null : router.chunkSurfaceLevel();
 			int n = lato / passo;
 			BufferedImage alt = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
 			BufferedImage bi = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
@@ -87,8 +89,10 @@ public final class MappaRumore {
 			Map<String, Integer> conta = new HashMap<>();
 			for (int i = 0; i < n; i++)
 				for (int j = 0; j < n; j++) {
+					if (j == 0 && i % 64 == 0) ColoriEstesi.LOG.info("[riccos] mappa: riga {} di {}", i, n);
 					int x = x0 - lato / 2 + i * passo, z = z0 - lato / 2 + j * passo;
-					int h = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
+					// altezza approssimata del terreno (un solo valore per colonna: veloce); esatta solo se manca il router
+					int h = sup != null ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
 					alt.setRGB(i, j, coloreAltezza(h, mare));
 					Holder<Biome> b = bio.getNoiseBiome(x >> 2, Math.max(h, mare) >> 2, z >> 2);
 					String nome = b.unwrapKey().map(k -> k.identifier().toString()).orElse("?");

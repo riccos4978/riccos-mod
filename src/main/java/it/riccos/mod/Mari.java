@@ -365,16 +365,7 @@ public final class Mari {
 		Nature2.feature("coral_reefs", Mari::barriera);
 		Nature2.feature("seabed_patches", Mari::fondali);
 		Nature2.feature("kelp_forests", Mari::alghe);
-		Nature2.feature("seagrass_meadows", Mari::praterie);
-		Nature2.feature("ice_shelves", Mari::ghiacci);
-		Nature2.feature("sea_stacks", Mari::faraglioni);
-		var ghiacciati = BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
-		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
-		BiomeModifications.addFeature(praterie, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("seagrass_meadows"));
-		BiomeModifications.addFeature(ghiacciati, GenerationStep.Decoration.TOP_LAYER_MODIFICATION, chiave("ice_shelves"));
-		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.RAW_GENERATION, chiave("sea_stacks"));
-		// più pesci tropicali nei mari caldi, in banchi sopra la barriera
-		BiomeModifications.addSpawn(caldi, net.minecraft.world.entity.MobCategory.WATER_AMBIENT, net.minecraft.world.entity.EntityType.TROPICAL_FISH, 40, 8, 12);
+
 		var caldi = BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
 		var tutti = BiomeSelectors.tag(BiomeTags.IS_OCEAN);
 		var freddi = BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);
@@ -391,6 +382,16 @@ public final class Mari {
 					ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("sea_pickle")));
 			});
 		BiomeModifications.addFeature(freddi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("kelp_forests"));
+		Nature2.feature("seagrass_meadows", Mari::praterie);
+		Nature2.feature("ice_shelves", Mari::ghiacci);
+		Nature2.feature("sea_stacks", Mari::faraglioni);
+		var ghiacciati = BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
+		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
+		BiomeModifications.addFeature(praterie, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("seagrass_meadows"));
+		BiomeModifications.addFeature(ghiacciati, GenerationStep.Decoration.TOP_LAYER_MODIFICATION, chiave("ice_shelves"));
+		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.RAW_GENERATION, chiave("sea_stacks"));
+		// più pesci tropicali nei mari caldi, in banchi sopra la barriera
+		BiomeModifications.addSpawn(caldi, net.minecraft.world.entity.MobCategory.WATER_AMBIENT, BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("tropical_fish")), 40, 8, 12);
 	}
 
 	static ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> chiave(String n) {

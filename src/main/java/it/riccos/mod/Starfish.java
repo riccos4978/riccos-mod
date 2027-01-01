@@ -88,7 +88,7 @@ public final class Starfish {
 
 		@Override
 		protected FluidState getFluidState(BlockState s) {
-			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
+			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
 		}
 	}
 

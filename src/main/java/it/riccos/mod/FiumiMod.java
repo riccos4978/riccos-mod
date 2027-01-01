@@ -82,7 +82,7 @@ public final class FiumiMod {
 				if (c == null) {
 					int cx = (qx & ~1) + 1, cz = (qz & ~1) + 1;
 					Holder<Biome> base = fuori.getNoiseBiome(cx, 16, cz);
-					Holder<Biome> sos = sostituto(base, fuori, cx, cz);
+					Holder<Biome> sos = sostituto(base, fuori, cx, 16, cz);
 					c = new Object[] {base, sos};
 					synchronized (colonne) {
 						colonne.put(k, c);
@@ -98,7 +98,7 @@ public final class FiumiMod {
 						d = colonne.get(k2);
 					}
 					if (d == null) {
-						Holder<Biome> sos = sostituto(h, fuori, (qx & ~1) + 1, (qz & ~1) + 1);
+						Holder<Biome> sos = sostituto(h, fuori, (qx & ~1) + 1, qy, (qz & ~1) + 1);
 						d = new Object[] {sos};
 						synchronized (colonne) {
 							colonne.put(k2, d);
@@ -146,12 +146,12 @@ public final class FiumiMod {
 	 * è una macchia piccola (meno di circa 200-400 blocchi): prendo il bioma più comune attorno.
 	 * Si decide una volta per pezzo di 16x16 blocchi, all'altezza del mare, così costa poco.
 	 */
-	static Holder<Biome> sostituto(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qz) {
+	static Holder<Biome> sostituto(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qy, int qz) {
 		if (sottile(h)) return null;
 		java.util.Map<Holder<Biome>, Integer> conta = new java.util.HashMap<>();
 		int uguali = 0;
 		for (int[] o : ANELLO) {
-			Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], 16, qz + o[1]);
+			Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
 			if (v == h) uguali++;
 			else if (!sottile(v)) conta.merge(v, 1, Integer::sum);
 		}

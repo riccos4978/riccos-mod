@@ -371,11 +371,10 @@ public final class Mari {
 		var freddi = BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);
 		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.LOCAL_MODIFICATIONS, chiave("seabed_patches"));
 		BiomeModifications.addFeature(caldi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("coral_reefs"));
-		// via i coralli sparsi di vanilla (e i vecchi della mod): i coralli ora sono solo nella barriera
+		// via i vecchi coralli sparsi della mod e i cetrioli di mare sparsi
 		BiomeModifications.create(Names.id("via_coralli_sparsi")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS, caldi,
 			ctx -> {
-				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
-					ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("warm_ocean_vegetation")));
+				// le formazioni vanilla (alberi, artigli e funghi di corallo) restano: usano anche i coralli della mod, che sono nei tag vanilla
 				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION, chiave("new_corals"));
 				// anche i cetrioli di mare sparsi: ora stanno sopra i coralli della barriera
 				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,

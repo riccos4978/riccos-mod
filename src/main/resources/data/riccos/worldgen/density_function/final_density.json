@@ -104,7 +104,7 @@
                           "left": -1.0,
                           "right": "minecraft:overworld/offset"
                         },
-                        "right": -0.44
+                        "right": -0.47
                       }
                     },
                     "min": 0.0,
@@ -181,7 +181,7 @@
                   }
                 }
               },
-              "right": -0.14
+              "right": -0.07
             }
           },
           "right": {
@@ -206,7 +206,7 @@
                           "left": -1.0,
                           "right": "minecraft:overworld/offset"
                         },
-                        "right": -0.44
+                        "right": -0.47
                       }
                     },
                     "min": 0.0,

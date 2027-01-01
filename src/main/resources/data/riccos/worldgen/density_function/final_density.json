@@ -20,7 +20,7 @@
           "left": 20.0,
           "right": {
             "type": "minecraft:add",
-            "left": 0.15,
+            "left": 1.0,
             "right": {
               "type": "minecraft:mul",
               "left": -1.0,
@@ -56,7 +56,7 @@
             "type": "minecraft:abs",
             "input": "riccos:river_w"
           },
-          "right": -0.05
+          "right": -0.35
         }
       },
       "right": {

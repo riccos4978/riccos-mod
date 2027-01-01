@@ -80,8 +80,9 @@ public final class Mari {
 				if (!gruppo(seme, x, z)) continue;
 				int vicini = (gruppo(seme, x + 1, z) ? 1 : 0) + (gruppo(seme, x - 1, z) ? 1 : 0) + (gruppo(seme, x, z + 1) ? 1 : 0) + (gruppo(seme, x, z - 1) ? 1 : 0);
 				if (vicini < 3) continue;
-				// ogni gruppetto ha un colore solo (quello del punto della griglia più vicino), i gruppetti vicini sono diversi
-				double t = Fiumi.val(seme + 20, (int) Math.round(x / 4.0), (int) Math.round(z / 4.0));
+				// colori misti: cambiano ogni 1-3 blocchi, con i bordi mossi
+				int wx = x + (int) (2.5 * Fiumi.tratto(seme + 21, x, z, 3)), wz = z + (int) (2.5 * Fiumi.tratto(seme + 22, x, z, 3));
+				double t = Fiumi.val(seme + 20, Math.floorDiv(wx, 2), Math.floorDiv(wz, 2));
 				String c;
 				Block bl, pianta, ventaglio, muro;
 				if (t < 0.5 || tiepido) {
@@ -126,7 +127,7 @@ public final class Mari {
 	}
 
 	static boolean gruppo(long seme, int x, int z) {
-		return Fiumi.tratto(seme + 50, x, z, 4) >= 0.5;
+		return Fiumi.tratto(seme + 50, x, z, 4) >= 0.36;
 	}
 
 	// ---------------- fondali ----------------

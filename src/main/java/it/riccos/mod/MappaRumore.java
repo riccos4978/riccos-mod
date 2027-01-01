@@ -89,6 +89,11 @@ public final class MappaRumore {
 			var ridges = router == null ? null : router.ridges();
 			var sup = router == null ? null : router.chunkSurfaceLevel();
 			int n = lato / passo;
+			// per tarare: valore medio di "offset" per ogni altezza del terreno
+			net.minecraft.world.level.levelgen.DensityFunction off = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION)
+				.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DENSITY_FUNCTION, net.minecraft.resources.Identifier.withDefaultNamespace("overworld/offset"))).map(h -> (net.minecraft.world.level.levelgen.DensityFunction) h.value()).orElse(null);
+			double[] somma = new double[400];
+			int[] quanti = new int[400];
 			BufferedImage alt = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
 			BufferedImage bi = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
 			BufferedImage we = new BufferedImage(n, n, BufferedImage.TYPE_INT_RGB);
@@ -100,6 +105,10 @@ public final class MappaRumore {
 					// altezza approssimata del terreno (un solo valore per colonna: veloce); esatta solo se manca il router
 					int h = sup != null && !ESATTO ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
 					alt.setRGB(i, j, coloreAltezza(h, mare));
+					if (off != null && h > -64 && h < 330) {
+						somma[h + 64] += rs.sampleBlockValueUncached(off, x, 0, z);
+						quanti[h + 64]++;
+					}
 					Holder<Biome> b = bio.getNoiseBiome(x >> 2, Math.max(h, mare) >> 2, z >> 2);
 					String nome = b.unwrapKey().map(k -> k.identifier().toString()).orElse("?");
 					conta.merge(nome, 1, Integer::sum);
@@ -118,6 +127,9 @@ public final class MappaRumore {
 			StringBuilder sb = new StringBuilder();
 			conta.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).forEach(e -> sb.append(e.getKey()).append(' ').append(e.getValue()).append('\n'));
 			java.nio.file.Files.writeString(new File(dir, "biomi.txt").toPath(), sb.toString());
+			StringBuilder so = new StringBuilder();
+			for (int k = 0; k < 400; k++) if (quanti[k] > 0) so.append(k - 64).append(' ').append(String.format("%.4f", somma[k] / quanti[k])).append(' ').append(quanti[k]).append('\n');
+			java.nio.file.Files.writeString(new File(dir, "offset.txt").toPath(), so.toString());
 			ColoriEstesi.LOG.info("[riccos] mappa fatta in {} s", (System.currentTimeMillis() - t0) / 1000);
 		} catch (Throwable e) {
 			ColoriEstesi.LOG.error("[riccos] mappa non riuscita", e);

@@ -1,0 +1,41 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "riccos:block/oyster",
+  "o": "riccos:block/oyster"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1.5,
+    1
+   ],
+   "to": [
+    15,
+    1.5,
+    15
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#o"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#o"
+    }
+   }
+  }
+ ]
+}

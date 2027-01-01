@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=south,mussels=1": {
+   "model": "riccos:block/mussels_1"
+  },
+  "facing=south,mussels=2": {
+   "model": "riccos:block/mussels_2"
+  },
+  "facing=south,mussels=3": {
+   "model": "riccos:block/mussels_3"
+  },
+  "facing=west,mussels=1": {
+   "model": "riccos:block/mussels_1",
+   "y": 90
+  },
+  "facing=west,mussels=2": {
+   "model": "riccos:block/mussels_2",
+   "y": 90
+  },
+  "facing=west,mussels=3": {
+   "model": "riccos:block/mussels_3",
+   "y": 90
+  },
+  "facing=north,mussels=1": {
+   "model": "riccos:block/mussels_1",
+   "y": 180
+  },
+  "facing=north,mussels=2": {
+   "model": "riccos:block/mussels_2",
+   "y": 180
+  },
+  "facing=north,mussels=3": {
+   "model": "riccos:block/mussels_3",
+   "y": 180
+  },
+  "facing=east,mussels=1": {
+   "model": "riccos:block/mussels_1",
+   "y": 270
+  },
+  "facing=east,mussels=2": {
+   "model": "riccos:block/mussels_2",
+   "y": 270
+  },
+  "facing=east,mussels=3": {
+   "model": "riccos:block/mussels_3",
+   "y": 270
+  }
+ }
+}

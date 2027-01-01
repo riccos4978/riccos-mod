@@ -416,6 +416,7 @@ public class RiccosMod implements ModInitializer {
 		Seabed.register();
 		Mari.register();
 		Starfish.register();
+		Molluschi.register();
 		NewFlowers.register();
 		Trowel.register();
 		BuildersBag.register();

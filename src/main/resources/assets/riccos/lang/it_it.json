@@ -3580,5 +3580,10 @@
  "biome.riccos.lake": "Lago",
  "block.riccos.orange_starfish": "Stella marina arancione",
  "block.riccos.purple_starfish": "Stella marina viola",
- "block.riccos.red_starfish": "Stella marina rossa"
+ "block.riccos.red_starfish": "Stella marina rossa",
+ "block.riccos.mussels": "Cozze",
+ "block.riccos.oyster": "Ostrica",
+ "block.riccos.nacre_block": "Blocco di madreperla",
+ "item.riccos.pearl": "Perla",
+ "item.riccos.raw_oyster": "Ostrica cruda"
 }

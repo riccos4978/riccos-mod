@@ -3630,5 +3630,10 @@
  "biome.riccos.lake": "Lake",
  "block.riccos.orange_starfish": "Orange Starfish",
  "block.riccos.purple_starfish": "Purple Starfish",
- "block.riccos.red_starfish": "Red Starfish"
+ "block.riccos.red_starfish": "Red Starfish",
+ "block.riccos.mussels": "Mussels",
+ "block.riccos.oyster": "Oyster",
+ "block.riccos.nacre_block": "Nacre Block",
+ "item.riccos.pearl": "Pearl",
+ "item.riccos.raw_oyster": "Raw Oyster"
 }

@@ -1,0 +1,41 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "riccos:block/mussels",
+  "m": "riccos:block/mussels"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    3,
+    0.3
+   ],
+   "to": [
+    13,
+    13,
+    0.3
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#m"
+    },
+    "north": {
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "texture": "#m"
+    }
+   }
+  }
+ ]
+}

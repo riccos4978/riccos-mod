@@ -414,6 +414,7 @@ public class RiccosMod implements ModInitializer {
 		Tavolozza.register();
 		Kitchen4.register();
 		Seabed.register();
+		Mari.register();
 		NewFlowers.register();
 		Trowel.register();
 		BuildersBag.register();

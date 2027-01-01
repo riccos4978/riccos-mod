@@ -1,0 +1,236 @@
+package it.riccos.mod;
+
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * I mari divisi per profondità:
+ * - barriera (5-15 blocchi sotto l'acqua) nei mari caldi: fasce continue di corallo, con colonie di spugne;
+ * - fondali vari in tutti i mari: chiazze di argilla, ghiaia e zone di roccia con massi;
+ * - foreste di alghe fitte nei mari freddi, con qualche spugna dei colori freddi;
+ * - il mare profondo resta vuoto e buio.
+ * Ogni feature lavora solo nel suo chunk, colonna per colonna; i rumori dipendono dal seme, quindi i chunk combaciano.
+ */
+public final class Mari {
+	private Mari() {
+	}
+
+	static final String[] CORALLI_VANILLA = {"tube", "brain", "bubble", "fire", "horn"};
+	static final String[] SPUGNE_FREDDE = {"light_blue", "purple"};
+
+	/** rumore morbido a due scale, così i bordi non vengono a quadretti */
+	static double rum(long seme, int x, int z, int c) {
+		return 0.7 * Fiumi.tratto(seme, x, z, c) + 0.3 * Fiumi.tratto(seme + 1, x, z, Math.max(3, c / 4));
+	}
+
+	static boolean caldo(Holder<Biome> b) {
+		return b.is(Biomes.WARM_OCEAN) || b.is(Biomes.LUKEWARM_OCEAN) || b.is(Biomes.DEEP_LUKEWARM_OCEAN);
+	}
+
+	static boolean freddo(Holder<Biome> b) {
+		return b.is(Biomes.COLD_OCEAN) || b.is(Biomes.DEEP_COLD_OCEAN);
+	}
+
+	static boolean acqua(BlockState s) {
+		return s.is(Blocks.WATER);
+	}
+
+	static Block blocco(String id) {
+		return BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse(id));
+	}
+
+	// ---------------- barriera ----------------
+
+	static boolean barriera(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 4411;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4, mare = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);   // primo blocco d'acqua sopra il fondo
+				int prof = mare - fondo + 1;
+				if (prof < 5 || prof > 15) continue;
+				Holder<Biome> b = l.getBiome(p.set(x, fondo, z));
+				if (!caldo(b)) continue;
+				boolean tiepido = !b.is(Biomes.WARM_OCEAN);
+				// la barriera è una fascia: c'è dove il rumore è alto, più rara nei mari tiepidi
+				double v = rum(seme, x, z, 40);
+				if (v < (tiepido ? 0.62 : 0.42)) continue;
+				if (!acqua(l.getBlockState(p.set(x, fondo, z)))) continue;
+				// il tipo di corallo cambia a chiazze: tanti blocchi dello stesso colore vicini
+				double t = rum(seme + 20, x, z, 10);
+				String c;
+				Block bl, pianta, ventaglio, muro;
+				if (t < 0.5 || tiepido) {
+					c = CORALLI_VANILLA[(int) Math.min(4, t * 10) % 5];
+					bl = blocco("minecraft:" + c + "_coral_block"); pianta = blocco("minecraft:" + c + "_coral");
+					ventaglio = blocco("minecraft:" + c + "_coral_fan"); muro = blocco("minecraft:" + c + "_coral_wall_fan");
+				} else {
+					c = Nature2.CORALLI[(int) Math.min(4, (t - 0.5) * 10) % 5][0];
+					bl = Nature2.registerBlock(c + "_coral_block"); pianta = Nature2.registerBlock(c + "_coral");
+					ventaglio = Nature2.registerBlock(c + "_coral_fan"); muro = Nature2.registerBlock(c + "_coral_wall_fan");
+				}
+				// altezza: più alta in mezzo alla fascia, mai fino alla superficie
+				int alto = (int) Math.round((v - 0.4) * 8 + Fiumi.val(seme + 3, x, z) * 1.5);
+				alto = Math.max(0, Math.min(alto, prof - 3));
+				int cima = fondo - 1;
+				for (int y = fondo; y < fondo + alto; y++) {
+					if (!acqua(l.getBlockState(p.set(x, y, z)))) break;
+					l.setBlock(p, bl.defaultBlockState(), 2);
+					cima = y;
+				}
+				fatto = true;
+				// sopra: piante, ventagli, o una spugna (colonie dello stesso colore)
+				BlockPos su = new BlockPos(x, cima + 1, z);
+				if (!acqua(l.getBlockState(su)) || !acqua(l.getBlockState(su.above()))) continue;
+				double k = Fiumi.val(seme + 5, x, z);
+				double colonia = rum(seme + 30, x, z, 14);
+				if (colonia > 0.72 && k < 0.5) {
+					String col = Seabed.COLORI_SPUGNA[(int) (Fiumi.val(seme + 31, Math.floorDiv(x, 14), Math.floorDiv(z, 14)) * Seabed.COLORI_SPUGNA.length)];
+					Block sp = blocco("riccos:" + col + "_sea_sponge");
+					l.setBlock(su, sp.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 2);
+				} else if (k < 0.6) l.setBlock(su, (k < 0.3 ? pianta : ventaglio).defaultBlockState(), 2);
+				// ventagli sui fianchi
+				if (alto > 1)
+					for (Direction d : Direction.Plane.HORIZONTAL) {
+						BlockPos lato = new BlockPos(x, cima, z).relative(d);
+						if ((lato.getX() >> 4) != (x >> 4) || (lato.getZ() >> 4) != (z >> 4)) continue;
+						if (Fiumi.val(seme + 7 + d.ordinal(), x, z) < 0.2 && acqua(l.getBlockState(lato)))
+							l.setBlock(lato, muro.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, d), 2);
+					}
+			}
+		return fatto;
+	}
+
+	// ---------------- fondali ----------------
+
+	static boolean fondali(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 5522;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4, mare = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+				if (mare - fondo < 5) continue;
+				Holder<Biome> b = l.getBiome(p.set(x, fondo, z));
+				if (!b.is(BiomeTags.IS_OCEAN)) continue;
+				BlockState s = l.getBlockState(p.set(x, fondo, z));
+				if (!Seabed.fondale(s)) continue;
+				if (!acqua(l.getBlockState(p.set(x, fondo + 1, z)))) continue;
+				double v = rum(seme, x, z, 28);
+				boolean f = freddo(b) || b.is(Biomes.FROZEN_OCEAN) || b.is(Biomes.DEEP_FROZEN_OCEAN);
+				BlockState nuovo = null;
+				if (v < 0.18) nuovo = Blocks.CLAY.defaultBlockState();
+				else if (v < (f ? 0.42 : 0.3)) nuovo = Blocks.GRAVEL.defaultBlockState();
+				else if (v > (f ? 0.76 : 0.84)) {
+					// zona di roccia: pietra e qualche masso
+					double k = Fiumi.val(seme + 2, x, z);
+					nuovo = (k < 0.6 ? Blocks.STONE : k < 0.85 ? Blocks.ANDESITE : Blocks.GRAVEL).defaultBlockState();
+					if (Fiumi.val(seme + 3, x, z) < 0.035) masso(l, p, x, fondo + 1, z, seme);
+				}
+				if (nuovo == null) continue;
+				l.setBlock(p.set(x, fondo, z), nuovo, 2);
+				if (nuovo.is(Blocks.CLAY) || nuovo.is(Blocks.GRAVEL)) {
+					// sotto la ghiaia e l'argilla niente vuoti: altrimenti cadono
+					BlockState sotto = l.getBlockState(p.set(x, fondo - 1, z));
+					if (!sotto.isSolid()) l.setBlock(p, Blocks.STONE.defaultBlockState(), 2);
+				}
+				fatto = true;
+			}
+		return fatto;
+	}
+
+	/** un masso basso di ciottoli (anche muschiosi), dentro il chunk */
+	static void masso(WorldGenLevel l, BlockPos.MutableBlockPos p, int x, int y, int z, long seme) {
+		int alto = 1 + (int) (Fiumi.val(seme + 9, x, z) * 2);
+		for (int dx = 0; dx <= 1; dx++)
+			for (int dz = 0; dz <= 1; dz++) {
+				int xx = x + dx, zz = z + dz;
+				if ((xx >> 4) != (x >> 4) || (zz >> 4) != (z >> 4)) continue;
+				int h = dx + dz == 2 ? alto - 1 : alto;
+				for (int k = 0; k < h; k++) {
+					if (!acqua(l.getBlockState(p.set(xx, y + k, zz)))) break;
+					double t = Fiumi.val(seme + 11 + k, xx, zz);
+					l.setBlock(p, (t < 0.5 ? Blocks.COBBLESTONE : t < 0.8 ? Blocks.MOSSY_COBBLESTONE : Blocks.STONE).defaultBlockState(), 2);
+				}
+			}
+	}
+
+	// ---------------- foreste di alghe ----------------
+
+	static boolean alghe(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 6633;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4, mare = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+				int prof = mare - fondo + 1;
+				if (prof < 8 || prof > 35) continue;
+				Holder<Biome> b = l.getBiome(p.set(x, fondo, z));
+				if (!freddo(b)) continue;
+				double v = rum(seme, x, z, 36);
+				if (v < 0.5) continue;
+				if (!acqua(l.getBlockState(p.set(x, fondo, z))) || !l.getBlockState(p.set(x, fondo - 1, z)).isSolid()) continue;
+				double k = Fiumi.val(seme + 1, x, z);
+				// colonia di spugne fredde qua e là sul fondo, tra le alghe
+				if (k < 0.03 && rum(seme + 40, x, z, 16) > 0.6) {
+					String col = SPUGNE_FREDDE[(int) (Fiumi.val(seme + 41, Math.floorDiv(x, 16), Math.floorDiv(z, 16)) * SPUGNE_FREDDE.length)];
+					l.setBlock(p.set(x, fondo, z), blocco("riccos:" + col + "_sea_sponge").defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 2);
+					fatto = true;
+					continue;
+				}
+				// più fitte in mezzo alla foresta
+				if (k > 0.35 + (v - 0.5) * 1.2) continue;
+				// alte quasi fino alla superficie, un po' diverse tra loro
+				int alto = (int) Math.round((prof - 2) * (0.6 + 0.4 * Fiumi.val(seme + 2, x, z)));
+				alto = Math.max(2, Math.min(alto, prof - 1));
+				int y = fondo;
+				for (; y < fondo + alto - 1; y++) {
+					if (!acqua(l.getBlockState(p.set(x, y, z))) || !l.getFluidState(p).isSource()) break;
+					l.setBlock(p, Blocks.KELP_PLANT.defaultBlockState(), 2);
+				}
+				if (acqua(l.getBlockState(p.set(x, y, z))) && l.getFluidState(p).isSource())
+					l.setBlock(p, Blocks.KELP.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25), 2);
+				else if (y > fondo) l.setBlock(p.set(x, y - 1, z), Blocks.KELP.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25), 2);
+				fatto = true;
+			}
+		return fatto;
+	}
+
+	public static void register() {
+		Nature2.feature("coral_reefs", Mari::barriera);
+		Nature2.feature("seabed_patches", Mari::fondali);
+		Nature2.feature("kelp_forests", Mari::alghe);
+		var caldi = BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
+		var tutti = BiomeSelectors.tag(BiomeTags.IS_OCEAN);
+		var freddi = BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);
+		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.LOCAL_MODIFICATIONS, chiave("seabed_patches"));
+		BiomeModifications.addFeature(caldi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("coral_reefs"));
+		BiomeModifications.addFeature(freddi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("kelp_forests"));
+	}
+
+	static ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> chiave(String n) {
+		return ResourceKey.create(Registries.PLACED_FEATURE, Names.id(n));
+	}
+}

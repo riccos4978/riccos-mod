@@ -5,6 +5,8 @@ on:
       cx: { default: '-256' }
       cz: { default: '384' }
       r: { default: '768' }
+      seme: { default: '12345' }
+      nome: { default: 'mondo2' }
 permissions:
   contents: write
 jobs:
@@ -20,7 +22,7 @@ jobs:
       - name: server, locate e salvataggio delle zone
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=12345\nenable-rcon=true\nrcon.password=prova\nrcon.port=25575\npause-when-empty-seconds=-1\n' > run/server.properties
+          printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=${{ inputs.seme }}\nenable-rcon=true\nrcon.password=prova\nrcon.port=25575\npause-when-empty-seconds=-1\n' > run/server.properties
           (timeout 2400 gradle runServer > /tmp/server.log 2>&1) &
           for i in $(seq 1 300); do grep -q "RCON running" /tmp/server.log && break; sleep 3; done
           cat > /tmp/rcon.py <<'PYEOF'
@@ -55,6 +57,6 @@ jobs:
       - name: Pubblica le regioni sul branch "mondo"
         run: |
           mkdir /tmp/out && find run/world -name "*.mca" -path "*overworld*" -size +1k | wc -l; find run/world -path "*region*" -name "*.mca" -path "*overworld*" -exec cp {} /tmp/out/ \; ; ls /tmp/out | head && cp /tmp/punti /tmp/out/punti.txt
-          cd /tmp/out && git init -q && git checkout -q -b mondo2
+          cd /tmp/out && git init -q && git checkout -q -b ${{ inputs.nome }}
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A && git commit -qm "mondo2" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" mondo2
+          git add -A && git commit -qm "mondo2" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ${{ inputs.nome }}

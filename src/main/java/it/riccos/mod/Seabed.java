@@ -256,8 +256,8 @@ public final class Seabed {
 		});
 		var mariCaldi = BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.WARM_OCEAN,
 			net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_LUKEWARM_OCEAN);
-		// le spugne ora crescono solo sulle barriere coralline (Mari): niente spugne sparse sulla sabbia
-		for (String f : List.of("ricci_fondale"))
+		// spugne sparse sul fondale dei mari caldi (oltre alle colonie sulla barriera, fatte in Mari)
+		for (String f : List.of("ricci_fondale", "spugne_fondale"))
 			BiomeModifications.addFeature(mariCaldi, GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE, Names.id(f)));
 	}
 }

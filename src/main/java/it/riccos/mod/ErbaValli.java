@@ -41,9 +41,18 @@ public final class ErbaValli {
 		for (int x = x0; x < x0 + 16; x++)
 			for (int z = z0; z < z0 + 16; z++) {
 				int y = alt(l, x, z);
-				if (y != acqua && y != acqua - 1) continue;
-				var b = l.getBiome(p.set(x, y, z));
+				var b = l.getBiome(p.set(x, acqua, z));
 				if (!b.is(Biomes.SWAMP) && !b.is(Biomes.MANGROVE_SWAMP)) continue;
+				// acqua più alta del mare (pozze delle falde a 61-63): la porto al livello del mare, come i fiumi
+				int sup = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+				if (sup > acqua && sup <= acqua + 3 && !l.getFluidState(p.set(x, sup, z)).isEmpty()) {
+					for (int k = acqua + 1; k <= sup; k++) l.setBlock(p.set(x, k, z), Blocks.AIR.defaultBlockState(), 2);
+					l.setBlock(p.set(x, acqua, z), Blocks.WATER.defaultBlockState(), 2);
+					l.setBlock(p.set(x, acqua - 1, z), Blocks.MUD.defaultBlockState(), 2);
+					fatto = true;
+					continue;
+				}
+				if (y != acqua && y != acqua - 1) continue;
 				if (!l.getBlockState(p.set(x, y + 1, z)).isAir()) continue;
 				if (Fiumi.tratto(l.getSeed() + 21, x, z, 7) < 0.42) continue;   // chiazze, non tutto allagato
 				l.setBlock(p.set(x, acqua, z), Blocks.WATER.defaultBlockState(), 2);

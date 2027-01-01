@@ -9,6 +9,7 @@ on:
       seme: { default: '12345' }
       nome: { default: 'prova' }
       vanilla: { default: 'no' }
+      esatto: { default: '0' }
 permissions:
   contents: write
 jobs:
@@ -45,7 +46,7 @@ jobs:
               print(c, "=>", pk(2, 2, c), flush=True)
           PYEOF
           sed -i 's/^          //' /tmp/rcon.py
-          echo "${{ inputs.x }} ${{ inputs.z }} ${{ inputs.lato }} ${{ inputs.passo }}" > run/mappa.txt
+          echo "${{ inputs.x }} ${{ inputs.z }} ${{ inputs.lato }} ${{ inputs.passo }} ${{ inputs.esatto }}" > run/mappa.txt
           python3 /tmp/rcon.py "riccosmappa"
           for i in $(seq 1 240); do grep -qE "mappa fatta|mappa non riuscita" /tmp/server.log && break; sleep 5; done
           grep -E "mappa (fatta|non)" -A8 /tmp/server.log | head -20

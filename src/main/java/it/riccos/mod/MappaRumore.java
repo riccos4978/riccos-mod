@@ -30,6 +30,7 @@ public final class MappaRumore {
 			try {
 				String[] t = java.nio.file.Files.readString(java.nio.file.Path.of("mappa.txt")).trim().split("\\s+");
 				x = Integer.parseInt(t[0]); z = Integer.parseInt(t[1]); lato = Integer.parseInt(t[2]); passo = Integer.parseInt(t[3]);
+				ESATTO = t.length > 4 && t[4].equals("1");
 			} catch (Exception e) {
 				ColoriEstesi.LOG.warn("[riccos] mappa.txt mancante, uso i valori di base");
 			}
@@ -40,6 +41,8 @@ public final class MappaRumore {
 			return 1;
 		})));
 	}
+
+	static volatile boolean ESATTO;
 
 	static int coloreBioma(String n) {
 		switch (n) {
@@ -95,7 +98,7 @@ public final class MappaRumore {
 					if (j == 0 && i % 64 == 0) ColoriEstesi.LOG.info("[riccos] mappa: riga {} di {}", i, n);
 					int x = x0 - lato / 2 + i * passo, z = z0 - lato / 2 + j * passo;
 					// altezza approssimata del terreno (un solo valore per colonna: veloce); esatta solo se manca il router
-					int h = sup != null ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
+					int h = sup != null && !ESATTO ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
 					alt.setRGB(i, j, coloreAltezza(h, mare));
 					Holder<Biome> b = bio.getNoiseBiome(x >> 2, Math.max(h, mare) >> 2, z >> 2);
 					String nome = b.unwrapKey().map(k -> k.identifier().toString()).orElse("?");

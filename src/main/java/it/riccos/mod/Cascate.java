@@ -18,10 +18,10 @@ public final class Cascate {
 	}
 
 	public static void register() {
-		Nature2.feature("waterfalls", Cascate::piazza);
+		Nature2.feature("river_waterfalls", Cascate::piazza);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LOCAL_MODIFICATIONS,
-			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("waterfalls")));
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("river_waterfalls")));
 	}
 
 	static boolean piazza(WorldGenLevel l, RandomSource r, BlockPos o) {

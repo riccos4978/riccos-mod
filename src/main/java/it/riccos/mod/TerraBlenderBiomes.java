@@ -30,6 +30,7 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 
 	@Override
 	public void onTerraBlenderInitialized() {
+		if (Boolean.getBoolean("riccos.puro")) return;   // confronto con vanilla: nessun bioma della mod
 		// il mondo vanilla di TerraBlender lo sostituisco con lo stesso mondo ma con le foreste più larghe (vedi allarga),
 		// con lo stesso peso, così i biomi della mod restano comuni come prima
 		int peso = 10;

@@ -4,7 +4,7 @@ on:
     inputs:
       cx: { default: '-992' }
       cz: { default: '320' }
-      r: { default: '256' }
+      r: { default: '512' }
 permissions:
   contents: write
 jobs:
@@ -46,11 +46,6 @@ jobs:
           for X in $(seq $((CX-RR)) 128 $((CX+RR-128))); do for Z in $(seq $((CZ-RR)) 128 $((CZ+RR-128))); do
             python3 /tmp/rcon.py "forceload add $X $Z $((X+127)) $((Z+127))" > /dev/null; sleep 3
           done; done
-          for t in "structure riccos:big_lake" "structure riccos:forest_pond" "structure riccos:muddy_oasis"; do
-            L=$(python3 /tmp/rcon.py "locate $t"); echo "$L"
-            P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
-            if [ -n "$P" ]; then x=$(echo $P | cut -d, -f1); z=$(echo $P | cut -d, -f3); echo "$t $x $z" >> /tmp/punti; python3 /tmp/rcon.py "forceload add $((x-56)) $((z-56)) $((x+56)) $((z+56))" > /dev/null; sleep 25; fi
-          done
           echo "tempo forceload: $(( $(date +%s) - T0 )) s"
           L=$(python3 /tmp/rcon.py "locate biome riccos:lake"); P=$(echo "$L" | grep -oE '\[-?[0-9]+, [^,]+, -?[0-9]+\]' | head -1 | tr -d '[]~ ')
           if [ -n "$P" ]; then x=$(echo $P | cut -d, -f1); z=$(echo $P | cut -d, -f3); echo "lago $x $z" >> /tmp/punti; python3 /tmp/rcon.py "forceload add $((x-120)) $((z-120)) $((x+120)) $((z+120))"; sleep 40; fi

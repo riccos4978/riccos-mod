@@ -1,0 +1,3 @@
+locate biome riccos:lake => Could not find a biome of type "riccos:lake" within a reasonable distance
+locate biome minecraft:river => The nearest minecraft:river is at [-304, 75, -304] (579 blocks away)
+centro -992 320

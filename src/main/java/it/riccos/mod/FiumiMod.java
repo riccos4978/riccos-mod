@@ -69,6 +69,20 @@ public final class FiumiMod {
 		var fuori = (net.minecraft.world.level.biome.NoiseBiomeResolver) g[1];
 		java.util.Map<Long, Object[]> colonne = new java.util.HashMap<>();
 		return (qx, qy, qz) -> {
+			if (!Tempo.ATTIVO) return risolvi(r, fuori, lago, colonne, rs, qx, qy, qz);
+			long t0 = System.nanoTime();
+			try {
+				return risolvi(r, fuori, lago, colonne, rs, qx, qy, qz);
+			} finally {
+				Tempo.aggiungi("[biomi]", System.nanoTime() - t0);
+			}
+		};
+	}
+
+	@SuppressWarnings("unchecked")
+	static Holder<Biome> risolvi(net.minecraft.world.level.biome.NoiseBiomeResolver r, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, Holder<Biome> lago,
+			java.util.Map<Long, Object[]> colonne, Object rs, int qx, int qy, int qz) {
+		{
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
 			if (!h.is(Biomes.RIVER)) {
@@ -116,7 +130,7 @@ public final class FiumiMod {
 				if (!v.is(Biomes.RIVER)) return h;
 			}
 			return lago;
-		};
+		}
 	}
 
 	/** 24 punti attorno: 8 a 64 blocchi, 8 a 128 e 8 a 192 (in quarti di chunk) */

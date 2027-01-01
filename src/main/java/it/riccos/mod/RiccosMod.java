@@ -401,6 +401,7 @@ public class RiccosMod implements ModInitializer {
 		Fiumi.register();
 		FiumiMod.register();
 		MappaRumore.register();
+		Tempo.register();
 		Cascate.register();
 		ErbaValli.register();
 		Paesaggio.register();

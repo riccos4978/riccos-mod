@@ -339,8 +339,17 @@ public final class Nature2 {
 
 			@Override
 			public boolean place(WorldGenLevel l, ChunkGenerator g, RandomSource r, BlockPos o) {
-				if (struttura(l, o)) return false;
-				return p.fai(l, r, o);
+				if (!Tempo.ATTIVO) {
+					if (struttura(l, o)) return false;
+					return p.fai(l, r, o);
+				}
+				long t0 = System.nanoTime();
+				try {
+					if (struttura(l, o)) return false;
+					return p.fai(l, r, o);
+				} finally {
+					Tempo.aggiungi(n, System.nanoTime() - t0);
+				}
 			}
 		};
 		codec[0] = MapCodec.unit(f);

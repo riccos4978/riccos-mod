@@ -18,7 +18,7 @@
               "noise": "minecraft:ridge",
               "shift_x": "minecraft:shift_x",
               "shift_z": "minecraft:shift_z",
-              "xz_scale": 0.25,
+              "xz_scale": 0.1,
               "y_scale": 0.0
             }
           }
@@ -40,7 +40,7 @@
               "noise": "minecraft:ridge",
               "shift_x": "minecraft:shift_x",
               "shift_z": "minecraft:shift_z",
-              "xz_scale": 0.25,
+              "xz_scale": 0.1,
               "y_scale": 0.0
             }
           }

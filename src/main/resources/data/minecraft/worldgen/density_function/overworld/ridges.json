@@ -50,10 +50,10 @@
         "type": "minecraft:mul",
         "left": {
           "type": "minecraft:add",
-          "left": 14.0,
+          "left": 26.0,
           "right": {
             "type": "minecraft:mul",
-            "left": 6.0,
+            "left": 8.0,
             "right": {
               "type": "minecraft:noise",
               "noise": "riccos:river_width",
@@ -69,7 +69,7 @@
           "noise": "riccos:river",
           "shift_x": "minecraft:shift_x",
           "shift_z": "minecraft:shift_z",
-          "xz_scale": 0.5,
+          "xz_scale": 0.4,
           "y_scale": 0.0
         }
       }

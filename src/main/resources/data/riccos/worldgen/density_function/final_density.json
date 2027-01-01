@@ -89,7 +89,7 @@
               },
               "right": {
                 "type": "minecraft:mul",
-                "left": -0.5,
+                "left": -0.8,
                 "right": {
                   "type": "minecraft:mul",
                   "left": {
@@ -104,7 +104,7 @@
                           "left": -1.0,
                           "right": "minecraft:overworld/offset"
                         },
-                        "right": -0.5
+                        "right": -0.44
                       }
                     },
                     "min": 0.0,
@@ -125,7 +125,7 @@
                           "xz_scale": 1.0,
                           "y_scale": 0.0
                         },
-                        "right": -0.25
+                        "right": -0.15
                       }
                     },
                     "min": 0.0,
@@ -181,7 +181,7 @@
                   }
                 }
               },
-              "right": -0.1
+              "right": -0.14
             }
           },
           "right": {
@@ -206,7 +206,7 @@
                           "left": -1.0,
                           "right": "minecraft:overworld/offset"
                         },
-                        "right": -0.5
+                        "right": -0.44
                       }
                     },
                     "min": 0.0,
@@ -227,7 +227,7 @@
                           "xz_scale": 1.0,
                           "y_scale": 0.0
                         },
-                        "right": 0.25
+                        "right": 0.15
                       }
                     },
                     "min": 0.0,
@@ -235,7 +235,7 @@
                   }
                 }
               },
-              "right": 0.3
+              "right": 0.15
             }
           }
         },
@@ -248,7 +248,7 @@
               "type": "minecraft:abs",
               "input": "riccos:river_w"
             },
-            "right": -0.9
+            "right": -1.6
           }
         }
       },

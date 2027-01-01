@@ -114,6 +114,8 @@ public final class Mari {
 					Block sp = blocco("riccos:" + col + "_sea_sponge");
 					l.setBlock(su, sp.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 2);
 				} else if (k < 0.6) l.setBlock(su, (k < 0.3 ? pianta : ventaglio).defaultBlockState(), 2);
+				else if (k < 0.66 && alto > 0)
+					l.setBlock(su, Blocks.SEA_PICKLE.defaultBlockState().setValue(BlockStateProperties.PICKLES, 1 + (int) (Fiumi.val(seme + 6, x, z) * 4)), 2);
 				// ventagli sui fianchi
 				if (alto > 1)
 					for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -243,6 +245,9 @@ public final class Mari {
 				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
 					ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("warm_ocean_vegetation")));
 				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION, chiave("new_corals"));
+				// anche i cetrioli di mare sparsi: ora stanno sopra i coralli della barriera
+				ctx.getGenerationSettings().removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+					ResourceKey.create(Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.withDefaultNamespace("sea_pickle")));
 			});
 		BiomeModifications.addFeature(freddi, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("kelp_forests"));
 	}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "riccos:void_planks",
+  "X": "riccos:void_slab"
+ },
+ "pattern": [
+  "###",
+  "XXX",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:void_chiseled_bookshelf"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "riccos:olive_planks",
+  "X": "riccos:olive_slab"
+ },
+ "pattern": [
+  "###",
+  "XXX",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:olive_chiseled_bookshelf"
+ }
+}

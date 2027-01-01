@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/chiseled_bookshelf_inventory",
+ "textures": {
+  "top": "riccos:block/pale_oak_chiseled_bookshelf_top",
+  "side": "riccos:block/pale_oak_chiseled_bookshelf_side",
+  "front": "riccos:block/pale_oak_chiseled_bookshelf_empty",
+  "particle": "riccos:block/pale_oak_chiseled_bookshelf_top"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/chiseled_bookshelf_occupied_slot_bottom_right",
+ "textures": {
+  "texture": "riccos:block/jungle_chiseled_bookshelf_occupied"
+ }
+}

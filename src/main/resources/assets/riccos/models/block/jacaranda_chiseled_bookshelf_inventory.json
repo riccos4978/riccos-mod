@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/chiseled_bookshelf_inventory",
+ "textures": {
+  "top": "riccos:block/jacaranda_chiseled_bookshelf_top",
+  "side": "riccos:block/jacaranda_chiseled_bookshelf_side",
+  "front": "riccos:block/jacaranda_chiseled_bookshelf_empty",
+  "particle": "riccos:block/jacaranda_chiseled_bookshelf_top"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "riccos:jacaranda_planks",
+  "X": "riccos:jacaranda_slab"
+ },
+ "pattern": [
+  "###",
+  "XXX",
+  "###"
+ ],
+ "result": {
+  "id": "riccos:jacaranda_chiseled_bookshelf"
+ }
+}

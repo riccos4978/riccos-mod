@@ -137,6 +137,7 @@ public final class Building {
 		if (n.matches(".*glass.*")) return n.matches(COLORI_NUOVI) ? "nuovi_colori" : "colorati";
 		if (n.matches(".*copper_rail|.*copper_nozzle|wrought_iron_.*|.*cut_copper_wall")) return "metalli";
 		if (n.matches(".*jack_o_lantern")) return "luci";
+		if (n.matches(".*_chiseled_bookshelf")) return "legna";
 		if (n.matches("raw_oyster")) return "cucina";
 		if (n.matches("mussels|oyster|pearl|nacre_block")) return "natura";
 		if (n.matches(".*_sponge")) return "natura";   // spugne di mare, vive e morte, e spugne colorate

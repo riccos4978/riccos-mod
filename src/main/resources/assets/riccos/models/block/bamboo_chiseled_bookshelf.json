@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/chiseled_bookshelf",
+ "textures": {
+  "top": "riccos:block/bamboo_chiseled_bookshelf_top",
+  "side": "riccos:block/bamboo_chiseled_bookshelf_side",
+  "particle": "riccos:block/bamboo_chiseled_bookshelf_top"
+ }
+}

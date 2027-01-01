@@ -57,4 +57,4 @@ jobs:
           mkdir /tmp/out && find run/world -name "*.mca" -path "*overworld*" -size +1k | wc -l; find run/world -path "*region*" -name "*.mca" -path "*overworld*" -exec cp {} /tmp/out/ \; ; ls /tmp/out | head && cp /tmp/punti /tmp/out/punti.txt
           cd /tmp/out && git init -q && git checkout -q -b catalogo
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A && git commit -qm "mondo2" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" mondo2
+          git add -A && git commit -qm "mondo2" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" catalogo

@@ -37,25 +37,28 @@ public final class Cascate {
 			int acqua = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
 			if (acqua != mare || !l.getFluidState(p.set(x, acqua, z)).is(Fluids.WATER)) continue;
 			for (Direction d : Direction.Plane.HORIZONTAL) {
-				int px = x + d.getStepX(), pz = z + d.getStepZ();
-				if ((px >> 4) != (x >> 4) || (pz >> 4) != (z >> 4)) continue;   // resto nel chunk
-				int cima = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, px, pz) - 1;
-				if (cima - mare < 6) continue;
-				// la sorgente sta 1-2 blocchi sotto la cima, dentro la parete: esce solo verso il fiume
-				int y = cima - 1 - r.nextInt(2);
-				BlockPos sorgente = new BlockPos(px, y, pz);
-				if (!l.getBlockState(sorgente).isSolid()) continue;
-				BlockPos fuori = sorgente.relative(d.getOpposite());
-				if (!l.getBlockState(fuori).isAir()) continue;
-				boolean chiusa = true;
-				for (Direction e : Direction.values()) {
-					if (e == d.getOpposite()) continue;
-					if (!l.getBlockState(sorgente.relative(e)).isSolid()) chiusa = false;
+				// cammino verso la riva per al massimo 4 blocchi: cerco un salto di almeno 3 blocchi (un gradino di roccia)
+				int prima = mare;
+				for (int passo = 1; passo <= 4; passo++) {
+					int px = x + d.getStepX() * passo, pz = z + d.getStepZ() * passo;
+					if ((px >> 4) != (x >> 4) || (pz >> 4) != (z >> 4)) break;   // resto nel chunk
+					int cima = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, px, pz) - 1;
+					if (cima - prima >= 3 && cima - mare >= 5) {
+						// la sorgente sta sotto la cima, dentro il gradino: esce solo verso il fiume
+						int y = cima - 1;
+						BlockPos sorgente = new BlockPos(px, y, pz);
+						BlockPos fuori = sorgente.relative(d.getOpposite());
+						if (!l.getBlockState(sorgente).isSolid() || !l.getBlockState(fuori).isAir()) break;
+						boolean chiusa = true;
+						for (Direction e : Direction.values())
+							if (e != d.getOpposite() && !l.getBlockState(sorgente.relative(e)).isSolid()) chiusa = false;
+						if (!chiusa) break;
+						l.setBlock(sorgente, Blocks.WATER.defaultBlockState(), 2);
+						l.scheduleTick(sorgente, Fluids.WATER, 1);
+						return true;
+					}
+					prima = cima;
 				}
-				if (!chiusa) continue;
-				l.setBlock(sorgente, Blocks.WATER.defaultBlockState(), 2);
-				l.scheduleTick(sorgente, Fluids.WATER, 1);
-				return true;
 			}
 		}
 		return false;

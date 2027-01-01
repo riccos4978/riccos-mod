@@ -67,13 +67,42 @@ public final class FiumiMod {
 		var fuori = (net.minecraft.world.level.biome.NoiseBiomeResolver) g[1];
 		return (qx, qy, qz) -> {
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
-			if (qy < 10 || qy > 22 || !h.is(Biomes.RIVER)) return h;   // solo vicino alla superficie (y 40-91)
+			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
+			if (!h.is(Biomes.RIVER)) return senzaPezzetti(h, fuori, qx, qy, qz);
 			for (int[] o : INTORNO) {
 				Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
 				if (!v.is(Biomes.RIVER)) return h;
 			}
 			return lago;
 		};
+	}
+
+	static final int[][] CROCE = {{6, 0}, {-6, 0}, {0, 6}, {0, -6}};
+
+	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */
+	static boolean sottile(Holder<Biome> b) {
+		return b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_BEACH) || b.is(CHIAVE_LAGO)
+			|| b.is(Biomes.STONY_SHORE) || b.is(Biomes.DRIPSTONE_CAVES) || b.is(Biomes.LUSH_CAVES) || b.is(Biomes.DEEP_DARK);
+	}
+
+	/**
+	 * Via i pezzetti di bioma: se almeno 3 dei 4 punti a 24 blocchi (su, giù, destra, sinistra) hanno lo stesso bioma,
+	 * diverso da questo, prendo quello. Così spariscono le macchie più piccole di circa 50 blocchi.
+	 */
+	static Holder<Biome> senzaPezzetti(Holder<Biome> h, net.minecraft.world.level.biome.NoiseBiomeResolver fuori, int qx, int qy, int qz) {
+		if (sottile(h)) return h;
+		Holder<Biome> a = null, b = null;
+		int na = 0, nb = 0;
+		for (int[] o : CROCE) {
+			Holder<Biome> v = fuori.getNoiseBiome(qx + o[0], qy, qz + o[1]);
+			if (v == h) return h;   // basta un vicino uguale: non è un pezzetto isolato (3 su 4 non sono possibili)
+			if (sottile(v)) continue;
+			if (a == null || v == a) { a = v; na++; }
+			else if (b == null || v == b) { b = v; nb++; }
+		}
+		if (na >= 3) return a;
+		if (nb >= 3) return b;
+		return h;
 	}
 
 	public static void register() {

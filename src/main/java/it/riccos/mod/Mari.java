@@ -75,9 +75,10 @@ public final class Mari {
 				double v = 0.75 * Fiumi.tratto(seme, x, z, 48) + 0.25 * Fiumi.tratto(seme + 1, x, z, 16);
 				if (v < (tiepido ? 0.62 : 0.5)) continue;
 				if (!acqua(l.getBlockState(p.set(x, fondo, z)))) continue;
-				// il tipo di corallo cambia a chiazze grandi (circa 20 blocchi) con i bordi mossi: ogni chiazza è di un colore solo
-				int wx = x + (int) (10 * Fiumi.tratto(seme + 21, x, z, 9)), wz = z + (int) (10 * Fiumi.tratto(seme + 22, x, z, 9));
-				double t = Fiumi.val(seme + 20, Math.floorDiv(wx, 20), Math.floorDiv(wz, 20));
+				// gruppetti di corallo di colori misti, come in vanilla, con fondale libero in mezzo: solo dentro la fascia
+				if (Fiumi.tratto(seme + 50, x, z, 4) < 0.5) continue;
+				int wx = x + (int) (4 * Fiumi.tratto(seme + 21, x, z, 5)), wz = z + (int) (4 * Fiumi.tratto(seme + 22, x, z, 5));
+				double t = Fiumi.val(seme + 20, Math.floorDiv(wx, 5), Math.floorDiv(wz, 5));
 				String c;
 				Block bl, pianta, ventaglio, muro;
 				if (t < 0.5 || tiepido) {
@@ -90,7 +91,7 @@ public final class Mari {
 					ventaglio = Nature2.registerBlock(c + "_coral_fan"); muro = Nature2.registerBlock(c + "_coral_wall_fan");
 				}
 				// altezza: più alta in mezzo alla fascia, mai fino alla superficie
-				int alto = (int) Math.round((v - 0.48) * 9 + Fiumi.val(seme + 3, x, z) * 1.5);
+				int alto = 1 + (int) (Fiumi.val(seme + 3, x, z) * 2.2 + (v - 0.5) * 3);
 				alto = Math.max(0, Math.min(alto, prof - 3));
 				int cima = fondo - 1;
 				for (int y = fondo; y < fondo + alto; y++) {

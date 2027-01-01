@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -18,10 +19,39 @@ public final class ErbaValli {
 	}
 
 	public static void register() {
+		Nature2.feature("swamp_pools", ErbaValli::paludi);
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("swamp_pools")));
 		Nature2.feature("valley_grass", ErbaValli::piazza);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
 			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, Names.id("valley_grass")));
+	}
+
+	/**
+	 * Paludi: il riempimento delle pozze le aveva rese un prato piatto a filo dell'acqua. Qui rimetto l'acqua bassa
+	 * a chiazze (un blocco d'acqua sopra fango o argilla), come nelle paludi vanilla.
+	 */
+	static boolean paludi(WorldGenLevel l, RandomSource r, BlockPos o) {
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+		int acqua = l.getSeaLevel() - 1;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int y = alt(l, x, z);
+				if (y != acqua && y != acqua - 1) continue;
+				var b = l.getBiome(p.set(x, y, z));
+				if (!b.is(Biomes.SWAMP) && !b.is(Biomes.MANGROVE_SWAMP)) continue;
+				if (!l.getBlockState(p.set(x, y + 1, z)).isAir()) continue;
+				if (Fiumi.tratto(l.getSeed() + 21, x, z, 7) < 0.42) continue;   // chiazze, non tutto allagato
+				l.setBlock(p.set(x, acqua, z), Blocks.WATER.defaultBlockState(), 2);
+				BlockState fondo = Fiumi.tratto(l.getSeed() + 22, x, z, 5) > 0.7 ? Blocks.CLAY.defaultBlockState() : Blocks.MUD.defaultBlockState();
+				l.setBlock(p.set(x, acqua - 1, z), fondo, 2);
+				fatto = true;
+			}
+		return fatto;
 	}
 
 	static int alt(WorldGenLevel l, int x, int z) {

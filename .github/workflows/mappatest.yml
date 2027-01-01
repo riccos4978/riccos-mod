@@ -11,6 +11,7 @@ on:
       vanilla: { default: 'no' }
       esatto: { default: '0' }
       senza_valli: { default: 'no' }
+      clima_vanilla: { default: 'no' }
 permissions:
   contents: write
 jobs:
@@ -28,6 +29,9 @@ jobs:
       - name: senza valli per confronto
         if: ${{ inputs.senza_valli == 'si' }}
         run: echo '0.0' > src/main/resources/data/riccos/worldgen/density_function/valleys.json
+      - name: clima vanilla per confronto
+        if: ${{ inputs.clima_vanilla == 'si' }}
+        run: rm -f src/main/resources/data/minecraft/worldgen/density_function/overworld/temperature.json src/main/resources/data/minecraft/worldgen/density_function/overworld/vegetation.json
       - run: gradle build -x test
       - name: mappa dal rumore
         run: |

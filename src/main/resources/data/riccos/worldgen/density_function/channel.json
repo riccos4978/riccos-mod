@@ -1,0 +1,61 @@
+{
+ "type": "minecraft:max",
+ "left": {
+  "type": "minecraft:mul",
+  "left": 20.0,
+  "right": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:add",
+    "left": {
+     "type": "minecraft:abs",
+     "input": "riccos:river_w"
+    },
+    "right": -0.08
+   },
+   "right": {
+    "type": "minecraft:add",
+    "left": {
+     "type": "minecraft:add",
+     "left": {
+      "type": "minecraft:gradient",
+      "axis": "y",
+      "from_coordinate": 58,
+      "from_value": 0.0,
+      "to_coordinate": 72,
+      "to_value": -0.3
+     },
+     "right": {
+      "type": "minecraft:gradient",
+      "axis": "y",
+      "from_coordinate": 72,
+      "from_value": 0.0,
+      "to_coordinate": 120,
+      "to_value": -0.9
+     }
+    },
+    "right": {
+     "type": "minecraft:mul",
+     "left": 0.8,
+     "right": {
+      "type": "minecraft:max",
+      "left": 0.0,
+      "right": {
+       "type": "minecraft:add",
+       "left": "minecraft:overworld/offset",
+       "right": 0.42
+      }
+     }
+    }
+   }
+  }
+ },
+ "right": {
+  "type": "minecraft:gradient",
+  "axis": "y",
+  "from_coordinate": 57,
+  "from_value": 1.0,
+  "to_coordinate": 58,
+  "to_value": -1.0
+ }
+}

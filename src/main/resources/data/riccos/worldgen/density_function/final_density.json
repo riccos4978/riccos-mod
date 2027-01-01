@@ -1,50 +1,9 @@
 {
  "type": "minecraft:min",
- "left": "minecraft:overworld/final_density",
- "right": {
-  "type": "minecraft:max",
-  "left": {
-   "type": "minecraft:max",
-   "left": {
-    "type": "minecraft:mul",
-    "left": 20.0,
-    "right": {
-     "type": "minecraft:add",
-     "left": {
-      "type": "minecraft:abs",
-      "input": "riccos:river_w"
-     },
-     "right": {
-      "type": "minecraft:add",
-      "left": -0.08,
-      "right": {
-       "type": "minecraft:gradient",
-       "axis": "y",
-       "from_coordinate": 58,
-       "from_value": 0.0,
-       "to_coordinate": 100,
-       "to_value": -0.35
-      }
-     }
-    }
-   },
-   "right": {
-    "type": "minecraft:gradient",
-    "axis": "y",
-    "from_coordinate": 57,
-    "from_value": 1.0,
-    "to_coordinate": 58,
-    "to_value": -1.0
-   }
-  },
-  "right": {
-   "type": "minecraft:mul",
-   "left": 20.0,
-   "right": {
-    "type": "minecraft:add",
-    "left": "minecraft:overworld/offset",
-    "right": 0.4
-   }
-  }
- }
+ "left": {
+  "type": "minecraft:min",
+  "left": "minecraft:overworld/final_density",
+  "right": "riccos:channel"
+ },
+ "right": "riccos:lake_carve"
 }

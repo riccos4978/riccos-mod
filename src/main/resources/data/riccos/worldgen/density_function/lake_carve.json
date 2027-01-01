@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:max",
+ "left": {
+  "type": "minecraft:mul",
+  "left": 0.125,
+  "right": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:clamp",
+    "input": {
+     "type": "minecraft:add",
+     "left": 90.0,
+     "right": {
+      "type": "minecraft:mul",
+      "left": -100.0,
+      "right": "riccos:lake_mask"
+     }
+    },
+    "min": 51.0,
+    "max": 95.0
+   },
+   "right": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -64,
+    "from_value": 64.0,
+    "to_coordinate": 320,
+    "to_value": -320.0
+   }
+  }
+ },
+ "right": {
+  "type": "minecraft:mul",
+  "left": 10.0,
+  "right": {
+   "type": "minecraft:add",
+   "left": 0.02,
+   "right": {
+    "type": "minecraft:mul",
+    "left": -1.0,
+    "right": "riccos:lake_mask"
+   }
+  }
+ }
+}

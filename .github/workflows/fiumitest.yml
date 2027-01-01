@@ -1,5 +1,10 @@
 name: fiumitest
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      cx: { default: '-256' }
+      cz: { default: '384' }
+      r: { default: '768' }
 permissions:
   contents: write
 jobs:
@@ -37,8 +42,8 @@ jobs:
           python3 /tmp/rcon.py "locate biome riccos:lake" | tee -a /tmp/punti
           python3 /tmp/rcon.py "locate biome minecraft:river" | tee -a /tmp/punti
           T0=$(date +%s)
-          CX=-256; CZ=384; echo "centro $CX $CZ" >> /tmp/punti
-          for X in $(seq $((CX-768)) 128 $((CX+640))); do for Z in $(seq $((CZ-768)) 128 $((CZ+640))); do
+          CX=${{ inputs.cx }}; CZ=${{ inputs.cz }}; RR=${{ inputs.r }}; echo "centro $CX $CZ" >> /tmp/punti
+          for X in $(seq $((CX-RR)) 128 $((CX+RR-128))); do for Z in $(seq $((CZ-RR)) 128 $((CZ+RR-128))); do
             q="$X $Z $((X+127)) $((Z+127))"; T1=$(date +%s); python3 /tmp/rcon.py "forceload add $q" > /dev/null; sleep 3; echo "blocco $q: $(( $(date +%s) - T1 )) s"
           done; done
           echo "tempo forceload: $(( $(date +%s) - T0 )) s"

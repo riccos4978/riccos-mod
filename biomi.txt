@@ -1,0 +1,12 @@
+minecraft:sparse_jungle 78824
+minecraft:bamboo_jungle 70205
+minecraft:plains 31329
+minecraft:forest 30839
+minecraft:jungle 18563
+minecraft:savanna 11112
+minecraft:desert 9204
+riccos:beech_forest 8032
+minecraft:river 3556
+riccos:clover_meadow 424
+minecraft:dripstone_caves 42
+minecraft:lush_caves 14

@@ -2,7 +2,15 @@
   "type": "minecraft:min",
   "left": {
     "type": "minecraft:max",
-    "left": "minecraft:overworld/final_density",
+    "left": {
+      "type": "minecraft:add",
+      "left": "minecraft:overworld/final_density",
+      "right": {
+        "type": "minecraft:mul",
+        "left": -1.0,
+        "right": "riccos:valleys"
+      }
+    },
     "right": {
       "type": "minecraft:min",
       "left": {

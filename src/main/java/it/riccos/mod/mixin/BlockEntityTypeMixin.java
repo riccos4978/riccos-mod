@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BlockEntityTypeMixin {
 	@Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
 	private void riccos$librerie(BlockState s, CallbackInfoReturnable<Boolean> cir) {
-		if ((Object) this == BlockEntityType.CHISELED_BOOKSHELF && s.getBlock() instanceof ChiseledBookShelfBlock) cir.setReturnValue(true);
+		if (s.getBlock() instanceof ChiseledBookShelfBlock && "chiseled_bookshelf".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey((BlockEntityType<?>) (Object) this).getPath())) cir.setReturnValue(true);
 	}
 }

@@ -9,8 +9,8 @@
  "steak_sandwich": "steak_with_egg_sandwich",
  "egg_sandwich": "egg_with_bacon_sandwich",
  "tomato_sandwich": "veggie_sandwich",
- "diced_potatoes_with_chicken_cuts": "diced_potatoes_with_beef",
- "diced_potatoes_with_porkchop": "diced_potatoes_with_beef",
+ "diced_potatoes_with_chicken_cuts": "steak_and_potatoes",
+ "diced_potatoes_with_porkchop": "steak_and_potatoes",
  "beef_sandwich": "beef_veggie_sandwich",
  "chicken_sandwich": "chicken_veggie_sandwich",
  "pork_sandwich": "pork_veggie_sandwich",
@@ -26,5 +26,10 @@
  "wooden_knife": "flint_knife",
  "stone_knife": "flint_knife",
  "golden_knife": "iron_knife",
- "diamond_knife": "iron_knife"
+ "diamond_knife": "iron_knife",
+ "cooked_rice_with_porkchop": "cooked_rice_with_beef",
+ "creamy_pasta_with_ham": "creamy_pasta_with_chicken_cuts",
+ "diced_potatoes_with_beef": "steak_and_potatoes",
+ "roasted_mutton_chops": "cooked_mutton_chops",
+ "toast_with_chocolate": "toast"
 }

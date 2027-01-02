@@ -215,16 +215,6 @@
  },
  {
   "ingr": [
-   "#c:drinks/milk",
-   "#c:crops/rice",
-   "minecraft:porkchop"
-  ],
-  "out": "riccos:cooked_rice_with_porkchop",
-  "n": 1,
-  "tempo": 400
- },
- {
-  "ingr": [
    "riccos:diced_potatoes",
    "#c:foods/cooked_egg",
    "#c:crops/tomato",
@@ -236,33 +226,12 @@
  },
  {
   "ingr": [
-   "#c:foods/raw_beef",
-   "riccos:diced_potatoes",
-   "#c:crops/onion"
-  ],
-  "out": "riccos:diced_potatoes_with_beef",
-  "n": 1,
-  "tempo": 400
- },
- {
-  "ingr": [
    "#c:drinks/milk",
    "#c:foods/pasta",
    "#c:foods/raw_chicken",
    "#c:crops/onion"
   ],
   "out": "riccos:creamy_pasta_with_chicken_cuts",
-  "n": 1,
-  "tempo": 400
- },
- {
-  "ingr": [
-   "#c:drinks/milk",
-   "#c:foods/pasta",
-   "riccos:ham",
-   "#c:crops/onion"
-  ],
-  "out": "riccos:creamy_pasta_with_ham",
   "n": 1,
   "tempo": 400
  },

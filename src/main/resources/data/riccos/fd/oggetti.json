@@ -517,17 +517,6 @@
   "resto": "minecraft:bowl"
  },
  {
-  "id": "roasted_mutton_chops",
-  "kind": "item",
-  "food": {
-   "n": 14,
-   "s": 0.75,
-   "always": false,
-   "eff": []
-  },
-  "resto": "minecraft:bowl"
- },
- {
   "id": "rotten_tomato",
   "kind": "item"
  },
@@ -715,42 +704,6 @@
   "resto": "minecraft:bowl"
  },
  {
-  "id": "cooked_rice_with_porkchop",
-  "kind": "item",
-  "food": {
-   "n": 14,
-   "s": 0.6,
-   "always": false,
-   "eff": [
-    [
-     "NOURISHMENT",
-     6000,
-     0,
-     1.0
-    ]
-   ]
-  },
-  "resto": "minecraft:bowl"
- },
- {
-  "id": "creamy_pasta_with_ham",
-  "kind": "item",
-  "food": {
-   "n": 12,
-   "s": 0.6,
-   "always": false,
-   "eff": [
-    [
-     "NOURISHMENT",
-     6000,
-     0,
-     1.0
-    ]
-   ]
-  },
-  "resto": "minecraft:bowl"
- },
- {
   "id": "creamy_pasta_with_chicken_cuts",
   "kind": "item",
   "food": {
@@ -765,17 +718,6 @@
      1.0
     ]
    ]
-  },
-  "resto": "minecraft:bowl"
- },
- {
-  "id": "diced_potatoes_with_beef",
-  "kind": "item",
-  "food": {
-   "n": 10,
-   "s": 0.6,
-   "always": false,
-   "eff": []
   },
   "resto": "minecraft:bowl"
  },
@@ -860,16 +802,6 @@
  },
  {
   "id": "toast_with_egg",
-  "kind": "item",
-  "food": {
-   "n": 5,
-   "s": 0.5,
-   "always": false,
-   "eff": []
-  }
- },
- {
-  "id": "toast_with_chocolate",
   "kind": "item",
   "food": {
    "n": 5,

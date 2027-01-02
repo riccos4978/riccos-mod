@@ -317,15 +317,6 @@
   },
   {
    "type": "bitmap",
-   "file": "riccos:font/ricettario/cooked_rice_with_porkchop.png",
-   "ascent": 8,
-   "height": 32,
-   "chars": [
-    "\ue023"
-   ]
-  },
-  {
-   "type": "bitmap",
    "file": "riccos:font/ricettario/cooked_salmon_slice.png",
    "ascent": 8,
    "height": 32,
@@ -353,15 +344,6 @@
   },
   {
    "type": "bitmap",
-   "file": "riccos:font/ricettario/creamy_pasta_with_ham.png",
-   "ascent": 8,
-   "height": 32,
-   "chars": [
-    "\ue027"
-   ]
-  },
-  {
-   "type": "bitmap",
    "file": "riccos:font/ricettario/daisy_tea.png",
    "ascent": 8,
    "height": 32,
@@ -385,15 +367,6 @@
    "height": 32,
    "chars": [
     "\ue02a"
-   ]
-  },
-  {
-   "type": "bitmap",
-   "file": "riccos:font/ricettario/diced_potatoes_with_beef.png",
-   "ascent": 8,
-   "height": 32,
-   "chars": [
-    "\ue02b"
    ]
   },
   {
@@ -794,15 +767,6 @@
   },
   {
    "type": "bitmap",
-   "file": "riccos:font/ricettario/roasted_mutton_chops.png",
-   "ascent": 8,
-   "height": 32,
-   "chars": [
-    "\ue058"
-   ]
-  },
-  {
-   "type": "bitmap",
    "file": "riccos:font/ricettario/salmon_roll.png",
    "ascent": 8,
    "height": 32,
@@ -961,15 +925,6 @@
    "height": 32,
    "chars": [
     "\ue06a"
-   ]
-  },
-  {
-   "type": "bitmap",
-   "file": "riccos:font/ricettario/toast_with_chocolate.png",
-   "ascent": 8,
-   "height": 32,
-   "chars": [
-    "\ue06b"
    ]
   },
   {

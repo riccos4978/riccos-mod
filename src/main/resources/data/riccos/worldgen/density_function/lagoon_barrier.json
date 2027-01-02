@@ -1,0 +1,61 @@
+{
+ "type": "minecraft:mul",
+ "left": 0.15,
+ "right": {
+  "type": "minecraft:add",
+  "left": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:add",
+    "left": 50.3,
+    "right": {
+     "type": "minecraft:mul",
+     "left": 12.0,
+     "right": "riccos:lagoon_barrier_f"
+    }
+   },
+   "right": {
+    "type": "minecraft:add",
+    "left": {
+     "type": "minecraft:mul",
+     "left": 2.5,
+     "right": {
+      "type": "minecraft:cache",
+      "input": {
+       "type": "minecraft:noise",
+       "noise": "riccos:lake",
+       "xz_scale": 6.0,
+       "y_scale": 0.0
+      }
+     }
+    },
+    "right": {
+     "type": "minecraft:mul",
+     "left": -200000.0,
+     "right": {
+      "type": "minecraft:clamp",
+      "input": {
+       "type": "minecraft:add",
+       "left": 0.05,
+       "right": {
+        "type": "minecraft:mul",
+        "left": -1.0,
+        "right": "riccos:lagoon_barrier_f"
+       }
+      },
+      "min": 0.0,
+      "max": 1.0
+     }
+    }
+   }
+  },
+  "right": {
+   "type": "minecraft:gradient",
+   "axis": "y",
+   "from_coordinate": -64,
+   "from_value": 64.0,
+   "to_coordinate": 320,
+   "to_value": -320.0
+  }
+ }
+}

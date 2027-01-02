@@ -177,6 +177,8 @@ public class TerraBlenderBiomes implements TerraBlenderApi {
 			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(10F, 10F, 10F, 10F, 10F, 10F, 0F),
 				ResourceKey.create(Registries.BIOME, Names.id("lake"))));
 			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(10F, -10F, 10F, 10F, 10F, 10F, 0F), FAGGETA));
+			// la laguna: la mette FiumiMod.avvolgi dietro la barriera dei mari caldi
+			mapper.accept(com.mojang.datafixers.util.Pair.of(net.minecraft.world.level.biome.Climate.parameters(-10F, 10F, 10F, 10F, 10F, 10F, 0F), Laguna.CHIAVE));
 		}
 	}
 }

@@ -45,6 +45,7 @@ public final class FiumiMod {
 	/** il bioma lago, preso all'avvio del server */
 	static volatile Holder<Biome> LAGO;
 	static volatile Holder<Biome> FAGGETA;
+	static volatile Holder<Biome> LAGUNA;
 	static final net.minecraft.resources.ResourceKey<Biome> CHIAVE_LAGO = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Names.id("lake"));
 	static final int[][] INTORNO = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {2, 2}, {2, -2}, {-2, 2}, {-2, -2}};
 
@@ -85,6 +86,9 @@ public final class FiumiMod {
 		{
 			Holder<Biome> h = r.getNoiseBiome(qx, qy, qz);
 			if (qy < 10 || qy > 40) return h;   // solo vicino alla superficie (y 40-163)
+			// laguna: mare caldo basso dietro la barriera
+			Holder<Biome> lag = LAGUNA;
+			if (lag != null && h.is(BiomeTags.IS_OCEAN) && !h.is(BiomeTags.IS_DEEP_OCEAN) && rs instanceof net.minecraft.world.level.levelgen.RandomState st && Laguna.dentro(st, qx, qz)) return lag;
 			if (!h.is(Biomes.RIVER)) {
 				if (sottile(h)) return h;
 				// via le macchie piccole (meno di circa 200-400 blocchi): si decide una volta ogni 8x8 blocchi, all'altezza del mare
@@ -151,7 +155,7 @@ public final class FiumiMod {
 
 	/** biomi che restano sottili per natura: non li tocco e non li uso per riempire */
 	static boolean sottile(Holder<Biome> b) {
-		return b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_BEACH) || b.is(CHIAVE_LAGO)
+		return b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_BEACH) || b.is(CHIAVE_LAGO) || b.is(Laguna.CHIAVE)
 			|| b.is(Biomes.STONY_SHORE) || b.is(Biomes.DRIPSTONE_CAVES) || b.is(Biomes.LUSH_CAVES) || b.is(Biomes.DEEP_DARK)
 			|| b.is(BiomeTags.IS_MOUNTAIN) || caverna(b);
 	}
@@ -188,6 +192,8 @@ public final class FiumiMod {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv ->
 			FAGGETA = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
 				.get(TerraBlenderBiomes.FAGGETA).orElse(null));
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv ->
+			LAGUNA = sv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME).get(Laguna.CHIAVE).orElse(null));
 		Nature2.feature("mod_rivers", FiumiMod::scava);
 		// i fiumi scavati a mano escono a pezzi (laghetti in fila): spenti. I fiumi veri si faranno cambiando la forma del terreno.
 		if (Boolean.getBoolean("riccos.fiumiMod")) net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
@@ -196,7 +202,7 @@ public final class FiumiMod {
 	}
 
 	static boolean vietato(Holder<Biome> bi) {
-		return bi.is(BiomeTags.IS_OCEAN) || bi.is(BiomeTags.IS_RIVER) || bi.is(CHIAVE_LAGO) || bi.is(BiomeTags.IS_BEACH) || bi.is(BiomeTags.IS_MOUNTAIN)
+		return bi.is(BiomeTags.IS_OCEAN) || bi.is(BiomeTags.IS_RIVER) || bi.is(CHIAVE_LAGO) || bi.is(Laguna.CHIAVE) || bi.is(BiomeTags.IS_BEACH) || bi.is(BiomeTags.IS_MOUNTAIN)
 			|| bi.is(Biomes.DESERT) || bi.is(BiomeTags.IS_BADLANDS) || bi.is(Biomes.STONY_SHORE) || bi.is(Biomes.MUSHROOM_FIELDS);
 	}
 

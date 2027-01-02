@@ -143,7 +143,7 @@ public final class Starfish {
 		Nature2.feature("beach_starfish", Starfish::spiaggia);
 		var mari = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.WARM_OCEAN,
 			net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_LUKEWARM_OCEAN,
-			net.minecraft.world.level.biome.Biomes.OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_OCEAN);
+			net.minecraft.world.level.biome.Biomes.OCEAN, net.minecraft.world.level.biome.Biomes.DEEP_OCEAN, Laguna.CHIAVE);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(mari, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("seabed_starfish"));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_BEACH),
 			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("beach_starfish"));

@@ -225,7 +225,7 @@ public final class Molluschi {
 			.or(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.STONY_SHORE));
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(mari, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("mussels"));
 		var ostriche = net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.OCEAN, net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN,
-			net.minecraft.world.level.biome.Biomes.WARM_OCEAN, net.minecraft.world.level.biome.Biomes.COLD_OCEAN);
+			net.minecraft.world.level.biome.Biomes.WARM_OCEAN, net.minecraft.world.level.biome.Biomes.COLD_OCEAN, Laguna.CHIAVE);
 		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(ostriche, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION, Mari.chiave("oysters"));
 		OSTRICA_CRUDA = Flowers.registerItem("raw_oyster", new Item(Flowers.ip("raw_oyster").food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
 	}

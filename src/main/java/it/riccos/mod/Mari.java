@@ -415,7 +415,7 @@ public final class Mari {
 		Nature2.feature("trench_floor", Mari::fondoFosse);
 		BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN), GenerationStep.Decoration.LOCAL_MODIFICATIONS, chiave("trench_floor"));
 		var ghiacciati = BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
-		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
+		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Laguna.CHIAVE);
 		BiomeModifications.addFeature(praterie, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("seagrass_meadows"));
 		BiomeModifications.addFeature(ghiacciati, GenerationStep.Decoration.TOP_LAYER_MODIFICATION, chiave("ice_shelves"));
 		BiomeModifications.addFeature(tutti, GenerationStep.Decoration.RAW_GENERATION, chiave("sea_stacks"));

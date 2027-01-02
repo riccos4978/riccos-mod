@@ -1,35 +1,43 @@
 {
-  "schemaVersion": 1,
-  "id": "riccos",
-  "version": "${version}",
-  "name": "riccos's mod",
-  "description": "Blocchi decorativi di Riccardo: candelabri e altro.",
-  "authors": [
-    "Riccardo"
+ "schemaVersion": 1,
+ "id": "riccos",
+ "version": "${version}",
+ "name": "riccos's mod",
+ "description": "Blocchi decorativi di Riccardo: candelabri e altro.",
+ "authors": [
+  "Riccardo"
+ ],
+ "license": "All-Rights-Reserved",
+ "environment": "*",
+ "mixins": [
+  "riccos.mixins.json"
+ ],
+ "entrypoints": {
+  "main": [
+   "it.riccos.mod.RiccosMod"
   ],
-  "license": "All-Rights-Reserved",
-  "environment": "*",
-  "mixins": [
-    "riccos.mixins.json"
+  "client": [
+   "it.riccos.mod.RiccosModClient"
   ],
-  "entrypoints": {
-    "main": [
-      "it.riccos.mod.RiccosMod"
-    ],
-    "client": [
-      "it.riccos.mod.RiccosModClient"
-    ],
-    "terrablender": [
-      "it.riccos.mod.TerraBlenderBiomes"
-    ]
+  "terrablender": [
+   "it.riccos.mod.TerraBlenderBiomes"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.20.0",
+  "minecraft": "~26.4-",
+  "fabric-api": "*"
+ },
+ "accessWidener": "riccos.accesswidener",
+ "recommends": {
+  "terrablender": "*"
+ },
+ "jars": [
+  {
+   "file": "META-INF/jars/panda-anti-lag-2.6.0_26.4.1.jar"
   },
-  "depends": {
-    "fabricloader": ">=0.20.0",
-    "minecraft": "~26.4-",
-    "fabric-api": "*"
-  },
-  "accessWidener": "riccos.accesswidener",
-  "recommends": {
-    "terrablender": "*"
+  {
+   "file": "META-INF/jars/scribble-2.1.0_mc26.4.jar"
   }
+ ]
 }

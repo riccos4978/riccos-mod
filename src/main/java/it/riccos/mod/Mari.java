@@ -361,6 +361,34 @@ public final class Mari {
 		return true;
 	}
 
+	// ---------------- fondo delle fosse ----------------
+
+	/** in fondo alle fosse (sotto y 0): chiazze di magma e basalto, e colonne di bolle che salgono */
+	static boolean fondoFosse(WorldGenLevel l, RandomSource r, BlockPos o) {
+		long seme = l.getSeed() + 1213;
+		int x0 = (o.getX() >> 4) << 4, z0 = (o.getZ() >> 4) << 4;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		boolean fatto = false;
+		for (int x = x0; x < x0 + 16; x++)
+			for (int z = z0; z < z0 + 16; z++) {
+				int fondo = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+				if (fondo > 0) continue;
+				if (!acqua(l.getBlockState(p.set(x, fondo + 1, z)))) continue;
+				double v = rum(seme, x, z, 10);
+				if (v > 0.62) l.setBlock(p.set(x, fondo, z), (v > 0.75 ? Blocks.MAGMA_BLOCK : Blocks.BASALT).defaultBlockState(), 2);
+				else if (v < 0.25) l.setBlock(p.set(x, fondo, z), Blocks.DEEPSLATE.defaultBlockState(), 2);
+				if (v > 0.75 && Fiumi.val(seme + 1, x, z) < 0.12) {
+					// colonna di bolle fino alla superficie (il magma la tira su)
+					for (int y = fondo + 1; y < l.getSeaLevel(); y++) {
+						if (!acqua(l.getBlockState(p.set(x, y, z))) || !l.getFluidState(p).isSource()) break;
+						l.setBlock(p, Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(BlockStateProperties.DRAG, false), 2);
+					}
+				}
+				fatto = true;
+			}
+		return fatto;
+	}
+
 	public static void register() {
 		Nature2.feature("coral_reefs", Mari::barriera);
 		Nature2.feature("seabed_patches", Mari::fondali);
@@ -384,6 +412,8 @@ public final class Mari {
 		Nature2.feature("seagrass_meadows", Mari::praterie);
 		Nature2.feature("ice_shelves", Mari::ghiacci);
 		Nature2.feature("sea_stacks", Mari::faraglioni);
+		Nature2.feature("trench_floor", Mari::fondoFosse);
+		BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN), GenerationStep.Decoration.LOCAL_MODIFICATIONS, chiave("trench_floor"));
 		var ghiacciati = BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
 		var praterie = BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
 		BiomeModifications.addFeature(praterie, GenerationStep.Decoration.VEGETAL_DECORATION, chiave("seagrass_meadows"));

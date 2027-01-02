@@ -77,6 +77,10 @@ public final class Laguna {
 
 	public static void register() {
 		Nature2.feature("lagoon_life", Laguna::vita);
+		// palme sugli isolotti (solo dove c'è sabbia asciutta)
+		net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(CHIAVE),
+			net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+			ResourceKey.create(Registries.PLACED_FEATURE, Names.id("lagoon_palms")));
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv -> {
 			MASCHERA = df(sv, "lagoon_mask");
 			BARRIERA = df(sv, "lagoon_barrier_f");

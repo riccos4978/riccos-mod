@@ -3606,5 +3606,12 @@
  "block.riccos.palm_chiseled_bookshelf": "Libreria cesellata di palma",
  "block.riccos.spirit_chiseled_bookshelf": "Libreria cesellata delle anime",
  "block.riccos.void_chiseled_bookshelf": "Libreria cesellata dell'End",
- "block.riccos.willow_chiseled_bookshelf": "Libreria cesellata di salice"
+ "block.riccos.willow_chiseled_bookshelf": "Libreria cesellata di salice",
+ "block.riccos.chiseled_end_stone_bricks": "Mattoni di pietra dell'End cesellati",
+ "block.riccos.chiseled_polished_andesite": "Andesite levigata cesellata",
+ "block.riccos.chiseled_polished_diorite": "Diorite levigata cesellata",
+ "block.riccos.chiseled_polished_granite": "Granito levigato cesellato",
+ "block.riccos.chiseled_prismarine_bricks": "Mattoni di prismarino cesellati",
+ "block.riccos.chiseled_purpur_block": "Blocco di purpur cesellato",
+ "block.riccos.chiseled_red_nether_bricks": "Mattoni rossi del Nether cesellati"
 }

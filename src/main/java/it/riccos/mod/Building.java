@@ -179,7 +179,7 @@ public final class Building {
 	static String set(String m, String grezzo) {
 		return String.join("|", grezzo, m + "_stairs", m + "_slab", m + "_wall",
 			"polished_" + m, "polished_" + m + "_stairs", "polished_" + m + "_slab", "polished_" + m + "_wall",
-			m + "_bricks", m + "_brick_stairs", m + "_brick_slab", m + "_brick_wall", "cracked_" + m + "_bricks", "chiseled_" + m + "(_bricks)?",
+			m + "_bricks", m + "_brick_stairs", m + "_brick_slab", m + "_brick_wall", "cracked_" + m + "_bricks", "chiseled_" + m + "(_bricks)?", "chiseled_polished_" + m,
 			"smooth_" + m, "smooth_" + m + "_stairs", "smooth_" + m + "_slab", "smooth_" + m + "_wall", "cut_" + m + "_stairs", "cut_" + m + "_slab", "cut_" + m + "_wall",
 			m + "_pillar");
 	}
@@ -195,10 +195,10 @@ public final class Building {
 		set("amethyst", "amethyst"),
 		set("amber", "amber_block") + "|amber_glass|amber_glass_pane",
 		set("sandstone", "sandstone"), set("red_sandstone", "red_sandstone"),
-		set("netherrack", "netherrack"), set("basalt", "basalt"), set("blackstone", "blackstone"), set("cinnabar", "cinnabar"), set("sulfur", "sulfur"),
-		set("end_stone", "end_stone") + "|purpur_wall",
+		set("netherrack", "netherrack") + "|chiseled_red_nether_bricks", set("basalt", "basalt"), set("blackstone", "blackstone"), set("cinnabar", "cinnabar"), set("sulfur", "sulfur"),
+		set("end_stone", "end_stone") + "|purpur_wall|chiseled_purpur_block",
 		set("quartz", "quartz") + "|quartz_brick_(stairs|slab|wall)",
-		"prismarine_pillar|prismarine_brick_wall|" + set("dark_prismarine", "dark_prismarine"),
+		"prismarine_pillar|prismarine_brick_wall|chiseled_prismarine_bricks|" + set("dark_prismarine", "dark_prismarine"),
 		set("mud", "mud") + "|packed_mud_(stairs|slab|wall)|polished_packed_mud.*|chiseled_mud_bricks",
 		"ferruginous_mud|packed_ferruginous_mud|" + set("ferruginous_mud", "ferruginous_mud"),
 		set("clay", "clay"),

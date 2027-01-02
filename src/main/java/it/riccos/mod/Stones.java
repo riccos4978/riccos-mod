@@ -80,6 +80,14 @@ public final class Stones {
 		set("polished_dripstone", "polished_dripstone", Blocks.DRIPSTONE_BLOCK);
 		set("polished_packed_mud", "polished_packed_mud", Blocks.PACKED_MUD);
 		Mud.registerBlock("chiseled_mud_bricks", Block::new, Blocks.MUD_BRICKS);
+		// pietre cesellate con le facce dei mob (come i cesellati vanilla: 2 lastre una sopra l'altra)
+		Mud.registerBlock("chiseled_end_stone_bricks", Block::new, Blocks.END_STONE_BRICKS);
+		Mud.registerBlock("chiseled_polished_andesite", Block::new, Blocks.POLISHED_ANDESITE);
+		Mud.registerBlock("chiseled_polished_diorite", Block::new, Blocks.POLISHED_DIORITE);
+		Mud.registerBlock("chiseled_polished_granite", Block::new, Blocks.POLISHED_GRANITE);
+		Mud.registerBlock("chiseled_prismarine_bricks", Block::new, Blocks.PRISMARINE_BRICKS);
+		Mud.registerBlock("chiseled_purpur_block", Block::new, Blocks.PURPUR_BLOCK);
+		Mud.registerBlock("chiseled_red_nether_bricks", Block::new, Blocks.RED_NETHER_BRICKS);
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
 		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", Colori.blocco(c, "_terracotta"));
 		for (String w : LEGNI) Mud.registerBlock("carved_" + w, Block::new, v(w + "_planks"));

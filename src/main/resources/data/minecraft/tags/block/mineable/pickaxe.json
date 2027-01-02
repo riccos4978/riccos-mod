@@ -1017,6 +1017,13 @@
   "riccos:forest_chiseled_mud_bricks",
   "riccos:cream_chiseled_mud_bricks",
   "riccos:teal_chiseled_mud_bricks",
-  "riccos:mauve_chiseled_mud_bricks"
+  "riccos:mauve_chiseled_mud_bricks",
+  "riccos:chiseled_end_stone_bricks",
+  "riccos:chiseled_polished_andesite",
+  "riccos:chiseled_polished_diorite",
+  "riccos:chiseled_polished_granite",
+  "riccos:chiseled_prismarine_bricks",
+  "riccos:chiseled_purpur_block",
+  "riccos:chiseled_red_nether_bricks"
  ]
 }

@@ -7,7 +7,7 @@
    "type": "minecraft:add",
    "left": {
     "type": "minecraft:add",
-    "left": 49.5,
+    "left": 50.3,
     "right": {
      "type": "minecraft:mul",
      "left": 12.0,

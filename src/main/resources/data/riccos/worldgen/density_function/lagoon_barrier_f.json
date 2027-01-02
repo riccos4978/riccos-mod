@@ -9,13 +9,13 @@
     "left": 1.0,
     "right": {
      "type": "minecraft:mul",
-     "left": -7.0,
+     "left": -5.0,
      "right": {
       "type": "minecraft:abs",
       "input": {
        "type": "minecraft:add",
        "left": "riccos:lagoon_mask",
-       "right": -0.3
+       "right": -0.12
       }
      }
     }

@@ -33,7 +33,7 @@ public final class Laguna {
 		var b = BARRIERA;
 		if (m == null || b == null) return false;
 		int x = qx * 4 + 2, z = qz * 4 + 2;
-		return rs.sampleBlockValueUncached(m, x, 0, z) >= 0.1 || rs.sampleBlockValueUncached(b, x, 0, z) >= 0.3;
+		return rs.sampleBlockValueUncached(m, x, 0, z) >= 0.16 || rs.sampleBlockValueUncached(b, x, 0, z) >= 0.5;
 	}
 
 	static final Block[] PIANTE = {Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.FIRE_CORAL, Blocks.HORN_CORAL};

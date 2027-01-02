@@ -1,55 +1,59 @@
 {
  "type": "minecraft:max",
  "left": {
-  "type": "minecraft:min",
+  "type": "minecraft:max",
   "left": {
-   "type": "minecraft:lerp",
-   "alpha": "riccos:lagoon_mask",
-   "first": {
-    "type": "minecraft:min",
-    "left": {
+   "type": "minecraft:min",
+   "left": {
+    "type": "minecraft:lerp",
+    "alpha": "riccos:lagoon_mask",
+    "first": {
      "type": "minecraft:min",
-     "left": "minecraft:overworld/final_density",
-     "right": "riccos:channel"
-    },
-    "right": "riccos:lake_carve"
-   },
-   "second": {
-    "type": "minecraft:mul",
-    "left": 0.15,
-    "right": {
-     "type": "minecraft:add",
      "left": {
+      "type": "minecraft:min",
+      "left": "minecraft:overworld/final_density",
+      "right": "riccos:channel"
+     },
+     "right": "riccos:lake_carve"
+    },
+    "second": {
+     "type": "minecraft:mul",
+     "left": 0.15,
+     "right": {
       "type": "minecraft:add",
-      "left": 56.0,
-      "right": {
-       "type": "minecraft:mul",
-       "left": 1.5,
+      "left": {
+       "type": "minecraft:add",
+       "left": 57.5,
        "right": {
-        "type": "minecraft:cache",
-        "input": {
-         "type": "minecraft:noise",
-         "noise": "riccos:lake",
-         "shift_x": "minecraft:shift_x",
-         "shift_z": "minecraft:shift_z",
-         "xz_scale": 4.0,
-         "y_scale": 0.0
+        "type": "minecraft:mul",
+        "left": 1.5,
+        "right": {
+         "type": "minecraft:cache",
+         "input": {
+          "type": "minecraft:noise",
+          "noise": "riccos:lake",
+          "shift_x": "minecraft:shift_x",
+          "shift_z": "minecraft:shift_z",
+          "xz_scale": 4.0,
+          "y_scale": 0.0
+         }
         }
        }
+      },
+      "right": {
+       "type": "minecraft:gradient",
+       "axis": "y",
+       "from_coordinate": -64,
+       "from_value": 64.0,
+       "to_coordinate": 320,
+       "to_value": -320.0
       }
-     },
-     "right": {
-      "type": "minecraft:gradient",
-      "axis": "y",
-      "from_coordinate": -64,
-      "from_value": 64.0,
-      "to_coordinate": 320,
-      "to_value": -320.0
      }
     }
-   }
+   },
+   "right": "riccos:trench_carve"
   },
-  "right": "riccos:trench_carve"
+  "right": "riccos:lake_floor"
  },
- "right": "riccos:lake_floor"
+ "right": "riccos:lagoon_barrier"
 }

@@ -270,7 +270,7 @@ public final class Nature2 {
 		addTo("terra_ferruginosa", GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 			BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA));
 		addTo("tronchi_cavi", GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BiomeSelectors.foundInOverworld());
-		addTo("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH));
+		addTo("palm_beach", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.BEACH, Laguna.CHIAVE));
 		addTo("palme_acqua", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.DESERT));
 		addTo("oasi", GenerationStep.Decoration.LAKES, BiomeSelectors.includeByKey(Biomes.DESERT));
 		addTo("baobab_savanna", GenerationStep.Decoration.VEGETAL_DECORATION, BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA));

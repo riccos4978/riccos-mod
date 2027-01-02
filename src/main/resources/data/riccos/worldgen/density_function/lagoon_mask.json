@@ -11,13 +11,13 @@
      "left": 1.0,
      "right": {
       "type": "minecraft:mul",
-      "left": -12.5,
+      "left": -22.0,
       "right": {
        "type": "minecraft:abs",
        "input": {
         "type": "minecraft:add",
         "left": "minecraft:overworld/continents",
-        "right": 0.24
+        "right": 0.22
        }
       }
      }
@@ -54,7 +54,7 @@
       "xz_scale": 1.0,
       "y_scale": 0.0
      },
-     "right": -0.05
+     "right": -0.2
     },
     "right": 4.0
    },

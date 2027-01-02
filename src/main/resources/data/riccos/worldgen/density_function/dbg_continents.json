@@ -1,0 +1,1 @@
+{"type": "minecraft:add", "left": 0.5, "right": {"type": "minecraft:mul", "left": 0.5, "right": "minecraft:overworld/continents"}}

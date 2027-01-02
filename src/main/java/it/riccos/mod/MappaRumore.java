@@ -103,10 +103,10 @@ public final class MappaRumore {
 			java.util.List<String> nomi = new java.util.ArrayList<>();
 			int[][] griglia = new int[n][n];
 			int[][] altezze = new int[n][n];
-			int[][][] masc = new int[3][n][n];
-			net.minecraft.world.level.levelgen.densityfunction.DensityFunction[] mf = new net.minecraft.world.level.levelgen.densityfunction.DensityFunction[3];
-			String[] mn = {"lake_mask", "lagoon_mask", "trench_mask"};
-			for (int q = 0; q < 3; q++) {
+			int[][][] masc = new int[4][n][n];
+			net.minecraft.world.level.levelgen.densityfunction.DensityFunction[] mf = new net.minecraft.world.level.levelgen.densityfunction.DensityFunction[4];
+			String[] mn = {"lake_mask", "lagoon_mask", "trench_mask", "dbg_continents"};
+			for (int q = 0; q < 4; q++) {
 				final String nm = mn[q];
 				mf[q] = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION)
 					.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DENSITY_FUNCTION, Names.id(nm))).map(h -> (net.minecraft.world.level.levelgen.densityfunction.DensityFunction) h.value()).orElse(null);
@@ -119,7 +119,7 @@ public final class MappaRumore {
 					int h = sup != null && !ESATTO ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
 					alt.setRGB(i, j, coloreAltezza(h, mare));
 					altezze[j][i] = h;
-					for (int q = 0; q < 3; q++) if (mf[q] != null) masc[q][j][i] = (int) Math.round(100 * rs.sampleBlockValueUncached(mf[q], x, 0, z));
+					for (int q = 0; q < 4; q++) if (mf[q] != null) masc[q][j][i] = (int) Math.round(100 * rs.sampleBlockValueUncached(mf[q], x, 0, z));
 					if (off != null && h > -64 && h < 330) {
 						somma[h + 64] += rs.sampleBlockValueUncached(off, x, 0, z);
 						quanti[h + 64]++;
@@ -151,7 +151,7 @@ public final class MappaRumore {
 				sa.append('\n');
 			}
 			java.nio.file.Files.writeString(new File(dir, "altezze.txt").toPath(), sa.toString());
-			for (int q = 0; q < 3; q++) {
+			for (int q = 0; q < 4; q++) {
 				StringBuilder sm = new StringBuilder();
 				for (int[] riga : masc[q]) {
 					for (int k = 0; k < n; k++) sm.append(k == 0 ? "" : " ").append(riga[k]);

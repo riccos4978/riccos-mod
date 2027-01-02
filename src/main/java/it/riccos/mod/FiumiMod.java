@@ -106,13 +106,14 @@ public final class FiumiMod {
 				if (h == c[0]) esito = c[1] != null ? (Holder<Biome>) c[1] : h;
 				else {
 					// qui il bioma è diverso da quello all'altezza del mare (puntini sparsi): lo controllo a parte
-					long k2 = k * 31 + System.identityHashCode(h);
+					// una volta ogni 16x16 blocchi per bioma (costa: 24 punti attorno)
+					long k2 = ((long) (qx >> 2) << 40) ^ ((long) (qz >> 2) << 16) ^ (System.identityHashCode(h) * 0x9E3779B97F4A7C15L) ^ 0x5bd1e995L;
 					Object[] d;
 					synchronized (colonne) {
 						d = colonne.get(k2);
 					}
 					if (d == null) {
-						Holder<Biome> sos = sostituto(h, fuori, (qx & ~1) + 1, qy, (qz & ~1) + 1);
+						Holder<Biome> sos = sostituto(h, fuori, (qx & ~3) + 2, qy, (qz & ~3) + 2);
 						d = new Object[] {sos};
 						synchronized (colonne) {
 							colonne.put(k2, d);

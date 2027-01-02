@@ -13,12 +13,15 @@
       "type": "minecraft:mul",
       "left": 14.0,
       "right": {
-       "type": "minecraft:noise",
-       "noise": "riccos:trench",
-       "shift_x": "minecraft:shift_x",
-       "shift_z": "minecraft:shift_z",
-       "xz_scale": 0.5,
-       "y_scale": 0.0
+       "type": "minecraft:cache",
+       "input": {
+        "type": "minecraft:noise",
+        "noise": "riccos:trench",
+        "shift_x": "minecraft:shift_x",
+        "shift_z": "minecraft:shift_z",
+        "xz_scale": 0.5,
+        "y_scale": 0.0
+       }
       }
      }
     },

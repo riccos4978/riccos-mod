@@ -16,8 +16,8 @@
        "type": "minecraft:abs",
        "input": {
         "type": "minecraft:add",
-        "left": "minecraft:overworld/continents",
-        "right": 0.17
+        "left": "minecraft:overworld/offset",
+        "right": 0.56
        }
       }
      }

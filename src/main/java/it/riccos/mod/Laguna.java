@@ -59,9 +59,9 @@ public final class Laguna {
 				fatto = true;
 				if (fondo >= mare - 2) continue;   // sulla barriera e sugli isolotti niente coralli
 				if (!l.getBlockState(p.set(x, fondo + 1, z)).is(Blocks.WATER) || !l.getBlockState(p.set(x, fondo + 2, z)).is(Blocks.WATER)) continue;
-				// macchie di coralli (circa 20-30 blocchi), dentro una pianta ogni 3-4 blocchi
+				// macchie di coralli sparse, dentro una pianta ogni 4-8 blocchi
 				double v = Fiumi.tratto(seme, x, z, 7);
-				if (v < 0.66 || r.nextInt(v > 0.8 ? 3 : 5) != 0) continue;
+				if (v < 0.76 || r.nextInt(v > 0.86 ? 4 : 8) != 0) continue;
 				int tipo = (int) (Fiumi.val(seme + 1, x >> 3, z >> 3) * 5) % 5;   // ogni macchia ha 1-2 colori
 				if (r.nextInt(4) == 0) tipo = r.nextInt(5);
 				Block c = (r.nextInt(3) == 0 ? PIANTE : VENTAGLI)[tipo];

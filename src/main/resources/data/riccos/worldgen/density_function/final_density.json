@@ -1,9 +1,33 @@
 {
  "type": "minecraft:min",
  "left": {
-  "type": "minecraft:min",
-  "left": "minecraft:overworld/final_density",
-  "right": "riccos:channel"
+  "type": "minecraft:lerp",
+  "alpha": "riccos:lagoon_mask",
+  "first": {
+   "type": "minecraft:min",
+   "left": {
+    "type": "minecraft:min",
+    "left": "minecraft:overworld/final_density",
+    "right": "riccos:channel"
+   },
+   "right": "riccos:lake_carve"
+  },
+  "second": {
+   "type": "minecraft:mul",
+   "left": 0.15,
+   "right": {
+    "type": "minecraft:add",
+    "left": 58.0,
+    "right": {
+     "type": "minecraft:gradient",
+     "axis": "y",
+     "from_coordinate": -64,
+     "from_value": 64.0,
+     "to_coordinate": 320,
+     "to_value": -320.0
+    }
+   }
+  }
  },
- "right": "riccos:lake_carve"
+ "right": "riccos:trench_carve"
 }

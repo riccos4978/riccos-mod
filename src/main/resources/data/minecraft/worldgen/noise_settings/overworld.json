@@ -36,32 +36,44 @@
     "left": {
      "type": "minecraft:max",
      "left": {
-      "type": "minecraft:mul",
-      "left": 20.0,
-      "right": {
-       "type": "minecraft:add",
-       "left": 0.25,
+      "type": "minecraft:max",
+      "left": {
+       "type": "minecraft:mul",
+       "left": 20.0,
        "right": {
-        "type": "minecraft:mul",
-        "left": -1.0,
+        "type": "minecraft:add",
+        "left": 0.25,
         "right": {
-         "type": "minecraft:abs",
-         "input": "riccos:river_w"
+         "type": "minecraft:mul",
+         "left": -1.0,
+         "right": {
+          "type": "minecraft:abs",
+          "input": "riccos:river_w"
+         }
+        }
+       }
+      },
+      "right": {
+       "type": "minecraft:mul",
+       "left": 20.0,
+       "right": {
+        "type": "minecraft:add",
+        "left": -0.45,
+        "right": {
+         "type": "minecraft:mul",
+         "left": -1.0,
+         "right": "riccos:offset_vanilla"
         }
        }
       }
      },
      "right": {
       "type": "minecraft:mul",
-      "left": 20.0,
+      "left": 40.0,
       "right": {
        "type": "minecraft:add",
-       "left": -0.45,
-       "right": {
-        "type": "minecraft:mul",
-        "left": -1.0,
-        "right": "riccos:offset_vanilla"
-       }
+       "left": "riccos:lake_mask",
+       "right": -0.01
       }
      }
     },
@@ -70,7 +82,7 @@
      "left": 40.0,
      "right": {
       "type": "minecraft:add",
-      "left": "riccos:lake_mask",
+      "left": "riccos:trench_mask",
       "right": -0.01
      }
     }

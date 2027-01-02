@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /**
  * Lagune dei mari caldi: acqua bassa e calma dietro una barriera di sabbia con isolotti e passaggi
@@ -22,24 +21,19 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  */
 public final class Laguna {
 	public static final ResourceKey<Biome> CHIAVE = ResourceKey.create(Registries.BIOME, Names.id("lagoon"));
-	static final ResourceKey<NormalNoise.NoiseParameters> RUMORE = ResourceKey.create(Registries.NOISE, Names.id("lagoon"));
-	private static final ThreadLocal<Object[]> NOISE = new ThreadLocal<>();
+	/** lagoon_mask e lagoon_barrier_f, presi all'avvio del server */
+	static volatile net.minecraft.world.level.levelgen.densityfunction.DensityFunction MASCHERA, BARRIERA;
 
 	private Laguna() {
 	}
 
-	/** stessi conti di lagoon_mask: fascia di costa (continenti tra -0.265 e -0.185), mare caldo, dove il rumore della laguna è alto */
+	/** la laguna è dove lagoon_mask è alta (acqua bassa) o sulla barriera (così gli isolotti hanno le palme) */
 	static boolean dentro(RandomState rs, int qx, int qz) {
-		var p = rs.sampler().sample(qx, 16, qz);
-		double c = p.continentalness() / 10000.0, t = p.temperature() / 10000.0;
-		if (c <= -0.265 || c >= -0.185 || (t - 0.35) * 8 < 0.5) return false;
-		Object[] g = NOISE.get();
-		if (g == null || g[0] != rs) {
-			g = new Object[] {rs, rs.getOrCreateNoise(RUMORE)};
-			NOISE.set(g);
-		}
-		double n = ((NormalNoise) g[1]).getValue(qx * 4, 0, qz * 4);
-		return (n - 0.2) * 4 > 0.5;
+		var m = MASCHERA;
+		var b = BARRIERA;
+		if (m == null || b == null) return false;
+		int x = qx * 4 + 2, z = qz * 4 + 2;
+		return rs.sampleBlockValueUncached(m, x, 0, z) >= 0.25 || rs.sampleBlockValueUncached(b, x, 0, z) >= 0.3;
 	}
 
 	static final Block[] PIANTE = {Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.FIRE_CORAL, Blocks.HORN_CORAL};
@@ -76,7 +70,16 @@ public final class Laguna {
 		return fatto;
 	}
 
+	static net.minecraft.world.level.levelgen.densityfunction.DensityFunction df(net.minecraft.server.MinecraftServer sv, String n) {
+		return sv.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION)
+			.get(ResourceKey.create(Registries.DENSITY_FUNCTION, Names.id(n))).map(h -> (net.minecraft.world.level.levelgen.densityfunction.DensityFunction) h.value()).orElse(null);
+	}
+
 	public static void register() {
 		Nature2.feature("lagoon_life", Laguna::vita);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(sv -> {
+			MASCHERA = df(sv, "lagoon_mask");
+			BARRIERA = df(sv, "lagoon_barrier_f");
+		});
 	}
 }

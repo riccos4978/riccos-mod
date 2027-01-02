@@ -3627,5 +3627,9 @@
  "block.riccos.chiseled_lapis": "Lapislazzuli cesellato",
  "block.riccos.chiseled_bricks": "Mattoni cesellati",
  "block.riccos.chiseled_amethyst": "Ametista cesellata",
- "block.riccos.chiseled_ferruginous_mud_bricks": "Mattoni di terra ferruginosa cesellati"
+ "block.riccos.chiseled_ferruginous_mud_bricks": "Mattoni di terra ferruginosa cesellati",
+ "item.riccos.cooked_oyster": "Ostrica cotta",
+ "item.riccos.mussels_in_tomato_sauce": "Cozze al pomodoro",
+ "item.riccos.mussel_spaghetti": "Spaghetti alle cozze",
+ "item.riccos.seafood_risotto": "Risotto alla pescatora"
 }

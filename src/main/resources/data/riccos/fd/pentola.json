@@ -308,5 +308,37 @@
   "out": "riccos:sea_urchin_pasta",
   "n": 1,
   "tempo": 200
+ },
+ {
+  "ingr": [
+   "riccos:mussels",
+   "riccos:mussels",
+   "riccos:tomato_sauce",
+   "#c:crops/onion"
+  ],
+  "out": "riccos:mussels_in_tomato_sauce",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:foods/pasta",
+   "riccos:mussels",
+   "#c:crops/tomato"
+  ],
+  "out": "riccos:mussel_spaghetti",
+  "n": 1,
+  "tempo": 200
+ },
+ {
+  "ingr": [
+   "#c:crops/rice",
+   "riccos:mussels",
+   "riccos:raw_oyster",
+   "#c:foods/safe_raw_fish"
+  ],
+  "out": "riccos:seafood_risotto",
+  "n": 1,
+  "tempo": 200
  }
 ]

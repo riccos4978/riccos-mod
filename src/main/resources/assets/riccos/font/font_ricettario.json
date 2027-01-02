@@ -1025,6 +1025,42 @@
    "chars": [
     "\ue071"
    ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/cookbook/cooked_oyster.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue072"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/cookbook/mussels_in_tomato_sauce.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue073"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/cookbook/mussel_spaghetti.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue074"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "riccos:font/cookbook/seafood_risotto.png",
+   "ascent": 8,
+   "height": 32,
+   "chars": [
+    "\ue075"
+   ]
   }
  ]
 }

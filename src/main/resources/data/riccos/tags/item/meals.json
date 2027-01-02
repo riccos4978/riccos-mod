@@ -116,6 +116,18 @@
   {
    "id": "riccos:gleaming_salad",
    "required": false
+  },
+  {
+   "id": "riccos:mussels_in_tomato_sauce",
+   "required": false
+  },
+  {
+   "id": "riccos:mussel_spaghetti",
+   "required": false
+  },
+  {
+   "id": "riccos:seafood_risotto",
+   "required": false
   }
  ]
 }

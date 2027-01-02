@@ -1,0 +1,15 @@
+minecraft:desert 112045
+minecraft:warm_ocean 48758
+minecraft:savanna 48566
+minecraft:windswept_savanna 18317
+minecraft:plains 3853
+riccos:greenbark_scrub 3715
+minecraft:badlands 3583
+minecraft:sparse_jungle 3502
+minecraft:river 3224
+riccos:lake 1566
+minecraft:jungle 1175
+minecraft:bamboo_jungle 795
+minecraft:forest 575
+minecraft:beach 286
+minecraft:mangrove_swamp 40

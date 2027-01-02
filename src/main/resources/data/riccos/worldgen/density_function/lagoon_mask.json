@@ -17,7 +17,7 @@
        "input": {
         "type": "minecraft:add",
         "left": "minecraft:overworld/continents",
-        "right": 0.22
+        "right": 0.17
        }
       }
      }

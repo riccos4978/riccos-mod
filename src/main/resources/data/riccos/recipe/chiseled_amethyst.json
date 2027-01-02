@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "riccos:polished_amethyst_slab"
+ },
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "riccos:chiseled_amethyst"
+ }
+}

@@ -88,6 +88,21 @@ public final class Stones {
 		Mud.registerBlock("chiseled_prismarine_bricks", Block::new, Blocks.PRISMARINE_BRICKS);
 		Mud.registerBlock("chiseled_purpur_block", Block::new, Blocks.PURPUR_BLOCK);
 		Mud.registerBlock("chiseled_red_nether_bricks", Block::new, Blocks.RED_NETHER_BRICKS);
+		// seconda serie di cesellate (il prismarino scuro è di Rogue Hallow's Stone Redone, CC BY 3.0)
+		Mud.registerBlock("chiseled_polished_basalt", Block::new, Blocks.POLISHED_BASALT);
+		Mud.registerBlock("chiseled_dripstone", Block::new, Blocks.DRIPSTONE_BLOCK);
+		Mud.registerBlock("chiseled_smooth_stone", Block::new, Blocks.SMOOTH_STONE);
+		Mud.registerBlock("chiseled_amber", Block::new, Blocks.RESIN_BRICKS);
+		Mud.registerBlock("chiseled_olivine", Block::new, Blocks.GRANITE);
+		Mud.registerBlock("chiseled_jade", Block::new, Blocks.CALCITE);
+		Mud.registerBlock("chiseled_salt", Block::new, Blocks.CALCITE);
+		Mud.registerBlock("chiseled_dark_prismarine", Block::new, Blocks.DARK_PRISMARINE);
+		Mud.registerBlock("chiseled_calcite", Block::new, Blocks.CALCITE);
+		Mud.registerBlock("chiseled_porphyry", Block::new, Blocks.GRANITE);
+		Mud.registerBlock("chiseled_lapis", Block::new, Blocks.LAPIS_BLOCK);
+		Mud.registerBlock("chiseled_bricks", Block::new, Blocks.BRICKS);
+		Mud.registerBlock("chiseled_amethyst", Block::new, Blocks.AMETHYST_BLOCK);
+		Mud.registerBlock("chiseled_ferruginous_mud_bricks", Block::new, Blocks.MUD_BRICKS);
 		set("terracotta_shingle", "terracotta_shingles", Blocks.TERRACOTTA);
 		for (String c : COLORI) set(c + "_terracotta_shingle", c + "_terracotta_shingles", Colori.blocco(c, "_terracotta"));
 		for (String w : LEGNI) Mud.registerBlock("carved_" + w, Block::new, v(w + "_planks"));

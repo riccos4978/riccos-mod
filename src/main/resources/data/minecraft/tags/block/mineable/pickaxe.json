@@ -1024,6 +1024,20 @@
   "riccos:chiseled_polished_granite",
   "riccos:chiseled_prismarine_bricks",
   "riccos:chiseled_purpur_block",
-  "riccos:chiseled_red_nether_bricks"
+  "riccos:chiseled_red_nether_bricks",
+  "riccos:chiseled_polished_basalt",
+  "riccos:chiseled_dripstone",
+  "riccos:chiseled_smooth_stone",
+  "riccos:chiseled_amber",
+  "riccos:chiseled_olivine",
+  "riccos:chiseled_jade",
+  "riccos:chiseled_salt",
+  "riccos:chiseled_dark_prismarine",
+  "riccos:chiseled_calcite",
+  "riccos:chiseled_porphyry",
+  "riccos:chiseled_lapis",
+  "riccos:chiseled_bricks",
+  "riccos:chiseled_amethyst",
+  "riccos:chiseled_ferruginous_mud_bricks"
  ]
 }

@@ -189,8 +189,8 @@ public final class Building {
 	 * le gemme, il deserto, il Nether, il mare, il fango), e dentro ogni gruppo blocco, scale, lastra, muretto.
 	 */
 	static final String[] GRUPPI_COSTRUZIONE = {
-		set("stone", "stone"), set("granite", "granite"), set("diorite", "diorite"), set("andesite", "andesite"),
-		set("deepslate", "deepslate"), set("tuff", "tuff"), set("dripstone", "dripstone"),
+		set("stone", "stone") + "|chiseled_smooth_stone", set("granite", "granite"), set("diorite", "diorite"), set("andesite", "andesite"),
+		set("deepslate", "deepslate"), set("tuff", "tuff"), set("dripstone", "dripstone") + "|chiseled_calcite",
 		set("jade", "jade"), set("lapis", "lapis"), set("salt", "salt_block"), set("porphyry", "porphyry"), set("olivine", "olivine"),
 		set("amethyst", "amethyst"),
 		set("amber", "amber_block") + "|amber_glass|amber_glass_pane",
@@ -201,7 +201,7 @@ public final class Building {
 		"prismarine_pillar|prismarine_brick_wall|chiseled_prismarine_bricks|" + set("dark_prismarine", "dark_prismarine"),
 		set("mud", "mud") + "|packed_mud_(stairs|slab|wall)|polished_packed_mud.*|chiseled_mud_bricks",
 		"ferruginous_mud|packed_ferruginous_mud|" + set("ferruginous_mud", "ferruginous_mud"),
-		set("clay", "clay"),
+		set("clay", "clay") + "|chiseled_bricks",
 		".*cut_copper_wall",
 		"gridded_glass|gridded_glass_pane|tinted_glass_pane|tinted_gridded_glass|tinted_gridded_glass_pane",
 		"thatch|thatch_stairs|thatch_slab|thatch_wall|straw_bale|sabuulum_slate",

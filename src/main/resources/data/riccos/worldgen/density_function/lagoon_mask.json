@@ -11,13 +11,13 @@
      "left": 1.0,
      "right": {
       "type": "minecraft:mul",
-      "left": -22.0,
+      "left": -30.0,
       "right": {
        "type": "minecraft:abs",
        "input": {
         "type": "minecraft:add",
         "left": "minecraft:overworld/offset",
-        "right": 0.56
+        "right": 0.52
        }
       }
      }

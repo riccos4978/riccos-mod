@@ -102,6 +102,15 @@ public final class MappaRumore {
 			Map<String, Integer> conta = new HashMap<>();
 			java.util.List<String> nomi = new java.util.ArrayList<>();
 			int[][] griglia = new int[n][n];
+			int[][] altezze = new int[n][n];
+			int[][][] masc = new int[3][n][n];
+			net.minecraft.world.level.levelgen.densityfunction.DensityFunction[] mf = new net.minecraft.world.level.levelgen.densityfunction.DensityFunction[3];
+			String[] mn = {"lake_mask", "lagoon_mask", "trench_mask"};
+			for (int q = 0; q < 3; q++) {
+				final String nm = mn[q];
+				mf[q] = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION)
+					.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DENSITY_FUNCTION, Names.id(nm))).map(h -> (net.minecraft.world.level.levelgen.densityfunction.DensityFunction) h.value()).orElse(null);
+			}
 			for (int i = 0; i < n; i++)
 				for (int j = 0; j < n; j++) {
 					if (j == 0 && i % 64 == 0) ColoriEstesi.LOG.info("[riccos] mappa: riga {} di {}", i, n);
@@ -109,6 +118,8 @@ public final class MappaRumore {
 					// altezza approssimata del terreno (un solo valore per colonna: veloce); esatta solo se manca il router
 					int h = sup != null && !ESATTO ? (int) Math.floor(rs.sampleBlockValueUncached(sup, x, 0, z)) : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
 					alt.setRGB(i, j, coloreAltezza(h, mare));
+					altezze[j][i] = h;
+					for (int q = 0; q < 3; q++) if (mf[q] != null) masc[q][j][i] = (int) Math.round(100 * rs.sampleBlockValueUncached(mf[q], x, 0, z));
 					if (off != null && h > -64 && h < 330) {
 						somma[h + 64] += rs.sampleBlockValueUncached(off, x, 0, z);
 						quanti[h + 64]++;
@@ -134,6 +145,20 @@ public final class MappaRumore {
 			StringBuilder sb = new StringBuilder();
 			conta.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).forEach(e -> sb.append(e.getKey()).append(' ').append(e.getValue()).append('\n'));
 			java.nio.file.Files.writeString(new File(dir, "biomi.txt").toPath(), sb.toString());
+			StringBuilder sa = new StringBuilder();
+			for (int[] riga : altezze) {
+				for (int k = 0; k < n; k++) sa.append(k == 0 ? "" : " ").append(riga[k]);
+				sa.append('\n');
+			}
+			java.nio.file.Files.writeString(new File(dir, "altezze.txt").toPath(), sa.toString());
+			for (int q = 0; q < 3; q++) {
+				StringBuilder sm = new StringBuilder();
+				for (int[] riga : masc[q]) {
+					for (int k = 0; k < n; k++) sm.append(k == 0 ? "" : " ").append(riga[k]);
+					sm.append('\n');
+				}
+				java.nio.file.Files.writeString(new File(dir, mn[q] + ".txt").toPath(), sm.toString());
+			}
 			StringBuilder sg = new StringBuilder(String.join(",", nomi)).append('\n');
 			for (int[] riga : griglia) {
 				for (int k = 0; k < n; k++) sg.append(k == 0 ? "" : " ").append(riga[k]);

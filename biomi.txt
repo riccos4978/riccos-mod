@@ -1,0 +1,7 @@
+minecraft:desert 44379
+minecraft:warm_ocean 37974
+minecraft:savanna 3308
+riccos:greenbark_scrub 1466
+minecraft:river 1014
+riccos:lake 955
+minecraft:windswept_savanna 904
